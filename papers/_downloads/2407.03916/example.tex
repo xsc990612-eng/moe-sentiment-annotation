@@ -1,0 +1,36 @@
+
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{2cm}p{1.8cm}p{2cm}} %
+\toprule
+\rowcolor{lightgrey} \multicolumn{2}{l}{\textbf{Document level annotations}} &  \\
+\textbf{Entity} &  & \textbf{Sentiment} \\
+\rowcolor{bgblue}Mick Jagger & &Pos-Standard \\ 
+\rowcolor{bggreen}Rolling Stones & & Pos-Slight \\
+\midrule
+\rowcolor{lightgrey} \multicolumn{3}{l}{\textbf{Sentence-level annotations}}\\
+\textbf{Entity ref} & \textbf{Relation} & \textbf{Sentiment} \\
+\rowcolor{bggreen} Rolling Stones& Mention& Neg-Slight\\
+\rowcolor{bgblue} Mick Jagger & Mention & Neg-Slight \\
+\multicolumn{3}{l}{(1) There is nothing pretty when \hlc[hlyellow]{Jagger} and} \\
+\multicolumn{3}{l}{ the \hlc[hlyellow]{Rolling Stones} are on stage.} \\
+\midrule
+\textbf{Entity ref} & \textbf{Relation} & \textbf{Sentiment} \\
+\rowcolor{bgblue} Mick Jagger & Mention & Pos-Slight \\
+\multicolumn{3}{l}{(2) But \hlc[hlyellow]{Mick Jagger} knows what he is doing.} \\
+\midrule
+\textbf{Entity ref} & \textbf{Relation} & \textbf{Sentiment} \\
+\rowcolor{bggreen} Rolling Stones& Coreference& Pos-Standard\\
+\rowcolor{bgblue} Mick Jagger & member\_of & Pos-Standard \\
+    \multicolumn{3}{l}{(3) Soon \hlc[hlyellow]{the band} delivers their unique rock'n roll} \\
+        \multicolumn{3}{l}{aestethics that we came for.} \\
+    \bottomrule
+
+\end{tabular}
+\captionof{figure}{Constructed example containing two entities and three sentences. The  document-level sentiment classifications on top are annotated separately from the sentence-level annotations. Sentence (1) contains mentions of both "Jagger" and "Rolling Stones". The mention of "Jagger" is resolved to "Mick Jagger", the most complete mention of that entity. Sentence (2) mentions "Mick Jagger" positively. 
+Sentence (3) contains a sentiment regarding "the band". This is a coreference to "Rolling Stones". The annotators also classified the sentiment regarding "the band" to carry over to the entity "Mick Jagger" as member of that band.
+}
+\label{tab:toy2}
+\end{table}

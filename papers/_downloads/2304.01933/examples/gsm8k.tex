@@ -1,0 +1,61 @@
+\begin{table*}[t]\centering
+%\footnotesize
+\small
+\begin{tabular}{lp{13cm}}\hline
+Question &  Mr Boarden is remodeling his bathroom. For every square foot, he needs 24 mosaic tiles. How many mosaic tiles would Mr Boarden need to cover two thirds of his 36 sq ft bathroom? \\
+\hline
+ChatGPT & To calculate the number of mosaic tiles needed to cover two-thirds of Mr. Boarden's 36 square foot bathroom, follow these steps: 
+
+1. Find two-thirds of 36: Multiply 36 by 2/3.
+
+\textbf{(36 * 2/3) = 24 square feet}
+
+2.Determine the number of mosaic tiles needed per square foot: Given that Mr. Boarden needs 24 mosaic tiles per square foot, multiply the result from step 1 by 24.
+
+\textbf{(24 * 24) = 576 mosaic tiles}
+
+Therefore, Mr. Boarden would need 576 mosaic tiles to cover two-thirds of his 36 square foot bathroom.
+\\ \hline
+
+LLaMA$_\text{13B}$-Prefix & 1 square foot = 4 square inches
+
+1 square inch = 16 square centimeters
+
+So, 1 sq ft = 16 sq cm
+
+Therefore, 36 sq ft = 36 x 16 sq cm = 576 sq cm
+
+To cover two-thirds of the bathroom, Mr Boarden needs to cover 576 sq cm x 2/3 = 384 sq cm
+
+Since 1 sq cm = 1 mosaic tile, Mr Boarden needs 384 sq cm / 1 sq cm = 384 mosaic tiles
+
+Therefore, Mr Boarden needs 384 mosaic tiles to cover two-thirds of his 36 sq ft bathroom. \\ \hline
+
+LLaMA$_\text{13B}$-Series & 1. Find the area of the bathroom: 36 sq ft
+
+2. Find two-thirds of the area: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+3. Multiply the area by the number of tiles needed per square foot: \textbf{24 sq ft x 24 tiles/sq ft = 576 tiles}
+
+4. Therefore, Mr Boarden would need 576 mosaic tiles to cover two-thirds of his 36 sq ft bathroom. \\ \hline
+
+LLaMA$_\text{13B}$-Parallel &  1. Calculate the total area of the bathroom: 36 sq ft
+
+2. Determine how much area Mr Boarden wants to cover with mosaic tiles: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+3. Calculate the total number of mosaic tiles needed: \textbf{24 sq ft x 24} mosaic tiles per sq ft = 600 mosaic tiles
+
+Therefore, Mr Boarden would need 600 mosaic tiles to cover two thirds of his 36 sq ft bathroom. The answer in Arabic numerals is 600.
+\\\hline
+LLaMA$_\text{13B}$-LoRA &  1. Calculate the total area of the bathroom: 36 sq ft
+
+2. Determine how much area needs to be covered: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+3. Calculate the number of mosaic tiles needed: \textbf{24 sq ft x 24 mosaic tiles per sq ft = 576 mosaic tiles}
+
+Therefore, Mr Boarden would need 576 mosaic tiles to cover two thirds of his 36 sq ft bathroom. The answer in Arabic numerals is 576.  \\\hline
+
+\hline
+\end{tabular}
+\caption{An example randomly sampled from GSM8K. The outputs of ChatGPT and LLaMA-13B with different PEFT methods.}
+\end{table*}

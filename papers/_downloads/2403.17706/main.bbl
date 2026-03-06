@@ -1,0 +1,252 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{blei2003}
+Blei, D.M., Ng, A.Y., Jordan, M.I.: Latent dirichlet allocation. Journal of
+  Machine Learning Research  \textbf{3},  993--1022 (2003)
+
+\bibitem{brown2020}
+Brown, T.B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P.,
+  Neelakantan, A., Shyam, P., Sastry, G., Askell, A., et~al.: Language models
+  are few-shot learners. In: Proceedings of the 34th Annual Conference on
+  Neural Information Processing Systems. vol.~33, pp. 1877--1901 (2020)
+
+\bibitem{cheng2014}
+Cheng, X., Yan, X., Lan, Y., Guo, J.: {BTM:} topic modeling over short texts.
+  {IEEE} Transactions on Knowledge and Data Engineering  \textbf{26}(12),
+  2928--2941 (2014)
+
+\bibitem{chowdhery2023}
+Chowdhery, A., Narang, S., Devlin, J., Bosma, M., Mishra, G., Roberts, A.,
+  Barham, P., Chung, H.W., Sutton, C., Gehrmann, S., et~al.: Palm: Scaling
+  language modeling with pathways. Journal of Machine Learning Research
+  \textbf{24}(240),  1--113 (2023)
+
+\bibitem{churchill2022}
+Churchill, R., Singh, L., Ryan, R., Davis{-}Kean, P.: A guided topic-noise
+  model for short texts. In: Proceedings of the {ACM} Web Conference 2022. pp.
+  2870--2878 (2022)
+
+\bibitem{devlin2019}
+Devlin, J., Chang, M., Lee, K., Toutanova, K.: {BERT:} pre-training of deep
+  bidirectional transformers for language understanding. In: Proceedings of the
+  2019 Conference of the North American Chapter of the Association for
+  Computational Linguistics: Human Language Technologies. pp. 4171--4186 (2019)
+
+\bibitem{dijk2023}
+van Dijk, B., Kouwenhoven, T., Spruit, M., van Duijn, M.J.: Large language
+  models: The need for nuance in current debates and a pragmatic perspective on
+  understanding. In: Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing. pp. 12641--12654 (2023)
+
+\bibitem{fang2024}
+Fang, Z., He, Y., Procter, R.: {CWTM:} leveraging contextualized word
+  embeddings from {BERT} for neural topic modeling. In: Proceedings of the 2024
+  Joint International Conference on Computational Linguistics, Language
+  Resources and Evaluation. pp. 4273--4286 (2024)
+
+\bibitem{grootendorst2022}
+Grootendorst, M.: Bertopic: Neural topic modeling with a class-based {TF-IDF}
+  procedure (2022)
+
+\bibitem{han2023}
+Han, S., Shin, M., Park, S., Jung, C., Cha, M.: Unified neural topic model via
+  contrastive learning and term weighting. In: Proceedings of the 17th
+  Conference of the European Chapter of the Association for Computational
+  Linguistics. pp. 1794--1809 (2023)
+
+\bibitem{he2020}
+He, K., Fan, H., Wu, Y., Xie, S., Girshick, R.B.: Momentum contrast for
+  unsupervised visual representation learning. In: Proceedings of the 2020
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp.
+  9726--9735 (2020)
+
+\bibitem{li2016}
+Li, C., Wang, H., Zhang, Z., Sun, A., Ma, Z.: Topic modeling for short texts
+  with auxiliary word embeddings. In: Proceedings of the 39th International
+  {ACM} {SIGIR} Conference on Research and Development in Information
+  Retrieval. pp. 165--174 (2016)
+
+\bibitem{lin2020}
+Lin, L., Jiang, H., Rao, Y.: Copula guided neural topic modelling for short
+  texts. In: Proceedings of the 43rd International {ACM} {SIGIR} Conference on
+  Research and Development in Information Retrieval. pp. 1773--1776 (2020)
+
+\bibitem{meng2022}
+Meng, Y., Zhang, Y., Huang, J., Zhang, Y., Han, J.: Topic discovery via latent
+  space clustering of pretrained language model representations. In:
+  Proceedings of the {ACM} Web Conference 2022. pp. 3143--3152 (2022)
+
+\bibitem{mu2024}
+Mu, Y., Dong, C., Bontcheva, K., Song, X.: Large language models offer an
+  alternative to the traditional approach of topic modelling. In: Proceedings
+  of the 2024 Joint International Conference on Computational Linguistics,
+  Language Resources and Evaluation. pp. 10160--10171 (2024)
+
+\bibitem{nguyen2021}
+Nguyen, T., Luu, A.T.: Contrastive learning for neural topic model. In:
+  Proceedings of the 35th Annual Conference on Neural Information Processing
+  Systems. vol.~34, pp. 11974--11986 (2021)
+
+\bibitem{oord2017}
+van~den Oord, A., Vinyals, O., Kavukcuoglu, K.: Neural discrete representation
+  learning. In: Proceedings of the 31st Annual Conference on Neural Information
+  Processing Systems. pp. 6306--6315 (2017)
+
+\bibitem{ouyang2022}
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C.L., Mishkin, P.,
+  Zhang, C., Agarwal, S., Slama, K., Ray, A., Schulman, J., Hilton, J., Kelton,
+  F., Miller, L., Simens, M., Askell, A., Welinder, P., Christiano, P.F.,
+  Leike, J., Lowe, R.: Training language models to follow instructions with
+  human feedback. In: Proceedings of the 36th Annual Conference on Neural
+  Information Processing Systems. vol.~35, pp. 27730--27744 (2022)
+
+\bibitem{pang2021}
+Pang, J., Rao, Y., Xie, H., Wang, X., Wang, F.L., Wong, T., Li, Q.: Fast
+  supervised topic models for short text emotion detection. {IEEE} Transactions
+  on Cybernetics  \textbf{51}(2),  815--828 (2021)
+
+\bibitem{pennington2014}
+Pennington, J., Socher, R., Manning, C.D.: Glove: Global vectors for word
+  representation. In: Proceedings of the 2014 Conference on Empirical Methods
+  in Natural Language Processing. pp. 1532--1543 (2014)
+
+\bibitem{pham2024}
+Pham, C., Hoyle, A., Sun, S., Resnik, P., Iyyer, M.: {T}opic{GPT}: A
+  prompt-based topic modeling framework. In: Proceedings of the 2024 Conference
+  of the North American Chapter of the Association for Computational
+  Linguistics: Human Language Technologies. pp. 2956--2984 (2024)
+
+\bibitem{qiang2022}
+Qiang, J., Qian, Z., Li, Y., Yuan, Y., Wu, X.: Short text topic modeling
+  techniques, applications, and performance: {A} survey. {IEEE} Transactions on
+  Knowledge and Data Engineering  \textbf{34}(3),  1427--1445 (2022)
+
+\bibitem{roder2015}
+R{\"{o}}der, M., Both, A., Hinneburg, A.: Exploring the space of topic
+  coherence measures. In: Proceedings of the 8th {ACM} International Conference
+  on Web Search and Data Mining. pp. 399--408 (2015)
+
+\bibitem{tan2023}
+Tan, Q., Ng, H.T., Bing, L.: Towards benchmarking and improving the temporal
+  reasoning capability of large language models. In: Proceedings of the 61st
+  Annual Meeting of the Association for Computational Linguistics. pp.
+  14820--14835 (2023)
+
+\bibitem{vitale2012}
+Vitale, D., Ferragina, P., Scaiella, U.: Classification of short texts by
+  deploying topical annotations. In: Proceedings of the 34th European
+  Conference on Information Retrieval. vol.~7224, pp. 376--387 (2012)
+
+\bibitem{wan2024}
+Wan, M., Safavi, T., Jauhar, S.K., Kim, Y., Counts, S., Neville, J., Suri, S.,
+  Shah, C., White, R.W., Yang, L., Andersen, R., Buscher, G., Joshi, D.,
+  Rangan, N.: Tnt-llm: Text mining at scale with large language models (2024)
+
+\bibitem{wang2023b}
+Wang, H., Prakash, N., Hoang, N., Hee, M.S., Naseem, U., Lee, R.K.: Prompting
+  large language models for topic modeling. In: Proceedings of {IEEE}
+  International Conference on Big Data. pp. 1236--1241 (2023)
+
+\bibitem{wang2023}
+Wang, Q., Zhu, C., Zhang, Y., Zhong, H., Zhong, J., Sheng, V.S.: Short text
+  topic learning using heterogeneous information network. {IEEE} Transactions
+  on Knowledge and Data Engineering  \textbf{35}(5),  5269--5281 (2023)
+
+\bibitem{wang2020}
+Wang, R., Hu, X., Zhou, D., He, Y., Xiong, Y., Ye, C., Xu, H.: Neural topic
+  modeling with bidirectional adversarial training. In: Proceedings of the 58th
+  Annual Meeting of the Association for Computational Linguistics. pp. 340--350
+  (2020)
+
+\bibitem{wang2024}
+Wang, R., Ren, P., Liu, X., Chang, S., Huang, H.: {DCTM:} dual contrastive
+  topic model for identifiable topic extraction. Information Processing \&
+  Management  \textbf{61}(5),  103785 (2024)
+
+\bibitem{wang2025}
+Wang, R., Zhou, D., Huang, H., Zhou, Y.: {MIT}: Mutual information topic model
+  for diverse topic extraction. IEEE Transactions on Neural Networks and
+  Learning Systems  \textbf{36}(2),  2523--2537 (2025)
+
+\bibitem{wu2023}
+Wu, X., Dong, X., Nguyen, T.T., Luu, A.T.: Effective neural topic modeling with
+  embedding clustering regularization. In: Proceedings of the 40th
+  International Conference on Machine Learning. vol.~202, pp. 37335--37357
+  (2023)
+
+\bibitem{wu2020}
+Wu, X., Li, C., Zhu, Y., Miao, Y.: Short text topic modeling with topic
+  distribution quantization and negative sampling decoder. In: Proceedings of
+  the 2020 Conference on Empirical Methods in Natural Language Processing. pp.
+  1772--1782 (2020)
+
+\bibitem{wu2022}
+Wu, X., Luu, A.T., Dong, X.: Mitigating data sparsity for short text topic
+  modeling by topic-semantic contrastive learning. In: Proceedings of the 2022
+  Conference on Empirical Methods in Natural Language Processing. pp.
+  2748--2760 (2022)
+
+\bibitem{wu2024}
+Wu, X., Nguyen, T., Luu, A.T.: A survey on neural topic models: Methods,
+  applications, and challenges. Artificial Intelligence Review  \textbf{57}(2),
+  ~18 (2024)
+
+\bibitem{yan2013}
+Yan, X., Guo, J., Lan, Y., Cheng, X.: A biterm topic model for short texts. In:
+  Proceedings of the {ACM} Web Conference 2013. pp. 1445--1456 (2013)
+
+\bibitem{yang2021}
+Yang, T., Hu, L., Shi, C., Ji, H., Li, X., Nie, L.: {HGAT:} heterogeneous graph
+  attention networks for semi-supervised short text classification. {ACM}
+  Transactions on Information Systems  \textbf{39}(3),  32:1--32:29 (2021)
+
+\bibitem{ye2023}
+Ye, Y., Hui, B., Yang, M., Li, B., Huang, F., Li, Y.: Large language models are
+  versatile decomposers: Decomposing evidence and questions for table-based
+  reasoning. In: Proceedings of the 46th International {ACM} {SIGIR} Conference
+  on Research and Development in Information Retrieval. pp. 174--184 (2023)
+
+\bibitem{yin2016}
+Yin, J., Wang, J.: A model-based approach for text clustering with outlier
+  detection. In: Proceedings of the 32nd {IEEE} International Conference on
+  Data Engineering. pp. 625--636 (2016)
+
+\bibitem{zhang2022a}
+Zhang, D.C., Lauw, H.W.: Meta-complementing the semantics of short texts in
+  neural topic models. In: Proceedings of the 36th Annual Conference on Neural
+  Information Processing Systems. vol.~35, pp. 29498--29511 (2022)
+
+\bibitem{zhang2023}
+Zhang, H., Cai, Y., Ren, H., Li, Q.: Multimodal topic modeling by exploring
+  characteristics of short text social media. {IEEE} Transactions on Multimedia
+   \textbf{25},  2430--2445 (2023)
+
+\bibitem{zhang2022b}
+Zhang, W., Dong, C., Yin, J., Wang, J.: Attentive representation learning with
+  adversarial training for short text clustering. {IEEE} Transactions on
+  Knowledge and Data Engineering  \textbf{34}(11),  5196--5210 (2022)
+
+\bibitem{zhang2015}
+Zhang, X., Zhao, J.J., LeCun, Y.: Character-level convolutional networks for
+  text classification. In: Proceedings of the 29th Annual Conference on Neural
+  Information Processing Systems. vol.~28, pp. 649--657 (2015)
+
+\bibitem{zhang2023b}
+Zhang, Y., Wang, Z., Shang, J.: Clusterllm: Large language models as a guide
+  for text clustering. In: Proceedings of the 2023 Conference on Empirical
+  Methods in Natural Language Processing. pp. 13903--13920 (2023)
+
+\bibitem{zhou2023}
+Zhou, X., Bu, J., Zhou, S., Yu, Z., Zhao, J., Yan, X.: Improving topic
+  disentanglement via contrastive learning. Information Processing \&
+  Management  \textbf{60}(2),  103164 (2023)
+
+\bibitem{zuo2023}
+Zuo, Y., Li, C., Lin, H., Wu, J.: Topic modeling of short texts: {A}
+  pseudo-document view with word embedding enhancement. {IEEE} Transactions on
+  Knowledge and Data Engineering  \textbf{35}(1),  972--985 (2023)
+
+\end{thebibliography}

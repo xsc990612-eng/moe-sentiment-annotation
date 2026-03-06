@@ -1,0 +1,67 @@
+\section{\trainer: Training Operators and Paradigm}
+\label{sec:train}
+Although PEFT algorithms can significantly reduce the computation cost, they may still be computationally expensive for some clients with limited resources.
+To alleviate such concerns, we provide \trainer, which is designed to further accelerate computation and save resources during the local training and message transmission stages in FL.
+We implement a set of accelerating operators and resource-efficient operators to fulfill gap \textbf{\rmnum{2}}.
+Moreover, to meet different hardware settings or research goals,
+\ours supports simulated mode, distributed mode, and clustered mode. 
+For simulated mode, all clients run on a single machine to simulate the federated fine-tuning process.
+For the distributed mode and clustered mode, each client runs on one or more machines and communicates with the server separately.
+These modes share a consistent programming paradigm and behavior.
+Meanwhile, we note that there are also advanced FL problems in federated fine-tuning LLMs, such as pFL~\citep{pFL} and FedHPO~\citep{FedHPOBench}.
+Thus, to further fulfill gap \textbf{\rmnum{4}}, we implement \trainer as a collection of hook-like functions to support rich extensions, following the design principles of FS Trainer~\citep{federatedscope}.
+These hook-like functions will be executed by some arranged pattern to fine-tune the adapter within the local client.
+By adding, removing, or replacing hook-like functions, entities can conveniently customize local fine-tuning procedures and extend applicabilities.
+\trainer can be effortlessly compatible with implemented advanced FL algorithms for interdisciplinary research.
+
+\subsection{Training operators for acceleration and efficiency}
+\label{subsec:accelerator}
+We introduce various accelerating operators and resource-efficient operators for fine-tuning LLMs in \ours. 
+These provided operators aim to optimize the federated fine-tuning process in terms of CPU/GPU memory consumption, multi-GPU parallel, and communication cost. 
+We describe the operators and show how they can be combined to achieve better compatibility and efficiency.
+
+\noindent\textbf{Mode-generic operators.}
+We provide operators generalized to different modes in the local fine-tuning stage of \ours. 
+We implement mixed-precision training and gradient accumulation operators in several hook-like functions to save GPU resources. 
+Furthermore, to accelerate the local fine-tuning process and enable multi-GPU parallelism, \ours integrates Pytorch’s data parallel mechanism. 
+
+\noindent\textbf{Mode-specific operators.}
+Besides the aforementioned generalized operators, we develop specialized operators that are tailored for each mode and aim to address the bottlenecks in each mode.
+To be more specific, in the simulated mode, instantiating multiple clients on a single machine with several independent instantiated models causes a lot of memory consumption. 
+Therefore, we use a round-robin switching operator, which allows the clients to take turns using the frozen full model for fine-tuning the adapter and then aggregating the updated adapters. 
+Under this operator, when the number of clients grows, the memory consumption will only increase by an additional amount of the adapter.
+This improvement makes it possible to conduct simulated FL experiments with a number of clients on one single machine.
+For the distributed mode and clustered mode, we accelerate the communication between the server and the clients by one to two orders of magnitude by reducing the size of communication messages.
+We apply different communication optimizations for different messages and introduce communication-efficient operators, including quantization operator, streaming operator, and compression operator.
+Specifically, the quantization operator reduces the bit-width of the model parameters in the message to 16 or 8 bits; the streaming operator serializes the model parameters to eliminate the overhead of type conversion; the compression operator applies DEFLATE~\citep{deflate} or Gzip~\citep{gzip} algorithms to compress the messages.
+
+\noindent\textbf{Parallelization operators.}
+Meanwhile, we also migrate the functionality of DeepSpeed as shown in Figure~\ref{fig:deepspeed}, providing data parallelism with multi-GPU memory optimization and CPU offloading capabilities, further enhancing resource utilization.
+Specifically, after launching the fine-tuning with DeepSpeed, we disable some modules (e.g., the logging module, the WandB module, and the file writing module) for the subprocess other than the Rank $0$ process to avoid conflicts. 
+In addition, in distributed and clustered modes, each subprocess communicates independently with each other across the server and the clients, and only synchronizes with other subprocesses during the local fine-tuning process, ensuring consistent behavior across different modes.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1.0\textwidth]{materials/deepspeed.drawio.pdf}
+    \caption{\ours integrates DeepSpeed for federated fine-tuning in different hardware conditions. Rank $0$ indicates the main process for multi-GPU training, and some modules of other subprocesses are disabled (e.g., logging and saving checkpoints). Msg stands for messages transmitted between the server and the clients, which trigger the events to happen.}
+    \label{fig:deepspeed}
+\end{figure}
+
+\subsection{Training paradigm for extendability towards advanced FL tasks}
+\label{subsec:plugin}
+Another design philosophy of \trainer is to support various extensions easily and integrate different hook-like functions with existing training paradigms seamlessly for FL interdisciplinary study. 
+A vanilla fine-tuning process involves three steps: 
+(1) preparing datasets and extracting them by batches, (2) iterating over the training datasets to update the model parameters, and (3) evaluating the performance of the fine-tuned model on validation datasets.
+We implement fine-grained learning behaviors for advanced FL tasks at different points in the above steps with hook-like functions.
+For instance, pFL~\citep{pFL} and FedHPO~\citep{FedHPOBench} are two advanced FL tasks that can significantly improve model performance in FL.
+
+\noindent\textbf{Adaptation of pFL with LLMs.}
+FS~\citep{federatedscope} provides many implemented pFL plugins~\citep{pFL-bench}, which can be integrated for federated fine-finetuning LLMs. 
+However, due to limited resources, it is unrealistic for the clients to maintain both global and local models at the same time for some pFL algorithms~\citep{pFedME,ditto}, as it would consume a lot of memory. 
+Therefore, we optimize the implementation of these pFL algorithms by only using global and local adapters. 
+With such an implementation, by adding a pFL hook-like function, we can achieve the cooperation of any PEFT algorithms with the implemented pFL algorithms, which provides strong extensibility for federated fine-tuning LLMs in personalized settings.
+
+\noindent\textbf{Adaptation of FedHPO with LLMs.}
+Similarly, for FedHPO, we offer extensions for \ours with model-free HPO methods (e.g., random search~\citep{randomsearch} and grid search), model-based HPO methods (e.g., Bayesian Optimization~\citep{bayesianoptimization}), multi-fidelity HPO method (e.g., Successive Halving Algorithm~\citep{successivehalvingalgorithm}), and FedHPO methods (e.g., FTS~\citep{FTS} and FLoRA~\citep{flora}). 
+
+As our vision, the extensibility of \ours to support the interdisciplinary study of LLMs and other FL scenarios dramatically expands the application scenarios of fine-tuning LLMs in FL and raises many new research opportunities, which we will discuss more details later in Section~\ref{sec:discussion}.

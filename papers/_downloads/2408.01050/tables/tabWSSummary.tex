@@ -1,0 +1,29 @@
+\begin{table*}[t]
+    \centering
+
+    \caption{RQ4}
+    \label{tab:hardwareSummary}
+
+\begin{tabular}{|l|ll|rrrrrr|}
+\toprule
+metric & hardware & engine & total & Increase & Decrease & Incr-Decr & Equal & unclasified \\
+\midrule
+energyJPerToken & a100 & autohf & 11 & 7 & 1 & 3 & - & - \\
+energyJPerToken & a100 & vLLM & 11 & 11 & - & - & - & - \\
+energyJPerToken & tesla & autohf & 11 & 6 & 3 & 2 & - & - \\
+energyJPerToken & tesla & vLLM & 11 & 8 & 1 & - & 1 & 1 \\
+\hline
+totalEnergyJ & a100 & autohf & 11 & 7 & 1 & 3 & - & - \\
+totalEnergyJ & a100 & vLLM & 11 & 11 & - & - & - & - \\
+totalEnergyJ & tesla & autohf & 11 & 6 & 3 & 2 & - & - \\
+totalEnergyJ & tesla & vLLM & 11 & 8 & 1 & - & 1 & 1 \\
+\hline
+throughput & a100 & autohf & 11 & 4 & - & 2 & 5 & - \\
+throughput & a100 & vLLM & 11 & 7 & 1 & 3 & - & - \\
+throughput & tesla & autohf & 11 & 5 & 1 & 1 & 4 & - \\
+throughput & tesla & vLLM & 11 & 10 & - & - & - & 1 \\
+\bottomrule
+\end{tabular}
+
+
+\end{table*}

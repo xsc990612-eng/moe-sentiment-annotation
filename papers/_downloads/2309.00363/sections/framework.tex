@@ -1,0 +1,32 @@
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.95\textwidth]{materials/overview.drawio.pdf}
+    \caption{Overview of the architecture of \ours, which consists of three main modules: \benchmark, \model, and \trainer. As an example in the figure, we use the PEFT algorithms to fine-tune LLaMA~\citep{llama} in FL, with half-precision~\citep{mixprec} training and offloading~\citep{offloading} strategy and pFedMe~\citep{pFedME} algorithm. Under this learning paradigm, the clients can efficiently train on their local data with limited hardware resources, while the communication between the clients and the server only requires transmitting the adapter (which typically has very few parameters). This achieves high efficiency in both communication and computation. In the figure, Acc. stands for accelerating operator, Perf. stands for performance, Comm. stands for communication, Comp. stands for computation, and Fair. stands for fairness.}
+    \label{fig:overview}
+\end{figure}
+
+\section{Overview}
+\label{sec:framework}
+In Figure~\ref{fig:overview}, we illustrate the overall architecture of \ours using a concrete example. 
+As mentioned above, \ours is built upon FS~\citep{federatedscope}, an easy-to-use platform that provides essential modules for constructing FL courses (e.g., communication modules, aggregation strategies, and training functionality interfaces), rich extended functionality, and plenty of instantiated FL algorithms.
+On top of FS, we develop three enrichments to address the gaps mentioned in Section~\ref{sec:intro} and facilitate fine-tuning LLMs in the federated setting: \textbf{\benchmark}, \textbf{\model}, and \textbf{\trainer}.
+With these new modules, \ours supports end-to-end federated fine-tuning for LLMs, providing (1) data preparation for fine-tuning and evaluation, (2) several out-of-the-box popular fine-tuning algorithms and unified and flexible programming interfaces, (3) various accelerating and resource-efficient operators and flexible pluggable sub-routines for interdisciplinary study.
+We present an overview in this section and give detailed descriptions of these modules in Section~\ref{sec:bench}, \ref{sec:model}, and \ref{sec:train}, respectively.
+
+To consolidate the implementations and facilitate the FL research about LLMs, one of the critical steps is to construct a module with an end-to-end benchmarking pipeline, i.e., \benchmark in \ours.
+We assemble various corpus datasets from different domains for fine-tuning and pair each of them with one specific relevant evaluation task to assess the performance of the fine-tuned LLMs on different domains. 
+For the datasets prepared for fine-tuning, we partition them according to their meta-information, formulating them into federated versions. 
+Meanwhile, \ours offers \textit{Splitter} to split centralized datasets, enhancing the extensibility of the fine-tuning dataset for federated fine-tuning LLMs. 
+Furthermore, we provide a rich set of docker images where the runtime environment of the evaluation tasks has been prepared.
+\benchmark enables users to conveniently compare the effectiveness of different fine-tuning algorithms in various FL scenarios.
+
+Another important and helpful component provided in \ours, \model, includes a collection of fine-tuning algorithms tailored for FL.
+As communication and computation resources of clients are usually limited in FL, we leverage and integrate several PEFT algorithms into the FL setting, such as LoRA~\citep{lora}, prefix-tuning~\citep{PrefixTuning}, P-tuning~\citep{ptuning}, and prompt tuning~\citep{prompttuning}.
+Compared to full-parameter fine-tuning, these PEFT algorithms significantly reduce memory consumption, training time, and communication cost for fine-tuning LLMs.
+Besides, motivated by the practical concerns on intelligent property protection of LLMs, we also integrate a privacy-preserving fine-tuning algorithm, offsite-tuning~\citep{offsite}, for the scenario where clients only tune small adapters based on a distilled model from a full LLM.
+
+Based on the fine-tuning algorithms mentioned above (i.e., the PEFT algorithms and offsite-tuning), \trainer powers the FL fine-tuning process by adopting a hook-like training scheme.
+Though these algorithms fine-tune a small number of parameters of LLMs, they can still be computationally expensive for some clients. 
+Therefore, \ours incorporates various accelerating operators and resource-efficient operators as hook-like functions, such as DeepSpeed’s ZeRO~\citep{deepspeed}, Pytorch’s data parallelism~\citep{pytorch}, and model quantization~\citep{quant}, to accelerate the local fine-tuning process and enable \ours to work efficiently on consumer-level GPUs.
+Besides, \trainer, with the help of its customizable hook-like programming interfaces, can be quickly and seamlessly integrated with existing plug-ins in FS for interdisciplinary studies, such as pFL~\citep{pFL} and FedHPO~\citep{FedHPOBench}, which could be a promising direction for further research.
+For meeting different hardware settings or research goals, \trainer enables \ours to fine-tune LLMs in simulated mode (single-machine FL for simulation, all clients in one machine), distributed mode (multi-machine FL, one client per machine), and clustered mode (multi-machine FL, one client per cluster).

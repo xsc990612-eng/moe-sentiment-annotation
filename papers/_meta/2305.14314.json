@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2305.14314",
+  "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+  "authors": ["Tim Dettmers", "Artidoro Pagnoni", "Ari Holtzman", "Luke Zettlemoyer"],
+  "abstract": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance.",
+  "score": 5,
+  "source_term": "QLoRA efficient LLM fine-tuning",
+  "direction": "llm-efficient-finetuning",
+  "published": "2023-05-23",
+  "venue": "NeurIPS 2023",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

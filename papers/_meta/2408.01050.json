@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2408.01050",
+  "title": "The Impact of Hyperparameters on Large Language Model Inference Performance: An Evaluation of vLLM and HuggingFace Pipelines",
+  "authors": ["Matias Martinez"],
+  "abstract": "The recent surge of open-source large language models (LLMs) enables developers to create AI-based solutions while maintaining control over aspects such as privacy and compliance. To utilize these LLMs, inference engines are essential.",
+  "score": 5,
+  "source_term": "vLLM inference optimization serving",
+  "direction": "vllm-inference-optimization",
+  "published": "2024-08-02",
+  "venue": "arXiv/软件工程会议",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

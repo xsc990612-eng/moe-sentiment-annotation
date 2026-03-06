@@ -1,0 +1,29 @@
+
+\section{Related Work} \label{sec_related_work}
+
+    \paragraph{Topic Modeling}
+        Based on classic long text topic models \cite{hofmann1999probabilistic,blei2003latent,lee2020prior},
+        various probabilistic topic models for short texts have been proposed \cite{yan2013biterm,yin2014dirichlet,Li2016,Wu2019}.
+        They use Gibbs Sampling \cite{griffiths2004finding} or Variational Inference \cite{blei2017variational} to infer model parameters.
+        Later, due to the effectiveness and brevity of Variational AutoEncoder \cite[VAE, ][]{Kingma2014a,Rezende2014}, many neural topic models have been introduced \cite{Miao2016,Miao2017,Srivastava2017,Card2018a,Nan2019,dieng2020topic,li2021topic,Wu2020,Wu2020short,wu2021discovering,wang2021extracting}.
+        Among those methods, the most related one to this paper is NQTM \cite{Wu2020short}.
+        Although NQTM also uses vector quantization to aggregate the short texts with similar topics,
+        however, we note that our method differs significantly in that:
+        \begin{inparaenum}[(i)]
+            \item
+                Our TSCTM framework uses the novel topic-semantic contrastive learning method that fully considers the relations among samples with effective positive and negative sampling strategies, while NQTM only considers the relations between samples with similar semantics.
+            \item
+                Our TSCTM framework can adapt to the case with data augmentation by sufficiently modeling the relations brought by augmented samples, achieving higher performance gains, while NQTM cannot fully incorporate such relations.
+        \end{inparaenum}
+
+    \paragraph{Contrastive Learning}
+        The idea of contrastive learning is to measure the similarity relations of sample pairs in a representation space \cite{hadsell2006dimensionality,Song2016deep,hjelm2018learning,van2018representation,frosst2019analyzing,wang2019multi,he2020momentum,wang2020understanding}.
+        It has been widely explored in the visual field, such as
+        image classification \cite{chen2020simple,khosla2020supervised}, 
+        objective detection \cite{xie2021detco}, and image segmentation \cite{zhao2021contrastive}.
+        For text data,
+        some studies use contrastive loss \cite{gao2021simcse,nguyen2021contrastive} by sampling salient words from texts to build positive samples, but they could be inappropriate for short text topic modeling due to the limited context of short texts (shown in \Cref{sec_topic_quality}).
+        In contrast, our new framework can
+        discover effective samples
+        for learning contrastively based on the topic semantics  and can smoothly adapt to the case with augmentations,
+        both of which better fit the short text modeling context.

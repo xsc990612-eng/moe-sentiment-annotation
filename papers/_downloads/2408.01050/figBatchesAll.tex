@@ -1,0 +1,33 @@
+\begin{figure*}
+\centering
+
+                      \begin{subfigure}{0.245\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batches/batchsizes_a100_autohf_gpu1_throughput.pdf}
+                        \caption{1 GPU }
+                        \label{fig:RQ3_bs_throughput_a100_autohf_1gpu}
+                    \end{subfigure}
+                    \begin{subfigure}{0.245\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batches/batchsizes_a100_autohf_gpu2_throughput.pdf}
+                        \caption{2 GPUs}
+                        \label{fig:RQ3_bs_throughput_a100_autohf_2gpu}
+                    \end{subfigure}
+                \begin{subfigure}{0.245\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batches/batchsizes_a100_autohf_gpu4_throughput.pdf}
+                        \caption{4 GPUs}
+                        \label{fig:RQ3_bs_throughput_a100_autohf_4gpu}
+                    \end{subfigure}
+                 \begin{subfigure}{0.245\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batches/batchsizes_a100_autohf_gpu8_throughput.pdf}
+                        \caption{8 GPUs}
+                        \label{fig:RQ3_bs_throughput_a100_autohf_8gpu}
+                    \end{subfigure} 
+
+                    
+\caption{Throughput at difference batch sizes for \hfinference{} using \nvidia{} A1000 GPUs
+(outlier Starcoder2-3b removed and shown in \autoref{fig:RQ3_bs_throughput_a100_autohf_all})}
+\label{fig:batchesA100}
+\end{figure*}

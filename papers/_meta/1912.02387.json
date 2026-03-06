@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1912.02387",
+  "title": "SemEval-2015 Task 10: Sentiment Analysis in Twitter",
+  "authors": ["Sara Rosenthal", "Saif M Mohammad", "Preslav Nakov", "Alan Ritter", "Svetlana Kiritchenko", "Veselin Stoyanov"],
+  "abstract": "In this paper, we describe the 2015 iteration of the SemEval shared task on Sentiment Analysis in Twitter. This was the most popular sentiment analysis shared task to date with more than 40 teams participating.",
+  "score": 5,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2019-12-05",
+  "venue": "SemEval 2015",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

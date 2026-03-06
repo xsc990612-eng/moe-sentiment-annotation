@@ -1,0 +1,303 @@
+\section{Extensive Exploration for Long CoT}
+\label{sec:exploration}
+Exploration is a key capability in Long CoT reasoning, allowing models to navigate complex problem spaces through strategic branching and iterative refinement~\citep{zeng2024scaling,lerer2020improving,wang2024onplanning,valmeekam2024llms}. Recent studies emphasize exploration mechanisms, such as hypothesis branching and error backtracking via reflection, as essential for overcoming the constraints of linear reasoning paths~\citep{guo2025deepseek}.
+
+Current research focuses on three key areas: (1) \textit{\textbf{Exploration Scaling}} (\S~\ref{sec:exploration-scaling}), which explores the breadth and depth of exploration and its impact on downstream applications, particularly in improving the size of the exploration path $m$ in Equation~\eqref{eq:exploration}; (2) \textit{\textbf{Internal Exploration}} (\S~\ref{sec:exploration-internal}), which focuses on training models to develop internal exploration capabilities, enabling more efficient and effective generation of $m$ exploration paths $\{n_{i+j}\}^{m}_{j=1}$ in Equation~\eqref{eq:exploration}; and (3) \textit{\textbf{External Exploration}} (\S~\ref{sec:exploration-external}), which examines how models can leverage external systems to enhance their exploratory abilities, facilitating the selection of the most effective path $n_{i+j}$ from the $m$ exploration paths in Equation~\eqref{eq:exploration}.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.99\textwidth]{figures/exploration-scaling.pdf}
+	\caption{Schematic representations of two common inference-time scaling strategies: (a) sequential scaling, which extends the length of Long CoT but is constrained by the reasoning boundaries of RLLMs; and (b) parallel scaling, which increases the sample size and aggregates multiple outcomes, yet does not surpass the performance of Pass@k.}
+	\label{fig:exploration-scaling}
+\end{figure*}
+
+\subsection{Exploration Scaling}
+\label{sec:exploration-scaling}
+Recent advances in inference-time scaling algorithms~\citep{jones2021scaling,welleck2024from,brown2024large,zhang2025survey,chen2025survey} have attracted significant interest, particularly in scaling reasoning length to improve performance~\citep{pmlr-v124-lyzhov20a,nori2024medprompt,li2025mis,wang2025m1}. Following \citet{chen2025ecm}, as shown in Figure~\ref{fig:exploration-scaling}, exploration scaling can be understood through two paradigms: (1) \textit{\textbf{sequential scaling}}, akin to a series of resistors, which connects multiple reasoning processes using reflection; and \textit{\textbf{parallel scaling}}, similar to parallel resistors, where a unified verification/feedback mechanism selects the most effective reasoning processes.
+
+
+\subsubsection{Sequential Scaling}
+Sequential scaling refers to extending the reasoning output within a single model generation, significantly boosting model performance~\citep{li2025metal,zhang2025and,kim2025cost}. Early works by \citet{fu2023complexitybased} and \citet{jaech2024openai} show that increasing the length of the reasoning path can greatly improve performance.
+\citet{tian2025think} enhances model reasoning iteratively by using prior answers as prompts for each successive round, thus enabling sequential scaling of the reasoning process.
+Building on this, later studies~\citep{ji2025test,li2025reasoning} further explore enhancing logical depth through tree-based searches within a fixed compute budget, resulting in notable performance gains~\citep{alomrani2025reasoning,qi2025optimizing}.
+Building upon this, \citet{muennighoff2025s1} introduce a inference-time scaling method that improves reasoning by fine-tuning and budget forcing, yielding substantial gains with additional computing at inference time.
+To address the constraints of attention spans, some studies focus on expanding reasoning length in latent spaces. \citet{geiping2025scaling} and \citet{chen2025inner} enhance inference-time reasoning performance by implicitly scaling computation in latent space through recurrent depth.
+\citet{setlur2025e3} identified three core aspects of sequential scaling: (1) linking skills to asymmetric capabilities in base LLMs, such as connecting easy verification with difficult exploration; (2) enhancing exploration in reinforcement learning by utilizing the ``negative'' gradient of error trajectories, which extends search paths and links additional asymmetries; and (3) creating dynamic exploration by aligning task difficulty with training token budgets through tailored curricula.
+
+
+
+
+\subsubsection{Parallel Scaling}
+Parallel scaling refers to the process of increasing the number of reasoning iterations during model generation and then verfiy these results to get the final output, which significantly enhances model performance~\citep{abdelhameed2024inference,wu2024inference,brown2024large,liu2025metascale,byun2025test,zhu2025scaling}. Initially, \citet{wang2023selfconsistency} introduce the concept of self-consistency, demonstrating that multiple sampling processes followed by majority voting for effective exploration. \vspace{-1mm}
+
+\paragraph{Verification Optimization}
+The primary focus of recent research is optimizing verification, which can be categorized into two types:
+(1) \textit{\textbf{Overall Verification:}} Recent works~\citep{zhou2024dont,wang2024multi} divide the scaling process into two stages: "reasoning" and "self-verification." By replacing majority voting in self-consistency with self-verification, these approaches show significant improvements~\citep{zhao2025sample,chen2025sets,zou2025testnuc,lai2025multidimensional,li2025revisiting}.
+In code scenarios, WoT~\citep{zhang-etal-2024-wrong}, CISC~\citep{taubenfeld2025confidence} and S*~\citep{li2025s} scale the Long CoT in parallel, using output confidence or code execution results for verification, effectively assessing reasoning quality~\citep{raza2025instantiation,gehring2024rlef,huang2025efficient,zhou2025bridging}. Further, \citet{nye2022show} and \citet{weir2024learning,stoisser2025sparks} train RLLMs to simulate code execution, removing the need for test cases in code-related parallel scaling.
+Chain-of-Verification~\citep{chen2025ecm} introduces meta-verification, sampling multiple verification instances to identify the correct one. \citet{kim2024lachesis}, \citet{chen2024essential}, and \citet{vacareanu2024general} validate this approach empirically by evaluating answer correctness based on reasoning path properties. Moreover, \citet{li2025drafts} tune a specific RLLM to verify and aggregate answers, showing improved performance. This suggests that PRM cannot replace a specially trained RLLM for verification due to training goal biases~\citep{zhang2025lessons}. Finally, \citet{kang2025scalable} leverage self-uncertainty to select the best results.
+(2) \textit{\textbf{Step Verification:}}
+Building on this, numerous researchers have explored step-level or finer-grained verification~\citep{chen2024magicore,ling2023deductive}. Notably, DIVERSE~\citep{li-etal-2023-making}, SSC-CoT~\citep{zhao2024stepwise}, and Fine-grained Self-Consistency~\citep{chen2025ecm} combine diverse reasoning paths with step-level verification. 
+In addition, a series of works~\citep{snell2024scaling,wu2024inference,luo2024improve,wang2024seed,wu2024beyond,liu2025can} try to investigate how optimal scaling strategies based on MCTS can enhance smaller language models' performance. Their findings show that a 1B RLLM can outperform a 405B model on complex tasks through parallel scaling~\citep{yu2025exact}. Despite these advancements in verification, \citet{chen2025ecm} demonstrate that these strategies cannot surpass Best-of-N methods, suggesting that breakthroughs cannot solely rely on optimization-based verification~\citep{chen2024simple}.
+\vspace{-1mm}
+
+\paragraph{Sampling Optimization}
+Another key area of research focuses on generating diverse but less paths or strategies for efficient scaling~\citep{wu2025depth,wang2024planning,chen2025we,shi2025multimodal,liao2025enhancing,song2025accelerated}. For instance, \citet{zeng2025revisiting} aggregate the shortest yet most varied reasoning paths for better scalability. Similarly, \citet{du2025optimizing} adjust the sampling temperature to increase diversity, leading to improved scaling. \citet{zhang2024scaling} and \citet{liu2025bag} optimize both candidate solution generation (e.g., prompts, temperature, and top-p) and reward mechanisms (such as self-evaluation and reward types), offering diverse strategies for parallel scaling. Moreover, \citet{qin2023cross}, \citet{luo-etal-2024-python}, and \citet{yu2025chain} enhance RLLM reasoning by scaling sampling across multiple natural and programming languages or varied expressions. Finally, \citet{yang2025towards} introduces a method where a small set of seed data, with varied response lengths, guides the model to engage in deeper reasoning by selecting the shortest correct responses across various inference efforts.
+
+
+
+
+\begin{TakeawayBox}{Takeaways: Exploration Scaling}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item \textbf{Exploration Mechanisms in Long CoT Reasoning:} Exploration strategies like hypothesis branching and error backtracking are vital for overcoming limitations in linear reasoning paths and enhancing model performance.
+        \item \textbf{Scaling Exploration:} Exploration can be scaled through sequential and parallel strategies to improve reasoning depth and efficiency.
+        \item \textbf{Verification and Sampling Optimization:} Refining verification techniques and optimizing sampling for diverse reasoning paths are key to improving exploration efficiency and performance in Long CoT tasks.
+    \end{itemize}
+\end{TakeawayBox}
+
+\subsection{Internal Exploration}\vspace{-1mm}
+\label{sec:exploration-internal}
+As noted in \citet{chu2025sft}, \citet{shen2025satori}, and \citet{yeo2025demystifying}, SFT serves as a memory process, while RL enhances generalization~\citep{kumar2025llm,chen2025synergy}. Specifically, SFT stabilizes the model's output format, whereas RL improves its generalization capacity, which can increase learning efficiency by up to eight times in tasks such as mathematical reasoning~\citep{setlur2024rl}. Consequently, as shown in Figure~\ref{fig:internal-exploration}, leading research emphasizes the role of RL and reward strategies in enhancing the exploration capabilities of LLMs without external assistance. The performance comparison is presented in Table~\ref{tab:internal-exploration}.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/internal-exploration.pdf}
+	\caption{Two primary approaches for optimizing Internal Exploration: improving RL strategy through reference and value models, and designing reward strategies: either rule-based or model-based rewarding to enhance RL performance.}
+	\label{fig:internal-exploration}
+\end{figure*}
+
+\vspace{-2mm}\subsubsection{RL Strategies}\vspace{-1mm}
+Recent advancements in RL strategies for exploration have led to notable improvements in various tasks, particularly in reasoning tasks~\citep{sun2025reward,lanchantin2025diverse,ji2024steiner,materzok2025cos,xiao2024comprehensive,zeng2025simplerl,yu2025dapo,hu2025open,yuyue2025vapo,qu2025optimizing,dang2025reinforcement,fei2025self,srivastava2025technical}. 
+
+(1) \textbf{\textit{Reward-free RL:}} The first series of work focuses on RL optimization algorithms. Additionally, OREO~\citep{wang2024offline} propose an offline RL method that optimizes the soft Bellman equation, improving credit assignment for multi-step reasoning tasks and outperforming existing approaches in fields like mathematics and agent control. \citet{liu2024improving} propose Direct Advantage Policy Optimization, a novel offline RL method that leverages a separately trained critic to evaluate the accuracy of each reasoning step. This technique provides dense feedback for policy optimization, addressing both sparse rewards and training instability.
+Further, some research focuses on adjusting the focus of RL algorithms to optimize exploration in targeted aspects. 
+Specifically, CPL~\citep{wang2024cpl}, cDPO~\citep{lin2024critical}, and Focused-DPO~\citep{zhang2025focused} enhance exploration in Long CoT by prioritizing critical or error-prone areas through preference optimization, improving accuracy in those regions.
+\citet{bartoldson2025trajectory} further adjusts the replay strategy of the training data, aiming to optimize reasoning performance.
+\citet{li2025limr} introduce Learning Impact Measurement (LIM), an automated method for evaluating and prioritizing training samples based on their alignment with model learning trajectories. This approach enables efficient resource use and scalable implementation. For instance, ThinkPO~\cite{yang2025thinking} uses short CoT reasoning outputs as rejected answers and longer ones as chosen answers for the same question, applying DPO to encourage prioritization of longer reasoning outputs~\citep{zhou2025sweet}.
+
+(2) \textbf{\textit{Reward-based RL:}} Reward-model-based RL refers to approaches that use a reward model or a verifier to guide learning and decision-making in the absence of explicit rewards~\citep{zhang2025reasoning,fan2025truncated,seed2025seed1,huang2025hapo,wang2025octothinker,wen2025reinforcement,yi2025sppd}. 
+Earlier, Proximal Policy Optimization (PPO) was first introduced by \citet{schulman2017proximal}, which alternates between interacting with the environment to collect data and optimizing a surrogate objective function via stochastic gradient ascent, surpassing DPO \citep{ivison2024unpacking}. Subsequently, ReMax \citep{li2024remax} eliminates the need for additional value models in PPOs. By incorporating variance reduction and REINFORCE~\citep{sutton1999reinforce} techniques, it reduces over four hyperparameters, resulting in lower GPU memory usage and faster training. Building on this, DeepSeekMath \citep{shao2024deepseekmath} proposes Group Relative Policy Optimization (GRPO), replacing traditional value models with improved sampling strategies, thus significantly accelerating learning and achieving performance on par with GPT-4 in mathematics. \citet{hu2025reinforce++} and \citet{liu2025understanding} further refine GRPO with REINFORCE++ and Dr. GRPO, respectively, simplifying the algorithm and enhancing its training. Additionally, \citet{vassoyan2025ignore} and \citep{zhou2025q} improve exploration efficiency in smaller models by modifying the KL penalty, thus enhancing performance under distribution shifts. \citet{huang2025lean} introduce Decoupled Value Policy Optimization (DVPO), a streamlined framework that replaces reward modeling with a pretrained global value model (GVM) and eliminates the interdependence between actor and critic. To address the high-quality demands of reward models, \citet{cui2025process} propose PRIME (Process Reinforcement through IMplicit rEwards), which integrates the SFT model as a PRM within a unified reinforcement learning framework, enabling online updates through policy rollouts and outcome labels via implicit process rewards.
+
+More recently, \citet{liang2025sws} introduce Self-aware Weakness-driven Problem Synthesis, a reinforcement-learning method that generates challenges tailored to an RLLM's specific weaknesses~\citep{wu2025sharp,feng2025visualsphinx}. By concentrating training on its most difficult aspects, the model achieves more focused and effective reasoning improvements~\citep{song2025fastcurl}.
+\citet{wang2025reinforcement} introduce ROLL, a method designed to support R1-level large-scale training of RLLMs, enabling the efficient exploration and optimization of reasoning paths within the Mixture-of-Experts (MOE) structure~\citep{wang2025two}.
+\citet{fu2025areal} introduce AReaL, a large-scale asynchronous reinforcement learning system for language reasoning, which enhances the efficiency and effectiveness of training RLLMs.
+\citet{ma2025learning} propose a novel method combining interleaved SFT and RL to address challenging questions where RL typically fails. This approach enables RLLMs to learn from mistakes and enhance reasoning abilities. \citet{huang2025blending} and \citet{fu2025srft} further improve exploration efficiency by integrating SFT and RL with prefix sampling. Fruthermore, \citet{yan2025learning} and \citet{liang2025squeeze} guide RLLMs in reasoning under off-policy reinforcement learning~\citep{li2025repo,wang2024offline}, improving both training sample efficiency and learning stability~\citep{mu2025dissecting}.
+
+
+
+\begin{table*}[t]
+    \centering
+    \resizebox{0.98\textwidth}{!}{
+        \begin{tabular}{l|l|ccccc}
+            \toprule
+            \textbf{Method}                                       & \textbf{Backbone}                            & \textbf{GSM8K} & \textbf{AIME 2024} & \textbf{MATH 500} & \textbf{GPQA} & \textbf{LiveCodeBench} \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{7}{c}{\textit{Base Model}}                                                                                                                                                \\
+            \midrule
+            GPT-4o~\citep{achiam2023gpt}                          & -                                            & 92.9           & 9.3                & 76.6              & 53.6          & 33.4                   \\
+            Llama-3.1-70B-Instruct~\citep{dubey2024llama}         & -                                            & 94.1           & 13.3               & 68.0              & -             & -                      \\
+            Claude 3.5 Sonnet~\citep{anthropic2024claude}         & -                                            & -              & 16.0               & 78.3              & 65.0          & 38.9                   \\
+            Qwen2.5-Coder-32B-Instruct~\citep{hui2024qwen25coder} & -                                            & -              & 20.0               & 71.2              & 33.8          & 25.0                   \\
+            Qwen2.5-70B-Instruct~\citep{yang2024qwen25}           & -                                            & -              & 20.0               & 79.4              & 49.0          & 33.0                   \\
+            Llama-3.3-70B-Instruct~\citep{dubey2024llama}         & -                                            & -              & 36.7               & 73.9              & 50.5          & 34.8                   \\
+            
+            
+            
+            DeepSeek-V3~\citep{liu2024deepseek}                   & -                                            & -              & 39.2               & 90.2              & -             & 36.2                   \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{7}{c}{\textit{SFT Strategies}} \\
+            \midrule
+            DeepSeek-R1-Distill-Llama-70B~\citep{guo2025deepseek} & -                                            & -              & 70.0               & -                 & -             & 57.9                   \\
+            DeepSeek-R1-Distill-Qwen-32B~\citep{guo2025deepseek}  & -                                            & -              & 72.6               & -                 & -             & 54.6                   \\
+            START~\citep{li2025start}  & QwQ-32B-preview~\citep{team2025qwq} & -              & 66.7 & 94.4 & 63.6 & 47.3 \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{7}{c}{\textit{RL Strategies}} \\
+            \midrule
+            DPO~\citep{rafailov2023direct}                        & DeepSeekMath 7B~\citep{shao2024deepseekmath} & 82.4           & -                  & -                 & -             & -                      \\
+            KTO~\citep{ethayarajh2024kto}                         & DeepSeekMath 7B~\citep{shao2024deepseekmath} & 82.5           & -                  & -                 & -             & -                      \\
+            OREO~\citep{wang2024offline}                          & DeepSeekMath 7B~\citep{shao2024deepseekmath} & 86.9           & -                  & -                 & -             & -                      \\
+            PPO~\citep{schulman2017proximal}                      & GLM4-9B-SFT~\citep{glm2024chatglm}           & 85.5           & -                  & -                 & 31.5          & 24.3                   \\
+            GRPO~\citep{shao2024deepseekmath}                     & GLM4-9B-SFT~\citep{glm2024chatglm}           & 86.1           & -                  & -                 & 31.7          & 22.8                   \\
+            Eurus-2-7B-PRIME~\citep{cui2025process}                        & Qwen2.5-Math-7B-Base~\citep{yang2024qwen25math}          & -              & 26.7              & 79.2          & -                   & -               \\
+            Search-o1~\citep{li2025search}                        & QwQ-32B-preview~\citep{team2025qwq}          & -              & 56.7               & 86.4              & 63.6          & 33.0                   \\
+            
+            \midrule
+            \rowcolor{gray!8}\multicolumn{7}{c}{\textit{Reward Strategies}}                                                                                                                                         \\
+            \midrule
+            OpenMath2~\citep{toshniwal2024openmath2}              & Llama-3.1-70B~\citep{dubey2024llama}         & 94.1           & 13.3               & 71.8              & -             & -                      \\
+            Satori~\citep{shen2025satori}                         & Qwen-2.5-Math-7B                             & 93.9           & 23.3               & 83.6              & -             & -                      \\
+            T1-SFT~\citep{hou2025advancing}                       & Qwen2.5-32B~\citep{yang2024qwen25}           & -              & 24.9               & 83.4              & 49.5          & -                      \\
+            T1~\citep{hou2025advancing}                           & Qwen2.5-32B~\citep{yang2024qwen25}           & -              & 50.6               & 92.4              & 56.1          & -                      \\
+            DeepSeek-R1-lite~\citep{guo2025deepseek}              & -                                            & -              & 52.5               & 91.6              & 58.5          & 51.6                   \\
+            rStar-Math~\citep{guan2025rstar}                      & Qwen2.5-Math-7B~\citep{yang2024qwen25math}   & 95.2           & 53.3               & 90.0              & -             & -                      \\
+            QwQ-32B-preview~\citep{team2025qwq}                   & -                                            & 95.5           & 53.3               & 90.6              & 58.2          & 40.6                   \\
+            o1-preview~\citep{jaech2024openai}                    & -                                            & -              & 56.7               & 85.5              & 73.3          & 53.6                   \\
+            o3-mini-low~\citep{jaech2024openai}                   & -                                            & -              & 60.0               & -                 & -             & 61.8                   \\
+            o1-mini~\citep{jaech2024openai}                       & -                                            & -              & 63.6               & 90.0              & -             & 53.8                   \\
+            Kimi k1.5~\citep{team2025kimi}                        & -                                            & -              & 77.5               & 96.2              & -             & 62.5                   \\
+            QwQ-32B~\citep{team2025qwq}                           & -                                            & -              & 79.5               & -                 & -             & 73.1                   \\
+            o3-mini-medium~\citep{jaech2024openai}                & -                                            & -              & 79.6               & -                 & -             & 72.3                   \\
+            DeepSeek-R1~\citep{guo2025deepseek}                   & -                                            & -              & 79.8               & 97.3              & -             & 71.6                   \\
+            o1~\citep{jaech2024openai}                            & -                                            & -              & 83.3               & 96.4              & -             & 67.4                   \\
+            o3-mini-high~\citep{jaech2024openai}                  & -                                            & -              & 87.3               & -                 & -             & 84.6                   \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Performance of various internal exploration methods on different benchmarks, primarily ordered by AIME 2024. ``-'' indicates that the paper did not report this score.}
+    \label{tab:internal-exploration}
+\end{table*}
+
+\subsubsection{Reward Strategies}
+\paragraph{Rule-rewarded RL}
+The studies explore advancements in training advanced RLLMs using rule-rewarded RL  to enhance exploration strategies and reasoning accuracy~\citep{huang2025pitfalls}. These efforts primarily focus on three types of rewards:
+(1) \textbf{\textit{Correctness Rewarding:}} Correctness rewards are fundamental for guiding RLLMs toward accurate answers. Specifically, \citet{singh2024beyond} introduce a binary reward system (positive or negative) to facilitate exploration, achieving simple yet effective performance improvements. Similarly, the DeepSeek-R1~\citep{guo2025deepseek} employs rule-extracted accuracy as an RL reward, scaling this approach to larger scenarios and training sizes, thereby enhancing both exploration and reasoning tasks~\citep{lyu2025exploring, el2025competitive}. Furthermore, O1-Coder\citet{zhang2024o1},  StepCoder~\citep{dou2024stepcoder}, and SWE-RL~\citep{wei2025swerl} address challenges in code generation by developing a test case generator, which standardizes code testing, ensuring accurate generation~\citep{xiong2024building,yu2025z1}. 
+(2) \textbf{\textit{Format Rewarding:}} Further, format rewards are used to encourage better reasoning paradigms. \citet{guo2025deepseek} introduce this concept to effectively guide reasoning and exploration~\citep{xie2025logic}. \citet{xie2025logic} expanded on this with a three-stage, rule-based RL approach, enabling the Qwen-7B model to learn complex multi-path exploration, which significantly improved both output format and corresponding length consistency. Additionally, \citet{wu2025thought} propose TAPO (Thought-Augmented Policy Optimization), a framework that integrates external high-level guidance (``thought patterns'') into RL, successfully balancing model exploration with external guidance.
+(3) \textbf{\textit{Scaling rewarding:}} Moreover, scaling rewards are applied to promote longer reasoning chains and broader exploration. Recent studies~\citep{chen2024unlocking,parashar2025inference,kim2025metastable} highlight the need for progressively scaled reasoning lengths to overcome the limitations of current reasoning approaches. As a result, research has focused on scaling exploration~\citep{xie2025logic,ye2025emergence}. However, excessive scaling can lead to inefficiency and overcomplicated reasoning~\citep{cuadron2025danger}. Kimi-K1.5~\citep{team2025kimi}, \citet{yang2025towards} and \citet{arora2025training} proposed Long2Short techniques, favoring shorter, more accurate reasoning may also significantly improve efficiency and performance.
+
+\paragraph{Model-rewarded RL}
+It refers to a class of techniques in which RL algorithms are enhanced by leveraging additional reward models, to guide exploration and improve decision-making processes~\citep{su2025expanding}.
+Earlier in 2021, OpenAI~\citep{cobbe2021training} propose a ``Gen-Verifier'' paradigm to train a correctness-oriented ORM and used ORM-rewarded RL to surpass SFT performance. Recently, with rapid advancements in PRM, several studies~\citep{wan2024alphazerolike, zhang2024restmcts, deepscaler2025} have scaled reinforcement learning by enhancing exploration through step-level correctness rewarding~\citep{she2025r,zhang2025stephint}. Building on this, \citet{hou2025advancing} introduce entropy rewards and dynamic regularization to further optimize the reasoning process~\citep{cheng2025reasoning}. STeCa~\citep{wang2025steca} identifies suboptimal actions during exploration by comparing step-level rewards and adjusting trajectories to improve deep reasoning. Additionally, the Kimi-K1.5 model~\citep{team2025kimi} extends PRM paradigms into multimodal scenarios, achieving state-of-the-art performance in multi-modal reasoning tasks through a streamlined reinforcement learning framework.
+
+
+
+\begin{TakeawayBox}{Takeaways: Internal Exploration}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item \textbf{SFT and RL Synergy:} The combination of Self-Feedback Training (SFT) and Reinforcement Learning (RL) improves model output stability and generalization, enhancing learning efficiency in reasoning tasks.
+        \item \textbf{Advancements in RL Exploration:} Recent RL strategies, including reward-model-free and reward-model-based approaches, optimize exploration and reasoning, improving efficiency in tasks like multi-step reasoning.
+        \item \textbf{Reward Strategies:} Correctness, format, and scaling rewards help refine exploration and reasoning accuracy by guiding models toward better performance in specific areas.
+    \end{itemize}
+\end{TakeawayBox}
+\begin{figure*}[b]
+	\centering
+	\includegraphics[width=0.78\textwidth]{figures/external-exploration.pdf}
+	\caption{External exploration policies can be classified into two categories based on the management role of the process: (1) Human-Driven Exploration, which is guided by human-defined prompts and fixed pipelines, and (2) Model-Driven Exploration, which is driven by models and employs dynamic, adaptive search structures.}
+	\label{fig:external-exploration}
+\end{figure*}
+\subsection{External Exploration}
+\label{sec:exploration-external}
+The exploration of coding strategies in AI systems is advancing through innovative frameworks aimed at enhancing search efficiency and decision-making quality. As shown in Figure~\ref{fig:external-exploration}, external exploration policies fall into two categories based on process management: (1) Human-Driven Exploration, guided by human-defined prompts and fixed pipelines, and (2) Model-Driven Exploration, driven by models with dynamic, adaptive search structures. The detailed performance comparison is presented in Table~\ref{tab:external-exploration}.
+
+\subsubsection{Human-driven Exploration}
+Human-driven exploration refers to human-designed constant pipeline exploration for long-term exploration~\citep{liu2025deciphering,li2025policy}. Several studies highlight the effectiveness of prompt-based~\citep{kang-etal-2024-empirical,ye2024advances,golovneva2023pathfinder,han2025enhancing,wu2025beyond,qin2025divide,mitra2025motif,zhang2025rot,shi2025layoutcot}, tree-structured~\citep{zhou2023leasttomost,yao2023tree,chen2024understanding,qiu2024treebon,mo2024tree,besta2024demystifying,he2025logictree} and even graph-structured~\citep{besta2024graph,teng2025atom,puerta2025roadmap,cao-2024-graphreason,zhang2024diagram,zhao2025enhancing} search frameworks, demonstrating superior performance and scalability over traditional methods across various datasets. Building on this, CodeTree~\citep{li2024codetree} and Tree-of-Code~\citep{ni2024tree} integrate a tree-based structure with execution and LLM feedback, utilizing multi-agents to optimize multi-stage decisions, thereby improving both strategy planning and solution refinement~\citep{tang2025thinking}.
+\citet{cheng2024spar} generalize this approach with the Self-Play with Tree-Search Refinement (SPAR) strategy, which generates valid, comparable preference pairs to enhance instruction-following capabilities.
+\citet{bi2024forest} and \citet{light2024scattered} extend tree search to a multi-tree paradigm, introducing the Forest-of-Thought framework, which incorporates multiple reasoning trees to improve exploration capabilities to solve complex tasks with greater accuracy.
+Furthermore, \citet{li2025start} explores the integration of Python tools into Long CoT frameworks by both prompting and training, performing test-time scaling more effectively.
+\begin{table*}[t]
+    \centering
+    \resizebox{0.98\textwidth}{!}{
+        \begin{tabular}{l|l|cccc}
+            \toprule
+            \textbf{Method}                                       & \textbf{Backbone}                                    & \textbf{GSM8K} & \textbf{MATH} & \textbf{OlympiadBench} & \textbf{HumanEval+} \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{6}{c}{\textit{Base Model}}                                                                                                                                     \\
+            \midrule
+            DeepSeekMath-7B-Instruct~\citep{shao2024deepseekmath} & -                                                    & 83.7           & 57.4          & -                      & -                   \\
+            DeepSeekMath-7B-RL~\citep{shao2024deepseekmath}       & -                                                    & 88.2           & 52.4          & 19.0                   & -                   \\
+            Qwen2-72B-Instruct~\citep{yang2024qwen2}              & -                                                    & 93.2           & 69.0          & 33.2                   & -                   \\
+            Llama-3.1-70B-Instruct~\citep{dubey2024llama}         & -                                                    & 94.1           & 65.7          & 27.7                   & -                   \\
+            GPT-4~\citep{achiam2023gpt}                           & -                                                    & 94.2           & 73.4          & -                      & -                   \\
+            Claude-3.5-Sonnet~\citep{anthropic2024claude}         & -                                                    & 96.4           & 71.1          & -                      & -                   \\
+            GPT-4o~\citep{achiam2023gpt}                          & -                                                    & -              & 73.4          & 40.6                   & 81.7                \\
+            Qwen2.5-Math-72B-Instruct~\citep{yang2024qwen25math}  & -                                                    & -              & 83.0          & 49.7                   & -                   \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{6}{c}{\textit{Human-driven Exploration}}                                                                                                                       \\
+            \midrule
+            AlphaLLM~\citep{wang2024towards}                      & Llama-3-8B-Instruct~\citep{dubey2024llama}           & -              & 32.6          & -                      & -                   \\
+            Least-to-Most-SC~\citep{zhou2023leasttomost}          & LLaMA-33B~\citep{touvron2023llama1}                   & 42.5           & -             & -                      & -                   \\
+            LLM2~\citep{yang2024llm2}                             & Llama-3-8B~\citep{dubey2024llama}                    & 88.0           & 48.6          & -                      & -                   \\
+            CodeTree~\citep{li2024codetree}                       & GPT-4o~\citep{achiam2023gpt}                         & -              & -             & -                      & 86.0                \\
+            \midrule
+            \rowcolor{gray!8}\multicolumn{6}{c}{\textit{Model-driven Exploration}}                                                                                                                       \\
+            \midrule
+            STILL-1~\citep{jiang2024technical}                    & LLama-3.1-8B-Instruct~\citep{dubey2024llama}         & -              & -             & 34.3                   & -                   \\
+            Reflexion~\citep{shinn2023reflexion}                  & GPT-4o~\citep{achiam2023gpt}                         & -              & -             & -                      & 84.8                \\
+            MapCoder~\citep{islam2024mapcoder}                    & GPT-4o~\citep{achiam2023gpt}                         & -              & -             & -                      & 81.7                \\
+            Resample~\citep{li2022competition}                    & GPT-4o~\citep{achiam2023gpt}                         & -              & -             & -                      & 84.8                \\
+            SRA-MCTS~\citep{xu2024sra}                            & Llama-3.1-8B~\citep{dubey2024llama}                  & -              & -             & -                      & 57.9                \\
+            RAP~\citep{hao-etal-2023-reasoning}                          & LLaMA-33B~\citep{touvron2023llama1}                  & 51.6           & -             & -                      & -                   \\
+            Mindstar~\citep{kang2024mindstar}                     & Llama-2-7B~\citep{touvron2023llama}                  & 68.8           & 33.9          & -                      & -                   \\
+            Mindstar~\citep{kang2024mindstar}                     & Mistral-7B~\citep{jiang2023mistral7b}                & 73.7           & 38.2          & -                      & -                   \\
+            TS-LLM~\citep{wan2024alphazerolike}                   & GPT-3.5-turbo                                        & 74.0           & -             & -                      & -                   \\
+            LiteSearch~\citep{wang2024litesearch}                 & Llama-3-8B-Instruct~\citep{dubey2024llama}           & 75.7           & -             & -                      & -                   \\
+            MARIO-34B~\citep{liao2024mario}                       & CodeLlama-34B~\citep{roziere2023code}                & 78.2           & 53.5          & -                      & -                   \\
+            ToRA-Code-34B~\citep{gou2023tora}                     & CodeLlama-34B~\citep{roziere2023code}                & 80.7           & 50.8          & -                      & -                   \\
+            MathCoder-34B~\citep{wang2023mathcoder}               & CodeLlama-34B~\citep{roziere2023code}                & 81.7           & 46.1          & -                      & -                   \\
+            AlphaMath~\citep{chen2024alphamath}                   & DeepSeekMath-7B-Base~\citep{shao2024deepseekmath}    & 83.2           & 64.0          & -                      & -                   \\
+            MathGenie-34B~\citep{lu2024mathgenie}                 & CodeLlama-34B~\citep{roziere2023code}                & 84.1           & 55.1          & -                      & -                   \\
+            MCTS-DPO~\citep{xie2024monte}                         & Llama-3.1-8B-Instruct~\citep{dubey2024llama}         & 85.7          & -             & -                      & -                   \\
+            Intrinsic Self-Correct                                & Llama-3.1-8B-Instruct~\citep{dubey2024llama}         & 86.1          & -             & -                      & -                   \\
+            MCTS-IPL~\citep{jiang2024towards}                     & Llama-3.1-8B-Instruct~\citep{dubey2024llama}         & 86.8          & -             & -                      & -                   \\
+            NuminaMath-72B-CoT~\citep{li2024numina}               & Qwen2-72B~\citep{yang2024qwen2}                      & 90.8           & 66.7          & 32.6                   & -                   \\
+            AutoRace~\citep{hao2024llm}                           & GPT-4~\citep{achiam2023gpt}                          & 91.0           & -             & -                      & -                   \\
+            LLaMA-Berry~\citep{zhang2024llama}                    & Llama-3.1-8B-Instruct~\citep{dubey2024llama}         & 96.1           & 75.3          & 55.1                   & -                   \\
+            MCTSr~\citep{zhang2024accessing}                      & Llama-3-8B-Instruct~\citep{dubey2024llama}           & 96.7           & 58.2          & -                      & -                   \\
+            BoostStep~\citep{zhang2025booststep}                  & Qwen2.5-Math-72B-Instruct~\citep{yang2024qwen25math} & -              & 85.2          & 52.7                   & -                   \\
+            \bottomrule
+        \end{tabular}
+    }
+    \caption{Performance of various external exploration methods on different benchmarks. ``-'' indicates that the paper did not report this score.}
+    \label{tab:external-exploration}
+\end{table*}
+
+\subsubsection{Model-driven Exploration}
+Building on previous research, model-feedback-assisted exploration has advanced significantly, which is driven by model and dynamic adaptive search structure, with optimization emerging as a central focus. Currently, there are three key directions guiding model-driven exploration:\vspace{-1mm}
+
+\paragraph{Enhancing Exploration Logics} Recent efforts have focused on improving exploration structures during iterations for better logical quality. 
+(1) \textbf{\textit{Beam Search:}} Earlier, \citet{xie2023selfevaluation} introduced a decoding algorithm that integrates self-evaluation guidance via stochastic beam search, using it as a more reliable automatic criterion to streamline the search in the reasoning space, thereby enhancing prediction quality~\citep{mitra2025motif}. Similarly, \citet{zhu2024deductive} propose Deductive Beam Search (DBS), which combines CoT and deductive reasoning with stepwise beam search for RLLMs.
+(2) \textbf{\textit{A* Search:}} On another front, \citet{lehnert2024beyond} present Searchformer, which predicts A* algorithm dynamics to improve task performance and reduce search steps~\citep{chen2025better}. Later, \citet{kang2024mindstar} introduce the MindStar (M*) framework, which optimizes reasoning paths through beam search and Levin tree search methods, further enhancing reasoning performance.
+(3) \textbf{\textit{MCTS Search:}} 
+Building on the advantages of MCTS, a series of studies, such as Macro-o1~\citep{zhao2024marco}, STILL-1~\citep{jiang2024technical}, SRA-MCTS~\citep{xu2024sra}, and RFTT~\citep{zhang2025reasoning}, utilize MCTS to guide more effective exploration~\citep{zhang2024aflow,li2024rethinkmcts,kadam2024gpt,jiang2024towards,zheng2025monte,putta2024agent,park2024ensembling,lin2025cmcts}. \citet{xu2023no} utilizes energy function for better exploration during Long CoT. \citet{yao2024mulberry} further advance this by introducing Collective MCTS (CoMCTS), which leverages collective learning across multiple LLMs to enhance reasoning.
+Further, MC-NEST~\citep{rabby2024mc} integrates Nash Equilibrium strategies to balance exploration and exploitation, improving LLM decision-making in multi-step mathematical tasks~\citep{yang2025long,zhao2025exploring}. 
+Additionally, CoAT~\citep{pan2025coat} expands the MCTS algorithm with a dynamic correlation memory mechanism, enabling the system to dynamically store new information during inference.
+Despite MCTS's benefits, it is often hindered by a large action space and inefficient search strategies, which complicate the generation of Long CoTs. To address this, \citet{lin2025leveraging} propose constraining the action space and refining the search strategy to facilitate the emergence of Long CoTs. Finally, these methods have been extended to interactive environments, significantly improving success rates in automated exploration tasks~\citep{wang2024cooperative,koh2024tree,light2024strategist,xiong2024deliberate,zhai2024finetuning,park2025maporl,wang2025x,liu2025spiral}.\vspace{-1mm}
+
+
+
+
+
+\paragraph{Exploration-Path Feedback} Another approach aims to enhance reward models, refining both reasoning exploration and output quality. \citet{liu2024dont,liu2024making} propose PPO-augmented MCTS, a decoding algorithm that integrates an optimized value model with MCTS, providing concise feedback that significantly improves reasoning exploration and the controllability of text generation. Similarly, \citet{zhang2024llama} introduce LLaMA-Berry, which combines MCTS with Self-Refine (SR-MCTS), incorporating a Pairwise Preference Reward Model (PPRM) and Enhanced Borda Count (EBC) to address scoring variability and local optima in mathematical feedback, particularly excelling in Olympiad-level benchmarks. Further refining this, \citet{xiang2024atomthink} present AtomThink, which leverages PRM and search strategies to optimize each atomic step, guiding the model to iteratively refine its reasoning process and generate more reliable solutions. \citet{puri2025probabilistic} leverage sampling-based techniques for PRM to explore the state distribution of a state-space model with an approximate likelihood, rather than optimizing its mode directly.\vspace{-1mm}
+
+
+\paragraph{Unified Improvements} The final direction merges advances in exploration strategies and path feedback. Specifically, \citet{guan2025rstar} introduce a multi-step iterative learning approach that optimizes both PRM and RLLM via MCTS and a self-evolving process, significantly advancing mathematical reasoning. Similarly, \citet{lee2025evolving} and \citet{kim2025hypothesis} propose a paradigm that enhances deep reasoning, exploration, and response refinement, further improving RLLM performance. QLASS~\citep{lin2025qlass} and DQO~\citep{liu2024enhancing} build exploration trees and use Q-value-based reward modeling for stepwise guidance, improving feedback efficiency in large search spaces~\citep{li2024process,guo2025critiq}. \citet{zeng2025sift} propose that RLLMs are always lost in extensive exploration in Long CoT, therefore, they introduce a sticker to further improve the exploration effectiveness.
+\vspace{-1mm}
+
+\begin{TakeawayBox}{Takeaways: External Exploration}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item \textbf{Human-driven Exploration:} Recent research highlights the effectiveness of tree-structured, graph-based, and prompt-based search frameworks, improving scalability and task-solving accuracy through multi-agent feedback.
+        \item \textbf{Model-driven Exploration:} Exploration strategies like Beam Search, A* Search, and MCTS, along with their advancements, enhance reasoning paths and search efficiency.
+        \item \textbf{Unified Improvements and Path Feedback:} Integrating exploration strategies with feedback models, optimizes reasoning exploration and output reliability.
+    \end{itemize}
+\end{TakeawayBox}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

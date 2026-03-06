@@ -1,0 +1,65 @@
+\section{\benchmark: A Complete Pipeline for Benchmarking}
+\label{sec:bench}
+As gap \textbf{\rmnum{1}} mentioned in Section~\ref{sec:intro}, there has yet to be a consensus in the academic community or industry on how to fairly evaluate the LLM fine-tuning algorithms in FL and what baselines are to compare. 
+Therefore, we introduce \benchmark, the first convenient and fair module to evaluate federated LLM fine-tuning. 
+\benchmark covers a complete benchmarking pipeline, consisting of stages from the construction of fine-tuning datasets to the evaluation with a collection of tasks.
+To facilitate replication and validation, we offer a series of look-up tables containing benchmark results for the fine-tuning datasets and their corresponding evaluation tasks.
+Additionally, we containerize the runtime environment of the evaluation for conveniently benchmarking the performance of the federated fine-tuned LLMs.
+
+\subsection{Federated fine-tuning dataset construction}
+\label{subsec:dataset}
+Unlike pre-training from scratch, fine-tuning LLMs is typically for adapting pre-trained LLMs to one specific domain, which can be very diverse, such as code generation and mathematical reasoning. 
+Additionally, as considered in existing FL literature, the local datasets held by individual clients can exhibit varying degrees of heterogeneity, even within the same domain. 
+For instance, although a set of clients share a common interest in fine-tuning an LLM for code generation, the code base of some clients may mainly consist of Jave, while the code bases of other clients may contain a substantial portion of Python.
+
+To echo the diversity of target domains and the heterogeneity of data in real-world FL scenarios, we curate three fine-tuning datasets in \benchmark. They cover a wide range of domains and exhibit realistic data distributions across different clients.
+(1) \textit{Fed\databar CodeAlpaca} is built from CodeAlpaca~\citep{codealpaca} to enhance LLMs’ code generation capability.
+It simulates a \emph{nine}-client FL scenario. 
+Each client's dataset consists of coding exercises with answers limited to \emph{one} specific programming language, such as Java or Python. 
+(2) \textit{Fed\databar Dolly} is for enhancing the capability of LLMs for generic language. We partition Databricks-dolly-15k~\citep{DatabricksBlog2023DollyV2} into \emph{eight} clients' local datasets.
+Each client's dataset consists of a series of high-quality human-generated question-response pairs but is limited to \emph{one} specific NLP task, such as information extraction or QA.
+(3) \textit{Fed\databar GSM8K-3} is curated into \emph{three} subsets from the train split in \textit{GSM8K}~\citep{cobbe2021gsm8k}, aiming to enhance the capability of LLMs for the chain of thought (CoT). 
+Each client's dataset consists of grade school math questions randomly partitioned from the original dataset.
+
+It is worth noting that, in addition to the built-in datasets mentioned above, we provide splitters for partitioning the centralized dataset into a federated version based on different meta-information or with different heterogeneity degrees among clients.
+For example, users can apply different splitters to a centralized dataset, such as the uniform splitter, Dirichlet splitter, or meta-information splitter, to construct fine-tuning datasets that mirror the heterogeneity inherent in different FL scenarios. 
+We provide several built-in datasets for these splitters, such as \textit{Alpaca}~\citep{alpaca}, \textit{cleanedAlpaca}~\citep{cleanedalpaca}, etc. 
+For more details about the provided fine-tuning datasets, please refer to Appendix~\ref{app:data}.
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Federated fine-tuning dataset and its corresponding evaluation task.}
+\begin{tabular}{p{2.7cm}p{3.3cm}p{6.7cm}}
+\toprule
+ & Fine-tuning Dataset &  Goal of Evaluation Task \\ \hline
+\makecell[tc]{\textit{Fed\databar CodeAlpaca} \\ \& \\ \textit{HumanEval}} & Coding exercises with different programming languages & How much can a federated fine-tuning algorithm improve the performance of an LLM with heterogeneous data on an in-domain task (coding)? \\ \hline
+\makecell[tc]{\textit{Fed\databar Dolly} \\ \& \\ \textit{HELM}} & Human-generated question-response pairs with different types & How much can a federated fine-tuning algorithm improve the performance of an LLM with heterogeneous data on generic language capabilities?\\ \hline
+\makecell[tc]{\textit{Fed\databar GSM8K-3} \\ \&    \\ \textit{GSM8K-test} } &  Math questions with independent and homogeneous distribution & How much can a federated fine-tuning algorithm improve the performance of an LLM with i.i.d. data on an in-domain task (CoT)? \\
+\bottomrule
+\end{tabular}
+\label{tab:dataset-comb}
+\end{table*}
+
+\subsection{Federated LLM fine-tuning evaluation}
+\label{subsec:eval}
+LLMs are known to be very powerful, but it is challenging to evaluate their capabilities by a single metric. 
+To the best of our knowledge, there are no ready-to-use evaluation tools for assessing federated LLM fine-tuning (let alone with the personalized FL algorithms) in terms of accuracy and efficiency.
+To fulfill such a gap, in \benchmark, we provide a complete benchmarking pipeline to assess LLM fine-tuning in various FL scenarios.
+
+We argue that fine-tuning should aim to enhance one of the two aspects of LLMs: either to improve their generic language capabilities or to improve their domain-specific capabilities for one particular downstream task.
+Therefore, we curate three evaluation datasets from different subject areas, including 
+\textit{HumanEval}~\citep{HumanEval} for the code generation, \textit{HELM}~\citep{helm} for the generic language capabilities, 
+and \textit{GSM8K-test}~\citep{cobbe2021gsm8k} (the test split in \textit{GSM8K}) for CoT.
+Given that different datasets employ different default evaluation metrics, for simplicity, we introduce the term \emph{evaluation score} as a unifying descriptor for the evaluated results obtained on these datasets with their metrics.
+Specifically, the evaluation score represents Pass@1 score when using \textit{HumanEval}, a mixture of metric scores on 16 subtasks when evaluating on \textit{HELM}\footnote{Because evaluation on 16 subtasks is time-consuming, we also curate a smaller \textit{HELM-MINI} with 4 subtasks but consistent performance with original \textit{HELM} for a brief evaluation. }, and accuracy when utilizing \textit{GSM8K-test}.
+And more details can be found in Appendix~\ref{app:eval}.
+
+Then, we define evaluating an LLM on a specific dataset and generating the corresponding evaluation score as an \emph{evaluation task}.
+We combine each fine-tuning dataset mentioned in Section~\ref{subsec:dataset} with one specific evaluation task, which allows users to fairly assess the improvement of fine-tuned LLMs in FL.
+The fine-tuning dataset, the corresponding evaluation task, and the goal of the evaluation task are listed in Table~\ref{tab:dataset-comb}.
+Note that there is generally a distribution shift between the fine-tuning and evaluation datasets, making it much more challenging than those in other domains of FL~\citep{leaf,dong2022collaborating,FS-GNN}.
+To ensure the consistency of the evaluation results, we containerize the runtime environment of these evaluation tasks to docker images for conveniently assessing the performance of the federated LLM fine-tuning.
+
+Last but not least, we also introduce a rich set of cost-related metrics to measure the efficiency of a federated fine-tuning process, including both computation costs (e.g., GPU usage, computation time, flops count) and communication costs (e.g., message size).
+Along with evaluation scores, these metrics could give a comprehensive assessment of the federated fine-tuning process.

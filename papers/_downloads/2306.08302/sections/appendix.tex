@@ -1,0 +1,49 @@
+\section{Pros and Cons for LLMs and KGs}
+\label{app:pros_and_cons}
+
+% \begin{figure}
+%     \includegraphics[width=\columnwidth]{figs/LLM_vs_KG.png}
+%     \caption{Summarization of the pros and cons for LLMs and KGs. LLM pros: \emph{General Knowledge} \cite{zhao2023survey}, \emph{Language Processing} \cite{qiu2020pre}, \emph{Generalizability} \cite{yang2023harnessing}; LLM cons: \emph{Implicit Knowledge} \cite{petroni2019language}, \emph{Hallucination} \cite{ji2023survey}, \emph{Indecisiveness} \cite{zhang2022survey}, \emph{Black-box} \cite{danilevsky2020survey}, \emph{Lacking Domain-specific/New Knowledge} \cite{wang2023robustness}. KG pros: \emph{Structural Knowledge} \cite{ji2021survey}, \emph{Accuracy} \cite{vrandevcic2014wikidata}, \emph{Decisiveness} \cite{hu2018state}, \emph{Interpretability} \cite{zhang2021neural}, \emph{Domain-specific Knowledge} \cite{abu2021domain}, \emph{Evolving Knowledge} \cite{Mitchell2015NeverEndingL}; KG cons: \emph{Incompleteness} \cite{zhong2023comprehensive}, \emph{Lacking Language Understanding} \cite{yao2019kg}, \emph{Unseen Facts} \cite{luo2023normalizing}.}\label{fig:LLM_vs_kg}
+% \end{figure}
+
+\RE{In this section, we introduce the pros and cons of LLMs and KGs in detail. We summarize the pros and cons of LLMs and KGs in Fig. \ref{fig:LLM_vs_kg}, respectively.}
+
+\RE{
+\noindent\textbf{LLM pros.} 
+\begin{itemize}
+    \item \emph{General Knowledge} \cite{zhao2023survey}: LLMs pre-trained on large-scale corpora, which contain a large amount of general knowledge, such as commonsense knowledge \cite{li2022systematic} and factual knowledge \cite{petroni2019language}. Such knowledge can be distilled from LLMs and used for downstream tasks \cite{zheng2023large}.
+    \item \emph{Language Processing} \cite{qiu2020pre}: LLMs have shown great performance in understanding natural language \cite{min2023recent}.  Therefore, LLMs can be used in many natural language processing tasks, such as question answering \cite{su2019generalizing}, machine translation \cite{lewis2020bart}, and text generation \cite{li2021pretrained}.
+    \item \emph{Generalizability} \cite{yang2023harnessing}: LLMs enable great generalizability, which can be applied to various downstream tasks \cite{wei2021finetuned}. By providing few-shot examples \cite{brown2020language} or finetuning on multi-task data \cite{raffel2020exploring}, LLMs achieve great performance on many tasks. 
+\end{itemize}
+}
+
+\RE{
+\noindent\textbf{LLM cons.}
+\begin{itemize}
+    \item \emph{Implicit Knowledge} \cite{petroni2019language}: LLMs represent knowledge implicitly in their parameters. It is difficult to interpret or validate the knowledge obtained by LLMs.
+    \item \emph{Hallucination} \cite{ji2023survey}: LLMs often experience hallucinations by generating content that while seemingly plausible but are factually incorrect \cite{zhang2023hallucination}. This problem greatly reduces the trustworthiness of LLMs in real-world scenarios.
+    \item \emph{Indecisiveness} \cite{zhang2022survey}: LLMs perform reasoning by generating from a probability model, which is an indecisive process. The generated results are sampled from the probability distribution, which is difficult to control.
+    \item \emph{Black-box} \cite{danilevsky2020survey}: LLMs are criticized for their lack of interpretability. It is unclear to know the specific patterns and functions LLMs use to arrive at predictions or decisions.
+    \item \emph{Lacking Domain-specific/New Knowledge} \cite{wang2023robustness}: LLMs trained on general corpus might not be able to generalize well to specific domains or new knowledge due to the lack of domain-specific knowledge or new training data.
+\end{itemize}
+}
+
+\RE{
+\noindent\textbf{KG pros.}
+\begin{itemize}
+    \item \emph{Structural Knowledge} \cite{ji2021survey}: KGs store facts in a structural format (i.e., triples), which can be understandable by both humans and machines.
+    \item \emph{Accuracy} \cite{vrandevcic2014wikidata}: Facts in KGs are usually manually curated or validated by experts, which are more accurate and dependable than those in LLMs.
+    \item \emph{Decisiveness} \cite{hu2018state}: The factual knowledge in KGs is stored in a decisive manner. The reasoning algorithm in KGs is also deterministic, which can provide decisive results.
+    \item \emph{Interpretability} \cite{zhang2021neural}: KGs are renowned for their symbolic reasoning ability, which provides an interpretable reasoning process that can be understood by humans.
+    \item \emph{Domain-specific Knowledge} \cite{abu2021domain}: Many domains can construct their KGs by experts to provide precise and dependable domain-specific knowledge.
+    \item \emph{Evolving Knowledge} \cite{Mitchell2015NeverEndingL}: The facts in KGs are continuously evolving. The KGs can be updated with new facts by inserting new triples and deleting outdated ones. 
+\end{itemize}
+}
+\RE{
+\noindent\textbf{KG cons.}
+\begin{itemize}
+    \item \emph{Incompleteness} \cite{zhong2023comprehensive}: KGs are hard to construct and often incomplete, which limits the ability of KGs to provide comprehensive knowledge.
+    \item \emph{Lacking Language Understanding} \cite{bordes2013translating}: Most studies on KGs model the structure of knowledge, but ignore the textual information in KGs. The textual information in KGs is often ignored in KG-related tasks, such as KG completion \cite{yao2019kg} and KGQA \cite{jiang2023unikgqa}.
+    \item \emph{Unseen Facts} \cite{luo2023normalizing}: KGs are dynamically changing, which makes it difficult to model unseen entities and represent new facts.
+\end{itemize}
+}

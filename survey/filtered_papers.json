@@ -1,0 +1,332 @@
+[
+  {
+    "arxiv_id": "2305.14314",
+    "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+    "authors": ["Tim Dettmers", "Artidoro Pagnoni", "Ari Holtzman", "Luke Zettlemoyer"],
+    "year": 2023,
+    "venue": "NeurIPS",
+    "score": 5,
+    "category": "QLoRA/PEFT",
+    "contribution": "提出QLoRA方法，通过4-bit量化和低秩适配(LoRA)实现单卡48GB GPU上微调65B参数模型，保持16-bit全量微调性能"
+  },
+  {
+    "arxiv_id": "2103.00498",
+    "title": "Topic Modelling Meets Deep Neural Networks: A Survey",
+    "authors": ["He Zhao", "Dinh Phung", "Viet Huynh", "Yuan Jin", "Lan Du", "Wray Buntine"],
+    "year": 2021,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "Neural Topic Modeling Survey",
+    "contribution": "神经主题模型综述，涵盖100+模型，系统总结深度神经网络与主题建模结合的研究进展"
+  },
+  {
+    "arxiv_id": "1904.07695",
+    "title": "Short Text Topic Modeling Techniques, Applications, and Performance: A Survey",
+    "authors": ["Qiang Jipeng", "Qian Zhenyu", "Li Yun", "Yuan Yunhao", "Wu Xindong"],
+    "year": 2019,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "Short Text Topic Modeling Survey",
+    "contribution": "短文本主题建模技术综述，涵盖GSDMM等核心方法，对比分析各类技术性能与应用"
+  },
+  {
+    "arxiv_id": "1609.08496",
+    "title": "Topic Modeling over Short Texts by Incorporating Word Embeddings",
+    "authors": ["Jipeng Qiang", "Ping Chen", "Tong Wang", "Xindong Wu"],
+    "year": 2016,
+    "venue": "EMNLP",
+    "score": 5,
+    "category": "Short Text Topic Modeling",
+    "contribution": "提出融合词嵌入的短文本主题模型，解决传统LDA在短文本上的数据稀疏问题"
+  },
+  {
+    "arxiv_id": "1808.02215",
+    "title": "STTM: A Tool for Short Text Topic Modeling",
+    "authors": ["Jipeng Qiang", "Yun Li", "Yunhao Yuan", "Wei Liu", "Xindong Wu"],
+    "year": 2018,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "Short Text Topic Modeling Tool",
+    "contribution": "发布STTM工具包，集成GSDMM等短文本主题建模算法，提供统一接口和评估框架"
+  },
+  {
+    "arxiv_id": "2211.12878",
+    "title": "Mitigating Data Sparsity for Short Text Topic Modeling by Topic-Semantic Contrastive Learning",
+    "authors": ["Xiaobao Wu", "Anh Tuan Luu", "Xinshuai Dong"],
+    "year": 2022,
+    "venue": "EMNLP",
+    "score": 5,
+    "category": "Short Text Topic Modeling",
+    "contribution": "提出主题语义对比学习框架，通过对比学习缓解短文本主题建模的数据稀疏问题"
+  },
+  {
+    "arxiv_id": "2310.15420",
+    "title": "Let the Pretrained Language Models 'Imagine' for Short Texts Topic Modeling",
+    "authors": ["Pritom Saha Akash", "Jie Huang", "Kevin Chen-Chuan Chang"],
+    "year": 2023,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "LLM-based Topic Modeling",
+    "contribution": "利用预训练语言模型生成上下文扩展短文本，解决短文本词共现信息不足问题"
+  },
+  {
+    "arxiv_id": "2410.03071",
+    "title": "Enhancing Short-Text Topic Modeling with LLM-Driven Context Expansion and Prefix-Tuned VAEs",
+    "authors": ["Pritom Saha Akash", "Kevin Chen-Chuan Chang"],
+    "year": 2024,
+    "venue": "EMNLP",
+    "score": 5,
+    "category": "LLM-based Topic Modeling",
+    "contribution": "结合LLM上下文扩展与Prefix-Tuned VAE，提升短文本主题建模效果"
+  },
+  {
+    "arxiv_id": "2403.17706",
+    "title": "A Large Language Model Guided Topic Refinement Mechanism for Short Text Modeling",
+    "authors": ["Shuyu Chang", "Rui Wang", "Peng Ren", "Qi Wang", "Haiping Huang"],
+    "year": 2024,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "LLM-based Topic Modeling",
+    "contribution": "提出LLM引导的主题精炼机制，改善短文本主题建模的语义捕获能力"
+  },
+  {
+    "arxiv_id": "2309.00363",
+    "title": "FederatedScope-LLM: A Comprehensive Package for Fine-tuning Large Language Models in Federated Learning",
+    "authors": ["Weirui Kuang", "Bingchen Qian", "Zitao Li", "Daoyuan Chen", "Dawei Gao", "Xuchen Pan", "Yuexiang Xie", "Yaliang Li", "Bolin Ding", "Jingren Zhou"],
+    "year": 2023,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "Federated LLM Fine-tuning",
+    "contribution": "联邦学习场景下的LLM微调综合框架，支持多种PEFT方法包括LoRA/QLoRA"
+  },
+  {
+    "arxiv_id": "2304.01933",
+    "title": "LLM-Adapters: An Adapter Family for Parameter-Efficient Fine-Tuning of Large Language Models",
+    "authors": ["Zhiqiang Hu", "Lei Wang", "Yihuai Lan", "Wanyu Xu", "Ee-Peng Lim", "Lidong Bing", "Xing Xu", "Soujanya Poria", "Roy Ka-Wei Lee"],
+    "year": 2023,
+    "venue": "EMNLP",
+    "score": 5,
+    "category": "PEFT Adapters",
+    "contribution": "系统比较各类Adapter方法在LLM微调中的效果，提供统一的Adapter框架"
+  },
+  {
+    "arxiv_id": "2505.07877",
+    "title": "Efficient Telecom Specific LLM: TSLAM-Mini with QLoRA and Digital Twin Data",
+    "authors": ["Vignesh Ethiraj", "Divya Vijay", "Sidhanth Menon", "Heblin Berscilla"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "QLoRA Application",
+    "contribution": "QLoRA在电信领域特定LLM微调中的应用案例"
+  },
+  {
+    "arxiv_id": "2408.07888",
+    "title": "Evaluating Fine-Tuning Efficiency of Human-Inspired Learning Strategies in Medical Question Answering",
+    "authors": ["Yushi Yang", "Andrew M. Bean", "Robert McCraith", "Adam Mahdi"],
+    "year": 2024,
+    "venue": "NeurIPS",
+    "score": 4,
+    "category": "LLM Fine-tuning Evaluation",
+    "contribution": "评估类人类学习策略在医疗问答LLM微调中的效率"
+  },
+  {
+    "arxiv_id": "2505.03406",
+    "title": "Lightweight Clinical Decision Support System using QLoRA-Fine-Tuned LLMs and Retrieval-Augmented Generation",
+    "authors": ["Mohammad Shoaib Ansari", "Mohd Sohail Ali Khan", "Shubham Revankar", "Aditya Varma", "Anil S. Mokhade"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "QLoRA+RAG Application",
+    "contribution": "结合QLoRA微调LLM与RAG构建轻量级临床决策支持系统"
+  },
+  {
+    "arxiv_id": "2510.03683",
+    "title": "Fine-Tuning Large Language Models with QLoRA for Offensive Language Detection in Roman Urdu-English Code-Mixed Text",
+    "authors": ["Nisar Hussain", "Amna Qasim", "Gull Mehak", "Muhammad Zain", "Momina Hafeez", "Grigori Sidorov"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "QLoRA Application",
+    "contribution": "QLoRA在代码混合文本攻击性语言检测中的应用"
+  },
+  {
+    "arxiv_id": "2410.08661",
+    "title": "QEFT: Quantization for Efficient Fine-Tuning of LLMs",
+    "authors": ["Changhun Lee", "Jun-gyu Jin", "Younghyun Cho", "Eunhyeok Park"],
+    "year": 2024,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Quantized Fine-tuning",
+    "contribution": "提出QEFT量化高效微调方法，优化推理速度、微调速度和内存使用"
+  },
+  {
+    "arxiv_id": "2501.19389",
+    "title": "Federated Sketching LoRA: A Flexible Framework for Heterogeneous Collaborative Fine-Tuning of LLMs",
+    "authors": ["Wenzhi Fang", "Dong-Jun Han", "Liangqi Yuan", "Seyyedali Hosseinalipour", "Christopher G. Brinton"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Federated LoRA",
+    "contribution": "联邦学习场景下的Sketching LoRA框架，支持异构协作微调"
+  },
+  {
+    "arxiv_id": "2408.01050",
+    "title": "The Impact of Hyperparameters on Large Language Model Inference Performance: An Evaluation of vLLM and HuggingFace Pipelines",
+    "authors": ["Matias Martinez"],
+    "year": 2024,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "vLLM Evaluation",
+    "contribution": "系统评估vLLM和HuggingFace的超参数对LLM推理性能的影响"
+  },
+  {
+    "arxiv_id": "2511.17593",
+    "title": "Comparative Analysis of Large Language Model Inference Serving Systems: A Performance Study of vLLM and HuggingFace TGI",
+    "authors": ["Saicharan Kolluru"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "vLLM Benchmark",
+    "contribution": "vLLM与HuggingFace TGI推理服务系统的综合性能对比研究"
+  },
+  {
+    "arxiv_id": "2402.11163",
+    "title": "KG-Agent: An Efficient Autonomous Agent Framework for Complex Reasoning over Knowledge Graph",
+    "authors": ["Jinhao Jiang", "Kun Zhou", "Wayne Xin Zhao", "Yang Song", "Chen Zhu", "Hengshu Zhu", "Ji-Rong Wen"],
+    "year": 2024,
+    "venue": "EMNLP",
+    "score": 5,
+    "category": "LLM Agent/Knowledge Graph",
+    "contribution": "提出KG-Agent框架，实现LLM在知识图谱上的高效自主推理"
+  },
+  {
+    "arxiv_id": "2401.07324",
+    "title": "Small LLMs Are Weak Tool Learners: A Multi-LLM Agent",
+    "authors": ["Weizhou Shen", "Chenliang Li", "Hongzhan Chen", "Ming Yan", "Xiaojun Quan", "Hehong Chen", "Ji Zhang", "Fei Huang"],
+    "year": 2024,
+    "venue": "ACL",
+    "score": 5,
+    "category": "LLM Agent/Tool Learning",
+    "contribution": "提出多LLM Agent框架解决小模型工具学习能力弱的问题"
+  },
+  {
+    "arxiv_id": "2306.10687",
+    "title": "Categories of Response-Based, Feature-Based, and Relation-Based Knowledge Distillation",
+    "authors": ["Chuanguang Yang", "Xinqiang Yu", "Zhulin An", "Yongjun Xu"],
+    "year": 2023,
+    "venue": "arXiv",
+    "score": 5,
+    "category": "Knowledge Distillation Survey",
+    "contribution": "知识蒸馏分类综述，系统梳理基于响应、特征和关系的蒸馏方法"
+  },
+  {
+    "arxiv_id": "2602.13567",
+    "title": "DistillLens: Symmetric Knowledge Distillation Through Logit Lens",
+    "authors": ["Manish Dhakal", "Uthman Jinadu", "Anjila Budathoki", "Rajshekhar Sunderraman", "Yi Ding"],
+    "year": 2026,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Knowledge Distillation",
+    "contribution": "提出DistillLens对称知识蒸馏方法，通过Logit Lens压缩LLM"
+  },
+  {
+    "arxiv_id": "2407.07093",
+    "title": "FBI-LLM: Scaling Up Fully Binarized LLMs from Scratch via Autoregressive Distillation",
+    "authors": ["Liqun Ma", "Mingjie Sun", "Zhiqiang Shen"],
+    "year": 2024,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Knowledge Distillation",
+    "contribution": "通过自回归蒸馏从头训练全二值化LLM，实现模型极致压缩"
+  },
+  {
+    "arxiv_id": "2504.19565",
+    "title": "Knowledge-Driven Agentic Scientific Corpus Distillation Framework for Biomedical Large Language Models Training",
+    "authors": ["Meng Xiao", "Xunxin Cai", "Qingqing Long", "Chengrui Wang", "Yuanchun Zhou", "Hengshu Zhu"],
+    "year": 2025,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Knowledge Distillation/Agent",
+    "contribution": "知识驱动的Agent科学语料蒸馏框架，用于生物医学LLM训练"
+  },
+  {
+    "arxiv_id": "2511.14460",
+    "title": "Agent-R1: Training Powerful LLM Agents with End-to-End Reinforcement Learning",
+    "authors": ["Mingyue Cheng", "Jie Ouyang", "Shuo Yu", "Ruiran Yan", "Yucong Luo", "Zirui Liu", "Daoyu Wang", "Qi Liu", "Enhong Chen"],
+    "year": 2025,
+    "venue": "NeurIPS",
+    "score": 5,
+    "category": "LLM Agent/Reinforcement Learning",
+    "contribution": "Agent-R1端到端强化学习训练强大LLM Agent"
+  },
+  {
+    "arxiv_id": "1912.01973",
+    "title": "SemEval-2016 Task 4: Sentiment Analysis in Twitter",
+    "authors": ["Preslav Nakov", "Alan Ritter", "Sara Rosenthal", "Fabrizio Sebastiani", "Veselin Stoyanov"],
+    "year": 2016,
+    "venue": "SemEval",
+    "score": 5,
+    "category": "Sentiment Analysis Benchmark",
+    "contribution": "SemEval-2016情感分析评测任务，定义Twitter情感分析标准评估框架"
+  },
+  {
+    "arxiv_id": "1912.02990",
+    "title": "SemEval-2014 Task 9: Sentiment Analysis in Twitter",
+    "authors": ["Sara Rosenthal", "Preslav Nakov", "Alan Ritter", "Veselin Stoyanov"],
+    "year": 2014,
+    "venue": "SemEval",
+    "score": 5,
+    "category": "Sentiment Analysis Benchmark",
+    "contribution": "SemEval-2014情感分析评测任务，建立Twitter情感分析基准数据集"
+  },
+  {
+    "arxiv_id": "1912.02387",
+    "title": "SemEval-2015 Task 10: Sentiment Analysis in Twitter",
+    "authors": ["Sara Rosenthal", "Saif M Mohammad", "Preslav Nakov", "Alan Ritter", "Svetlana Kiritchenko", "Veselin Stoyanov"],
+    "year": 2015,
+    "venue": "SemEval",
+    "score": 5,
+    "category": "Sentiment Analysis Benchmark",
+    "contribution": "SemEval-2015情感分析评测任务，扩展情感分析评估维度"
+  },
+  {
+    "arxiv_id": "1912.00741",
+    "title": "SemEval-2017 Task 4: Sentiment Analysis in Twitter",
+    "authors": ["Sara Rosenthal", "Noura Farra", "Preslav Nakov"],
+    "year": 2017,
+    "venue": "SemEval",
+    "score": 5,
+    "category": "Sentiment Analysis Benchmark",
+    "contribution": "SemEval-2017情感分析评测任务，完善Twitter情感分析评估体系"
+  },
+  {
+    "arxiv_id": "1610.06272",
+    "title": "Lexicon Integrated CNN Models with Attention for Sentiment Analysis",
+    "authors": ["Bonggun Shin", "Timothy Lee", "Jinho D. Choi"],
+    "year": 2017,
+    "venue": "WASSA",
+    "score": 4,
+    "category": "Sentiment Analysis Method",
+    "contribution": "融合词典嵌入和注意力机制的CNN情感分析模型"
+  },
+  {
+    "arxiv_id": "1507.00955",
+    "title": "Twitter Sentiment Analysis: Lexicon Method, Machine Learning Method and Their Combination",
+    "authors": ["Olga Kolchyna", "Tharsis T. P. Souza", "Philip Treleaven", "Tomaso Aste"],
+    "year": 2015,
+    "venue": "arXiv",
+    "score": 4,
+    "category": "Sentiment Analysis Survey",
+    "contribution": "Twitter情感分析方法综述，对比词典法、机器学习法及其融合方法"
+  },
+  {
+    "arxiv_id": "2407.03916",
+    "title": "Entity-Level Sentiment: More than the Sum of Its Parts",
+    "authors": ["Egil Rønningstad", "Roman Klinger", "Lilja Øvrelid", "Erik Velldal"],
+    "year": 2024,
+    "venue": "ACL",
+    "score": 4,
+    "category": "Entity-Level Sentiment Analysis",
+    "contribution": "实体级情感分析研究，探讨长文本中多实体情感表达机制"
+  }
+]

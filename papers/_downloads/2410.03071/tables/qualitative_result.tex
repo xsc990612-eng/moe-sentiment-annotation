@@ -1,0 +1,45 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{booktabs}
+\begin{table*}[tp!]
+\centering
+\resizebox{0.8\linewidth}{!}{%
+\begin{tabular}{@{}p{0.1\linewidth}l|l@{}}
+% \begin{tabular}{@{}ll|l@{}}
+\toprule
+Models   & \begin{tabular}[c]{@{}l@{}}Topic Words\\ (on Short Text)\end{tabular}                                                                                         & \begin{tabular}[c]{@{}l@{}}Topic Words\\ (on LLAMA2-generated Long Text)\end{tabular}                                                                    
+                                            \\ \midrule
+LDA      & \begin{tabular}[c]{@{}l@{}}application,different,session,edit,\\ use,install,compile,long,design,setup\end{tabular}                     & \begin{tabular}[c]{@{}l@{}}app,library,use,build,cocoa,project, \\ application,dependency,framework,include\end{tabular}      \\ \midrule
+
+ProdLDA     & \begin{tabular}[c]{@{}l@{}} apache, rewrite, redirect, url, log, \\ http, proxy, rule, php, domain \end{tabular}                     & \begin{tabular}[c]{@{}l@{}} database, oracle, datum, sql, query,   \\ table, data, linq, procedure,store
+ \end{tabular}                                                            \\ \midrule
+
+NMF     & \begin{tabular}[c]{@{}l@{}} oracle, value, way, select, row, \\ sql, table, database, column, procedure \end{tabular}                     & \begin{tabular}[c]{@{}l@{}} datum, data, large, allow, store \\ time, performance, need, ensure, work
+ \end{tabular}                                                            \\ \midrule
+
+BERTopic     & \begin{tabular}[c]{@{}l@{}} linq, sql, uery, join, use, \\ object, collection, expression, group, xml \end{tabular}                     & \begin{tabular}[c]{@{}l@{}} oracle, database, performance, row, statement, \\ table, sql, datum, query, use
+ \end{tabular}                                                            \\ \midrule
+
+NQTM     & \begin{tabular}[c]{@{}l@{}}image,come,null,application,pdf,\\hard,qstring,behave,repo,dynamically\end{tabular}                     & \begin{tabular}[c]{@{}l@{}} spring,application,development,framework,web\\
+security,developer,platform,integrate,scalable \end{tabular}                                                            \\ \midrule
+
+CTM      & \begin{tabular}[c]{@{}l@{}}cocoa,mac,app,os,application,\\osx,iphone,detect,development,audio\end{tabular}                             & \begin{tabular}[c]{@{}l@{}}spring,application,hibernate,configure,transaction,\\configuration,session,database,security boot\end{tabular}                                                                                          \\ \midrule
+
+
+CLNTM    & \begin{tabular}[c]{@{}l@{}}mac,os,matlab,bash,command,\\qt,osx,context, url,rewrite\end{tabular}                                     & \begin{tabular}[c]{@{}l@{}}mac,app,os, apple,device,\\audio,video,cocoa,screen,quality\end{tabular}                \\ \midrule
+TSCTM & \begin{tabular}[c]{@{}l@{}}eexample,axis,applescript,log,properly,\\ derive,hold,partition,line,spreadsheet\end{tabular} & \begin{tabular}[c]{@{}l@{}}studio,fxcop,visual,oslo,projects,\\awesome,editions,addon,eee,sharp\\ \end{tabular}                                                                                                                              \\ \midrule
+
+vONT & \begin{tabular}[c]{@{}l@{}}oracle,cocoa,sql,datum,application,\\subversion,convert,different,select,xml\end{tabular} & \begin{tabular}[c]{@{}l@{}} branch,tuple,relational,orm,right,\\operator,standard,tree,trunk,left \end{tabular}
+
+      \\ \midrule
+
+DeTime & \begin{tabular}[c]{@{}l@{}}bash,sharepoint,page,class,table,\\string,load,line,variable,item\end{tabular} & \begin{tabular}[c]{@{}l@{}}shell,operator,icon,question,review,\\second,optimization,word,account,editor \end{tabular}
+
+\\ \midrule
+
+
+    PVTM      & \multicolumn{1}{c|}{-}                                                    & \begin{tabular}[c]{@{}l@{}}oracle, database, sql, table, store, \\ data, statement, procedure, query, index \end{tabular}  \\ \bottomrule 
+\end{tabular}}
+\caption{Topic words examples}
+\label{tab:qualitative}
+\vspace{-5mm}
+\end{table*}

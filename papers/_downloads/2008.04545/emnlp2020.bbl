@@ -1,0 +1,200 @@
+\begin{thebibliography}{27}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Blei et~al.(2003)Blei, Ng, and Jordan}]{LDA}
+David~M. Blei, Andrew~Y. Ng, and Michael~I. Jordan. 2003.
+\newblock \href {http://www.jmlr.org/papers/v3/blei03a.html} {Latent dirichlet
+  allocation}.
+\newblock \emph{Journal of Machine Learning Research}, 3:993--1022.
+
+\bibitem[{Burkhardt and Kramer(2019)}]{burkhardt2019decoupling}
+Sophie Burkhardt and Stefan Kramer. 2019.
+\newblock \href {http://jmlr.org/papers/v20/18-569.html} {Decoupling sparsity
+  and smoothness in the dirichlet variational autoencoder topic model}.
+\newblock \emph{Journal of Machine Learning Research}, 20(131):1--27.
+
+\bibitem[{Cheng et~al.(2014)Cheng, Yan, Lan, and Guo}]{BTM}
+Xueqi Cheng, Xiaohui Yan, Yanyan Lan, and Jiafeng Guo. 2014.
+\newblock \href {https://doi.org/10.1109/TKDE.2014.2313872} {{BTM:} topic
+  modeling over short texts}.
+\newblock \emph{{IEEE} Transactions on Knowledge and Data Engineering},
+  26(12):2928--2941.
+
+\bibitem[{Diao et~al.(2012)Diao, Jiang, Zhu, and Lim}]{TURLDA}
+Qiming Diao, Jing Jiang, Feida Zhu, and Ee{-}Peng Lim. 2012.
+\newblock \href {http://www.aclweb.org/anthology/P12-1056} {Finding bursty
+  topics from microblogs}.
+\newblock In \emph{Proceedings of the 50th Annual Meeting of the Association
+  for Computational Linguistics}, pages 536--544.
+
+\bibitem[{Feng et~al.(2020)Feng, Rao, Xie, Wang, and Li}]{UGTE}
+Jiachun Feng, Yanghui Rao, Haoran Xie, Fu~Lee Wang, and Qing Li. 2020.
+\newblock \href {https://link.springer.com/article/10.1007/s11280-019-00760-3}
+  {User group based emotion detection and topic discovery over short text}.
+\newblock \emph{World Wide Web}, 23:1553–--1587.
+
+\bibitem[{Griffiths and Steyvers(2004)}]{Gibbs}
+Thomas~L Griffiths and Mark Steyvers. 2004.
+\newblock \href {https://www.pnas.org/content/101/suppl_1/5228.full} {Finding
+  scientific topics}.
+\newblock \emph{Proceedings of the National Academy of Sciences of the United
+  States of America}, 101:5228--5235.
+
+\bibitem[{Gupta et~al.(2019)Gupta, Chaudhary, Buettner, and
+  Sch{\"{u}}tze}]{DBLP:conf/aaai/GuptaCBS19}
+Pankaj Gupta, Yatin Chaudhary, Florian Buettner, and Hinrich Sch{\"{u}}tze.
+  2019.
+\newblock \href {https://doi.org/10.1609/aaai.v33i01.33016505} {Document
+  informed neural autoregressive topic models with distributional prior}.
+\newblock In \emph{Proceedings of the 33rd Conference on Artificial
+  Intelligence}, pages 6505--6512.
+
+\bibitem[{Jin et~al.(2011)Jin, Liu, Zhao, Yu, and Yang}]{12}
+Ou~Jin, Nathan~Nan Liu, Kai Zhao, Yong Yu, and Qiang Yang. 2011.
+\newblock \href {https://doi.org/10.1145/2063576.2063689} {Transferring topical
+  knowledge from auxiliary long texts for short text clustering}.
+\newblock In \emph{Proceedings of the 20th Conference on Information and
+  Knowledge Management}, pages 775--784.
+
+\bibitem[{Kingma and Welling(2014)}]{VAE}
+Diederik~P. Kingma and Max Welling. 2014.
+\newblock \href {http://arxiv.org/abs/1312.6114} {Auto-encoding variational
+  bayes}.
+\newblock In \emph{Proceedings of the 2nd International Conference on Learning
+  Representations}.
+
+\bibitem[{Lau et~al.(2014)Lau, Newman, and Baldwin}]{NPMI1}
+Jey~Han Lau, David Newman, and Timothy Baldwin. 2014.
+\newblock \href {https://doi.org/10.3115/v1/e14-1056} {Machine reading tea
+  leaves: Automatically evaluating topic coherence and topic model quality}.
+\newblock In \emph{Proceedings of the 14th Conference of the European Chapter
+  of the Association for Computational Linguistics}, pages 530--539.
+
+\bibitem[{Li et~al.(2016)Li, Wang, Zhang, Sun, and Ma}]{GPUDMM}
+Chenliang Li, Haoran Wang, Zhiqian Zhang, Aixin Sun, and Zongyang Ma. 2016.
+\newblock \href {https://doi.org/10.1145/2911451.2911499} {Topic modeling for
+  short texts with auxiliary word embeddings}.
+\newblock In \emph{Proceedings of the 39th International {ACM} {SIGIR}
+  conference on Research and Development in Information Retrieval}, pages
+  165--174.
+
+\bibitem[{Lin et~al.(2019)Lin, Hu, and Guo}]{DBLP:conf/wsdm/LinHG19}
+Tianyi Lin, Zhiyue Hu, and Xin Guo. 2019.
+\newblock \href {https://doi.org/10.1145/3289600.3290957} {Sparsemax and
+  relaxed wasserstein for topic sparsity}.
+\newblock In \emph{Proceedings of the 20th {ACM} International Conference on
+  Web Search and Data Mining}, pages 141--149.
+
+\bibitem[{Lin et~al.(2014)Lin, Tian, Mei, and Cheng}]{DBLP:conf/www/LinTMC14}
+Tianyi Lin, Wentao Tian, Qiaozhu Mei, and Hong Cheng. 2014.
+\newblock \href {https://doi.org/10.1145/2566486.2567980} {The dual-sparse
+  topic model: mining focused topics and focused terms in short text}.
+\newblock In \emph{Proceedings of the 23rd International World Wide Web
+  Conference}, pages 539--550.
+
+\bibitem[{Liu et~al.(2019)Liu, Huang, Gao, Zhang, and Wei}]{NVCTM}
+Luyang Liu, Heyan Huang, Yang Gao, Yongfeng Zhang, and Xiaochi Wei. 2019.
+\newblock \href {https://doi.org/10.1145/3308558.3313561} {Neural variational
+  correlated topic modeling}.
+\newblock In \emph{Proceedings of the 28th International World Wide Web
+  Conference}, pages 1142--1152.
+
+\bibitem[{van~der Maaten(2009)}]{maaten2009}
+Laurens van~der Maaten. 2009.
+\newblock \href {http://proceedings.mlr.press/v5/maaten09a.html} {Learning a
+  parametric embedding by preserving local structure}.
+\newblock In \emph{Proceedings of the 12th International Conference on
+  Artificial Intelligence and Statistics}, pages 384–--391.
+
+\bibitem[{Miao et~al.(2017)Miao, Grefenstette, and Blunsom}]{GSM}
+Yishu Miao, Edward Grefenstette, and Phil Blunsom. 2017.
+\newblock \href {http://proceedings.mlr.press/v70/miao17a.html} {Discovering
+  discrete latent topics with neural variational inference}.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning}, pages 2410--2419.
+
+\bibitem[{Miao et~al.(2016)Miao, Yu, and Blunsom}]{NVDM}
+Yishu Miao, Lei Yu, and Phil Blunsom. 2016.
+\newblock \href {http://proceedings.mlr.press/v48/miao16.html} {Neural
+  variational inference for text processing}.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, pages 1727--1736.
+
+\bibitem[{Naesseth et~al.(2017)Naesseth, ands Scott W.~Linderman, and
+  Blei}]{RepBeta}
+Christian~A. Naesseth, Francisco J. R.~Ruiz ands Scott W.~Linderman, and
+  David~M. Blei. 2017.
+\newblock \href {http://proceedings.mlr.press/v54/naesseth17a.html}
+  {Reparameterization gradients through acceptance-rejection sampling
+  algorithms}.
+\newblock In \emph{Proceedings of the 20th International Conference on
+  Artificial Intelligence and Statistics}, pages 489--498.
+
+\bibitem[{Pennington et~al.(2014)Pennington, Socher, and Manning}]{Glove}
+Jeffrey Pennington, Richard Socher, and Christopher~D. Manning. 2014.
+\newblock \href {https://doi.org/10.3115/v1/d14-1162} {Glove: Global vectors
+  for word representation}.
+\newblock In \emph{Proceedings of the 2014 Conference on Empirical Methods in
+  Natural Language Processing}, pages 1532--1543.
+
+\bibitem[{Phan et~al.(2008)Phan, Nguyen, and Horiguchi}]{13}
+Xuan~Hieu Phan, Minh~Le Nguyen, and Susumu Horiguchi. 2008.
+\newblock \href {https://doi.org/10.1145/1367497.1367510} {Learning to classify
+  short and sparse text {\&} web with hidden topics from large-scale data
+  collections}.
+\newblock In \emph{Proceedings of the 17th International Conference on World
+  Wide Web}, pages 91--100.
+
+\bibitem[{Sahami and Heilman(2006)}]{7}
+Mehran Sahami and Timothy~D. Heilman. 2006.
+\newblock \href {https://doi.org/10.1145/1135777.1135834} {A web-based kernel
+  function for measuring the similarity of short text snippets}.
+\newblock In \emph{Proceedings of the 15th International Conference on World
+  Wide Web}, pages 377--386.
+
+\bibitem[{Srivastava and Sutton(2017)}]{NVLDA}
+Akash Srivastava and Charles~A. Sutton. 2017.
+\newblock \href {https://openreview.net/forum?id=BybtVK9lg} {Autoencoding
+  variational inference for topic models}.
+\newblock In \emph{Proceedings of the 5th International Conference on Learning
+  Representations}.
+
+\bibitem[{Yan et~al.(2013)Yan, Guo, Lan, and Cheng}]{DBLP:conf/www/YanGLC13}
+Xiaohui Yan, Jiafeng Guo, Yanyan Lan, and Xueqi Cheng. 2013.
+\newblock \href {https://doi.org/10.1145/2488388.2488514} {A biterm topic model
+  for short texts}.
+\newblock In \emph{Proceedings of the 22nd International World Wide Web
+  Conference}, pages 1445--1456.
+
+\bibitem[{Yin and Wang(2014)}]{DMM}
+Jianhua Yin and Jianyong Wang. 2014.
+\newblock \href {https://doi.org/10.1145/2623330.2623715} {A dirichlet
+  multinomial mixture model-based approach for short text clustering}.
+\newblock In \emph{Proceedings of the 20th {ACM} {SIGKDD} International
+  Conference on Knowledge Discovery and Data Mining}, pages 233--242.
+
+\bibitem[{Zeng et~al.(2018)Zeng, Li, Song, Gao, Lyu, and
+  King}]{DBLP:conf/emnlp/ZengLSGLK18}
+Jichuan Zeng, Jing Li, Yan Song, Cuiyun Gao, Michael~R. Lyu, and Irwin King.
+  2018.
+\newblock \href {https://doi.org/10.18653/v1/d18-1351} {Topic memory networks
+  for short text classification}.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}, pages 3120--3131.
+
+\bibitem[{Zhao et~al.(2011)Zhao, Jiang, Weng, He, Lim, Yan, and Li}]{TWLDA}
+Wayne~Xin Zhao, Jing Jiang, Jianshu Weng, Jing He, Ee{-}Peng Lim, Hongfei Yan,
+  and Xiaoming Li. 2011.
+\newblock \href {https://doi.org/10.1007/978-3-642-20161-5\_34} {Comparing
+  twitter and traditional media using topic models}.
+\newblock In \emph{Proceedings of the 33rd European Conference on {IR}
+  Research}, pages 338--349.
+
+\bibitem[{Zhu et~al.(2018)Zhu, Feng, and Li}]{GBTM}
+Qile Zhu, Zheng Feng, and Xiaolin Li. 2018.
+\newblock \href {https://www.aclweb.org/anthology/D18-1495/} {Graphbtm: Graph
+  enhanced autoencoded variational inference for biterm topic model}.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}, pages 4663--4672.
+
+\end{thebibliography}

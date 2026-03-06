@@ -1,0 +1,59 @@
+\begin{figure}[ht]
+\centering
+\resizebox {0.5\textwidth} {0.5\height} {
+\begin{tikzpicture}[node distance=2cm, auto]
+
+% Styles
+\tikzstyle{process} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!20]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+\tikzstyle{arrow-dashed} = [thick,dashed,->,>=stealth]
+
+% Nodes for online inference
+\node (input1) [process] {Input Request 1};
+\node (input2) [process, below of =  input1] {Input Request 2};
+\node (input3) [process, below of =  input2] {Input Request 3};
+
+\node (llm1) [process, right of = input2, xshift=2cm] {LLM Inference};
+
+\node (output1) [process, right of = llm1, xshift=2cm] {Output Response 1};
+\node (output2) [process, below of =  output1] {Output Response 2};
+\node (output3) [process, below of =  output2] {Output Response 3};
+
+% Nodes for batching inference
+\node (batching) [process, below of =  input3, yshift=-1cm, text width=4cm] {Batch Input Requests};
+\node (llm2) [process, right of = batching, xshift=3cm] {LLM Inference};
+\node (batchoutput) [process, right of = llm2, xshift=3cm, text width=4cm] {Batch Output Responses};
+
+% Arrows for online inference
+\draw [arrow] (input1) -- (llm1);
+\draw [arrow] (input2) -- (llm1);
+\draw [arrow] (input3) -- (llm1);
+\draw [arrow] (llm1) -- (output1);
+\draw [arrow] (llm1) -- (output2);
+\draw [arrow] (llm1) -- (output3);
+
+% Arrows for batching inference
+\draw [arrow] (input1) |- (batching);
+\draw [arrow] (input2) -- (batching);
+\draw [arrow] (input3) |- (batching);
+\draw [arrow] (batching) -- (llm2);
+\draw [arrow] (llm2) -- (batchoutput);
+
+% Dummy nodes for clarity in batch output
+\node (dummy1) [right of = batchoutput, xshift=-1cm, yshift=0.5cm] {};
+\node (dummy2) [below of =  dummy1, yshift=-0.5cm] {};
+\node (dummy3) [below of =  dummy2, yshift=-0.5cm] {};
+
+\draw [arrow-dashed] (batchoutput) -- (dummy1) node[midway,above] {Output Response 1};
+\draw [arrow-dashed] (batchoutput) -- (dummy2) node[midway,above] {Output Response 2};
+\draw [arrow-dashed] (batchoutput) -- (dummy3) node[midway,above] {Output Response 3};
+
+% Labels
+\node[below of=input3, yshift=1.5cm, xshift=-1.5cm] (label1) {Online Inference};
+\node[below of=batching, yshift=1cm, xshift=1.5cm] (label2) {Batching Inference};
+
+\end{tikzpicture}
+}
+\caption{Differences between Online and Batching Inference of a Large Language Model (LLM)}
+\label{fig:inferenceOnlineBatch}
+\end{figure}

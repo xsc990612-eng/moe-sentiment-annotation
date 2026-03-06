@@ -1,0 +1,254 @@
+\section{Background}\label{sec:background}
+In this section, we will first briefly introduce a few representative large language models (LLMs) and discuss the prompt engineering that efficiently uses LLMs for varieties of applications. Then, we illustrate the concept of knowledge graphs (KGs) and present different categories of KGs.
+%\subsection{Background}
+
+% \begin{table}[]
+%     \centering
+%     \caption{Typical Large Language models.}
+%     \label{tab:LLM_types}
+%     \resizebox{\columnwidth}{!}{%
+%         \begin{tabular}{@{}c|c|c|c|c@{}}
+%             \toprule
+%             Model Architecture               & Name                                                                      & Time & Params     & Open Source \\ \midrule
+%             \multirow{6}{*}{Eecoder-only}    & BERT \cite{devlin2018bert}                                                & 2018 & 110M-340M  & Y           \\
+%                                              & ERNIE \cite{zhang-etal-2019-ernie}                                               & 2019 & 114M       & Y           \\
+%                                              & DistillBert \cite{sanh2019distilbert}                                     & 2019 & 66M        & Y           \\
+%                                              & ALBERT \cite{lanalbert}                                                   & 2019 & 11M-223M   & Y           \\
+%                                              & RoBERTa \cite{liu2019roberta}                                             & 2019 & 125M-355M  & Y           \\
+%                                              & ELECTRA \cite{clark2020electra}                                           & 2020 & 14M-110M   & Y           \\ \midrule
+%             \multirow{6}{*}{Encoder-decoder} & BART \cite{lewis2020bart}                                                 & 2019 & 140M       & Y           \\
+%                                              & T5 \cite{raffel2020exploring}                                             & 2019 & 80M-11B    & Y           \\
+%                                              & T0 \cite{sanhmultitask}                                                   & 2022 & 11B        & Y           \\
+%                                              & ST-MoE \cite{zoph2022st}                                                  & 2022 & 4.1B-269B  & N           \\
+%                                              & UL2 \cite{tay2022ul2}                                                     & 2022 & 20B        & Y           \\
+%                                              & GLM-130B \cite{zeng2023glm-130b}                                          & 2023 & 130B       & Y           \\ \midrule
+%             \multirow{11}{*}{Decoder-only}   & GPT-1 \cite{radford2018improving}                                         & 2018 & 110M       & Y           \\
+%                                              & GPT-2 \cite{radford2019language}                                          & 2019 & 117M-1558M & Y           \\
+%                                              & XLNet \cite{yang2019xlnet}                                                & 2019 & 110M-340M  & Y           \\
+%                                              & GPT-3 \cite{brown2020language}                                            & 2020 & 175B       & N           \\
+%                                              & Gopher \cite{rae2021scaling}                                              & 2021 & 280B       & N           \\
+%                                              & Chat-GPT \cite{ouyang2022training}                                        & 2022 & 175B       & N           \\
+%                                              & OPT \cite{zhang2022opt}                                                   & 2022 & 175B       & Y           \\
+%                                              & LaMDA \cite{thoppilan2022lamda}                                           & 2022 & 137B       & N           \\
+%                                              & LLaMA \cite{touvron2023llama}                                             & 2023 & 7B-65B     & Y           \\
+%                                              & Alpaca \tablefootnote{\url{https://github.com/tatsu-lab/stanford_alpaca}} & 2023 & 7B         & Y           \\
+%                                              & Vicuna  \tablefootnote{\url{https://lmsys.org/blog/2023-03-30-vicuna/}}   & 2023 & 7B-13B     & Y           \\
+%                                              & GPT-4 \tablefootnote{\url{https://openai.com/product/gpt-4}}              & 2023 & /          & N           \\ \bottomrule
+%         \end{tabular}%
+%     }
+% \end{table}
+\begin{figure*}
+    \centering
+    \includegraphics[width=.8\linewidth]{figs/LMs.pdf}
+    \caption{Representative large language models (LLMs) in recent years. Open-source models are represented by solid squares, while closed source models are represented by hollow squares.}
+    \label{tab:LLM_types}
+\end{figure*}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.8\columnwidth]{figs/self-attn.pdf}
+    \caption{An illustration of the Transformer-based LLMs with self-attention mechanism.}
+    \label{fig:self-attn}
+\end{figure}
+
+
+\subsection{Large Language models (LLMs)}
+Large language models (LLMs) pre-trained on large-scale corpus have shown great potential in various NLP tasks \cite{yang2023harnessing}. As shown in Fig. \ref{fig:self-attn}, most LLMs derive from the Transformer design \cite{vaswani2017attention}, which contains the encoder and decoder modules empowered by a self-attention mechanism. Based on the architecture structure, LLMs can be categorized into three groups: \emph{1)~encoder-only LLMs},~\emph{2)~encoder-decoder LLMs},~and \emph{3)~decoder-only LLMs}. As shown in Fig. \ref{tab:LLM_types}, we summarize several representative LLMs with different model architectures, model sizes, and open-source availabilities.
+
+
+\subsubsection{Encoder-only LLMs.}
+Encoder-only large language models only use the encoder to encode the sentence and understand the relationships between words. The common training paradigm for these model is to predict the mask words in an input sentence. This method is unsupervised and can be trained on the large-scale corpus. Encoder-only LLMs like BERT \cite{devlin2018bert}, ALBERT \cite{lanalbert}, RoBERTa \cite{liu2019roberta}, and ELECTRA \cite{clark2020electra} require adding an extra prediction head to resolve downstream tasks. These models are most effective for tasks that require understanding the entire sentence, such as text classification \cite{yao2019kg} and named entity recognition \cite{hakala2019biomedical}.
+
+\subsubsection{Encoder-decoder LLMs.}
+Encoder-decoder large language models adopt both the encoder and decoder module. The encoder module is responsible for encoding the input sentence into a hidden-space, and the decoder is used to generate the target output text. The training strategies in encoder-decoder LLMs can be more flexible. For example, T5 \cite{raffel2020exploring} is pre-trained by masking and predicting spans of masking words. UL2 \cite{tay2022ul2} unifies several training targets such as different masking spans and masking frequencies. Encoder-decoder LLMs (e.g., T0 \cite{sanhmultitask}, ST-MoE \cite{zoph2022st}, and GLM-130B \cite{zeng2023glm-130b}) are able to directly resolve tasks that generate sentences based on some context, such as summariaztion, translation, and question answering \cite{xue2021mt5}.
+
+\subsubsection{Decoder-only LLMs.}
+Decoder-only large language models only adopt the decoder module to generate target output text. The training paradigm for these models is to predict the next word in the sentence. Large-scale decoder-only LLMs can generally perform downstream tasks from a few examples or simple instructions, without adding prediction heads or finetuning \cite{brown2020language}. Many state-of-the-art LLMs (e.g., Chat-GPT \cite{ouyang2022training} and GPT-4\footnote{\url{https://openai.com/product/gpt-4}}) follow the decoder-only architecture. However, since these models are closed-source, it is challenging for academic researchers to conduct further research. Recently, Alpaca\footnote{\url{https://github.com/tatsu-lab/stanford_alpaca}} and Vicuna\footnote{\url{https://lmsys.org/blog/2023-03-30-vicuna/}} are released as open-source decoder-only LLMs. These models are finetuned based on LLaMA \cite{touvron2023llama} and achieve comparable performance with ChatGPT and GPT-4.
+
+
+
+\subsubsection{Prompt Engineering}
+Prompt engineering is a novel field that focuses on creating and refining prompts to maximize the effectiveness of large language models (LLMs) across various applications and research areas \cite{Saravia_Prompt_Engineering_Guide_2022}.
+%
+As shown in Fig. \ref{fig:prompts}, a prompt is a sequence of natural language inputs for LLMs that are specified for the task, such as sentiment classification. A prompt could contain several elements, i.e., \emph{1)~Instruction}, \emph{2)~Context}, and \emph{3)~Input Text}. \emph{Instruction} is a short sentence that instructs the model to perform a specific task. \emph{Context} provides the context for the input text or few-shot examples. \emph{Input Text} is the text that needs to be processed by the model.
+
+Prompt engineering seeks to improve the capacity of large large language models (e.g., ChatGPT) in diverse complex tasks such as question answering, sentiment classification, and common sense reasoning. Chain-of-thought (CoT) prompt \cite{weichain} enables complex reasoning capabilities through intermediate reasoning steps. 
+%Tree of thoughts \cite{yao2023tree} expands the reasoning chain to a tree structure to explore more reasoning paths. Graph of thoughts \cite{besta2023graph} further models the reasoning chain as a graph with an aggregation operation to synergize the reasoning paths. 
+Prompt engineering also enables the integration of structural data like knowledge graphs (KGs) into LLMs. Li et al. \cite{li2023graph} simply linearizes the KGs and uses templates to convert the KGs into passages.
+%KP-PLM \cite{wang2022knowledge} utilizes the KG subgraph as context and designs several prompt templates to transfer structural graphs into natural language text. 
+Mindmap \cite{wen2023mindmap} designs a KG prompt to convert graph structure into a mind map that enables LLMs to perform reasoning on it.
+Prompt offers a simple way to utilize the potential of LLMs without finetuning. Proficiency in prompt engineering leads to a better understanding of the strengths and weaknesses of LLMs.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=.85\columnwidth]{figs/prompt.pdf}
+    \caption{An example of sentiment classification prompt.}
+    \label{fig:prompts}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\columnwidth]{figs/kgs.pdf}
+    \caption{Examples of different categories' knowledge graphs, i.e., \emph{encyclopedic KGs},  \emph{commonsense KGs},  \emph{domain-specific KGs}, and  \emph{multi-modal KGs}.}
+    \label{fig:kgs}
+\end{figure}
+
+
+\subsection{Knowledge Graphs (KGs)}
+
+% \begin{table}[]
+%     \centering
+%     \caption{Typical knowledge graphs under different categories.}
+%     \label{tab:kg_types}
+%     %\resizebox{\columnwidth}{!}{%
+%     \begin{tabular}{@{}c|m{4.5cm}@{}}
+%         \toprule
+%         Knowledge Graph Types & Knowledge Graph Names                 
+% \\ \midrule
+%         Encyclopedic KGs      & Wikidata \cite{vrandevcic2014wikidata}, Freebase \cite{bollacker2008freebase}, Dbpedia \cite{auer2007dbpedia}, YAGO \cite{suchanek2007yago}, NELL \cite{carlson2010toward}, CN-DBpedia \cite{xu2017cn}, Vikidia \cite{hai2022vikidia} \\\midrule
+%         Commonsense KGs       & ConceptNet \cite{speer2017conceptnet}, ATOMIC \cite{ji2020language}, ATOMIC$_{20}^{20}$ \cite{hwang2021comet}, ASER \cite{zhang2020aser}, TransOMCS \cite{zhang2021transomcs}, CausalBanK \cite{ijcai2020-guided}                     \\\midrule
+%         Domain-specific KGs   & Medical KG \cite{bodenreider2004unified}, Financial KG \cite{liu2019anticipating}, Geological KG \cite{zhu2017intelligent}, Biological KG \cite{choi2019inference}, Chemistry KG \cite{farazi2020knowledge}                           \\\midrule
+%         Multi-modal KGs       & IMGpedia \cite{ferrada2017imgpedia}, MMKG \cite{liu2019mmkg}, Richpedia \cite{wang2020richpedia},                                                                                                                                     \\ \bottomrule
+%     \end{tabular}%
+%     %}
+% \end{table}
+
+
+
+
+Knowledge graphs (KGs) store structured knowledge as a collection of triples $\mathcal{KG}=\{(h,r,t)\subseteq \mathcal{E}\times \mathcal{R}\times \mathcal{E}\}$, where $\mathcal{E}$ and $\mathcal{R}$ respectively denote the set of entities and relations. Existing knowledge graphs (KGs) can be classified into four groups based on the stored information: \emph{1)~encyclopedic KGs}, \emph{2)~commonsense KGs}, \emph{3)~domain-specific KGs}, and \emph{4)~multi-modal KGs}. We illustrate the examples of KGs of different categories in Fig. \ref{fig:kgs}.
+
+\subsubsection{Encyclopedic Knowledge Graphs.}
+Encyclopedic knowledge graphs are the most ubiquitous KGs, which represent the general knowledge in real-world. Encyclopedic knowledge graphs are often constructed by integrating information from diverse and extensive sources, including human experts, encyclopedias, and databases. Wikidata \cite{vrandevcic2014wikidata} is one of the most widely used encyclopedic knowledge graphs, which incorporates varieties of knowledge extracted from articles on Wikipedia. Other typical encyclopedic knowledge graphs, like Freebase \cite{bollacker2008freebase}, Dbpedia \cite{auer2007dbpedia}, and YAGO \cite{suchanek2007yago} are also derived from Wikipedia. In addition, NELL \cite{carlson2010toward} is a continuously improving encyclopedic knowledge graph, which automatically extracts knowledge from the web, and uses that knowledge to improve its performance over time. There are several encyclopedic knowledge graphs available in languages other than English such as CN-DBpedia \cite{xu2017cn} and Vikidia \cite{hai2022vikidia}. The largest knowledge graph, named Knowledge Occean (KO)\footnote{\url{https://ko.zhonghuapu.com/}}, currently contains 4,8784,3636 entities and
+17,3115,8349 relations in both English and Chinese.
+
+\subsubsection{Commonsense Knowledge Graphs.}
+Commonsense knowledge graphs formulate the knowledge about daily concepts, e.g., objects, and events, as well as their relationships \cite{ilievski2021cskg}. Compared with encyclopedic knowledge graphs, commonsense knowledge graphs often model the tacit knowledge extracted from text such as \textit{(Car, UsedFor, Drive)}. ConceptNet \cite{speer2017conceptnet} contains a wide range of commonsense concepts and relations, which can help computers understand the meanings of words people use. ATOMIC \cite{ji2020language,hwang2021comet} and ASER \cite{zhang2020aser} focus on the causal effects between events, which can be used for commonsense reasoning. Some other commonsense knowledge graphs, such as TransOMCS \cite{zhang2021transomcs} and CausalBanK \cite{ijcai2020-guided} are automatically constructed to provide commonsense knowledge.
+
+\subsubsection{Domain-specific Knowledge Graphs}
+Domain-specific knowledge graphs are often constructed to represent knowledge in a specific domain, e.g., medical, biology, and finance \cite{abu2021domain}. Compared with encyclopedic knowledge graphs, domain-specific knowledge graphs are often smaller in size, but more accurate and reliable. For example, UMLS \cite{bodenreider2004unified} is a domain-specific knowledge graph in the medical domain, which contains biomedical concepts and their relationships. In addition, there are some domain-specific knowledge graphs in other domains, such as finance \cite{liu2019anticipating}, geology \cite{zhu2017intelligent}, biology \cite{choi2019inference}, chemistry \cite{farazi2020knowledge} and genealogy \cite{wu-genealogy-23}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=.9\textwidth]{figs/roadmap.pdf}
+    \caption{The general roadmap of unifying KGs and LLMs. (a.) KG-enhanced LLMs. (b.) LLM-augmented KGs. (c.) Synergized LLMs + KGs.}
+    \label{fig:roadmap}
+\end{figure*}
+
+\subsubsection{Multi-modal Knowledge Graphs.}
+Unlike conventional knowledge graphs that only contain textual information, multi-modal knowledge graphs represent facts in multiple modalities such as images, sounds, and videos \cite{zhu2022multi}. For example, IMGpedia \cite{ferrada2017imgpedia}, MMKG \cite{liu2019mmkg}, and Richpedia \cite{wang2020richpedia} incorporate both the text and image information into the knowledge graphs. These knowledge graphs can be used for various multi-modal tasks such as image-text matching \cite{shi2019knowledge}, visual question answering \cite{shah2019kvqa}, and recommendation \cite{sun2020multi}.
+
+\begin{table}[]
+    \centering
+    \caption{Representative applications of using LLMs and KGs.}
+    \label{tab:applications}
+    \resizebox{\columnwidth}{!}{%
+        \begin{tabular}{@{}c|c|c|c|c@{}}
+            \toprule
+            Name          & Category              & LLMs       & KGs        & URL                             \\ \midrule
+            ChatGPT/GPT-4 & Chat Bot              & \checkmark &            & \url{https://shorturl.at/cmsE0} \\
+            ERNIE 3.0     & Chat Bot              & \checkmark & \checkmark & \url{https://shorturl.at/sCLV9} \\
+            Bard          & Chat Bot              & \checkmark & \checkmark & \url{https://shorturl.at/pDLY6} \\
+            Firefly       & Photo Editing         & \checkmark &            & \url{https://shorturl.at/fkzJV} \\
+            AutoGPT       & AI Assistant          & \checkmark &            & \url{https://shorturl.at/bkoSY} \\
+            Copilot       & Coding Assistant      & \checkmark &            & \url{https://shorturl.at/lKLUV} \\
+            New Bing      & Web Search            & \checkmark &            & \url{https://shorturl.at/bimps} \\
+            Shop.ai       & Recommendation        & \checkmark &            & \url{https://shorturl.at/alCY7} \\
+            Wikidata      & Knowledge Base        &            & \checkmark & \url{https://shorturl.at/lyMY5} \\
+            KO            & Knowledge Base        &            & \checkmark & \url{https://shorturl.at/sx238} \\
+            OpenBG     & Recommendation        &            & \checkmark & \url{https://shorturl.at/pDMV9} \\
+            Doctor.ai     & Health Care Assistant & \checkmark & \checkmark & \url{https://shorturl.at/dhlK0} \\ \bottomrule
+        \end{tabular}%
+    }
+\end{table}
+
+\subsection{Applications}
+LLMs as KGs have been widely applied in various real-world applications. We summarize some representative applications of using LLMs and KGs in Table \ref{tab:applications}. ChatGPT/GPT-4 are LLM-based chatbots that can communicate with humans in a natural dialogue format. To improve knowledge awareness of LLMs, ERNIE 3.0 and Bard incorporate KGs into their chatbot applications. Instead of Chatbot. Firefly develops a photo editing application that allows users to edit photos by using natural language descriptions. Copilot, New Bing, and Shop.ai adopt LLMs to empower their applications in the areas of coding assistant, web search, and recommendation, respectively. Wikidata and KO are two representative knowledge graph applications that are used to provide external knowledge.
+OpenBG \cite{ICDE2023_OpenBG} is a knowledge graph designed for recommendation. Doctor.ai develops a health care assistant that incorporates LLMs and KGs to provide medical advice.
+
+
+
+\section{Roadmap \& Categorization}\label{sec:roadmap}
+
+In this section, we first present a road map of explicit frameworks that unify LLMs and KGs. Then, we present the categorization of research on unifying LLMs and KGs.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[height=2.1in]{figs/KGs_for_LLMs.pdf}
+%     \caption{The general framework of integrating KGs for LLMs.}
+%     \label{fig:kg_for_LLM}
+% \end{figure}
+
+
+\subsection{Roadmap}
+The roadmap of unifying KGs and LLMs is illustrated in Fig. \ref{fig:roadmap}. In the roadmap, we identify three frameworks for the unification of LLMs and KGs, including KG-enhanced LLMs, LLM-augmented KGs, and Synergized LLMs + KGs. The KG-enhanced LLMs and LLM-augmented KGs are two parallel frameworks that aim to enhance the capabilities of LLMs and KGs, respectively. Building upon these frameworks, Synergized LLMs + KGs is a unified framework that aims to synergize LLMs and KGs to mutually enhance each other.
+
+\subsubsection{KG-enhanced LLMs}
+LLMs are renowned for their ability to learn knowledge from large-scale corpus and achieve state-of-the-art performance in various NLP tasks. However, LLMs are often criticized for their hallucination issues \cite{ji2023survey}, and lacking of interpretability. To address these issues, researchers have proposed to enhance LLMs with knowledge graphs (KGs).
+
+KGs store enormous knowledge in an explicit and structured way, which can be used to enhance the knowledge awareness of LLMs. Some researchers have proposed to incorporate KGs into LLMs during the pre-training stage, which can help LLMs learn knowledge from KGs \cite{zhang-etal-2019-ernie,rosset2020knowledge}. Other researchers have proposed to incorporate KGs into LLMs during the inference stage. By retrieving knowledge from KGs, it can significantly improve the performance of LLMs in accessing domain-specific knowledge \cite{NEURIPS2020_6b493230}. To improve the interpretability of LLMs, researchers also utilize KGs to interpret the facts \cite{petroni2019language} and the reasoning process of LLMs \cite{lin-etal-2019-kagnet}.
+
+% To achieve this, some research processes KGs into the format of text as the input \cite{zhang-etal-2019-ernie,rosset2020knowledge} or align relations or entities with the text in the training object \cite{zhang2020bert}. These simple approaches enable KGs integration without modifying LLMs architectures. Another line of work introduces additional fusion modules (e.g., GNN \cite{SU2021127}) to better unify KGs into LLMs. 
+
+% \textbf{Pre-fusion} methods incorporate KGs into the pre-training stage of LLMs, which can enhance the knowledge awareness of LLMs. Some research usually processes KGs into the format of text as the input \cite{zhang-etal-2019-ernie,rosset2020knowledge} or align relations or entities with the text in the training object \cite{zhang2020bert}. These simple approaches enable knowledge fusion without modifying LLMs architectures. Another line of work introduces additional fusion modules (e.g., GNN \cite{SU2021127}) to better fuse KGs into LLMs.
+
+% \textbf{Post-fusion} methods aim to fuse KGs during the inference stage of downstream tasks. Without fuse KGs into LLMs during the pre-training stage, some studies keep the
+% KGs and text input separately processed by different models and then combined for the final results \cite{lin-etal-2019-kagnet,feng-etal-2020-scalable}. Other works treat KGs as external knowledge bases and retrieve relevant knowledge to perform reasoning on them \cite{NEURIPS2020_6b493230}.
+
+
+
+\subsubsection{LLM-augmented KGs}
+KGs store structure knowledge playing an essential role in many real-word applications \cite{ji2021survey}. Existing methods in KGs fall short of handling incomplete KGs \cite{bordes2013translating} and processing text corpus to construct KGs \cite{zhu2023llms}. With the generalizability of LLMs, many researchers are trying to harness the power of LLMs for addressing KG-related tasks.
+
+The most straightforward way to apply LLMs as text encoders for KG-related tasks. Researchers take advantage of LLMs to process the textual corpus in the KGs and then use the representations of the text to enrich KGs representation \cite{zhang2020pretrain}. Some studies also use LLMs to process the original corpus and extract relations and entities for KG construction \cite{kumar2020building}. Recent studies try to design a KG prompt that
+can effectively convert structural KGs into a format that can be comprehended by LLMs. In this way, LLMs can be directly applied to KG-related tasks, e.g., KG completion \cite{GenKGC} and KG reasoning \cite{chen2023incorporating}.
+
+% \begin{figure}
+%     \centering
+%     \includegraphics[]{figs/LLMs_for_KGs.pdf}
+%     \caption{The general framework of integrating LLMs for KGs.}
+%     \label{fig:LLM_for_kg}
+% \end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[]{figs/unify.pdf}
+    \caption{The general framework of the \textit{Synergized LLMs + KGs}, which contains four layers: \emph{1)~Data}, \emph{2)~Synergized Model}, \emph{3)~Technique}, and \emph{4)~Application}.}
+    \label{fig:unify_framework}
+\end{figure}
+
+\subsubsection{Synergized LLMs + KGs}
+The synergy of LLMs and KGs has attracted increasing attention from researchers these years  \cite{wang-etal-2021-kepler,ke-etal-2021-jointgt}. LLMs and KGs are two inherently complementary techniques, which should be unified into a general framework to mutually enhance each other.
+
+To further explore the unification, we propose a unified framework of the synergized LLMs + KGs in Fig. \ref{fig:unify_framework}. The unified framework contains four layers: \emph{1)~Data}, \emph{2)~Synergized Model}, \emph{3)~Technique}, and \emph{4)~Application}. In the \emph{Data} layer, LLMs and KGs are used to process the textual and structural data, respectively. With the development of multi-modal LLMs \cite{zhu2023minigpt} and KGs \cite{challenge-mm-3}, this framework can be extended to process multi-modal data, such as video, audio, and images. In the \emph{Synergized Model} layer, LLMs and KGs could synergize with each other to improve their capabilities. In \emph{Technique} layer, related techniques that have been used in LLMs and KGs can be incorporated into this framework to further enhance the performance. In the \emph{Application} layer, LLMs and KGs can be integrated to address various real-world applications, such as search engines \cite{thoppilan2022lamda}, recommender systems \cite{liu2023chatgpt}, and AI assistants \cite{sun2021ernie}.
+
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figs/taxonomy.pdf}
+    \caption{Fine-grained categorization of research on unifying large language models (LLMs) with knowledge graphs (KGs).}
+    \label{fig:taxonomy}
+\end{figure*}
+
+\subsection{Categorization}
+To better understand the research on unifying LLMs and KGs, we further provide a fine-grained categorization for each framework in the roadmap. Specifically, we focus on different ways of integrating KGs and LLMs, i.e., KG-enhanced LLMs, KG-augmented LLMs, and Synergized LLMs + KGs. The fine-grained categorization of the research is illustrated in Fig. \ref{fig:taxonomy}.
+
+\textbf{KG-enhanced LLMs.} Integrating KGs can enhance the performance and interpretability of LLMs in various downstream tasks. We categorize the research on KG-enhanced LLMs into three groups:
+\begin{enumerate}
+    \item \emph{KG-enhanced LLM pre-training} includes works that apply KGs during the pre-training stage and improve the knowledge expression of LLMs.
+    \item \emph{KG-enhanced LLM inference} includes research that utilizes KGs during the inference stage of LLMs, which enables LLMs to access the latest knowledge without retraining.
+    \item \emph{KG-enhanced LLM interpretability} includes works that use KGs to understand the knowledge learned by LLMs and interpret the reasoning process of LLMs.
+\end{enumerate}
+
+\textbf{LLM-augmented KGs.} LLMs can be applied to augment various KG-related tasks. We categorize the research on LLM-augmented KGs into five groups based on the task types:
+\begin{enumerate}
+    \item \emph{LLM-augmented KG embedding} includes studies that apply LLMs to enrich representations of KGs by encoding the textual descriptions
+          of entities and relations.
+    \item \emph{LLM-augmented KG completion} includes papers that utilize LLMs to encode text or generate facts for better KGC performance.
+    \item \emph{LLM-augmented KG construction} includes works that apply LLMs to address the entity discovery, coreference resolution, and relation extraction tasks for KG construction.
+    \item \emph{LLM-augmented KG-to-text Generation} includes research that utilizes LLMs to generate natural language that describes the facts from KGs.
+    \item \emph{LLM-augmented KG question answering} includes studies that apply LLMs to bridge the gap between natural language questions and retrieve answers from KGs.
+\end{enumerate}
+
+\textbf{Synergized LLMs + KGs.} The synergy of LLMs and KGs aims to integrate LLMs and KGs into a unified framework to mutually enhance each other. In this categorization, we review the recent attempts of Synergized LLMs + KGs from the perspectives of \emph{knowledge representation} and \emph{reasoning}.
+
+In the following sections (Sec \ref{sec:KG_for_LLM}, \ref{sec:LLM_for_KG}, and \ref{sec:unification_LLM_kg}), we will provide details on these categorizations.

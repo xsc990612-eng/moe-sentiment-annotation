@@ -1,0 +1,2183 @@
+\documentclass{article}
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2025
+
+
+% ready for submission
+\usepackage[nonatbib,final]{neurips_2025}
+%\usepackage[numbers,sort&compress]{natbib}
+\usepackage{wrapfig}
+
+
+%\usepackage{cites}
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2025}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%\usepackage[final]{neurips_2025}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+%\usepackage[nonatbib]{neurips_2025}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+% \usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+\usepackage{cite}
+
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{amsfonts}
+\usepackage{multirow} 
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{comment}
+% \usepackage{hyperref}
+\usepackage{url}
+\usepackage{pgfplots} % Include the pgfplots package
+\pgfplotsset{compat=1.18}
+\input{symbols.tex}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\newcommand{\te}[1]{\textcolor{blue}{#1}}
+\newcommand{\zr}[1]{\textcolor{teal}{#1}}
+%\title{Explaining and Predicting Fine-Tuning in Large Models via Linearization
+%}
+\usepackage[hidelinks]{hyperref}
+
+
+% \newcommand{\tempcolor}[2]{\textcolor{#1}{#2}}
+\newcommand{\tempcolor}[2]{#2}
+
+%\renewcommand{\mbX}{\mbX}
+%\renewcommand{\mbX}{\mbX}
+%\renewcommand{\mbY}{\mbY}
+
+\title{Linearization Explains Fine-Tuning in Large Language Models}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+\author{%
+Zahra Rahimi Afzal\thanks{Equal contribution.}\enspace\textsuperscript{\textnormal{a}} \hspace{0.15in}
+  Tara Esmaeilbeig\footnotemark[1]\enspace\textsuperscript{\textnormal{a,b}} \hspace{0.15in}
+  Mojtaba Soltanalian\textsuperscript{\textnormal{a}} \hspace{0.15in}
+  Mesrob I. Ohannessian\textsuperscript{\textnormal{a}} \\
+\textsuperscript{\textnormal{a}}University of Illinois Chicago \hspace{0.15in}
+\textsuperscript{\textnormal{b}}Nokia Bell Labs \\ \texttt{\textsuperscript{\textnormal{a}}\{zrahim2, msol, mesrob\}@uic.edu} \\ 
+\textsuperscript{\textnormal{b}}\texttt{tara.esmaeilbeig@nokia.com}
+}
+% \author{%
+%  Zahra Rahimi Afzal\textsuperscript{\normalfont {†}} \hspace{0.15in}
+%   Tara Esmaeilbeig\textsuperscript{\textnormal{†,‡}} \hspace{0.15in}
+%   Mojtaba Soltanalian\textsuperscript{\textnormal{†}} \hspace{0.15in}
+%   Mesrob I. Ohannessian\textsuperscript{\textnormal{†}} \\
+% \textsuperscript{\textnormal{†}}University of Illinois Chicago \hspace{0.15in}
+% \textsuperscript{\textnormal{‡}}Nokia Bell Labs \\ \texttt{\textsuperscript{\textnormal{†}}\{zrahim2, msol, mesrob\}@uic.edu} \\ 
+% \textsuperscript{\textnormal{‡}}\texttt{tara.esmaeilbeig@nokia.com}
+% }
+% \author{%
+%   Zahra Rahimi Afzal\\
+%   University of Illinois Chicago\\
+%   \texttt{zrahim2@uic.edu}
+%   \And
+%   Tara Esmaeilbeig\\
+%   Nokia Bell Labs\\
+%   \texttt{tara.esmaeilbeig@nokia.com}
+%   \And
+%   Mojtaba Soltanalian\\
+%   University of Illinois Chicago\\
+%   \texttt{msol@uic.edu}
+%   \And
+%   Mesrob I. Ohannessian\\
+%   University of Illinois Chicago\\
+%   \texttt{mesrob@uic.edu}
+% }
+
+
+
+  % examples of more authors
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \AND
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Parameter-Efficient Fine-Tuning (PEFT) is a popular class of techniques that strive to adapt large models in a scalable and resource-efficient manner. Yet, the mechanisms underlying their training performance and generalization remain underexplored. In this paper, we provide several insights into such fine-tuning through the lens of linearization. Fine-tuned models are often implicitly encouraged to remain close to the pretrained model. By making this explicit, using an $\ell_2$-distance inductive bias in parameter space, we show that fine-tuning dynamics become equivalent to learning with the positive-definite neural tangent kernel (NTK). We specifically analyze how close the fully linear and the linearized fine-tuning optimizations are, based on the strength of the regularization. This allows us to be pragmatic about how good a model linearization is when fine-tuning large language models (LLMs). When linearization is a good model, our findings reveal a strong correlation between the eigenvalue spectrum of the NTK and the performance of model adaptation. Motivated by this, we give spectral perturbation bounds on the NTK induced by the choice of layers selected for fine-tuning. We empirically validate our theory on Low Rank Adaptation (LoRA) on LLMs. These insights not only characterize fine-tuning but also have the potential to enhance PEFT techniques, paving the way to better informed and more nimble adaptation in LLMs.
+\renewcommand\thefootnote{\fnsymbol{footnote}}
+\footnotetext[2]{Our code is publicly available at \url{https://github.com/zahrahimi/linearization}.}
+\end{abstract}
+\section{Introduction}
+Foundational large language models (LLMs)~\cite{touvron2023llama, chowdhery2023palm} have emerged as general-purpose models that are then adapted to various NLP tasks through fine-tuning. Due to the enormous number of trainable parameters in these models, full fine-tuning can be expensive in terms of time and other computational resources~\cite{howard-ruder-2018-universal}. Parameter-Efficient Fine-tuning (PEFT) ~\cite{ben2022bitfit, houlsby2019parameter, ding2023parameter, lester-etal-2021-power,tomihari2024} is a particularly popular set of techniques that strive to tackle this computational burden. They aim to reduce the effective number of trained parameters, making choices such as focusing on certain layers only or applying rank-limited updates, all while maintaining how well the model adapts to the task. However, these methods often lack a fundamental understanding of the dynamics behind these choices, making informed exploration of the algorithmic space difficult.
+
+In this paper, we introduce \emph{linearized} fine-tuning, which establishes a foundation for rigorously understanding adaptation in large models through the lens of Neural Tangent Kernel (NTK) regression. Said simply, linearizing the fine-tuning process reduces the problem to one closely aligned with NTK regression. This, in turn, allows us to predict the performance of various fine-tuning decisions using the properties of the NTK kernel. Linearization can be achieved by regularizing fine-tuning to remain close to the original model, which is empirically found to be non-restrictive, because most methods already encourage this proximity between the fine-tuned and original models~\cite{tianrethinking}.
+
+Linearized approximations to guide fine-tuning have previously been explored in~\cite{deshpande2021linearized,mugradients,ortiz2023task,spurious,
+afzal2024can}. In~\cite{deshpande2021linearized}, a linearized approximation is used to introduce two scores for selecting models from a zoo of models to be fine-tuned for a specific task. In ~\cite{mugradients}, a linear model is constructed that combines network activation with the gradient features. In~\cite{ortiz2023task}, it is demonstrated that linearized models, governed by the NTK, outperform their nonlinear counterparts in fine-tuning. All these works, however, do not quantify the closeness of fine-tuning dynamics to the linear approximation. Instead, they only hypothesize that the model will remain close to the pretrained model and that, therefore, the fine-tuning dynamics can be approximated by a Taylor expansion of the model around the pretrained parameters. This shortcoming motivates the present paper to introduce an explicit inductive bias that enables quantifying the extent to which linearity is preserved during fine-tuning. In particular, we provide a theoretical upper bound on the distance between the fine-tuned model and its linearized approximation, which in turn firmly supports predictions of fine-tuning performance based on linearization. The work in~\cite{spurious} explores the loss landscape in the NTK regime; however, it does not determine under what conditions fine-tuning falls within this regime. In contrast, our work proves both theoretically and empirically that, although necessarily in the NTK (linearization) regime, fine-tuning can be constrained to it by regularizing the process towards the pretrained model. 
+
+Our work builds on prior results that establish conditions under which linearity holds. Jacot et al.~\cite{jacot2018neural} showed that in the infinite width limit, the network function follows a linear differential equation during training. Moreover, they proved that for wide networks, the NTK remains constant during training; hence, they called this regime \textit{lazy} training. Later, Bach et al.~\cite{chizat2019lazy} suggested that lazy training is not limited to infinite-width networks.
+%More specifically, by introducing an explicit scale factor, almost any parametric model can be trained in this lazy regime if its output is close to zero at initialization.
+
+More recently, and of particular relevance here, Malladi et al. in~\cite{malladi2023kernel} extended the NTK theory to characterize kernel-based dynamics specifically for fine-tuning language models. They adapted infinite-width analysis to account for pretrained initialization and proved that prompt-based fine-tuning in complex architectures like transformers can exhibit kernel behavior under certain conditions. They demonstrated the critical role of meaningful prompts in achieving kernel behavior and explained how these dynamics describe fine-tuning trajectories. Additionally, they proved the effectiveness of Low Rank Adaptation (LoRA) by bounding the difference between the kernel of full fine-tuning and the kernel of LoRA. In~\cite{malladi2023kernel}, the authors assume that fine-tuning can be explained by linearization, and their results also confirm that linearization does not always appear in fine-tuning (see Fig. 1 of~\cite{malladi2023kernel}). In our work, however, by introducing an explicit inductive bias for fine-tuning, which is essentially a weight decay toward the original model parameter, we induce lazy training.   Consequently, the fine-tuning performance can be approximated by the linearized model~\cite{xuhong2018explicit,tianrethinking}. The evolution of the model  is described by the neural tangent kernel (NTK), which stays constant during fine-tuning. This property makes it possible to study the generalization properties of a fine-tuned model based on the spectral properties of the NTK. Specifically, our main contributions are:
+\begin{itemize}
+
+    \item We show that having an explicit inductive bias toward the pretrained model results in linearized fine-tuning; more precisely, it brings fine-tuned and linearized models closer.
+    
+    \item Leveraging the linearization of fine-tuning, we formulate the fine-tuning problem as a neural tangent kernel regression and use the eigenvalue decomposition of the neural tangent kernel to derive bounds on the empirical risk of the end result of fine-tuning, prior to its execution.
+
+    \item We provide bounds on the spectral perturbation on the NTK when a set of trainable parameters is added to fine-tuning. In particular, to the best of our knowledge, we present the first spectrum perturbation results due to layer selection and introduce an algorithm that provides new insights to guide fine-tuning design.
+    
+    \item Through extensive experiments, we validate our theoretical results. We evaluate the condition number of NTK as an at-initialization metric to anticipate the performance of LoRA before training. Even though our experiments focus on LoRA, the technical tools we introduce could be equally used in the context of other PEFT methods.
+    
+\end{itemize}
+%
+The paper is organized as follows. In \S\ref{sec:formulation}, we present the problem formulation and notation. In \S\ref{sec:linearity}, we detail the linearization framework. In \S\ref{sec:ntk}, we give an NTK regression formulation for the linearized fine-tuning and related performance to the kernel's spectrum. In \S\ref{sec:layers}, we show how layer choices affect this spectrum. We then validate our findings through experiments in \S\ref{sec:experiments} and conclude in \S\ref{sec::conc}.
+
+\section{Problem Formulation} \label{sec:formulation}
+%******************************************************************
+%******************************************************************
+
+In the fine-tuning problem, we are given a pretrained model $f_{\btheta_0}(\cdot)$, a target task dataset $\calD_T = {(\mbx_i, \mbY_i)}_{i=1}^{n}$ for the downstream task, and a loss function $\calL_{}(\cdot,\cdot):\mathbb{R} \times \mathbb{R} \to \mathbb{R}$. The most basic fine-tuning solution is to minimize the target empirical risk via gradient descent, when initialized at $f_{\btheta_0}(\cdot)$. This implicitly finds solutions close to the pretrained model. In this paper, we make this explicit via an inductive bias toward the pretrained model.
+We denote the regularized fine-tuned model by $f_{\btheta^{\star}}(\cdot): \mathbb{R}^{d} \to \mathbb{R}$, and we define it as minimizing the regularized empirical risk.
+\begin{equation}\label{eq:opt011}
+\btheta^\star = \;\underset{\btheta}{\textrm{minimize}} \
+\widetilde{\calR}(\btheta)+\frac{\lambda}{2} \|\btheta-\btheta_0\|^2_2,\quad\textrm{where}
+\end{equation}
+\begin{equation}
+\widetilde{\calR}(\btheta) = \sum_{i=1}^{n} \calL_{}(f_{\btheta}(\mbx_i), \mby_i).
+\end{equation} 
+ $\btheta$ denotes the trainable fine-tuning parameters, $\btheta_0$ denotes the parameters of the pretrained model, $\widetilde{\calR}(\btheta)$ the original objective function, and $\lambda$ the regularization strength hyperparameter. When $\btheta_0=0$, \eqref{eq:opt011} reduces to an ordinary weight decay. This regularization reduces the deviation between the fine-tuned and pretrained models, and is a simple instance of proximal methods often used in fine-tuning. We assume $\calL(\cdot,\cdot)$ is the squared loss, and thus the risk is the MSE. By representing $\calD_T={(\mbx_i, \mby_i)}_{i=1}^{n}$ as $\mbX=\left[\mbx_1, \mbx_2, \ldots, \mbx_n\right]^\T \in \mathbb{R}^{n \times d}$, and
+ $\mbY=\left[\mby_1,\mby_2, \ldots, \mby_n\right] \in \mathbb{R}^{1 \times n}$, we write the risk as
+\begin{align}\label{eq::loss}
+\widetilde{\mathcal{R}}(\btheta) = \| f_{\btheta}(\mbX) - \mbY \|^2,
+\end{align}
+where  $f_{\btheta}(\mbX)=[f_{\btheta}(\mbx_1),\ldots,f_{\btheta}(\mbx_n)] \in \mathbb{R}^{1 \times n}$. We split the optimization~\eqref{eq:opt011} using gradient descent at step $t$  with learning rate $\eta$ into two steps:
+\begin{align}
+\widetilde{\btheta}_t &= \btheta_{t-1} - \eta \, \nabla \widetilde{\mathcal{R}}(\btheta_{t-1})^{\T}, \label{eq::step1}\\
+\btheta_t &= \widetilde{\btheta}_t - \lambda \, \eta \left( \widetilde{\btheta}_t - \btheta_0 \right),\label{eq::step2}
+\end{align}
+where the first step is the gradient descent on $\widetilde{\calR}(\btheta)$  and the second step is the gradient descent on the regularization term $\frac{\lambda}{2}\|\btheta-\btheta_0\|^2$.
+
+%******************************************************************
+%******************************************************************
+\section{Proximity to the Pretrained Model Promotes Linearity} \label{sec:linearity}
+%******************************************************************
+%******************************************************************
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+\centering
+\vspace{-18pt} 
+\input{fig1.tex}
+% \includegraphics[scale=0.8]{Images/fig1.pdf}
+     \caption{\small The NTK defines a linear function space $\mathcal{H}$ tangent  to the non-linear function space  $\mathcal{F}$ defined by the model. Regularized fine-tuning in the lazy regime is close to kernel regression on the tangent space. 
+     $f_{\theta^\star}(\mbx)$ is  the fine-tuned model obtained by empirical risk minimization. If  fine-tuning remains in the  linearized regime, then after $T$ steps of training
+     $f_{\theta^\star}(\mbx)\approx f_{\btheta_{0}}(\mbx)+\left\langle\nabla_{\btheta} f_{\btheta_{0}}(\mbx), \bar{\btheta}_{T}-\btheta_{0}\right\rangle$ is a good approximation.}
+\label{fig_1}
+\vspace{-6pt}
+\end{wrapfigure}
+We first justify why we regularize for proximity to the pretrained model by showing that this promotes similarity between the final fine-tuned solution and its linearized counterpart. For any $(\mbx,\mby)\in \calD_{T}$, the latter is defined as
+\begin{align}
+\bar{f}_{\bar{\btheta}_t}(\mbx)=f_{\btheta_{0}}(\mbx)+\left\langle\nabla f_{\btheta_{0}}(\mbx), \bar{\btheta}_{t}-\btheta_{0}\right\rangle,
+\end{align}
+where $\bar{\btheta}$ denotes the parameters of the linearized model. We set $\bar{\btheta}_0=\btheta_0$ and, therefore, for any $\mbx \in \calD_{T}$, $\bar{f}_{\bar{\btheta}_0}(\mbx)=f_{\btheta_0}(\mbx)$.
+
+We list and discuss our main theorems toward this goal, and defer the proofs to the appendix. In Theorem \ref{thm::1}, we provide conditions for monotonicity of updates in regularized fine-tuning, and use it to slightly modify gradient descent to ensure monotonicity. In Theorem \ref{thm::theta_bound}, we derive an upper bound on the distance between the \textit{parameters} at a step $t$ of the regularized fine-tuned model and the pretrained model, i.e., $\| \btheta_t-\btheta_0\|$. In Theorem  \ref{thm::diff-f-bar-f}, we find the distance between the \textit{inference} of the regularized fine-tuned model $f_{\btheta}(\mbX)$ and the linearized model $\bar{f}_{\bar{\btheta}}(\mbX)$ i.e., $\|f_{\btheta}(\mbX)-\bar{f}_{\bar{\btheta}}(\mbX)\|$, which is the primary contribution of this section.
+
+\begin{theorem}\label{thm::1}
+Under the squared loss, for any $t >0$, if $\lambda >0$ and $\nabla_{\btheta} \widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) \geq 0$, then 
+\begin{equation}\label{d-d_t}
+\frac{d}{dt}\| f_{\theta_t}(\mbX) - \mbY \|^2 \leq 0 .
+\end{equation} 
+Moreover, if $\nabla_{\btheta} \widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) < 0$, then $\lambda=0$ is a sufficient condition for~\eqref{d-d_t} to hold.
+\end{theorem}
+\begin{proof}
+ See Appendix~\ref{proofthm::1}.
+\end{proof}
+In fine-tuning, the objective in \eqref{eq:opt011} is non-convex in the parameters. However, according to Theorem~\ref{thm::1}, a sufficient condition for regularized  fine-tuning to have non-increasing  $\| f_{\theta_t}(\mbX) - \mbY \|^2_2$, is that at step $t$, we have $\nabla_{\btheta_t}\widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) \geq 0$ or  $\lambda=0$. Therefore, we  modify the regularization step in~\eqref{eq::step2} as 
+\begin{equation} \label{eq::cases}
+\btheta_t =
+\begin{cases}
+\widetilde{\btheta}_t - \lambda \, \eta \left( \widetilde{\btheta}_t - \btheta_0 \right) & \text{if } \nabla_{\btheta_t}\widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) \geq 0, \\
+\widetilde{\btheta}_t & \text{if }  \nabla_{\btheta_t}\widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) < 0 \
+\end{cases}.
+\end{equation}
+This is a  selective regularization scheme, which decides  on   regularization  of  each  trainable parameter based on the direction of its gradient. Intuitively, the  inner product $\nabla_{\btheta_t}\widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right)$ reflects how aligned the current progress is with the negative gradient update direction. A negative inner product signals consistent improvement in loss, while a positive value suggests movement toward a higher-loss region. As a result, in order to have non-increasing loss at step $t$,~\eqref{eq::cases} regularizes  only the trainable parameters with positive inner product values~\cite{tianrethinking}. 
+% \begin{theorem} \label{thm::theta_bound}
+%  Under the squared loss, in regularized fine-tuning  with parameter $\lambda >0$, 
+% under the condition that  $f_{\btheta}(\mbx)$ is Lip$(f)$-Lipschitz  in an $\ell_2$-ball of radius $r$ around  pretrained parameters $\btheta_0$, we have 
+% % \begin{align} \label{eq::eq6}
+% % \| \btheta_t - \btheta_0 \| \leq  \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|\, \text{Lip}(f)}{\lambda} \left(e^{\lambda t}- 1\right).    
+% % \end{align}
+
+% \begin{equation}\label{eq::eq6}
+% \|\btheta_t-\btheta_0\| \;\le\;
+% \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|\, \text{Lip}(f)}{\lambda} \,\bigl(1-e^{-\lambda t}\bigr)^{\!1/2}.
+% \end{equation}
+% \end{theorem}
+
+\begin{theorem} \label{thm::theta_bound}
+Consider the selectively regularized fine-tuning solution, under squared loss. Denote the instantaneous value of the regularization parameter by $\lambda_t$, which can be either $0$ or $\lambda$. If $f_{\btheta}(\mbX)$ is Lip$(f)$-Lipschitz  in an $\ell_2$-ball of radius $r$ around  pretrained parameters $\btheta_0$, we have 
+\begin{align} \label{eq:varying-lambda}
+\|\btheta_t-\btheta_0\|  \;\le\; 2\,\text{Lip}(f)\,\|f_{\btheta_0}(\mbX)-\mbY\|\; \int_{0}^{t} e^{-(\Lambda_t-\Lambda_s)}\,ds,\quad\textrm{where } \Lambda_t=\int_{0}^t \lambda_s ds.
+\end{align}
+In the special case when $\lambda_t=\lambda$ (remains constant), we obtain
+\begin{align} \label{eq::eq6}
+\|\btheta_t-\btheta_0\|  \le 2\,\text{Lip}(f)\|f_{\btheta_0}(\mbX)-\mbY\| \frac{1-e^{-\lambda t}}{\lambda}.
+% \\
+% \lambda(t)\equiv 0:\quad & A(t)=t,
+% & \Rightarrow\ \|\mbu_t\|_2 \le \|\mbu_0\|_2 + 2\,\text{Lip}(f)\,t\,\|\mby(0)-\mbY\|_2. 
+\end{align}
+% \begin{align} \label{eq::eq6}
+% \| \btheta_t - \btheta_0 \| \leq  \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|\, \text{Lip}(f)}{\lambda} \left(e^{\lambda t}- 1\right).    
+% \end{align}
+% \begin{equation}\label{eq::eq6}
+% \|\btheta_t-\btheta_0\| \;\le\;
+% \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|\, \text{Lip}(f)}{\lambda} \,\bigl(1-e^{-\lambda t}\bigr)^{\!1/2}.
+% \end{equation}
+\end{theorem}
+\vspace{-12pt}
+%
+\begin{proof} See Appendix~\ref{proofthm::theta_bound}. 
+\end{proof}
+\vspace{-4pt}
+Intuitively, one can think of \eqref{eq:varying-lambda} as placing the ``average'' $\lambda$, $\frac{1}{t} \Lambda_t$ in \eqref{eq::eq6}. In what follows, we adhere to \eqref{eq::eq6}, for simplicity. Note that in conventional fine-tuning, $\lambda=0$. Since $
+\lim_{\lambda \to 0} \frac{ 1- e^{-\lambda t}}{\lambda}= t
+$ the bound in \eqref{eq::eq6} recovers
+\begin{align} \label{eq::eq66}
+\| \btheta_t - \btheta_0 \| \leq  2\,\text{Lip}(f)\,\| f_{\btheta_0}(\mbX) - \mbY\|\, t,   
+\end{align}
+which follows Theorem 2.3 in~\cite{chizat2019lazy}, in the case when the rescaling parameter is one. In other words, regularization and rescaling both manifest the lazy training phenomenon, but regularization maintains much closer proximity, since $\frac{ 1- e^{-\lambda t}}{\lambda}$ is bounded, unlike $t$.
+
+Theorem~\ref{thm::theta_bound} is primarily a building block for Theorem~\ref{thm::diff-f-bar-f}; it simply says that while the solution may deviate from the origin under regularization, we can bound that deviation. Theorems~\ref{thm::diff-f-bar-f} and~\ref{thm::final} show that we can jump from a deviation from the initialization bound, which is the direct objective of regularization, to a bound on how far the NTK solution and the regularized fine-tuning solutions are, i.e., the indirect but main benefit of regularization. This is what allows us to place the approximation of Section \S\ref{sec:ntk} on a stronger footing than prior works~\cite{deshpande2021linearized,mugradients,ortiz2023task,spurious} that assume that such proximity simply holds. For simplicity, we consider the $\lambda$ constant case to prove Theorems \ref{thm::diff-f-bar-f} and \ref{thm::final}.
+\begin{theorem}  \label{thm::diff-f-bar-f}
+Under the squared loss, if $f_{\btheta}(\mbX)$ and $\nabla f_{\btheta}(\mbX) $ are Lip$(f)$-Lipschitz  and  Lip$( \nabla f)$-Lipschitz in an $\ell_2$-ball of radius $r$ around  $\btheta_0$ respectively, we have
+\begin{equation}\label{eq::fminusfbar}
+\|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta}_t}(\mbX)\| \leq b \left(t-\frac{1-e^{-\lambda t}}{\lambda} \,  \right),\quad\textrm{where}
+\end{equation}
+\vspace{-6pt}
+\begin{align} \label{eq::fminusfbar-b}
+b = 2\, \text{Lip}(f)^2 \| f_{\btheta_0}(\mbX) - \mbY\|\ \left( \frac{\tempcolor{red}{4}}{\lambda}   \text{Lip}(\nabla f)  \|f_{\btheta_0}(\mbX)- \mbY\|+1\right).
+\end{align}
+\end{theorem}
+\begin{proof}
+See Appendix~\ref{proofthm::diff-f-bar-f}. 
+\end{proof}
+In the following theorem, we show that, for a proper choice of the regularization parameter $\lambda$, linearization of fine-tuning only depends on the local properties of $f_{\btheta}(\mbX)$ around $\btheta_0$. 
+% \begin{theorem} \label{thm::final}
+% Under the squared loss, if $f_{\btheta}(\mbx)$ and $\nabla f_{\btheta}(\mbx) $ are Lip$(f)$-Lipschitz  and  Lip$( \nabla f)$-Lipschitz, respectively, in an $\ell_2$-ball of radius $r$ around  $\btheta_0$, then at time step $t=\frac{1}{\lambda} \ln(\frac{\text{Lip}(f)^2}{\text{Lip}(f)^2-N})$ of fine-tuning, we have
+% \begin{equation}
+% \|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta}_t}(\mbX)\| 
+% \leq  \frac{2}{\lambda} \text{Lip}(f)^2 \widetilde{\mathcal{R}}(\btheta_0)\ \left( \frac{ 2}{\lambda} \text{Lip}(\nabla f)   \widetilde{\mathcal{R}}(\btheta_0)  
+% + \, 1 \right) \left(1 + \frac{\bigl(N/\operatorname{Lip}(f)^2\bigr)^2}{2\bigl(1 - N/\operatorname{Lip}(f)^2\bigr)}
+%  \right),
+% \end{equation}
+
+% as long as $\lambda \geq \frac{ 2N \|f_{\btheta_0}(\mbX)-\mby\|}{r \text{Lip}(f)} $. $N$ is a tradeoff parameter and, recall, $\widetilde{\mathcal{R}}(\btheta_0) = \| f_{\btheta_0}(\mbX) - \mbY \|^2$.
+% \end{theorem}
+
+\begin{theorem} \label{thm::final}
+Let the loss be the squared loss, $f_{\btheta}(\mbX)$ and $\nabla f_{\btheta}(\mbX) $ be Lip$(f)$-Lipschitz  and  Lip$( \nabla f)$-Lipschitz, respectively, in an $\ell_2$-ball of radius $r$ around  $\btheta_0$. Define
+\[
+    \lambda_\circ = \frac{2\|f_{\btheta_0}(\mbX)-\mbY\|~\text{Lip}(f)}{r}.
+\]
+\begin{itemize}
+    \item If $\lambda\geq  \lambda_\circ$, then for all $t$, the following holds.
+    \item If $\lambda<\lambda_\circ$, then the following holds for $t\leq \frac{1}{\lambda} \ln \frac{1}{1-\lambda/\lambda_\circ}$
+\end{itemize}
+\[
+    \Vert f_{\btheta_t}(\mbX) - \bar{f}_{\bar{\btheta}_t}(\mbX) \Vert \leq 2\, \text{Lip}(f)^2 \| \mbY(0) - \mbY\|\ \left( \frac{\tempcolor{red}{4}}{\lambda}   \text{Lip}(\nabla f)  \|\mbY(0)- \mbY\|+ \,1\right)t.
+\]
+In particular, for $\lambda\geq \lambda_\circ$, the bound from Theorem~\ref{thm::diff-f-bar-f} always holds and simplifies to:
+\[
+    \Vert f_{\btheta_t}(\mbX) - \bar{f}_{\bar{\btheta}_t}(\mbX) \Vert \leq 2\, \text{Lip}(f) \widetilde{R}(\btheta_0) \left( 2 r  \text{Lip}(\nabla f) + \,\text{Lip}(f)\right)t.
+\]
+\end{theorem}
+
+\begin{proof}
+See Appendix \ref{proofthm::final}.
+\end{proof}
+
+While the distance between the pretrained and fine-tuned models can be substantial, the results illustrate that this gap can be effectively constrained through regularization. Under this condition, fine-tuning can be modeled by NTK regression~\cite{jacot2018neural}, as discussed in the following section.
+
+%Note that the analysis in Theorems~\ref{thm::diff-f-bar-f} and~\ref{thm::final} is based on gradient flow, which is a continuous process (see Theorem 2.3 in \cite{chizat2019lazy}). $t$ represents the continuous time in the gradient flow model. What $N$ represents is a discretization relationship between the continuous time gradient-flow analysis and gradient descent, and is analogous to the number of iterations. More specifically, one step of gradient descent approximates the gradient flow over a small time interval. The size of this time interval is related to the properties of the function being optimized, specifically $\frac{1}{\text{Lip}(f)^2}$ and regularization parameter $\lambda$.
+
+The takeaway of Theorem~\ref{thm::final} is that the regularization determines the time scale at which the approximation holds, as well as how tight the approximation is. Theorem~\ref{thm::final}, at first glance, seems to suggest that a larger value of $\lambda$ is better to bring NTK and regularized trajectories together. However, a larger $\lambda$ means that we effectively force ourselves to remain in an even smaller ball around $\btheta_0$ and may suffer in terms of fine-tuning performance (see $\lambda = 50$ in Table~\ref{tab:linearization}). The ``sweet spot'' regularization parameter can be read from Theorem~\ref{thm::final}. It should be proportional to the smoothness of $f$, the pretrained error, and inversely proportional to the radius where the smoothness assumptions hold. While $\lambda_\circ$ is in terms of Lip$(f)$, Theorem \ref{thm::diff-f-bar-f} and \eqref{eq::fminusfbar-b} show that there are also diminishing returns for pushing  $\lambda$ beyond Lip$(\nabla f)$, due to the $+1$ in this term.
+
+
+% by noting that the right-hand is simply 
+% $t$ times the middle parenthesis factor $\frac{2}{\lambda} \text{Lip}(\nabla f) \| f_{\btheta_0}(\mbX) - \mbY\|$. Therefore, the parenthesis term is the one that governs the accuracy. Due to the appearance of the $+1$ in this term, there is no point in optimizing $\lambda$ beyond $\text{Lip}(\nabla f)$ times the largest error of the base model.}
+
+
+
+
+% \begin{figure}[h]
+% \centering
+% % \input{fig1.tex}
+% \includegraphics{Images/fig1.pdf}
+%      \caption{An illustration of the tangent space. Regularized fine-tuning in the lazy regime is close to kernel regression on the tangent space. 
+%      $f_{\theta^\star}(\mbx)$ is  the fine-tuned model obtained by empirical risk minimization. If  fine-tuning remains in the  linearized regime, then after $T$ steps of training
+%      $f_{\theta^\star}(\mbx)\approx f_{\btheta_{0}}(\mbx)+\left\langle\nabla_{\btheta} f_{\btheta_{0}}(\mbx), \btheta_{T}-\btheta_{0}\right\rangle$ is a good approximation.
+%      }
+% \label{fig_1}
+% % \vspace{-5}
+% \end{figure}
+
+% \begin{wrapfigure}{r}{0.5\textwidth}
+%   \begin{center}
+%     \includegraphics[width=0.48\textwidth]{birds}
+%   \end{center}
+%   \caption{Birds}
+% \end{wrapfigure}
+
+%******************************************************************
+%******************************************************************
+\section{Fine-Tuning Meets Neural Tangent Kernel Regression} \label{sec:ntk}
+%******************************************************************
+%******************************************************************
+We formally define  the fine-tuning problem as a  regularized function estimation in the reproducing kernel Hilbert space (RKHS), $\calH$,  generated by the NTK, $\mbk(\mbx,\mbx')=\nabla f_{\btheta}(\mbx)\nabla f_{\btheta}(\mbx')^{\T}$.
+
+As shown in the previous section, regularized fine-tuning is in the linearized regime. Therefore, $f_{\btheta^\star}(\cdot)$ can be approximated by its dual in the tangent space, as shown in Figure~\ref{fig_1}. We can interpret the linearized model %$\bar{f}_{\bar{\btheta}}$
+as a kernel method with a feature map given by $\phi(\mathbf{x})=\nabla_{\boldsymbol{\theta}} f_{\btheta_0}\left(\mathbf{x}\right)$. The corresponding kernel induced by this feature map is the NTK. Jacot et al. in ~\cite{jacot2018neural}, showed that gradient descent with an infinitesimally small learning
+rate is equivalent to performing kernel regression with the fixed NTK. Thus, the empirical risk minimization (\ref{eq:opt011}) is approximated by kernel regression when the kernel is the NTK~\cite{jacot2018neural}.
+
+Despite the fact that NTK analysis often considers the entire model, it is straightforward to specialize it to the fine-tuning case, which we do here for completeness. When using mean squared error, fine-tuning with the linear model is similarly equivalent to solving the kernel regression problem presented in~\eqref{eq:opt2}.
+Let $\calH$ be the reproducing kernel Hilbert space (RKHS) endowed with a positive definite kernel function $\mbk(\cdot,\cdot)$, i.e., 
+\[
+\calH=\bigg\{f(\cdot)=\sum_{i=1}^{n} \alpha_i \mbk(\cdot,\mbx_i) \bigg \}.
+\]
+% \textcolor{blue}{REVIEWR:In Equation 12, the authors convert the fine-tuning problem to a regression problem in RKHS. Is this conversion exact? How is the regularization parameter $\sigma$ relates to the original problem?}
+Assuming the solution lies in or close to this Hilbert space, then as an alternative to (\ref{eq:opt011}), we  solve
+\begin{align}\label{eq:opt2}
+\;\underset{f \in \calH}{\textrm{minimize}} \; \;\frac{1}{n} \sum_{\left(\mbx, \mby\right) \in \calD_{T}}\left\|f\left(\mbx\right)-\mby\right\|^2+\sigma\|f\|_{\mathcal{H}}^2,
+\end{align}
+where $\|\cdot\|_{\mathcal{H}}$ is the norm corresponding to the inner product $\langle\cdot, \cdot\rangle_{\mathcal{H}}$ defined on the RKHS $\calH$. The parameter $\sigma>0$ regularizes the problem toward minimum-norm solutions and is qualitatively inversely related to the number of gradient descent steps in the original problem. We thus effectively formulate the fine-tuning problem as a regularized function estimation in the RKHS, $\calH$,  generated by the NTK, $\mbk(\mbx,\mbx')=\nabla f_{\btheta_0}(\mbx)\nabla f_{\btheta_0}(\mbx')^{\T}$. According to the representer theorem ~\cite{ghojogh2021reproducing}, the problem (\ref{eq:opt2})  on  training dataset $\calD_{T}=\{\mbx_i,\mby_i\}_{i=1}^n$ possesses the closed-form solution
+\begin{equation}\label{eq:3}
+f^{*}(\cdot)=\sum_{i=1}^n \alpha_i \mbk\left( \cdot,\mbx_i\right)=\balpha^{\T}\mbK(\cdot,\mbX),
+\end{equation}
+where $\mbK(\cdot,\mbX)=[\mbk(\cdot,\mbx_1),\ldots,\mbk(\cdot,\mbx_n)] \in \mathbb{R}^{1\times n}$ . Substituting (\ref{eq:3}) in (\ref{eq:opt2}), we have 
+\begin{align}\label{eq:opt1}
+\;\underset{\balpha}{\textrm{minimize}} \; \;\mathbb{E}_{(\mbx, \mby) \sim \mathcal{D}_T} \left\|\balpha^{\T}\mbK(\cdot,\mbX)-\mbY \right\|^2+\sigma\|f\|_{\mathcal{H}}^2,
+\end{align}
+which is a convex problem with  $\balpha^{*}=\left[\mbK\left(\mbX_, \mbX\right)+\sigma \mbI\right]^{-1} \mbY$ as the solution.
+% Without loss of generality we assume a binary classification problem for which c=1.
+Equivalently,
+\begin{align}
+f^{*}(\cdot)=\mbK\left(\cdot, \mbX\right)\left[\mbK\left(\mbX_, \mbX\right)+\sigma \mbI\right]^{-1} \mbY,
+\end{align}
+where $[\mbK(\mbX,\mbX)]_{i,j}=\mbk(\mbx_i, \mbx_j)$. For the sake of brevity, hereafter, we use $\mbK(\mbX,\mbX)$ and $\mbK$ interchangeably.
+
+% \textcolor{blue}{REVIEWR: Although this paper claims to study NTK for fine-tuning, the theoretical part are mostly traditional NTK analysis. The difference made towards find-tuning are the calculation of NTK for LoRA and layer-wise analysis, which is not significantly enough for me.}
+
+Under linearity, we now show through Theorem~\ref{th:th1} that the spectrum of the NTK directly affects the empirical risk, making it a tool that can be used for making fine-tuning decisions.
+
+\begin{theorem} \label{th:th1}
+The  empirical risk is bounded as 
+\begin{equation} \label{eq:bound}
+\left(\frac{\sigma \left\| \mbY\right\|}{\sigma+\lambda_{\text{max}}(\mbK)}\right)^2 \leq {\calR}(\btheta) \leq \left( \frac{\sigma \left\| \mbY\right\|}{\sigma+\lambda_{\text{min}}(\mbK)}\right)^2,
+\end{equation}
+where  $\lambda_{\text{min}}(\mbK)$ and $\lambda_{\text{max}}(\mbK)$ are the minimum and maximum eigenvalues of $\mbK(\mbX,\mbX)$, respectively.
+\end{theorem}
+\begin{proof}
+See Appendix \ref{proofthm::empirical_bound}.
+\end{proof}
+Theorem~\ref{th:th1} motivates us to study the regularized condition number $\kappa(\mbK+\sigma \mbI)=\frac{\lambda_{\text{max}}(\mbK)+\sigma}{\lambda_{\text{min}}(\mbK)+\sigma}$ as an at-initialization metric for predicting the performance of fine-tuning.
+To show how this can be useful, for example, in selecting what subset of parameters to tune, we next study the randomized kernel specifically for fine-tuning, which enables us to  investigate the training  dynamics based on the influence of each individual trainable parameter on the bounds in Theorem~\ref{th:th1}. 
+%\textcolor{blue}{ Theorem 5, taken as it is, does not say that the condition number dictates performance. It does say that the condition number determines the tightness of the bounds (how close the upper and lower bounds are). However, if we assume that the spectrum is mostly stable (say the arithmetic or geometric midpoint of $\lambda_{\textsf{min}}$ and $\lambda_{\textsf{max}}$ remains roughly constant), then the changes in condition number would indeed dictate the magnitude of the bounds.
+% }
+% \textcolor{blue}{REVIEWER COMMENTS: In particular, the authors in their rebuttal, state that the decision to replace the fine-tuning loss function, typically the cross-entropy (but could be arbitrarily chosen depending on the application at hand), with the mean squared error is driven by convenience of analysis. Given the central nature of this assumption to the results in the paper, the authors need to clearly state throughout the paper that this is an approximation (for example, proof of theorem \ref{th:th1} is technically incorrect, the line following equation 15 is an approximation rather than an equality) and make precise arguments establishing when this approximation is accurate and how the error stemming from the approximation propagates through the presented results. This, in conjunction with the edits the authors propose to do in response to the reviews, constitutes revisions that are substantial enough to require a further round of reviews.}
+%******************************************************************
+%******************************************************************
+\section{Spectral Perturbation of Layers} \label{sec:layers}
+%******************************************************************
+%******************************************************************
+We have shown that (i) regularized fine-tuning is well-approximated by its fully linearized counterpart, (ii) that optimizing the linearized fine-tuning is equivalent to NTK kernel regression, and (iii) that the kernel's spectrum is predictive of the fine-tuning performance. To put these facts to use, in this section, we study the effect of layer selection on the spectrum of the NTK, and consequently on the empirical risk of fine-tuning. Let $\btheta^{l}$ be the parameters of the layer $l$ from the pretrained model and $\btheta=\{\btheta^1,\ldots,\btheta^{L}\}$ be the set of parameters of the $L$ layers from the pretrained model. The NTK, when  the parameters  in $\btheta$ are chosen for  fine-tuning, is $[\mbK]_{i,j}=\sum_{l=1}^L\nabla_{\btheta^l} f_{\btheta}\left(\mbx_i\right)\nabla_{\btheta^l} f_{\btheta}(\mbx_j)^{\T}$. The kernel induced by $\btheta^{l}$ is 
+$\mbS_{l} \in \mathbb{R}^{n \times n}$, where 
+\begin{equation}
+[\mbS_{l}]_{i,j}= \nabla_{\btheta^l} f_{\btheta}\left(\mbx_i\right)\nabla_{\btheta^l} f_{\btheta}(\mbx_j)^{\T}.
+\end{equation}
+One can infer that the NTK induced by all  layers is $\mbK = \sum_{l=1}^L \mbS_{l}$. 
+
+The following theorems quantify the effect of adding a set of trainable parameters on the spectrum of the NTK.  
+
+\begin{theorem}\label{th:th3}
+Let $\mbK$ be  the NTK with respect to the set of selected fine-tuning parameters, and $\mbS$ be the kernel with respect to the parameters of the candidate layers, to add to the fine-tuning parameters. Then
+\begin{align}  \label{eq::20}
+(1-\eta) \lambda_{i}(\mbK) \leq \lambda_{i}(\mbK+\mbS)\leq  (1+\eta) \lambda_{i}(\mbK),
+\end{align}
+where  $\eta=\|\mbK^{-1/2}\mbS \;\mbK^{-1/2}\|$.
+\end{theorem}
+\begin{proof}
+See Appendix \ref{proofthm::selected_params}.
+\end{proof}
+The spectral perturbation bounds of Theorem~\ref{th:th3} can interact with the risk bounds given by Theorem~\ref{th:th1}, to help us further understand the relative merits of parameter choices.
+We denote by $\calR(\btheta)$ and  $\calR(\btheta \cup \hat{\btheta})$, respectively, the empirical risk of the model fine-tuned with parameters $\btheta$ and $\btheta \cup \hat{\btheta}$. 
+\begin{theorem}\label{th:th4}
+Let $\mbK$ be the NTK induced by the trainable parameters in $\btheta$, then if $\kappa(\mbK+\sigma \mbI) \leq c$, we have  \par \noindent \small
+\begin{align}
+\frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{a\lambda_{\text{max}}(\mbK+\sigma \mbI)}\leq \left(\frac{\calR(\btheta \cup \hat{\btheta})}{\calR(\btheta)}\right)^{\frac{1}{2}}  \leq \frac{a\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{\lambda_{\text{max}}(\mbK+\sigma \mbI)},
+\end{align}\normalsize
+where  $a=\frac{c}{(1-\eta)^2}$, $\eta=\|\mbK^{-1/2}\mbS \mbK^{-1/2}\|$ and  $\mbS$ is the kernel induced by $\hat{\btheta}$ with $[\mbS]_{i,j}= \nabla_{\hat{\btheta}} f_{\btheta}\left(\mbx_i\right)\nabla_{\hat{\btheta}} f_{\btheta}(\mbx_j)^{\T} $.
+%where $\calR(\btheta_{L})$ and $\calR(\btheta_{L+1})$ are the  empirical risk before and after adding the $L+1$-th layer.
+\end{theorem}
+\begin{proof}
+See Appendix \ref{proofthm::layer_emperical}.
+\end{proof}
+
+The above result implies that, by incorporating an additional layer to the parameters being fine-tuned, one  can expect $\frac{1}{2}\log{\frac{\calR(\btheta \cup \hat{\btheta})}{\calR(\btheta)}} \in \left[\log{\frac{\lambda_{\text{max}}(\mbK+\mbS)+\sigma}{\lambda_{\text{max}}(\mbK)+\sigma}}-\log{a},\log{\frac{\lambda_{\text{max}}(\mbK+\mbS)+\sigma}{\lambda_{\text{max}}(\mbK)+\sigma}}+\log{a}\right]$.  
+\begin{cor}\label{cor:1}
+When we have two candidate layers $\hat{\btheta}^1$ and $\hat{\btheta}^2$, mutatis mutandis, we have  
+\begin{align}
+\frac{\lambda_{\text{max}}(\mbK+\mbS_1+\sigma \mbI)}{b\lambda_{\text{max}}(\mbK+\mbS_2+\sigma \mbI)}  & \leq  \left(\frac{\calR( \btheta \cup \hat{\btheta}^1 )}{\calR(\btheta \cup \hat{\btheta}^2 )} \right)^{\frac{1}{2}} \leq 
+\frac{b\lambda_{\text{max}}(\mbK+\mbS_1+\sigma \mbI)}{\lambda_{\text{max}}(\mbK+\mbS_2+\sigma \mbI)},
+\end{align}    
+where $b=a_1 a_2$, $a_{_l}=\frac{c}{(1-\eta_{_l})^2}$, $\eta_{_l}=\|\mbK^{-1/2}\mbS_{_{l}} \; \mbK^{-1/2}\|$ for $l \in \{1,2\}$, and $\mbS_l$ is the kernel induced by $\hat{\btheta}^l$ with $[\mbS_l]_{i,j}= \nabla_{\hat{\btheta}^l} f_{\btheta}\left(\mbx_i\right) \nabla_{\hat{\btheta}^l} f_{\btheta}(\mbx_j)^{\T}$.
+\end{cor}
+As such, one can evaluate the candidacy of layers for fine-tuning based  on Corollary~\ref{cor:1}. In order to anticipate the  empirical risk of fine-tuning, at initialization we look at a confined interval, i.e.,
+$\frac{1}{2}\log{\frac{\calR( \btheta \cup \hat{\btheta}^1 )}{\calR(\btheta \cup  \hat{\btheta}^2 )}} \in \left[\log{\frac{\lambda_{\text{max}}(\mbK+\mbS_1)+\sigma}{\lambda_{\text{max}}(\mbK+\mbS_2)+\sigma}}-\log{b},\log{\frac{\lambda_{\text{max}}(\mbK+\mbS_1)+\sigma}{\lambda_{\text{max}}(\mbK+\mbS_2)+\sigma}}+\log{b}\right]$.
+
+%******************************************************************
+%******************************************************************
+\section{Experiments} \label{sec:experiments}
+%******************************************************************
+%******************************************************************
+%------------------------
+\begin{table}[t]
+\centering
+\scalebox{0.75}{
+\begin{tabular}{c|c|cccccccc}
+\toprule
+Dataset & \textbf{Hyper-Parameter $\lambda$} & 50 & 10 & 5 & 2 & 1 & 0.5 & 0.1 & 0.0 \\
+\midrule
+\multirow{6}{*}{\textbf{CoLA}}  
+% & \textbf{Deviation $\|\btheta - \btheta_0\|$ (LoRA)} & 0.026 & 0.090 & 0.099 & 0.177 & 0.2327 & 0.3013 & 0.3614 & 0.440 \\
+& \textbf{ $\|\btheta_t - \btheta_0\|_2$} & 0.280 & 0.350 & 0.404 & 0.5263 & 0.6148 & 0.6946 & 0.8223 & 0.960 \\
+& $\|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta_t}}(\mbX)\|_2$ & 1.06 & 1.12 & 1.39 & 1.25 & 1.27 & 1.32 & 1.28 & 1.47 \\
+& \textbf{KL Divergence} & 0.1060 & 0.1377 & 0.200 & 0.1613 & 0.1788 & 0.1961 & 0.1599 & 0.210 \\
+& \textbf{Evaluation Accuracy of $f_{\btheta_t}(\mbx)$} & 74.59 & 79.57 & 80.44 & 79.38 & 80.24 & 80.15 & 80.15 & 79.67 \\
+\midrule
+\multirow{6}{*}{\textbf{SST-2}} 
+% & \textbf{Deviation $\|\btheta - \btheta_0\|$ (LoRA)} & 0.035 & 0.0616 & 0.0797 & 0.118 & 0.174 & 0.259 & 0.609 & 1.156 \\
+& \textbf{ $\|\btheta_t - \btheta_0\|_2$ } & 0.292 & 0.336 & 0.369 & 0.424 & 0.520 & 0.700 & 1.589 & 2.519 \\
+& $\|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta_t}}(\mbX)\|_2$& 1.712 & 2.303 & 2.635 & 2.957 & 3.217 & 3.331 & 3.397 & 2.791 \\
+& \textbf{KL Divergence} & 0.320 & 0.433 & 0.476 & 0.517 & 0.545 & 0.560 & 0.578 & 0.540 \\
+& \textbf{Evaluation Accuracy of $f_{\btheta_t}(\mbx)$} & 89.3 & 91.2 & 91.5 & 92.4 & 92.8 & 93.0 & 92.4 & 91.6 \\
+\bottomrule
+\end{tabular}
+}\vspace{0.1in}
+\caption{\small Sweep over the hyperparameter (\(\lambda\)). Increasing regularization strength, i.e., larger \(\lambda\), reduces the deviation between the regularized fine-tuning and linearized models at one snapshot of fine-tuning at step $t$. Accuracy is largely unaffected by regularization.}
+\label{tab:linearization}
+\vspace{-12pt}
+\end{table}
+
+
+%------------------------------
+%----------------------------
+\begin{table*}[b]
+% \centering
+\begin{center}
+\scalebox{.75}{
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|c|ccccccccc}
+% \begin{tabular}{l|l|lllllllll} 
+\hline
+\textbf{Dataset} & \textbf{Selected Layers} & \textbf{Selected Parameters} & \textbf{Condition Number} & \textbf{Train Loss} & \textbf{Evaluation Loss} & \textbf{Evaluation Accuracy} \\
+\hline
+\multirow{4}{*}{\textbf{CoLA}}& \{0\} & $\{\mbW_q,\mbW_v\}$& 11,618 & 0.5271 & 0.5265&73.15  \\ 
+& \{0,11\} &$\{\mbW_q,\mbW_v\}$& 9,490& 0.5174& 0.5293& 73.15\\
+& \{0,5,11\}& $\{\mbW_q,\mbW_v\}$ & 7,503& 0.5093 & 0.5272  & 73.44 \\
+\cline{2-7}
+& \{0,5,11\}& $\{\mbW_k\}$ & 2,320 &0.5128  & 0.5357  &73.25  \\
+\hline
+\multirow{4}{*}{\textbf{SST-2}}& \{0\}& 
+$\{\mbW_q,\mbW_v\}$ & 5,195 & 0.4794 & 0.3871& 83.48  \\
+& \{0,11\}&$\{\mbW_q,\mbW_v\}$& 6,413 & 0.4677  & 0.3916 & 82.79\\
+& \{0,5,11\}& $\{\mbW_q,\mbW_v\}$& 6,792 &0.5078  & 0.3913  & 82.68\\
+\cline{2-7}
+& \{0,5,11\}& $\{\mbW_k\}$ & 450.64&0.4717 &0.3893 &83.60\\
+\hline
+\multirow{4}{*}{\textbf{Yelp}}& \{0\} & $\{\mbW_q,\mbW_v\}$&274 &0.29& 0.2597& 88.20 \\ 
+& \{0,11\} &$\{\mbW_q,\mbW_v\}$&4,167& 0.2882&0.2596&88.24\\
+& $\{0,5,11\}$& $\{\mbW_q,\mbW_v\}$&1,336 & 0.2885 & 0.2596&88.21\\
+\cline{2-7}
+& \{0,5,11\}& $\{\mbW_k\}$ &39.33 &0.2865&0.2596 &88.23\\
+\hline
+\multirow{4}{*}{\textbf{IMDb}}& \{0\} & $\{\mbW_q,\mbW_v\}$& 179  &0.3512& 0.2702& 89.56   \\ 
+& \{0,11\} &$\{\mbW_q,\mbW_v\}$&5,899& 0.3597&0.2717&89.50 \\
+& $\{0,5,11\}$& $\{\mbW_q,\mbW_v\}$& 1,277& 0.3709 &0.2727 &89.49\\
+\cline{2-7}
+& \{0,5,11\}& $\{\mbW_k\}$ & 9.605 &0.3642& 0.2719 &89.49\\
+\hline
+\end{tabular}}
+\caption{\small RoBERTa-base model's performance on GLUE tasks, condition number of the NTK, train loss, and evaluation loss at one snapshot of the training  at $10$-th epoch. LoRA with $r=8$ is used for fine-tuning. The condition number is calculated as $\kappa(\mbK+\sigma \mbI)=\frac{\lambda_{\text{max}}(\mbK)+\sigma}{\lambda_{\text{min}}(\mbK)+\sigma}$, and $\sigma=1e^{-4}$ is fixed among all tasks.}
+\label{tab:roberta_glue}
+\end{center}
+\end{table*}
+%-----------------------------------------------------------------------------------
+We now demonstrate that insights from our theory apply in practice, despite moving from squared loss to cross-entropy and from gradient descent to the AdamW optimizer, which we use for all fine-tuning in conjunction with the  selective regularization \eqref{eq::cases}. In our experiments, we implement LoRA on RoBERTa base and evaluate its performance on the General Language Understanding Evaluation (GLUE) benchmark \cite{wang2019glue}, IMDb \cite{maas2011learning}, and Yelp \cite{zhang2015character} datasets.
+\subsection{Model, Datasets and Optimizer}
+RoBERTa base incorporates several key modifications to the pretraining process, such as using larger batch sizes, longer sequences, and more diverse data than its antecedents like BERT \cite{devlin2019bert}. Despite its relatively compact size of $125$M parameters, RoBERTa base has proven to be one of the most powerful models for various NLP tasks, including text classification, question answering, and named entity recognition, especially on the GLUE benchmark.
+
+The GLUE benchmark is a collection of diverse tasks that test a model's natural language understanding abilities.
+The tasks included in our experiments are linguistic acceptability judgment (CoLA \cite{warstadt2018neural}) and sentiment analysis (SST-2 \cite{socher2013recursive}).
+% These tasks include textual entailment recognition (MNLI \cite{williams2018broad}, RTE), sentiment analysis (SST-2 \cite{socher2013recursive}), paraphrase detection (MRPC \cite{dolan2005automatically}, QQP), linguistic acceptability judgment (CoLA \cite{warstadt2018neural}), question-answer entailment (QNLI \cite{rajpurkar2018know}), and semantic textual similarity (STS-B \cite{cer2017semeval}). 
+The GLUE benchmark provides a comprehensive evaluation of a model's performance across various NLP challenges, assessing its ability to understand and reason about language in different contexts.
+
+The IMDb dataset is a large dataset for binary sentiment classification, containing $50$k highly popular movie reviews from the Internet Movie Database (IMDb). The Yelp dataset contains customer reviews from Yelp, a popular platform for crowd-sourced reviews about businesses, primarily restaurants. This dataset originally contains reviews with ratings from 1 to 5. To convert it into a binary classification task, we consider reviews with ratings less than 3 as label 0 (negative sentiment) and those with ratings greater than or equal to 3 as label 1 (positive sentiment).
+
+Table \ref{tab:supp1} in Appendix \ref{app:hyperparameters} shows specific hyperparameters for RoBERTa base across various benchmarks, including GLUE tasks (CoLA, SST-2), Yelp, and IMDb. For all experiments, we use LoRA on the RoBERTa-base model from the Hugging Face transformers library \cite{wolf2020transformers}, and report its performance on different tasks. We implemented our code on NVIDIA Tesla V100 GPUs.
+%By leveraging this state-of-the-art pretrained language model and the LoRA adaptation method, we demonstrate its effectiveness and versatility in handling a wide range of NLP challenges while also highlighting the benefits of its optimized pretraining process and efficient architecture.
+Following Hu et al. ($2022$), we mostly use the weights of the query and value layers, $\mbW_q \in \mathbb{R}^{m \times p}$ and $\mbW_v \in \mathbb{R}^{m \times p}$ for fine-tuning. In our experiments, we apply LoRA with $r=8$, which has $(m+p)\times r=2 \times 768 \times 8$ trainable parameters per selected layer for each of the query, key, and value projection matrices in the self-attention mechanism in the RoBERTa base model.
+
+%------------------------------------------------------------------------------------
+\begin{figure*}[htp]
+\vspace{-10pt}
+    \centering
+\begin{subfigure}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{./Images/train_loss_10epochs.eps}
+\caption{Train loss over 10 epochs}
+\end{subfigure}%
+~ \begin{subfigure}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{./Images/lambda_task_nips.eps}
+\caption{Condition number}
+\end{subfigure} 
+~ \begin{subfigure}[t]{0.32\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{./Images/condition_task.eps}
+\caption{Evaluation accuracy and Condition number}
+\end{subfigure} 
+\vspace{-8pt}
+\caption{\small (a)-(b) Illustrate the positive correlation between the convergence rate of optimization steps of LoRA over $10$ epochs and $\kappa(\mbK+\sigma \mbI )$ of NTK at initialization. $\{\mbW_q,\mbW_v\}$ of layers $\{0,5,11\}$ are fine-tuned. (c) Illustrates the negative correlation between evaluation accuracy  after 10 epochs of  training and the condition number of  NTK. LoRA with $r=8$ is used to fine-tune $\{\mbW_k\}$ of the layers $\{0,5,11\}$.}
+\label{fig:sgd_lora_correlation}
+\vspace{-8pt}
+\end{figure*}
+%----------------------------------------
+%******************************************************************
+\subsection{Linearization of Fine-Tuning}
+%******************************************************************
+In Table~\ref{tab:linearization}, we analyze how regularization impacts the fine-tuning of models on the CoLA and SST-2 datasets, using several metrics, including the deviation of fine-tuned parameters from the pretrained parameters, $\|\btheta_t - \btheta_0\|$, KL divergence between predictions of the regularized fine-tuned model and its linearized counterpart, the $\ell_2$ norm $\|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta_t}}(\mbX)\|_2$, evaluation accuracy. The results indicate that increasing the regularization strength, $\lambda$, reduces both the deviation in parameters and prediction divergence, measured by KL divergence and $\|f_{\btheta_t}(\mbX)-\bar{f}_{\bar{\btheta_t}}(\mbX)\|$, implying that stronger regularization keeps the fine-tuning behavior closer to its linearized approximation. Conversely, as regularization weakens, $\lambda \rightarrow 0$, parameter deviations and divergences from linearization increase, suggesting a more significant departure from the linear regime.
+ This is well aligned with the bounds in  Theorems~\ref{thm::theta_bound} and~\ref{thm::final}. Notably, the overall accuracy remains largely unaffected by the regularization, and its fluctuations are within the error margin for $\lambda$ up to 10.
+ 
+ The key takeaways from Table 1 are that, as long as we don't overregularize ($\lambda$
+ not too large, e.g., smaller than 50), we simultaneously: (1) encourage the model not to deviate (the direct objective of regularization), (2) encourage the NTK solution and the regularized fine-tuning solutions to become closer (the indirect main objective of regularization), and (3) do not sacrifice much on performance. We conjecture that the reason we don't sacrifice much on performance is that the fine-tuning solution is already relatively close to the initial model and that there are equivalently good NTK solutions in the same neighborhood. (The choice of  $\lambda$
+ is similar to searching for solutions within sequentially smaller neighborhoods around the initialization, as $\lambda$
+ increases.)
+ The trifecta of easy implementation, no performance sacrifice, and theoretical compatibility with the NTK framework makes our proposed regularization an especially attractive choice.
+%******************************************************************
+\subsection{NTK Evaluation}
+%******************************************************************
+We verify our proposition that by calculating the condition number of the NTK matrix for the LoRA model at initialization, we can predict the generalization error, including evaluation loss and accuracy. Table \ref{tab:roberta_glue} presents training loss, evaluation loss, accuracy, condition number of the NTK before fine-tuning, based on the snapshot at epoch 10. We vary LoRA parameters across different layers (\{0\}, \{11\}, \{0,11\}, \{0,5,11\}) for query and value parameters, and layers \{0,5,11\} for key parameters, across various tasks and datasets. We collected $\mbX=\left[\mbx_1, \mbx_2, \ldots, \mbx_n\right]^\T$ using $n=32$ samples, randomly selected from the  training  datasets and  computed $\mbk(\mbx_i, \mbx_j)$  with respect to trainable parameters, $\mbA$ and $\mbB$ of LoRA. The  final  empirical NTK  matrix is $\mbK(\mbX,\mbX) \in \mathbb{R}^{32 \times 32}$. 
+Our work is not specifically studying optimal sketching of the kernel matrix; however, in  Appendix~\ref{app:robustness}, we empirically illustrate that our numerical results are robust to the choice of NTK samples.
+Note that the number of  samples used for calculation of the empirical NTK is  orders of magnitude smaller than the training  dataset for  sampling. This shows that the results remain valid even with a sketch of the full kernel. This finding highlights the great potential of kernel methods for large language models (LLMs), particularly in terms of efficiency.
+
+ At first glance, in Table~\ref{tab:roberta_glue}, the highest condition number does not correspond to the lowest accuracy. However, one may notice that this is an issue primarily when the nature (query/value vs. key) and number of parameters change . When this is the case, the effective complexity of the fine-tuned model changes, and since the NTK parameter $\sigma$ is inversely proportional to the complexity, it affects the regularized condition number. In the table, we have fixed $\sigma$ and so this change is not being reflected and it is only fair to compare instead cases where the nature and number of parameters are the same, e.g., fixing a layer and varying tasks among CoLA, SST2, IMDB, YeLP. The correlation is perfect for $\{0,11\}$, but also mostly tracks for other fixed choices. This also holds when varying the same number of layers like  $\{0,7\}$, $\{0,11\}$ for CoLA and SST2 in Fig.~\ref{fig:sgd_th4}. It would be very interesting to factor the change of $\sigma$ into the layer selection methodology, but that is a great direction for future research. More extensive numerical results for decoder-only models,  such as GPT-2 and OPT-125M, are provided in Appendix~\ref{app:Additional-experiments}.
+ 
+Training time and NTK calculation time are reported in Table~\ref{tab:times} for fine-tuning $\{\mbW_k\}$ in layers $\{0,5,11\}$. For this  scenario, the number of total trainable parameters (TTPs) is $0.628$M, and the number of chosen NTK parameters is $36.8$k.
+As shown in the table, fine-tuning, even with just $10$ epochs, has significantly higher computational overhead  than computing the NTK. This finding supports the advantage of the present approach in terms of time complexity when comparing the risks of  different datasets without training. Additionally, since Yelp and IMDb are larger datasets, it is evident that fine-tuning on them requires more time compared to the others.
+Figure~\ref{fig:sgd_lora_correlation}(a)-(b) illustrates the positive correlation between the condition number of the NTK matrix at initialization and training loss for different tasks. In all datasets, the attention parameters of layers $\{0,5,11\}$ are fine-tuned, and evaluation accuracy was reported. Although for CoLA, it is customary to report Matthew's correlation coefficients \cite{matthews1975comparison}, we adhere to reporting the evaluation accuracy for all tasks in Figure \ref{fig:sgd_lora_correlation}(c), to maintain consistency in the evaluation metric across different datasets. Figure \ref{fig:sgd_lora_correlation}(c) starkly illustrates an inverse relationship between the condition number of the NTK and the model's evaluation accuracy. In our experiments, we observed that $\lambda_{\text{min}}(\mbK)$ is almost always close  to zero and  the regularized condition number, $\kappa(\mbK+\sigma \mbI)$, is  tracing the spectral norm or  $\lambda_{\text{max}}(\mbK)$. For instance, the CoLA task, which exhibits the highest training loss, also shows the largest condition number.
+This suggests that by computing the NTK matrix before training, we can identify which tasks are well-conditioned, i.e., a lower condition number indicates lower training and evaluation loss. 
+\begin{wraptable}{r}{0.5\textwidth} 
+ \centering
+\scalebox{0.8}{
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{c|c|c}
+\hline
+\textbf{Dataset} & \textbf{Fine-tuning Time} & \textbf{NTK Calculation Time} \\
+\hline
+\multirow{1}{*}{\textbf{CoLA}}   &         187             &     33                       \\
+\hline
+\multirow{1}{*}{\textbf{SST-2}}      &     794          &          63      \\
+\hline
+\multirow{1}{*}{\textbf{Yelp}}    &        46,096       & 245       \\
+\hline
+\multirow{1}{*}{\textbf{IMDb}}   &      1,541           &          55                 \\
+\hline
+\end{tabular}
+}
+\setlength{\belowcaptionskip}{-6pt}
+\caption{\small Fine-tuning time(s), NTK calculation time(s), $\{\mbW_k\}$ of layers $\{0,5,11\}$ are fine-tuned. In all datasets, only 32 random samples from the training set are used calculating the NTK.} \label{tab:times}
+% \vspace{-8pt}
+\end{wraptable}
+Figure~\ref{fig:sgd_th4} in Appendix~\ref{section::layer_selection} evaluates the bounds of Theorem~\ref{th:th4}, where \( \btheta \) represents the weights \( \{\mbW_k\} \) of layer $\{0\}$, and \( \hat{\btheta} \) denotes the candidate layers. The empirical risk ratio and maximum eigenvalue ratio closely follow each other in most cases.
+Theorem 4 conveys that the spectrum of the NTK directly affects the empirical risk. Therefore, we propose to select the layers based on the eigenvalues they induce in the NTK. For instance, as seen in Figure \ref{fig:sgd_th4}, for the CoLA dataset, the eigenvalue analysis at-initialization suggests that layers $\{0,7\}$ should be selected for fine-tuning, and it also shows the least empirical risk compared to others. Similarly, for SST-2, $\{0,5,11\}$ is the optimal choice by eigenvalues and is once again consistent with the empirical risk after fine-tuning.
+
+% \textcolor{blue}{REVIEWER comments: Furthermore, there are key details lacking in the manuscript. What was the training recipe used in Section 6? This question becomes extremely important since AdamW has become the workhorse of LLM fine-tuning, yet SGD is assumed in the paper (Equation 3). Given the lack of non-trivial extension of the results to Adam, this further limits the significance of the results.}
+% \textcolor{blue}{We deploys SGD dynamics to  develop our theories on NTK regression. Hoeever in practice ususally  Adam optimizer is  used for fine  tuning.  The equivalent NTK for Adam optimizer should be  included in  Appendix?}
+%-----------------------------------------------------------------------------------
+%******************************************************************
+%******************************************************************
+\section{Conclusion and Limitations}\label{sec::conc}
+%******************************************************************
+%******************************************************************
+In this paper, we tackled the challenge of guiding design decisions in parameter-efficient fine-tuning by offering insights through linearization. Fine-tuned models are often implicitly close to the pre-trained model. We made this proximity explicit and showed that it results in a model that remains close to the linearization of  the pre-trained model. We used the linear model's NTK regression formulation to show that the NTK kernel spectrum can be a predictor of fine-tuning performance, at-initialization (before actual tuning). We then analyzed how this spectrum is affected through layer selection and showed how this can experimentally guide the decision of which layers to tune, saving valuable time and computational resources. Some of the limitations of the theory are that it applies to squared loss and gradient descent, though the experiments show that the insights carry to other losses (such as cross-entropy) and stochastic solvers (such as AdamW).  
+The experiments on RoBERTa with LoRA across multiple datasets (GLUE, IMDb, and Yelp tasks) demonstrate reasonable correspondence between theory and practice, despite some theoretical assumptions differing from experimental conditions. Discussion on the  implications of the assumptions is provided in Appendix~\ref{sec:assumptions}.
+
+\begin{ack}
+This paper is based upon work supported in part by the National Science Foundation, through the NSF CAREER Program under Award No. CCF-2146334 (From Rare Events to Competitive Learning Algorithms), the NSF HDR TRIPODS Phase II Program under Award No. ECCS-2217023 (IDEAL Institute). Computational infrastructure was supported in part by the NSF MRI Program Award No. CNS-1828265 (COMPaaS DLV).
+\end{ack}
+% We proposed an explicit inductive bias for fine-tuning of large models which promotes linearization. Linearized fine-tuning is modeled by neural tangent kernel regression. Our theoretical analysis demonstrated that the empirical risk is bounded by the condition number of NTK.  This gives an at-initialization anticipation of the performance of fine-tuning, at a fraction of the computational cost.  By comparing these condition numbers, we can predict which tasks will have smaller empirical loss without actually performing the fine-tuning process. This approach provides a quick and efficient way to assess the potential performance of the model on different tasks, saving valuable time and computational resources. We also show the effect of layer selection on the empirical risk of fine-tuning. We showed that the spectral behavior of the NTK is crucial in determining fine-tuning performance. Limitations of this work include the focus solely on linearization through regularization in PEFT. This specific approach to linearization does not generalize to all fine-tuning methods. Additionally, while we illustrate numerically the distance between the unregularized model and its linearized counterpart, providing a theoretical proof of this distance remains an open challenge. Addressing this gap will be the subject of future work.
+\begin{comment}
+\zr{{\checkmark} \textbf{Try sweeping} $\lambda \in \{1\text{e}{-5},\ 5\text{e}{-5},\ 1\text{e}{-4},\ 5\text{e}{-4},\ 1\text{e}{-3}\}$ and plot deviation $\|\boldsymbol{\theta}_t - \boldsymbol{\theta}_0\|$ to verify linear growth.}
+
+\textcolor{green}{\textbf{If your goal is to analyze the lazy training regime or linearized dynamics:} \\
+Small $\lambda$ is essential.
+\begin{itemize}
+    \item Try: $\lambda \in [10^{-5}, 10^{-2}]$
+    \item Fix a small learning rate $\eta$ and scale $\lambda$ accordingly to ensure $\lambda \eta \ll 1$
+    \item This encourages slow evolution of parameters, preserving the first-order Taylor approximation.
+\end{itemize}}
+\end{comment}
+
+
+ 
+\newpage
+\bibliography{refs}
+%\bibliographystyle{iclr2025_conference}
+\bibliographystyle{IEEEtran}
+%\bibliographystyle{plainnat}
+
+% \bibliographystyle{apalike}
+
+% \bibliography{refs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{comment}
+\newpage
+\section*{NeurIPS Paper Checklist}
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification:  We support our claims with  theoretical proofs, which are further validated by  numerical results.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the abstract and introduction do not include the claims made in the paper.
+        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A No or NA answer to this question will not be perceived well by the reviewers. 
+        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings. 
+        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper. 
+    \end{itemize}
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: The limitations are discussed in section~\ref{sec::conc}.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper has no limitation while the answer No means that the paper has limitations, but those are not discussed in the paper. 
+        \item The authors are encouraged to create a separate "Limitations" section in their paper.
+        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions (e.g., independence assumptions, noiseless settings, model well-specification, asymptotic approximations only holding locally). The authors should reflect on how these assumptions might be violated in practice and what the implications would be.
+        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs. In general, empirical results often depend on implicit assumptions, which should be articulated.
+        \item The authors should reflect on the factors that influence the performance of the approach. For example, a facial recognition algorithm may perform poorly when image resolution is low or images are taken in low lighting. Or a speech-to-text system might not be used reliably to provide closed captions for online lectures because it fails to handle technical jargon.
+        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
+        \item If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
+        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper. The authors should use their best judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers will be specifically instructed to not penalize honesty concerning limitations.
+    \end{itemize}
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer:  \answerYes{}
+    \item[] Justification: Appendix~\ref{App::A}, includes the definitions and lemmata  that are repeatedly used in the theorems. Moreover, the proofs of all the theorems are provided in the Appendix. Where an assumption is made, it is clearly stated in the proofs and in the main text.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include theoretical results. 
+        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
+        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
+        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition. 
+        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
+        \item Theorems and Lemmas that the proof relies upon should be properly referenced. 
+    \end{itemize}
+
+    \item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: The models, datasets, optimizer and hyperparameters are clearly explained in the main text and  in appendices.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item If the paper includes experiments, a No answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
+        \item If the contribution is a dataset and/or model, the authors should describe the steps taken to make their results reproducible or verifiable. 
+        \item Depending on the contribution, reproducibility can be accomplished in various ways. For example, if the contribution is a novel architecture, describing the architecture fully might suffice, or if the contribution is a specific model and empirical evaluation, it may be necessary to either make it possible for others to replicate the model with the same dataset, or provide access to the model. In general. releasing code and data is often one good way to accomplish this, but reproducibility can also be provided via detailed instructions for how to replicate the results, access to a hosted model (e.g., in the case of a large language model), releasing of a model checkpoint, or other means that are appropriate to the research performed.
+        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the nature of the contribution. For example
+        \begin{enumerate}
+            \item If the contribution is primarily a new algorithm, the paper should make it clear how to reproduce that algorithm.
+            \item If the contribution is primarily a new model architecture, the paper should describe the architecture clearly and fully.
+            \item If the contribution is a new model (e.g., a large language model), then there should either be a way to access this model for reproducing the results or a way to reproduce the model (e.g., with an open-source dataset or instructions for how to construct the dataset).
+            \item We recognize that reproducibility may be tricky in some cases, in which case authors are welcome to describe the particular way they provide for reproducibility. In the case of closed-source models, it may be that access to the model is limited in some way (e.g., to registered users), but it should be possible for other researchers to have some path to reproducing or verifying the results.
+        \end{enumerate}
+    \end{itemize}
+
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: The codes will be uploaded as supplemental material and references to the datasets, which are  open access, is provided in the main text.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that paper does not include experiments requiring code.
+        \item Please see the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item While we encourage the release of code and data, we understand that this might not be possible, so “No” is an acceptable answer. Papers cannot be rejected simply for not including code, unless this is central to the contribution (e.g., for a new open-source benchmark).
+        \item The instructions should contain the exact command and environment needed to run to reproduce the results. See the NeurIPS code and data submission guidelines (\url{https://nips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item The authors should provide instructions on data access and preparation, including how to access the raw data, preprocessed data, intermediate data, and generated data, etc.
+        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines. If only a subset of experiments are reproducible, they should state which ones are omitted from the script and why.
+        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
+        \item Providing as much information as possible in supplemental material (appended to the paper) is recommended, but including URLs to data and code is permitted.
+    \end{itemize}
+
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification:  The  optimizer and hyperparameters are clearly explained in the main text and  appendices.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
+        \item The full details can be provided either with the code, in appendix, or as supplemental material.
+    \end{itemize}
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification:  We support the main  claims of the paper with a comprehensive set of  experiments over different datasets and  hyperparameters.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The authors should answer "Yes" if the results are accompanied by error bars, confidence intervals, or statistical significance tests, at least for the experiments that support the main claims of the paper.
+        \item The factors of variability that the error bars are capturing should be clearly stated (for example, train/test split, initialization, random drawing of some parameter, or overall run with given experimental conditions).
+        \item The method for calculating the error bars should be explained (closed form formula, call to a library function, bootstrap, etc.)
+        \item The assumptions made should be given (e.g., Normally distributed errors).
+        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
+        \item It is OK to report 1-sigma error bars, but one should state it. The authors should preferably report a 2-sigma error bar than state that they have a 96\% CI, if the hypothesis of Normality of errors is not verified.
+        \item For asymmetric distributions, the authors should be careful not to show in tables or figures symmetric error bars that would yield results that are out of range (e.g. negative error rates).
+        \item If error bars are reported in tables or plots, The authors should explain in the text how they were calculated and reference the corresponding figures or tables in the text.
+    \end{itemize}
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: It is stated in the paper that "we implemented our codes on NVIDIA Tesla V100 GPUs". Moreover, computation times are  provided in Table~\ref{tab:times}.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not include experiments.
+        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute. 
+        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper (e.g., preliminary or failed experiments that didn't make it into the paper). 
+    \end{itemize}
+    
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: 
+ This paper conforms to NeurIPS Code of Ethics.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the authors have not reviewed the NeurIPS Code of Ethics.
+        \item If the authors answer No, they should explain the special circumstances that require a deviation from the Code of Ethics.
+        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+    \end{itemize}
+
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerNA{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification:  This work contains foundational research and not tied to  particular applications.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that there is no societal impact of the work performed.
+        \item If the authors answer NA or No, they should explain why their work has no societal impact or why the paper does not address societal impact.
+        \item Examples of negative societal impacts include potential malicious or unintended uses (e.g., disinformation, generating fake profiles, surveillance), fairness considerations (e.g., deployment of technologies that could make decisions that unfairly impact specific groups), privacy considerations, and security considerations.
+        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments. However, if there is a direct path to any negative applications, the authors should point it out. For example, it is legitimate to point out that an improvement in the quality of generative models could be used to generate deepfakes for disinformation. On the other hand, it is not needed to point out that a generic algorithm for optimizing neural networks could enable people to train models that generate Deepfakes faster.
+        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from (intentional or unintentional) misuse of the technology.
+        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies (e.g., gated release of models, providing defenses in addition to attacks, mechanisms for monitoring misuse, mechanisms to monitor how a system learns from feedback over time, improving the efficiency and accessibility of ML).
+    \end{itemize}
+    
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: This paper does not contain models or datasets that have a high risk for misuse.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper poses no such risks.
+        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards to allow for controlled use of the model, for example by requiring that users adhere to usage guidelines or restrictions to access the model or implementing safety filters. 
+        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
+        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
+    \end{itemize}
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: Code, data and models used in this paper are open access and explicitly mentioned and properly referred to as below:
+
+    RoBERTa-base – Licensed under the [MIT License](https://opensource.org/licenses/MIT)
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not use existing assets.
+        \item The authors should cite the original paper that produced the code package or dataset.
+        \item The authors should state which version of the asset is used and, if possible, include a URL.
+        \item The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+        \item For scraped data from a particular source (e.g., website), the copyright and terms of service of that source should be provided.
+        \item If assets are released, the license, copyright information, and terms of use in the package should be provided. For popular datasets, \url{paperswithcode.com/datasets} has curated licenses for some datasets. Their licensing guide can help determine the license of a dataset.
+        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset (if it has changed) should be provided.
+        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
+    \end{itemize}
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: The assets are  well-documented in the paper and the accompanied codes.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not release new assets.
+        \item Researchers should communicate the details of the dataset/code/model as part of their submissions via structured templates. This includes details about training, license, limitations, etc. 
+        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
+        \item At submission time, remember to anonymize your assets (if applicable). You can either create an anonymized URL or include an anonymized zip file.
+    \end{itemize}
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)? 
+    \item[] Answer: \answerNA{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: This paper does not involve crowdsourcing nor research with human subjects.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper. 
+        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector. 
+    \end{itemize}
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: This paper does not involve crowdsourcing nor research with human subjects.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research. If you obtained IRB approval, you should clearly state this in the paper. 
+        \item We recognize that the procedures for this may vary significantly between institutions and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the guidelines for their institution. 
+        \item For initial submissions, do not include any information that would break anonymity (if applicable), such as the institution conducting the review.
+    \end{itemize}
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does not impact the core methodology, scientific rigorousness, or originality of the research, declaration is not required.
+    %this research? 
+    \item[] Answer: \answerNA{} % Replace by \answerYes{}, \answerNo{}, or \answerNA{}.
+    \item[] Justification: LLMs are not   used in this works.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer NA means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
+        \item Please refer to our LLM policy (\url{https://neurips.cc/Conferences/2025/LLM}) for what should or should not be described.
+    \end{itemize}
+\end{enumerate}
+
+\end{comment}
+\newpage
+\appendix
+\section{Definitions and Lemmas} \label{App::A}
+In all the following proofs, we apply the notations and definitions below. Given the data matrices $(\mbX,\mbY)$, $\mbX\in \mathbb{R}^{n\times d}$ and $\mbY \in \mathbb{R}^{1\times n}$ we define the models inference at time step $t$ as 
+\begin{align}\label{eq::yt}
+\mbY(t)= f_{\btheta_t}(\mbX) \in \mathbb{R}^{n\times 1}, 
+\end{align}
+
+The gradient $\nabla_{\theta_t} f_{\btheta_t}(\mbX)$, by convention, is in $\mathbb{R}^{n\times \mathsf{dim}(\btheta)}$. The  gradient of \eqref{eq::loss}, the mean squared error, is
+\begin{align} \label{eq::nabla_loss_theta}
+\nabla_{\btheta_t} \widetilde{\calR}(\btheta_t) &= 2 \,\left( \mbY(t) - \mbY \right)^\T\nabla f_{\btheta_t}(\mbX) .%\\ \nabla_{y(t)} \widetilde{\calR}(\btheta_t) &= 2 \left( \mby(t) - \mbY \right)^\top.  \label{eq::grad_theta}
+\end{align}
+On the other hand, the inference of the  linearized model is defined as 
+\begin{align}
+\bar{\mbY}(t)= \bar{f}_{\bar{\btheta}_t}(\mbX)=f_{\btheta_{0}}(\mbX)+\left\langle\nabla f_{\btheta_{0}}(\mbX), \bar{\btheta}_{t}-\btheta_{0}\right\rangle,
+\end{align}
+where $\bar{\btheta}$ denotes the parameters of the linearized model, and we  assume $\bar{\btheta}_0=\btheta_0$ and therefore $\bar{f}_{\bar{\btheta}_0}(\mbX)=f_{\btheta_0}(\mbX)$.
+
+For all vectors, we use the $\ell_2$-norm. For all matrices, we use the $\ell_2$ induced norm, or spectral norm, defined as $\Vert A \Vert = \sup \{ \Vert A v \Vert_2 ~:~\Vert v \Vert_2 \leq 1 \}$, which is also equal to $\sup \{ \Vert u A \Vert_2 ~:~\Vert u \Vert_2 \leq 1 \}$ and the largest singular value of $A$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{lemma}\label{lemma::lipk}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+If for all $\btheta$ in a given range, $f_{\btheta}(\mbX)$ is Lip$(f)$-Lipschitz in $\btheta$ (w.r.t.~the $\ell_2$-norm) and $\nabla f_{\btheta}(\mbX) $ is Lip$( \nabla f)$-Lipschitz in $\btheta$ (w.r.t.~the $\ell_2$ induced norm), then $\mbk_{\btheta}\left(\mbX, \mbX\right)=\nabla f_{\btheta}\left(\mbX\right) \nabla f_{\btheta}(\mbX)^{\T} \in \mathbb{R}^{n\times n}$ is Lip$(k)$-Lipschitz in $\btheta$ (w.r.t.~the $\ell_2$ induced norm), with 
+\begin{equation}
+\text{Lip}(\mbk) \leq  2\, \text{Lip}(f)\, \text{Lip}(\nabla f).
+\end{equation}
+\end{lemma}
+%----------------------------------------------------------------------
+\begin{proof}
+First, since $f_{\btheta}$ is $\text{Lip}(f)$-Lipschitz, it follows that the $\ell_2$ induced norm of $\nabla f_{\btheta}$ is bounded by $\text{Lip}(f)$. To see this, for any $\mathsf{dim}(\btheta)$-dimensional vector $\mathbf{w}$, introduce the single parametrized family $\btheta(\delta)=\btheta+ \delta \mathbf{w}$. Then $\frac{d}{d \delta} f_{\btheta(\delta)} = \nabla f_{\btheta(\delta)} \mathbf{w}$. By Lipschitzness, $\Vert f_{\btheta(\delta)}-f_{\btheta(0)}\Vert \leq \text{Lip}(f)\delta \Vert \mathbf{w}\Vert$. Taking the limit $\delta\to 0$ we obtain that $\Vert \nabla f_{\btheta} \mathbf{w} \Vert \leq \text{Lip}(f)\Vert \mathbf{w} \Vert$.
+
+Recall that $\mbk_{\btheta}\left(\mbX, \mbX\right)$ is the NTK matrix. Since all arguments of $\mbk_{\btheta}$, $f_{\btheta}$, and $\nabla f_{\btheta}$ are $\mbX$, we omit them for clarity. To show that $\mbk_{\btheta}$ is Lipschitz and to compute its Lipschitz constant, given any $n$-dimensional unit vector $\mathbf{v}$, we need to bound
+\begin{equation}
+\|(\mbk_{\btheta} - \mbk_{\bzeta})\mathbf{v}\| = \|\left(\nabla f_{\btheta} \nabla f_{\btheta}^{\T} - \nabla f_{\bzeta} \nabla f_{\bzeta}^{\T}\right) \mathbf{v}\|.
+\end{equation}
+We write 
+\begin{equation}
+(\mbk_{\btheta} - \mbk_{\bzeta})\mathbf{v}=
+\nabla f_{\btheta} \left( \nabla f_{\btheta}^{\T}-\nabla f_{\bzeta}^{\T} \right) \mathbf{v}
++  \left( \nabla f_{\btheta}- \nabla f_{\bzeta}\right)\nabla f_{\bzeta}^{\T} \mathbf{v},
+\end{equation}
+which yields, by the triangle inequality, norm bounds, and Lipschitzness, 
+\begin{align}
+\| (\mbk_{\btheta} - \mbk_{\bzeta})\mathbf{v}\| &\leq \left \|\nabla f_{\btheta} \left( \nabla f_{\btheta}^{\T}-\nabla f_{\bzeta}^{\T} \right) \mathbf{v} \right \| 
++  \left \|\left( \nabla f_{\btheta}- \nabla f_{\bzeta}\right)\nabla f_{\bzeta}^{\T} \mathbf{v} \right \|
+\\
+ & \leq \left \|\nabla f_{\btheta}\right \|  
+\left \| \left(\nabla f_{\btheta}^{\T}-\nabla f_{\bzeta}^{\T}\right)\mathbf{v}  \right \| +
+ \left \|  \nabla f_{\btheta}- \nabla f_{\bzeta}\right \| 
+ \left \|\nabla f_{\bzeta}^{\T} \mathbf{v}\right \|
+ \\
+ & \leq \text{Lip}(f)  
+\left \| \nabla f_{\btheta}-\nabla f_{\bzeta} \right \|+
+ \text{Lip}(\nabla f) \| \btheta-\bzeta \| 
+ \left \|\nabla f_{\bzeta} \right \|
+ \\
+  & \leq \text{Lip}(f)  
+\text{Lip}(\nabla f) \| \btheta-\bzeta \|+
+ \text{Lip}(\nabla f) \| \btheta-\bzeta \| 
+ \text{Lip}(f)
+ \\
+ & = 2 \text{Lip}(f) \text{Lip}(\nabla f) \| \btheta-\bzeta \|,
+\end{align}
+which proves the claim.
+% We assume  $f_{\btheta}(\mbx)$ and  $\nabla f_{\btheta}(\mbx)$ are Lipschitz continuous with constants  $\text{Lip}(f)$ and $\text{Lip}(\nabla f)$, respectively  i.e.
+% \begin{align} 
+% \|\nabla f_{\btheta}-\nabla f_{\bzeta}\| \leq \text{Lip}(\nabla f) \|\btheta - \bzeta\|
+% \end{align}
+% and noting that $\|\nabla f_{\btheta} \| \leq \text{Lip}(f)$, we obtain
+% \begin{align}
+% \| \mbk_{\btheta} - \mbk_{\bzeta}\| &\leq \text{Lip}(f) \text{Lip}(
+% \nabla f) \|\btheta - \bzeta\| + \text{Lip}(f) \text{Lip}(
+% \nabla f) \|\btheta - \bzeta\|  \nonumber\\
+% &=2 \text{Lip}(f) \text{Lip}(
+% \nabla f) \|\btheta - \bzeta\|.
+% \end{align}
+% Thus, the Lipschitz constant of $\mbk$ satisfies 
+% \begin{equation}
+% \text{Lip}(\mbk) \leq  2 \text{Lip}(f) \text{Lip}(
+% \nabla f).
+% \end{equation}
+\end{proof}
+%----------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{lemma}\label{lemm::psd}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The NTK matrix $\mbK \in \mathbb{R}^{n\times n}$, defined by $[\mbK]_{i,j}=\mbk(\mbx_i,\mby_j)$, is positive semidefinite.
+\end{lemma}
+%----------------------------------------------------------------------
+\begin{proof} For all $\mbv \in \mathbb{R}^n$,  we have $\mathbf{v}^{\T} \mathbf{K} \mathbf{v} = \mathbf{v}^{\T} \nabla f_{\btheta} \nabla f_{\btheta} ^{\T} \mathbf{v} = \Vert \nabla f_{\btheta} ^{\T} \mathbf{v}\Vert \geq 0$. 
+% \begin{align}
+%  \mathbf{v}^\top \mathbf{K} \mathbf{v} &= \sum_{i=1}^{n} \sum_{j=1}^{n} v_i v_j [\mbK]_{i,j} \nonumber\\
+%  &=\sum_{i=1}^{n} \sum_{j=1}^{n} v_i v_j \left (\sum_{l=1}^{\mathsf{dim}(\btheta)}\nabla_{\btheta^l} f_{\btheta}\left(\mbx_i\right) \nabla_{\btheta^l} f_{\btheta}(\mbx_j)^{\T} \right )\nonumber\\
+%  &=\sum_{l=1}^{\mathsf{dim}(\btheta)} \left( \sum_{i=1}^{n}  v_i  \nabla_{\btheta^l} f_{\btheta}\left(\mbx_i\right) \right ) \left( \sum_{j=1}^{n} v_j \nabla_{\btheta^l} f_{\btheta}(\mbx_j)^{\T} \right) \nonumber \\
+% &=\sum_{l=1}^{\mathsf{dim}(\btheta)}\Big\|\sum_{j=1}^{n} v_j \nabla_{\btheta^l} f_{\btheta}(\mbx_j)\Big\|^2_2 \geq 0.
+%  \end{align}
+Therefore, $\mbK$ is positive semi-definite.
+\end{proof}
+%----------------------------------------------------------------------
+% \begin{lemma}\label{lemma::youngs}
+% Young’s inequality by completing the square. For any $\eta>0$ and $a,b\ge 0$,
+% \[
+% 0\le\bigl(\sqrt{\eta}\,a-\tfrac{1}{\sqrt{\eta}}\,b\bigr)^2
+% =\eta a^2-2ab+\tfrac{1}{\eta}b^2
+% \;\Rightarrow\;
+% 2ab\le \eta a^2 + \tfrac{1}{\eta}b^2.
+% \]
+% \end{lemma}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{lemma} \label{lemm::flow-ode}
+    Let $\btheta_t$ be the gradient flow limit of the regularized fine-tuning gradient descent described in~\eqref{eq::cases}. If we assume that $\lambda$ switches at most countably often and denote its instantaneous value by $\lambda_t$, then $\btheta_t$ satisfies the following differential equation:
+    \begin{equation}
+        \frac{d}{dt} \, \btheta_t  = -\nabla \widetilde{\calR}(\btheta_{t})^{\T} -\lambda_{t} \left(\btheta_{t} - \btheta_0 \right). \label{theta_prime}
+    \end{equation}
+\end{lemma}
+%----------------------------------------------------------------------
+\begin{proof}
+    Subtracting  $\btheta_0$ from both sides of~\eqref{eq::step2} yields
+    \begin{equation}
+    \btheta_t -\btheta_0 = \widetilde{\btheta}_t- \btheta_0 - \lambda \, \eta \left( \widetilde{\btheta}_t - \btheta_0 \right),
+    \end{equation}
+    or equivalently,~\eqref{eq::cases} becomes
+    \begin{equation} \label{eq::update}
+    \btheta_t =\btheta_0 +(1-\lambda_t \, \eta)\left (\widetilde{\btheta}_t-\btheta_0\right), 
+    \end{equation}
+    where  
+    \begin{equation} \label{eq::cases_lambda}
+    \lambda_t =
+    \begin{cases}
+    \lambda & \text{if } \nabla_{\btheta_t}\widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right) \geq 0, \\
+    0 & \text{otherwise. }\
+    \end{cases}.
+    \end{equation}
+    On the other hand,  by combining \eqref{eq::step1} and ~\eqref{eq::step2} for $t+1$ we have
+    \begin{align}
+    \btheta_{t+1} &= \btheta_{t} - \eta  \nabla \widetilde{\calR}(\btheta_{t})^{\T} - \lambda_{t+1} \,\eta\left(\widetilde{\btheta}_{t+1} - \btheta_0 \right)\label{eq::14q},\\
+    &= \btheta_{t} - \eta  \nabla \widetilde{\calR}(\btheta_{t})^{\T} - \frac{\lambda_{t+1} \, \eta}{1- \lambda_{t+1} \, \eta} \left(\btheta_{t+1} - \btheta_0 \right),\label{eq::15q}
+    \end{align}
+    where we replaced $\widetilde{\btheta}_{t+1}- \btheta_0 = \frac{1}{1- \lambda_{t+1}\, \eta} \left(\btheta_{t+1} - \btheta_0\right)$ from \eqref{eq::update} in~\eqref{eq::14q} to obtain~\eqref{eq::15q}. By rearranging the terms we have 
+    \begin{align}
+    \btheta_{t+1} &= (1-\lambda_{t+1}\, \eta)\left(\btheta_{t} - \eta  \nabla \widetilde{\calR}(\btheta_{t})^{\T} + \frac{\lambda_{t+1} \,\eta}{1- \lambda_{t+1} \, \eta}\btheta_0 \right),\\
+    &= (1-\lambda_{t+1} \,\eta)\btheta_{t} - \eta (1-\lambda_{t+1} \, \eta) \nabla \widetilde{\calR}(\btheta_{t})^{\T} + \lambda_{t+1} \, \eta \, \btheta_0.
+    \end{align}
+    Subtracting  $\btheta_t$ from both sides and  division by $\eta$  yields
+    \begin{align}
+    \frac{\btheta_{t+1} -\btheta_t}{\eta}&= -\lambda_{t+1} \btheta_{t} - (1-\lambda_{t+1} \, \eta) \nabla \widetilde{\calR}(\btheta_{t})^{\T}  +\lambda_{t+1} \btheta_0 ,\\
+    \frac{d}{dt} \, \btheta_t  &= -\nabla \widetilde{\calR}(\btheta_{t})^{\T} -\lambda_{t} \left(\btheta_{t} - \btheta_0 \right). 
+    \end{align}
+    To obtain the last equation, we take the limit as \(\eta \to 0\) from both sides such that \(\frac{\btheta_{t+1} - \btheta_t}{\eta} \to \frac{d\btheta(t)}{dt}\) and \(1 -  \lambda\eta \to 1\).
+\end{proof}
+%----------------------------------------------------------------------
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of Theorem ~\ref{thm::1}} \label{proofthm::1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% The  gradient of \eqref{eq::loss} at $(\mbX, \mbY)$ is
+% \begin{align} \label{eq::nabla_loss_theta}
+% \nabla_{\btheta} \widetilde{\calR}(\btheta_t) &= 2 \,\left( \mby(t) - \mbY \right)^\T \, \nabla f_{\btheta_t}(\mbX).
+% % \tempcolor{red} {2\left(\mby(t)-\mbY\right)}(\btheta_t) &= 2 \left( \mby(t) - \mbY \right)^\top.  \label{eq::grad_theta}
+% \end{align} 
+From Lemma~\ref{lemm::flow-ode}, we reproduce~\eqref{theta_prime}, assuming for the moment a constant $\lambda$:
+\begin{align} \label{eq::18}
+\frac{d}{dt} \, \btheta_t  &= -\nabla \widetilde{\calR}(\btheta_{t})^{\T} -\lambda \left(\btheta_{t} - \btheta_0 \right).
+\end{align}
+Using chain rule on \eqref{eq::yt}, and substituting for $\nabla \widetilde{\calR}(\btheta_{t})$ using~\eqref{eq::nabla_loss_theta}, we have 
+\begin{align}
+\frac{d}{dt} \, \mbY(t) &= \nabla \, f_{\btheta_t}(\mbX) \, \frac{d}{dt} \, \btheta_t \nonumber, \\
+&= -2\, \nabla \, f_{\btheta_t}(\mbX) \,\nabla f_{\btheta_t}^{\T}(\mbX)\,\left(  \mbY(t) - \mbY \right) - \, \lambda \, \nabla \, f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right) \nonumber, \\
+&= -\left( 2\, \mbk_t \left(  \mbY(t) - \mbY \right)  \, + \, \lambda \, \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)\right), \label{eq::y_prime}
+\end{align}
+% where we used \eqref{eq::grad_theta} to obtain the 
+% last equality. 
+To reduce clutter, we again remove the explicit dependency of the kernel on input and  denote $\mbk_t(\mbX,\mbX)=\nabla \, f_{\btheta_t}(\mbX) \,\nabla f_{\btheta_t}^{\T}(\mbX)$ by $\mbk_t$, hereafter. 
+By replacing $\mbY(t)=f_{\btheta_t}(\mbX)$ and~\eqref{eq::y_prime} in below equation, we have 
+\begin{align} \label{eq::33}
+&\frac{1}{2} \frac{d}{dt}\| \mbY(t) - \mbY \|^2_2 \;=\; \frac{1}{2} \,\frac{d}{dt} \Bigl((\mbY(t) - \mbY)^\top (\mbY(t) - \mbY)\Bigr)
+\;=\; (\mbY(t) - \mbY)^\top \, \frac{d}{dt}\mbY(t),\\ 
+&= -2(\mbY(t) - \mbY)^\top \mbk_t \, (\mbY(t) - \mbY) - \lambda \, (\mbY(t) - \mbY)^\T \, \nabla \, f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right),\\
+&= -2 \langle \mbk_t \, (\mbY(t) - \mbY), \, (\mbY(t) - \mbY) \rangle - \lambda \, (\mbY(t) - \mbY)^\T \, \nabla \, f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right).
+\end{align}
+Finally,
+\begin{align}
+\frac{1}{2} \frac{d}{dt}\| \mbY(t) - \mbY \|^2_2 \;=-2 \langle \mbk_t \, (\mbY(t) - \mbY), \, (\mbY(t) - \mbY) \rangle - \frac{\lambda}{2} \, \nabla_{\btheta} \widetilde{\calR}(\btheta_t) \left(\btheta_{t} - \btheta_0\right).\label{eq::squared loss propery}
+\end{align}
+
+Since $\mbk_t=\nabla f_{\btheta_t}(\mbX) \nabla f_{\btheta_t}^{\T}(\mbX)$ is positive semidefinite, we have  $\langle \mbk_t \, (\mbY(t) - \mbY), \, (\mbY(t) - \mbY) \rangle \ge 0$.
+To ensure that the error \( \|\mbY(t) - \mbY\| \) does not increase over time, it is sufficient that the gradient \( \nabla_{\btheta} \widetilde{\mathcal{R}}(\btheta_t) \) is aligned with the parameter update direction, i.e.,
+\[
+\nabla_{\btheta} \widetilde{\mathcal{R}}(\btheta_t) (\btheta_t - \btheta_0) \geq 0.
+\]
+If this condition is not satisfied, then we should set \( \lambda = 0 \).
+ This condition is aligned with the selective $\ell_2$ regularization introduced in~\cite{tianrethinking}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of Theorem \ref{thm::theta_bound}} \label{proofthm::theta_bound}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% We define $\mby(t)=f_{\btheta_t}(\mbX)$ and $\bar{\mby}(t)=\bar{f}_{\bar{\btheta}_t}(\mbX)$.
+
+Once again, use~\eqref{eq::loss}, to substitute
+$\nabla_{\btheta} \widetilde{\calR}(\btheta_t)= 2 \left( \mbY(t) - \mbY \right)^\top \nabla\, f_{\btheta_t}(\mbX)$ in~\eqref{theta_prime}, yielding
+\begin{align}
+\frac{d}{dt} \, \btheta_t  &=-\,2\,\nabla\, f_{\btheta_t}(\mbX)^\top \left( \mbY(t) - \mbY \right)\;-\;\lambda_t\,\left(\btheta_{t} - \btheta_0 \right). \label{eq::dynamics}
+\end{align}
+
+
+% ---- Assumptions/notation (paper style) ---------------------------------
+% \mbu_t := \btheta_t - \btheta_0, so d/dt \mbu_t = d/dt \btheta_t.
+% Assume \|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}} \le G for all t \ge 0.
+% -------------------------------------------------------------------------
+
+Let \(\mbu_t=\btheta_t-\btheta_0\) and \(w(t)=\|\mbu_t\|_2\). The dynamics can be rewritten as
+\begin{equation}\label{eq:dyn}
+\frac{d}{dt}\,\mbu_t
+= -\,2\,\nabla\, f_{\btheta_t}(\mbX)^\top \left( \mbY(t) - \mbY \right)\;-\;\lambda_t\,\mbu_t .
+\end{equation}
+Since \(\mbu_t\) is  continuous, \(w(t)\) is a.e. differentiable and, for \(\mbu_t\neq 0\),
+\begin{equation}\label{eq:norm-deriv}
+\dot w(t)=\frac{\mbu_t^{\top}}{\|\mbu_t\|_2}\,\frac{d}{dt}\mbu_t .
+\end{equation}
+Substituting \eqref{eq:dyn} into \eqref{eq:norm-deriv} and writing the unit vector \(\hat \mbu_t =\mbu_t/\|\mbu_t\|_2\),
+\begin{equation}
+\dot w(t)= -\,2\,\hat \mbu_t^{\top}\nabla\, f_{\btheta_t}(\mbX)^\top \left( \mbY(t) - \mbY \right)
+\;-\;\lambda_t\,w(t).
+\end{equation}
+By Cauchy--Schwarz and recalling that the $\ell_2$ induced norm \(\|\nabla f_{\btheta_t}(\mbX)\|\le \mathrm{Lip}(f)\) (see the proof of Lemma~\ref{lemma::lipk}),
+\begin{equation}
+-\hat \mbu_t^{\top}\nabla\, f_{\btheta_t}(\mbX)^\top \left( \mbY(t) - \mbY \right)
+\;\le\;\|\nabla f_{\btheta_t}(\mbX)\|\,\|\mbY(t)-\mbY\|_2
+\;\le\;\mathrm{Lip}(f)\,\|\mbY(t)-\mbY\|_2 .
+\end{equation}
+% Hence (for a.e.\ \(t\); at \(\mbu_t=0\) use the upper Dini derivative), 
+Therefore, we have
+\begin{align}\label{eq:w-ineq-final}
+\dot w(t)\;&\le\; -\,\lambda_t\,w(t)\;+\;2\,\mathrm{Lip}(f)\,\|\mbY(t)-\mbY\|_2,\\
+\dot w(t)\;+\;\lambda_t\,w(t)\;&\le\;2\,\text{Lip}(f)\,\|\mbY(t)-\mbY\|_2.\label{eq:w-ineq}
+\end{align}
+Let
+\begin{equation}\label{eq:Lambda-def}
+\Lambda_t\;=\;\int_{0}^{t}\lambda_\tau\,d\tau .
+\end{equation}
+We multiply \eqref{eq:w-ineq} by the integrating factor $e^{\Lambda_t}$ and use the product rule
+\begin{equation}\label{eq:prod-rule}
+\frac{d}{dt}\!\left(e^{\Lambda_t} w(t)\right)
+\;\le\; 2\,\text{Lip}(f)\,e^{\Lambda_t}\,\|\mbY(t)-\mbY\|_2 .
+\end{equation}
+We integrate \eqref{eq:prod-rule} from $0$ to $t$ as
+\begin{equation}\label{eq:int-step}
+e^{\Lambda_t} w(t) - w(0)
+\;\le\; 2\,\text{Lip}(f)\int_{0}^{t} e^{\Lambda_s}\,\|\mbY(s)-\mbY\|_2\,ds .
+\end{equation}
+Then we divide by $e^{\Lambda_t}$ to obtain
+\begin{align}
+w(t)\;
+&\le\; e^{-\Lambda_t}\,w(0)
+\;+\; 2\,\text{Lip}(f)\!\int_{0}^{t}\! e^{-(\Lambda_t-\Lambda_s)}\,\|\mbY(s)-\mbY\|_2\,ds,\\
+&\le\; e^{-\Lambda_t}\,w(0)
+\;+\; 2\,\text{Lip}(f)\! \,\|\mbY(0)-\mbY\|_2\int_{0}^{t}\! e^{-(\Lambda_t-\Lambda_s)}\,ds,\label{eq:w-general}
+\end{align}
+where the last inequality follows from Theorem~\ref{thm::1}.
+% $w(t)=\|\mbu_t\|_2$.\\
+
+\textbf{Special case 1.} If $\lambda_t=\lambda>0$, then $\Lambda_t=\lambda t$ therefore we have
+\begin{align}\label{eq:w-constlambda}
+\|\mbu_t\|_2 \;&\le\; e^{-\lambda t}\,\|\mbu_0\|_2
+\;+\; 2\,\text{Lip}(f)\!\,\|\mbY(0)-\mbY\|_2\int_{0}^{t}\! e^{-\lambda (t-s)}\,ds,\\
+&\le\; e^{-\lambda t}\,\|\mbu_0\|_2
+\;+\; 2\,\text{Lip}(f)\!\,\|\mbY(0)-\mbY\|_2\frac{1-e^{-\lambda t}}{\lambda}.
+\end{align}
+
+Since $\mbu_t=\btheta_t-\btheta_0$, $\|\mbu_0\|_2=0$, and $\mbY(0)=f_{\btheta_0}(\mbX)$, we have
+
+\begin{align}\label{eq:ut-norm-bound}
+\|\btheta_t-\btheta_0\|_2 \;
+&\le\;
+2\,\text{Lip}(f)\, \| f_{\btheta_0}(\mbX) - \mbY\|_2\,\frac{1-e^{-\lambda t}}{\lambda},\\
+\limsup_{t\to\infty}\|\btheta_t-\btheta_0\|_2 \;
+&\le\;
+\frac{2\, \text{Lip}(f)\,\| f_{\btheta_0}(\mbX) - \mbY\|_2}{\lambda}.
+\end{align}
+
+\textbf{Special case 2.}
+If $\lambda_t= 0$, from~\eqref{eq:w-general}, we have
+\begin{align}
+% \lambda(t)\equiv \lambda>0:\quad & A(t)=\frac{1-e^{-\lambda t}}{\lambda}, 
+% & \Rightarrow\ \|\mbu_t\|_2 \le e^{-\lambda t}\|\mbu_0\|_2 + \frac{2\,\text{Lip}(f)}{\lambda}\bigl(1-e^{-\lambda t}\bigr)\|\mby(0)-\mbY\|_2. \\
+\|\mbu_t\|_2 &\le \|\mbu_0\|_2 + 2\,\text{Lip}(f)\,\|\mbY(0)-\mbY\|_2 \,\int_{0}^{t}\! e^{0}\,ds.
+\end{align}
+Therefore,
+\begin{align}
+\|\btheta_t-\btheta_0\|_2 &\le 2\,\text{Lip}(f)\,\|f_{\btheta_0}(\mbX) -\mbY\|_2 \, t.
+\end{align}
+% Moreover, the constant-$\lambda$ bound converges to the $\lambda=0$ bound as $\lambda\to 0^{+}$ since $\frac{1-e^{-\lambda t}}{\lambda}\to t$.
+
+
+
+% \color{blue}
+% \begin{lemma}[Uniform (in $\lambda$) bound for time-varying $\lambda(t)\ge 0$]
+% Assume
+% \begin{equation}
+% \frac{d}{dt}\,\btheta_t \;=\; -\,2\,\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% \;-\;\lambda(t)\,\bigl(\btheta_t-\btheta_0\bigr),\qquad \lambda(t)\ge 0,
+% \end{equation}
+% and set $\mbu_t:=\btheta_t-\btheta_0$, $w(t):=\|\mbu_t\|_2$. If $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le \text{Lip}(f)$, then for almost every $t$
+% \begin{equation}\label{eq:w-ode-ineq}
+% \dot w(t)\;\le\;-\,\lambda(t)\,w(t)\;+\;2\,\text{Lip}(f)\,\|\mby(t)-\mbY\|_2.
+% \end{equation}
+% Let $\Lambda(t):=\int_{0}^{t}\lambda(\tau)\,d\tau$. Solving \eqref{eq:w-ode-ineq} by an integrating factor yields
+% \begin{equation}\label{eq:w-general}
+% \|\mbu_t\|_2 \;\le\; e^{-\Lambda(t)}\,\|\mbu_0\|_2
+% \;+\; 2\,\text{Lip}(f)\!\int_{0}^{t}\! e^{-(\Lambda(t)-\Lambda(s))}\,\|\mby(s)-\mbY\|_2\,ds.
+% \end{equation}
+% \end{lemma}
+
+
+
+% \begin{corollary}[Monotone error; continuous in $\lambda$]
+% Under the monotonicity assumption,
+% \begin{equation}\label{eq:A-def}
+% \|\mbu_t\|_2 \;\le\; e^{-\Lambda(t)}\,\|\mbu_0\|_2
+% \;+\; 2\,\text{Lip}(f)\,\|\mby(0)-\mbY\|_2\; A(t),
+% \qquad
+% A(t):=\int_{0}^{t} e^{-(\Lambda(t)-\Lambda(s))}\,ds.
+% \end{equation}
+% \textbf{Special cases.}
+% \begin{align}
+% \lambda(t)\equiv \lambda>0:\quad & A(t)=\frac{1-e^{-\lambda t}}{\lambda}, 
+% & \Rightarrow\ \|\mbu_t\|_2 \le e^{-\lambda t}\|\mbu_0\|_2 + \frac{2\,\text{Lip}(f)}{\lambda}\bigl(1-e^{-\lambda t}\bigr)\|\mby(0)-\mbY\|_2. \\
+% \lambda(t)\equiv 0:\quad & A(t)=t,
+% & \Rightarrow\ \|\mbu_t\|_2 \le \|\mbu_0\|_2 + 2\,\text{Lip}(f)\,t\,\|\mby(0)-\mbY\|_2. 
+% \end{align}
+% Moreover, the constant-$\lambda$ bound converges to the $\lambda=0$ bound as $\lambda\to 0^{+}$ since $\frac{1-e^{-\lambda t}}{\lambda}\to t$.
+% \end{corollary}
+
+
+% If $\lambda>0$, 
+% define $\mbu_t=\btheta_t-\btheta_0$ and $U(t)=\|\mbu_t\|_2^2$. Since $\tfrac{d}{dt}\mbu_t=\tfrac{d}{dt}\btheta_t$, we have
+% \begin{equation}
+% \label{eq:Udot}
+% \dot U(t)\;=\;2\,\mbu_t^{\top}\frac{d}{dt}\,\btheta_t.
+% \end{equation}
+% From \eqref{eq::dynamics}, we have
+% \begin{equation}
+% \label{eq:Udot-expand}
+% \dot U(t)
+% = -4\,\mbu_t^\T\,\bigl(\mby(t)-\mbY\bigr)^{\top}\nabla f_{\btheta_t}(\mbX)\,
+% \;-\;2\lambda\,\|\mbu_t\|_2^2.
+% \end{equation}
+
+% Using  Cauchy-Schwarz inequality and 
+%  $\|\nabla f_{\btheta_t}(\mbX)\|\le \text{Lip}(f)$, we have
+% \begin{equation}
+% \label{eq:mixed-CS}
+% -4\,\mbu_t^\T\,\bigl(\mby(t)-\mbY\bigr)^{\top}\nabla f_{\btheta_t}(\mbX)
+% \;\le\; 4\,\bigl\|\mby(t)-\mbY\bigr\|_2\,\text{Lip}(f)\,\|\mbu_t\|_2.
+% \end{equation}
+
+% In order to apply  Young's inequality from Lemma~\eqref{lemma::youngs}, we  choose 
+% $a=2\, \text{Lip}(f)\|\mbu_t\|_2$ and  $b=\|\mby(t)-\mbY\|_2$  yields
+% $2ab\le \eta a^2+\eta^{-1}b^2$,
+% \begin{equation}
+% \label{eq:young-applied}
+% 4\,\text{Lip}(f)\,\|\mbu_t\|_2\,\bigl\|\mby(t)-\mbY\bigr\|_2
+% \;\le\; 4\eta \,\text{Lip}(f)^2 \|\mbu_t\|_2^2 \;+\; \eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \end{equation}
+% Combine \eqref{eq:Udot-expand}–\eqref{eq:young-applied} and set
+% \(\eta=\lambda/4\, \text{Lip}(f)^2\) to obtain  \begin{equation}
+%  \label{eq:Udot-bound}
+%  \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4 \, \text{Lip}(f)^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \end{equation}
+
+% By integration
+% \begin{equation}
+% \label{eq:U-int}
+% U(t)\;\le\; e^{-\lambda t}\,U(0)
+% \;+\;\frac{4 \, \text{Lip}(f)^2}{\lambda}\int_{0}^{t} e^{-\lambda (t-s)} \,\|\mby(s)-\mbY\|_2^{2}\,ds.
+% \end{equation}
+% From  Theorem~\ref{thm::1}, non-increasing $\|\mby(0)-\mbY\|$  gives
+% \begin{equation}
+% \label{eq:int-solved}
+% \int_{0}^{t} e^{-\lambda (t-s)} \,\|\mby(s)-\mbY\|_2^{2}\,ds
+% \;\le\; \|\mby(0)-\mbY\|_2^{2}\int_{0}^{t} e^{-\lambda (t-s)} ds
+% \;=\; \frac{1-e^{-\lambda t}}{\lambda}\,\|\mby(0)-\mbY\|_2^{2}.
+% \end{equation}
+% Therefore,
+% \begin{equation}
+% \label{eq:U-closed}
+% U(t)\;\le\; e^{-\lambda t}\,U(0)
+% \;+\;\frac{4 \, \text{Lip}(f)^2}{\lambda^{2}}\bigl(1-e^{-\lambda t}\bigr)\,\|\mby(0)-\mbY\|_2^{2}.
+% \end{equation}
+% Equivalently, since $U(t)=\|\mbu_t\|_2^2$, $\mbu_t=\btheta_t-\btheta_0$, and $\mby(0)=f_{\btheta_0}(\mbX)$ we have
+% Final norm bound (from Corollary)
+% \begin{equation}\label{eq:ut-norm-bound}
+% \|\btheta_t-\btheta_0\|_2 \;\le\;
+% \Big(
+% e^{-\lambda t}\,\|\mbu_0\|_2^{2}
+% +\frac{4 \, \text{Lip}(f)^{2}}{\lambda^{2}}\bigl(1-e^{-\lambda t}\bigr)\,\|\mby(0)-\mbY\|_2^{2}
+% \Big)^{\!1/2}.
+% \end{equation}
+
+% \begin{equation}\label{eq:ut-norm-bound}
+% \|\btheta_t-\btheta_0\|_2 \;\le\;
+% \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|_2\, \text{Lip}(f)}{\lambda} \,\bigl(1-e^{-\lambda t}\bigr)^{\!1/2}.
+% \end{equation}
+
+% % Asymptotic radius (lambda > 0)
+% \begin{equation}\label{eq:ut-asymptotic}
+% \limsup_{t\to\infty}\|\btheta_t-\btheta_0\|_2 \;\le\;
+% \frac{2\, \| f_{\btheta_0}(\mbX) - \mbY\|_2\, \text{Lip}(f)}{\lambda}.
+% \end{equation}
+
+
+% If $\lambda = 0$, then
+% \begin{equation}
+% \frac{d}{dt}\,\btheta_t \;=\; -\,2\,\bigl(\mby(t)-\mbY\bigr)^{\top}\nabla f_{\btheta_t}(\mbX),
+% \end{equation}
+% By taking the norm on both sides of the equation, we obtain
+% \begin{align}
+% \|\frac{d}{dt}\, \btheta_t \| & \le 2 \| \mby(t) - \mbY \|  \|\nabla\, f_{\btheta_{t}}(\mbX)\| \\
+% &\le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f) . \label{uneq::theta_prime_bound}
+% \end{align}
+% Due to non-decreasing property of $\|\mby(t)-\mbY\|$  shown in Theorem \ref{thm::1} below, we replaced it with the  upper bound $\|\mby(0)-\mbY\|$.
+
+% By considering $\mbu_t = \btheta_t- \btheta_0$ and having $\frac{d}{dt}\mbu_t = \frac{d}{dt}\btheta_t$, we can rewrite \eqref{uneq::theta_prime_bound} as 
+% \begin{align}
+% \|\frac{d}{dt}\mbu_t \|& \le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f).\label{uneq::derivative_u}
+% \end{align}
+% Denoting  $\dot{\mbu_t}=\frac{d}{dt}\mbu_t$, using Cauchy–Schwarz inequality, we have
+% \begin{align}
+% &\mbu_t^T\, \dot{\mbu_t} \leq  \|\mbu_t\| \, \|\dot{\mbu_t} \|,\\
+% &\frac{\mbu_t^T\, \dot{\mbu_t}}{\|\mbu_t\| } \leq \|\dot{\mbu}_t\|
+% \end{align}
+
+% Therefore, we can find the upper bound in the following expression as
+
+% \begin{align}
+% &\frac{d}{dt}\|\mbu_t\|= \frac{\mbu_t}{\|\mbu_t\|}\, \dot{\mbu}_t \le \|\dot{\mbu}_t\|,\\
+% &\frac{d}{dt}\|\mbu_t\| \leq \| \frac{d}{dt}\mbu_t\|.
+% \end{align}
+% Consequently, we  write \eqref{uneq::derivative_u} as 
+% \begin{align}
+% \frac{d}{dt} \|\mbu_t \|& \le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f). 
+% \end{align}
+
+% Then
+% \begin{equation}
+% \|\mbu_t\|
+% \;\le\; \|\mbu_0\| \;+\; 2\,\text{Lip}(f)\,\|\mby(0)-\mbY\|\, t.
+% \end{equation}
+
+% Equivalently, since $\|\mbu_0\| = 0$ we have 
+% \begin{equation}
+% \|\btheta_t-\btheta_0\|
+% \;\le\; 2\,\text{Lip}(f)\,\|f_{\btheta_0}(\mbX) - \mbY\|\, t.
+% \end{equation}
+
+
+
+
+
+
+\color{black}
+% \zr{% ---- Assumptions/notation (paper style) ---------------------------------
+% % We use \btheta_t, \mby(t), \mbY, \mbX, and \nabla f_{\btheta_t}(\mbX).
+% % Define \mbu_t := \btheta_t - \btheta_0, so that \frac{d}{dt}\mbu_t = \frac{d}{dt}\btheta_t.
+% % Assume \|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}} \le G for all t.
+% % Continuous-time dynamics come from the \eta\to 0 limit of your update:
+% % \frac{d}{dt}\btheta_t = -2(\mby(t)-\mbY)^\top \nabla f_{\btheta_t}(\mbX) - \lambda(\btheta_t-\btheta_0).
+% % -------------------------------------------------------------------------
+% \begin{lemma}[Lyapunov--Young bound (using $\mbu_t$)]
+% Let $\lambda>0$ and suppose $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$ for all $t\ge 0$.
+% With $\mbu_t:=\btheta_t-\btheta_0$ and $U(t):=\|\mbu_t\|_2^2$, and with
+% \[
+% \frac{d}{dt}\,\btheta_t
+% = -\,2\bigl(\mby(t)-\mbY\bigr)^{\!\top}\!\nabla f_{\btheta_t}(\mbX)
+% \;-\;\lambda\,\mbu_t,
+% \]
+% we have the differential inequality
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% \end{lemma}
+% \begin{proof}[Proof]
+% \textbf{Step 1 (differentiate the energy).}
+% Since $\mbu_t=\btheta_t-\btheta_0$, we have $\frac{d}{dt}\mbu_t=\frac{d}{dt}\btheta_t$, and for $U(t)=\|\mbu_t\|_2^2$,
+% \[
+% \dot U(t)\;=\;2\,\mbu_t^{\!\top}\frac{d}{dt}\,\btheta_t.
+% \]
+% \textbf{Step 2 (substitute the dynamics).}
+% \[
+% \dot U(t)
+% =2\,\mbu_t^{\!\top}\!\left(
+% -2\bigl(\mby(t)-\mbY\bigr)^{\!\top}\!\nabla f_{\btheta_t}(\mbX)
+% -\lambda\,\mbu_t
+% \right)
+% =-4\bigl(\mby(t)-\mbY\bigr)^{\!\top}\!\nabla f_{\btheta_t}(\mbX)\,\mbu_t
+% -2\lambda\,\|\mbu_t\|_2^2.
+% \]
+% \textbf{Step 3 (bound the mixed term).}
+% By Cauchy--Schwarz and $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$,
+% \[
+% -4\bigl(\mby(t)-\mbY\bigr)^{\!\top}\!\nabla f_{\btheta_t}(\mbX)\,\mbu_t
+% \;\le\;4\,\bigl\|\mby(t)-\mbY\bigr\|_2\,G\,\|\mbu_t\|_2.
+% \]
+% Applying Young’s inequality from Lemma~\ref{lemma::youngs}$ 2ab\le \eta a^2+\eta^{-1}b^2$ with
+% $a:=2G\|\mbu_t\|_2$ and $b:=\|\mby(t)-\mbY\|_2$,
+% \[
+% 4\,\bigl\|\mby(t)-\mbY\bigr\|_2\,G\,\|\mbu_t\|_2
+% \;\le\;4\eta G^2\|\mbu_t\|_2^2\;+\;\eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% \textbf{Step 4 (collect terms and choose $\eta$).}
+% Using $U(t)=\|\mbu_t\|_2^2$,
+% \[
+% \dot U(t)\;\le\;-2\lambda U(t)\;+\;4\eta G^2 U(t)\;+\;\eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2
+% = -\bigl(2\lambda-4\eta G^2\bigr)U(t) + \eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% Pick $\displaystyle \eta=\frac{\lambda}{4G^2}$ so $2\lambda-4\eta G^2=\lambda$, yielding
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.\qedhere
+% \]
+% \end{proof}
+% \begin{proposition}[Lyapunov conditions with $\mbu_t$]
+% With $U(t)=\|\mbu_t\|_2^2$ and the same assumptions:
+% \begin{enumerate}
+% \item \textbf{Positive definite/proper.}
+% $U(t)\ge 0$, $U(t)=0$ iff $\mbu_t=\mathbf{0}$, and $U(t)\to\infty$ as $\|\mbu_t\|\to\infty$.
+% \item \textbf{No input ($\mby(t)\equiv \mbY$): exponential stability.}
+% Then $\frac{d}{dt}\btheta_t=-\lambda\,\mbu_t$, hence $\frac{d}{dt}\mbu_t=-\lambda\,\mbu_t$ and
+% \[
+% \dot U(t)=-2\lambda\,U(t)<0\quad(\mbu_t\neq \mathbf{0}),
+% \]
+% so $\mbu_t\to \mathbf{0}$ exponentially (i.e., $\btheta_t\to\btheta_0$).
+% \item \textbf{With input ($\mby(t)\neq \mbY$): ISS-type bound.}
+% From the lemma,
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2,
+% \]
+% which implies an input-to-state stability estimate. In particular, if
+% $\|\mby(t)-\mbY\|_2\le E$, then
+% \[
+% \limsup_{t\to\infty}\|\mbu_t\|_2 \;\le\; \frac{2G}{\lambda}\,E.
+% \]
+% \end{enumerate}
+% \end{proposition}
+% \begin{corollary}[Integral form]
+% Solving the scalar inequality gives
+% \[
+% U(t)\;\le\; e^{-\lambda t}\,U(0)
+% \;+\;\frac{4G^2}{\lambda}\int_0^t e^{-\lambda (t-s)} \bigl\|\mby(s)-\mbY\bigr\|_2^2\,ds.
+% \]
+% Equivalently, $\|\mbu_t\|_2^2\le e^{-\lambda t}\|\mbu_0\|_2^2+\frac{4G^2}{\lambda}\int_0^t e^{-\lambda (t-s)} \|\mby(s)-\mbY\|_2^2\,ds$.
+% \end{corollary}
+% }
+% \color{purple}
+% % ---- Assumptions/notation (paper style) ---------------------------------
+% % \mbu_t := \btheta_t - \btheta_0, so d/dt \mbu_t = d/dt \btheta_t.
+% % Assume \|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}} \le G for all t \ge 0.
+% % Continuous-time dynamics (transpose on the gradient, no extra parens):
+% %   d/dt \btheta_t = -2 \nabla f_{\btheta_t}(\mbX)^{\top} (\mby(t)-\mbY) - \lambda \mbu_t.
+% % -------------------------------------------------------------------------
+
+% \begin{lemma}[Lyapunov--Young bound (using $\mbu_t$)]
+% Let $\lambda>0$ and suppose $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$ for all $t\ge 0$.
+% With $\mbu_t:=\btheta_t-\btheta_0$ and $U(t):=\|\mbu_t\|_2^2$, and with
+% \[
+% \frac{d}{dt}\,\btheta_t
+% = -\,2\,\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% \;-\;\lambda\,\mbu_t,
+% \]
+% we have
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% \end{lemma}
+
+% \begin{proof}[Proof (step by step)]
+% \textbf{Step 1 (differentiate the energy).}
+% Since $\mbu_t=\btheta_t-\btheta_0$, we have $\tfrac{d}{dt}\mbu_t=\tfrac{d}{dt}\btheta_t$, and
+% \[
+% \dot U(t)\;=\;2\,\mbu_t^{\!\top}\frac{d}{dt}\,\btheta_t.
+% \]
+
+% \textbf{Step 2 (substitute the dynamics).}
+% \[
+% \dot U(t)
+% =2\,\mbu_t^{\!\top}\!\left(
+% -2\,\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% -\lambda\,\mbu_t
+% \right)
+% =-4\,\mbu_t^{\!\top}\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% -2\lambda\,\|\mbu_t\|_2^2.
+% \]
+
+% \textbf{Step 3 (bound the mixed term).}
+% By Cauchy--Schwarz and $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$,
+% \[
+% -4\,\mbu_t^{\!\top}\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% \;\le\;4\,\|\mbu_t\|_2\,\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\,
+% \bigl\|\mby(t)-\mbY\bigr\|_2
+% \;\le\;4\,G\,\|\mbu_t\|_2\,\bigl\|\mby(t)-\mbY\bigr\|_2.
+% \]
+% Apply Young’s inequality from Lemma~\ref{lemma::youngs}, $2ab\le \eta a^2+\eta^{-1}b^2$ with
+% $a:=2G\|\mbu_t\|_2$ and $b:=\|\mby(t)-\mbY\|_2$:
+% \[
+% 4\,G\,\|\mbu_t\|_2\,\bigl\|\mby(t)-\mbY\bigr\|_2
+% \;\le\;4\eta G^2\|\mbu_t\|_2^2\;+\;\eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+
+% \textbf{Step 4 (collect terms and choose $\eta$).}
+% Using $U(t)=\|\mbu_t\|_2^2$,
+% \[
+% \dot U(t)\;\le\;-2\lambda U(t)\;+\;4\eta G^2 U(t)\;+\;\eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2
+% = -\bigl(2\lambda-4\eta G^2\bigr)U(t) + \eta^{-1}\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% Choose $\displaystyle \eta=\frac{\lambda}{4G^2}$ so $2\lambda-4\eta G^2=\lambda$, giving
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.\qedhere
+% \]
+% \end{proof}
+% \begin{proposition}[Lyapunov conditions with $\mbu_t$]
+% Assume $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$ for all $t\ge 0$ and
+% \[
+% \frac{d}{dt}\,\btheta_t
+% = -\,2\,\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr)
+% \;-\;\lambda\,\mbu_t,
+% \quad\text{with }\;\mbu_t:=\btheta_t-\btheta_0.
+% \]
+% Let $U(t):=\|\mbu_t\|_2^2$. Then:
+% \begin{enumerate}
+% \item \textbf{Positive definite/proper.}
+% $U(t)\ge 0$, $U(t)=0$ iff $\mbu_t=\mathbf{0}$, and $U(t)\to\infty$ as $\|\mbu_t\|\to\infty$.
+% \item \textbf{No input ($\mby(t)\equiv \mbY$): exponential stability.}
+% In this case $\frac{d}{dt}\btheta_t=-\lambda\,\mbu_t$, hence $\frac{d}{dt}\mbu_t=-\lambda\,\mbu_t$ and
+% $\dot U(t)=-2\lambda\,U(t)<0$ for $\mbu_t\neq \mathbf{0}$, so $\mbu_t\to\mathbf{0}$ exponentially
+% (i.e., $\btheta_t\to\btheta_0$).
+% \item \textbf{With input ($\mby(t)\neq \mbY$): ISS-type bound.}
+% From Lemma~\ref{lem:lyap-young-u} (above),
+% \[
+% \dot U(t)\;\le\;-\lambda\,U(t)\;+\;\frac{4G^2}{\lambda}\,\bigl\|\mby(t)-\mbY\bigr\|_2^2.
+% \]
+% In particular, if $\|\mby(t)-\mbY\|_2\le E$ for all $t$, then
+% \[
+% \limsup_{t\to\infty}\|\mbu_t\|_2 \;\le\; \frac{2G}{\lambda}\,E.
+% \]
+% \end{enumerate}
+% \end{proposition}
+% \begin{corollary}[Closed-form bound with selective regularizer]
+% Under the assumptions of the lemma, and using that the selective regularizer makes
+% $\|\mby(s)-\mbY\|_2$ non-increasing in $s$, i.e.,
+% $\|\mby(s)-\mbY\|_2 \le \|\mby(0)-\mbY\|_2$ for all $s\in[0,t]$, the integral
+% term in the lemma satisfies
+% \[
+% \int_0^t e^{-\lambda (t-s)} \|\mby(s)-\mbY\|_2^{2}\,ds
+% \;\le\; \|\mby(0)-\mbY\|_2^{2}\int_0^t e^{-\lambda (t-s)} ds
+% \;=\; \frac{1-e^{-\lambda t}}{\lambda}\,\|\mby(0)-\mbY\|_2^{2}.
+% \]
+% Hence
+% \[
+% U(t)\;\le\; e^{-\lambda t}\,U(0)
+% \;+\;\frac{4G^2}{\lambda^2}\,\bigl(1-e^{-\lambda t}\bigr)\,\|\mby(0)-\mbY\|_2^{2},
+% \]
+% i.e.,
+% \[
+% \|\mbu_t\|_2^{2}\;\le\; e^{-\lambda t}\,\|\mbu_0\|_2^{2}
+% \;+\;\frac{4G^2}{\lambda^2}\,\bigl(1-e^{-\lambda t}\bigr)\,\|\mby(0)-\mbY\|_2^{2}.
+% \]
+% In particular, letting $t\to\infty$ gives the asymptotic radius
+% \[
+% \limsup_{t\to\infty}\|\mbu_t\|_2 \;\le\; \frac{2G}{\lambda}\,\|\mby(0)-\mbY\|_2.
+% \]
+% \end{corollary}
+
+% \begin{remark}
+% This is the only place where the selective regularizer is used in the proof:
+% it justifies replacing $\|\mby(s)-\mbY\|_2$ by the initial value
+% $\|\mby(0)-\mbY\|_2$ to evaluate the integral in closed form.
+% \end{remark}
+
+% \begin{remark}[Case $\lambda=0$]
+% For $\lambda=0$, replace Corollary~1 by
+% \[
+% \|\mbu_t\|_2 \;\le\; \|\mbu_0\|_2 \;+\; 2G \int_{0}^{t} \|\mby(s)-\mbY\|_2\, ds.
+% \]
+% If, by the selective regularizer, $\|\mby(s)-\mbY\|_2$ is non-increasing in $s$, then
+% \[
+% \|\mbu_t\|_2 \;\le\; \|\mbu_0\|_2 \;+\; 2G\,t\,\|\mby(0)-\mbY\|_2.
+% \]
+% \end{remark}
+% \begin{proof}[Why the $\lambda=0$ bound holds]
+% With $\lambda=0$ we have
+% \[
+% \frac{d}{dt}\,\mbu_t
+% = -\,2\,\nabla f_{\btheta_t}(\mbX)^{\top}\bigl(\mby(t)-\mbY\bigr).
+% \]
+% By the operator–norm inequality $\|A^\top z\|_2 \le \|A\|_{\mathrm{op}}\|z\|_2$ and the
+% assumption $\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\le G$,
+% \[
+% \Big\|\tfrac{d}{dt}\,\mbu_t\Big\|_2
+% \le 2\,\|\nabla f_{\btheta_t}(\mbX)\|_{\mathrm{op}}\;\|\mby(t)-\mbY\|_2
+% \le 2G\,\|\mby(t)-\mbY\|_2 .
+% \]
+% Since $\mbu_t$ is absolutely continuous,
+% \(
+% \mbu_t-\mbu_0=\int_0^t \tfrac{d}{ds}\,\mbu_s\,ds
+% \)
+% and thus, by the triangle inequality,
+% \[
+% \|\mbu_t\|_2 \le \|\mbu_0\|_2 + \int_0^t \Big\|\tfrac{d}{ds}\,\mbu_s\Big\|_2 ds
+% \le \|\mbu_0\|_2 + 2G\int_0^t \|\mby(s)-\mbY\|_2\,ds .
+% \]
+% If the selective regularizer makes $s\mapsto \|\mby(s)-\mbY\|_2$ non-increasing, then
+% \[
+% \int_0^t \|\mby(s)-\mbY\|_2\,ds \le t\,\|\mby(0)-\mbY\|_2,
+% \]
+% which yields
+% \(
+% \|\mbu_t\|_2 \le \|\mbu_0\|_2 + 2G\,t\,\|\mby(0)-\mbY\|_2.
+% \)
+% \end{proof}
+
+
+% \color{blue}
+% {\Large\bfseries This is the continuation of the proof from the previous version.}
+
+% By taking the norm on both sides of the equation, we obtain
+% \begin{align}
+% \|\frac{d}{dt}\, \btheta_t \| & \le 2 \| \mby(t) - \mbY \|  \|\nabla\, f_{\btheta_{t}}(\mbX)\| +\lambda\, \| \btheta_t - \btheta_0 \|,  \nonumber\\
+% &\le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f) 
+% + \lambda \| \btheta_t - \btheta_0 \|. \label{uneq::theta_prime_bound}
+% \end{align}
+% Due to non-decreasing property of $\|\mby(t)-\mbY\|$  shown in Theorem \ref{thm::1} below, in \eqref{uneq::theta_prime_bound} we replaced it with the  upper bound $\|\mby(0)-\mbY\|$.
+
+% By considering $\mbu_t = \btheta_t- \btheta_0$ and having $\frac{d}{dt}\mbu_t = \frac{d}{dt}\btheta_t$, we can rewrite \eqref{uneq::theta_prime_bound} as 
+% \begin{align}
+% \|\frac{d}{dt}\mbu_t \|& \le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f) 
+% + \lambda \| \mbu_t \|.\label{uneq::derivative_u}
+% \end{align}
+% Denoting  $\dot{\mbu_t}=\frac{d}{dt}\mbu_t$, using Cauchy–Schwarz inequality, we have
+% \begin{align}
+% &\mbu_t^T\, \dot{\mbu_t} \leq  \|\mbu_t\| \, \|\dot{\mbu_t} \|,\\
+% &\frac{\mbu_t^T\, \dot{\mbu_t}}{\|\mbu_t\| } \leq \|\dot{\mbu}_t\|
+% \end{align}
+
+% Therefore, we can find the upper bound in the following expression as
+
+% \begin{align}
+% &\frac{d}{dt}\|\mbu_t\|= \frac{\mbu_t}{\|\mbu_t\|}\, \dot{\mbu}_t \le \|\dot{\mbu}_t\|,\\
+% &\frac{d}{dt}\|\mbu_t\| \leq \| \frac{d}{dt}\mbu_t\|.
+% \end{align}
+% Consequently, we  write \eqref{uneq::derivative_u} as 
+% \begin{align}
+% \frac{d}{dt} \|\mbu_t \|& \le 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f) 
+% + \lambda \| \mbu_t \|. 
+% \end{align}
+
+% If we consider $\alpha = 2\, \| \mby(0) - \mbY\|\, \text{Lip}(f)$, then we have
+% \begin{align}
+% \frac{d}{dt} \|\mbu_t \|& \le \alpha
+% + \lambda\, \| \mbu_t \|. 
+% \end{align}
+% The solution of the above differential inequality  is
+% \begin{align}
+% \|\mbu_t \|\le \left( \| \mbu_0\| + \frac{\alpha}{\lambda} \right) e^{\lambda t} - \frac{\alpha}{\lambda}.
+% \end{align}
+% By replacing $\mbu_t$ with $\btheta_t - \btheta_0$, and $\mbu_0 = 0$ we have
+% \begin{align} 
+% \| \btheta_t - \btheta_0 \| \leq \frac{2\, \| \mby(0) - \mbY\|\, \text{Lip}(f)}{\lambda} \left(e^{\lambda t}- 1\right).   
+% \end{align}
+% Since $\mby(0)=f_{\btheta_0}(\mbX)$, we have \eqref{eq::eq6}.
+
+% \color{black}
+%We  provide the following theorem as a precursor for proof of theorem\ref{thm::theta_bound}.
+
+
+\section{Proof of Theorem \ref{thm::diff-f-bar-f}}\label{proofthm::diff-f-bar-f}
+For simplicity, we consider the lambda constant case to prove Theorems \ref{thm::diff-f-bar-f} and \ref{thm::final}.
+For $\mbY(t)=f_{\btheta_t}(\mbX)$ and $\bar{\mbY}(t)=\bar{f}_{\bar{\btheta}_t}(\mbX)$, we define  $\Delta(t)=\|\mbY(t)-\bar{\mbY}(t)\|_2$. We have 
+\begin{align} \label{eq::26}
+&\frac{1}{2}\frac{d}{dt}\Delta(t)^2=\frac{1}{2}\frac{d}{dt}\|\mbY(t)-\bar{\mbY}(t)\|^2_2\\
+&=\frac{1}{2}\langle \mbY'(t)-\bar{\mbY}'(t),\mbY(t)-\bar{\mbY}(t)\rangle +\frac{1}{2}\langle \mbY(t)-\bar{\mbY}(t),\mbY'(t)-\bar{\mbY}'(t)\rangle  \nonumber\\
+&=\langle \mbY'(t)-\bar{\mbY}'(t),\mbY(t)-\bar{\mbY}(t)\rangle \nonumber\\
+&=\left \langle  - \, \mbk_t \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} \, - \, \lambda \, \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)+\mbk_{0} \, \tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)},\mbY(t)-\bar{\mbY}(t)\right\rangle, \nonumber
+\end{align}
+where the last equality follows from~\eqref{eq::y_prime} in the proof of Theorem \ref{thm::1}.
+We simplify the following term in the  last equation as 
+\begin{align}\label{eq::48}
+&- \, \mbk_t \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} +\mbk_{0} \, \tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)}  \\
+&=- \, \mbk_t \tempcolor{red} {2\left(\mbY(t)-\mbY\right)}+ \mbk_0 \tempcolor{red} {2\left(\mbY(t)-\mbY\right)}-\mbk_0 \tempcolor{red} {2\left(\mbY(t)-\mbY\right)}+\mbk_{0}\, \tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)} \nonumber \\
+&=\left(\mbk_0-\mbk_t\right) \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} +\mbk_0 \left (\tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)}-\tempcolor{red} {2\left(\mbY(t)-\mbY\right)} \right), \nonumber 
+\end{align}
+where in the  first  equality we added and subtracted $\mbk_0 \tempcolor{red} {2\left(\mbY(t)-\mbY\right)}$. Substituting~\eqref{eq::48} in  
+~\eqref{eq::26} yields 
+\begin{align}\label{eq::34}
+\frac{1}{2}\frac{d}{dt}\Delta(t)^2&= \langle \left(\mbk_0-\mbk_t\right) \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} - \, \lambda \, \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)  ,\mbY(t)-\bar{\mbY}(t)\rangle  \nonumber \\
+&+ \left \langle \mbk_0 \left (\tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)}-\tempcolor{red} {2\left(\mbY(t)-\mbY\right)}\right) ,\mbY(t)-\bar{\mbY}(t) \right\rangle,
+\end{align}
+since $\mbk_0=\nabla f_{\btheta_0}\left(\mbX\right)\nabla f_{\btheta_0}(\mbX)^{\T} $ is positive semidefinite, the second term on the left hand side is non-positive, i.e.,
+\begin{align}\label{eq::35}
+&\left \langle \mbk_0 \left (\tempcolor{blue}{2\left(\bar{\mbY}(t)-\mbY\right)}-\tempcolor{red} {2\left(\mbY(t)-\mbY\right)}\right) ,\mbY(t)-\bar{\mbY}(t) \right\rangle \nonumber \\
+&=-2(\mbY(t)-\bar{\mbY}(t))^{\T}\mbk_0 (\mbY(t)-\bar{\mbY}(t)) \leq  0.
+\end{align}
+As a result of~\eqref{eq::34} and~\eqref{eq::35}, we have 
+\begin{align}
+\frac{1}{2}\frac{d}{dt}\Delta(t)^2& \leq \langle \left(\mbk_0-\mbk_t\right) \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} - \, \lambda \, \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)  ,\mbY(t)-\bar{\mbY}(t)\rangle.   
+\end{align}
+Noting that $\frac{1}{2}\frac{d}{dt}\Delta(t)^2=\Delta(t)\frac{d \Delta(t)}{dt} $ and taking norms on  both sides of the above, then clearly using \eqref{eq::update}, we have 
+\begin{align} 
+\frac{d}{dt}\Delta(t)&=    \| \left(\mbk_0-\mbk_t\right) \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} - \, \lambda \, \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)\|   \\
+&\leq \| \left(\mbk_0-\mbk_t\right) \tempcolor{red} {2\left(\mbY(t)-\mbY\right)} \| +\lambda \| \nabla f_{\btheta_t}(\mbX) \left(\btheta_{t} - \btheta_0 \right)\|  \label{ineq::theta_thilda} \\ 
+&\leq \textrm{Lip}(\mbk) \|\left(\btheta_{t} - \btheta_0 \right)\|  \|\tempcolor{red} {2\left(\mbY(t)-\mbY\right)}\|+ \lambda \;\textrm{Lip}(f) \; \| \btheta_{t} - \btheta_0 \|  \label{eq::lipfk}\\
+& \leq \tempcolor{red}{2}\textrm{Lip}(\mbk) \|\left(\btheta_{t} - \btheta_0 \right)\|  \|\mbY(0)- \mbY\|+ \lambda \; \textrm{Lip}(f) \; \| \btheta_{t} - \btheta_0 \|  \label{ineq::theta_range}\\
+& \leq \tempcolor{red}{4} \,  \textrm{Lip}(\mbk) \text{Lip}(f)  \|\mbY(0)- \mbY\|^2  \frac{\left( 1-e^{-\lambda t}   \right)}{\lambda}  \\
+& + 2 \, \textrm{Lip}^2(f) \| \mbY(0) - \mbY\| \left(1-e^{-\lambda t}\right)  \nonumber \\
+& \leq  -2\, \text{Lip}(f) \| \mbY(0) - \mbY\|\, \left( \frac{\tempcolor{red}{2}}{\lambda} \textrm{Lip}(\mbk)  \|\mbY(0)- \mbY\|  + \textrm{Lip}(f) \right) e^{-\lambda t} \label{eq::delta_t1} \\ 
+&+  2\, \text{Lip}(f) \| \mbY(0) - \mbY\|\ \left( \frac{\tempcolor{red}{2}}{\lambda} 
+ \textrm{Lip}(\mbk)  \|\mbY(0)- \mbY\| 
++ \, \text{Lip}(f)\right). \nonumber
+\end{align}
+\eqref{eq::lipfk}
+follows from Lipschitz properties of  $f_{\btheta}(\mbX)$ and $\mbk_{t}$ which was shown in Lemma \ref{lemma::lipk}.
+Due to  the non-increasing property of $\|\mbY(t)-\mbY\|$  shown in Theorem \ref{thm::1}, we replaced $\mbY(t)$ with $\mbY(0)$ to obtain the upper bound. We also used~\eqref{eq::eq6} in Theorem \ref{thm::theta_bound} to obtain the last inequality.
+
+Using Lemma~\ref{lemma::lipk} and  \eqref{eq::delta_t1}, we have 
+\begin{equation} \label{diff_eq}
+\frac{d}{dt}\Delta(t) \leq \, b-be^{-\lambda t}, 
+\end{equation}
+where
+\begin{align} \label{eq::b}
+b = 2\, \text{Lip}(f)^2 \| \mbY(0) - \mbY\|\ \left( \frac{\tempcolor{red}{4}}{\lambda}   \text{Lip}(\nabla f)  \|\mbY(0)- \mbY\|  
++ \,1\right).
+\end{align}
+By taking the integral of both sides of \eqref{diff_eq}, we obtain
+\begin{equation} \label{eq::exp}
+\Delta(t) \leq b \left(t+\frac{1}{\lambda} \, e^{-\lambda t}-\frac{1}{\lambda} \right).
+\end{equation}
+Consequently, we have \eqref{eq::fminusfbar}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of Theorem \ref{thm::final}} \label{proofthm::final}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+From Theorem~\ref{thm::theta_bound}, we have
+\begin{align}\label{eq::73} 
+\| \btheta_t - \btheta_0 \| \leq  \frac{2\, \| \mbY(0) - \mbY\|\, \text{Lip}(f)}{\lambda} \left(1- e^{-\lambda t}\right)  
+\end{align} 
+In order for the regularizer to satisfy the Lipschitz continuity assumptions, mainly that $\|\btheta-\btheta_0\|\leq r$, this shows that there are two phases of behavior depending on how large $\lambda$ is. The threshold is given by:
+\[
+    \lambda_\circ = \frac{2\|\mbY(0)-\mbY\|~\text{Lip}(f)}{r}
+\]
+
+In particular, if $\lambda\geq \lambda_\circ$, then $\btheta_t$ remains in the $r$-ball around $\btheta_0$ for all $t$. Otherwise, it remains in this ball only as long as
+\[
+    t \leq \frac{1}{\lambda} \ln \frac{1}{1-\lambda/\lambda_\circ}.
+\]
+
+Based on Theorem \ref{thm::diff-f-bar-f}, we get that
+\[
+    \Delta(t) \leq 2\, \text{Lip}(f)^2 \| \mbY(0) - \mbY\|\ \left( \frac{\tempcolor{red}{4}}{\lambda}   \text{Lip}(\nabla f)  \|\mbY(0)- \mbY\|+ \,1\right)\left(t+\frac{1}{\lambda} \, e^{-\lambda t}-\frac{1}{\lambda} \right).
+\]
+
+When $\lambda \geq \lambda_\circ$, $\Delta(t)$ grows roughly linearly, with coefficient given by:
+\[
+    \Delta(t) \leq 2\, \text{Lip}(f) \| \mbY(0) - \mbY\|\ \left( 2 r  \text{Lip}(\nabla f) + \,\text{Lip}(f)\right)t.
+\]
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \section{Proof of Theorem \ref{thm::final}}\label{proofthm::final}
+% From Theorem~\ref{thm::theta_bound}, we have
+% \begin{align}\label{eq::73} 
+% \| \btheta_t - \btheta_0 \| \leq  \frac{2\, \| \mby(0) - \mbY\|\, \text{Lip}(f)}{\lambda} \left(1- e^{-\lambda t}\right)  
+% \end{align} 
+% In order for the regularizer to induce  Lipschitz continuity  i.e. $\|\btheta-\btheta_0\|\leq r$, we illustrate that it is sufficient to have 
+% \begin{align} \label{eq::cond-lambda}
+% \lambda \geq \frac{ 2N \|\mby(0)-\mby\|}{r \text{Lip}(f)}   
+% \end{align}
+% at  $t=\frac{1}{\lambda} \ln(\frac{\text{Lip}(f)^2}{\text{Lip}(f)^2-N})$. Replacing this condition in~\eqref{eq::73}, we have
+% \begin{equation}\label{eq::r-th4}
+%  \| \btheta_t - \btheta_0 \| \leq   \frac{r \text{Lip}(f)^2}{N} \left(1-e^{-\lambda t}\right).
+% \end{equation}
+% At  time step $t=\frac{1}{\lambda} \ln(\frac{\text{Lip}(f)^2}{\text{Lip}(f)^2-N})$, the right hand side of the inequality \eqref{eq::r-th4} will be reduced to $r$. Under this condition, \eqref{eq::b} implies
+% \begin{align}
+% b &\leq 2\, \text{Lip}(f) ^2 \| \mby(0) - \mbY\|\ \left( \frac{r}{N}\text{Lip}(f) \, \text{Lip}(\nabla f) 
+% + \, 1\right),
+% \end{align}
+% where we used  $\text{Lip}(\mbk)\leq 2 \text{Lip}(f)\text{Lip}(\nabla f) $ from  Lemma~\ref{lemma::lipk}.
+% \begin{align}
+% \frac{e^{-\lambda t}}{\lambda}+t&=\frac{1}{\lambda}\left(1-\frac{N}{\text{Lip}(f)^2} +\text{Ln}\left(\frac{\text{Lip}(f)^2}{\text{Lip}(f)^2-N}\right)\right)
+% \approx 1 + \frac{\bigl(N/\operatorname{Lip}(f)^2\bigr)^2}{2\bigl(1 - N/\operatorname{Lip}(f)^2\bigr)}.
+% \end{align}
+% Consequently, \label{eq::exp} we  have 
+% \begin{align} \|f_{\btheta}- \bar{f}_{\bar{\btheta}} \| &\leq b\left(t+\frac{1}{\lambda} \, e^{-\lambda t} \right) \nonumber  \\
+% & \leq  \frac{2}{\lambda} \text{Lip}(f)^2 \| \mby(0) - \mbY\|\ \left( \frac{ 2}{\lambda} \text{Lip}(\nabla f)   \|\mby(0)- \mbY\|  
+% + \, 1 \right) \left(1 + \frac{\bigl(N/\operatorname{Lip}(f)^2\bigr)^2}{2\bigl(1 - N/\operatorname{Lip}(f)^2\bigr)}
+%  \right).
+% \end{align} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Proof of Theorem \ref{th:th1}} \label{proofthm::empirical_bound}
+Let $\mbU \bSigma \mbU^{\T}$ denote the eigenvalue decomposition of $\mbK\left(\mbX, \mbX\right)$, where $\bSigma=\Diag{\lambda_{\text{min}}(\mbK),\ldots,\lambda_{\text{max}}(\mbK)}$ and  $\mbU^{\T}\mbU=\mbI$. Due to the proximity of the regularized fine-tuned model to the pretrained model, which  promotes linearity, we have 
+\begin{align} \label{eq::upperbound}
+{\calR}(\btheta) &=\frac{1}{n} \sum_{i=1}^{n} \calL_{}(f_{\btheta}(\mbx_i), \mby_i) \approx\frac{1}{n} \sum_{i=1}^{n} \calL_{}(\bar{f}_{\bar{\btheta}}(\mbx_i), \mby_i) \nonumber \\
+ & = \frac{1}{n} \sum_{i=1}^{n} \left \| y_i- \mbK\left(\mbx_i, \mbX\right)\left[\mbK\left(\mbX, \mbX\right)+\sigma \mbI\right]^{-1} \mbY  \right \|^2_2
+ \nonumber\\ 
+ &=\frac{1}{n} \left\|\mbY- \mbK\left(\mbX, \mbX\right)\left(\mbK\left(\mbX, \mbX\right)+\sigma \mbI\right)^{-1} \mbY\right\|^2_{2} \nonumber \\
+ &=\frac{1}{n}\left\| \left(\mbI-  \mbK\left(\mbX, \mbX\right)\left( \mbK\left(\mbX, \mbX\right)+\sigma \mbI\right)^{-1}\right)  \mbY \right\|^2_{2} \nonumber \\
+&=\frac{1}{n}\left\| \left (\mbI-  \mbU \bSigma \mbU^{\T}(\mbU \bSigma \mbU^{\T}+\sigma \mbI)^{-1} \right )\mbY\right\|^2_{2} \nonumber \\
+& = \frac{1}{n}\left\| \left (\mbI-  \mbU \bSigma(\bSigma+\sigma \mbI)^{-1} \mbU^{\T}\right )\mbY\right\|^2_{2} \nonumber \\
+&=\frac{1}{n}\left\| \mbU\left (\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}\right )\mbU^{\T}\mbY\right\|^2_{2}  \nonumber \\
+&=\frac{1}{n}\left\|\left (\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}\right )\mbU^{\T}\mbY\right\|^2_{2}.
+\end{align}
+Since $\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}$ is a diagonal matrix, we have 
+\begin{equation}
+ \lambda_{\text{min}}\left(\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}\right)^2  \|\mbU^{\T}\mbY\|_2^2<\calR(\btheta) <  \lambda_{\text{max}}(\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1})^2  \|\mbU^{\T}\mbY\|_2^2.
+\end{equation}
+Noting that 
+\begin{align}
+\lambda_{\text{min}}\left(\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}\right)=\frac{\sigma}{\sigma+\lambda_{\text{max}}\left(\mbK\right)}, \\
+\lambda_{\text{max}}\left(\mbI-\bSigma(\bSigma+\sigma \mbI)^{-1}\right)= \frac{\sigma}{\sigma+\lambda_{\text{min}}\left(\mbK\right)},
+\end{align}
+we have
+\begin{equation} \label{eq:bound}
+\frac{\sigma^2 \left\| \mbY\right\|^2_{2}}{(\sigma+\lambda_{\text{max}}(\mbK))^2} \leq {\calR}(\btheta) \leq   \frac{\sigma^2 \left\| \mbY\right\|^2_{2}}{\left(\sigma+\lambda_{\text{min}}(\mbK)\right)^2}
+\end{equation}
+which is  also shown in~\cite{chung2025model}. %\zr{$\frac{1}{n}$ will be removed in the final bound, right?}
+\section{Proof of Theorem \ref{th:th3}} \label{proofthm::selected_params}
+Since $\mbK$ is positive semidefinite (see Lemma~\ref{lemm::psd}), we have 
+\begin{equation}\label{eq::21}
+\mbK+\mbS =\mbK^{1/2}\left(\mbI+\mbK^{-1/2}\mbS \; \mbK^{-1/2}\right)\mbK^{1/2}.
+\end{equation}
+Considering $\eta=\|\mbK^{-1/2}\mbS \; \mbK^{-1/2}\|$, we have 
+\begin{equation}
+-\eta \mbI \leq \mbK^{-1/2}\mbS \;\mbK^{-1/2} \leq \eta \mbI.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq::23}
+(1-\eta) \mbI \leq \mbI +\mbK^{-1/2} \mbS \;\mbK^{-1/2} \leq (1+\eta) \mbI,
+\end{equation}
+and, from~\eqref{eq::21} and~\eqref{eq::23}, we obtain
+\begin{equation}\label{eq::223}
+(1-\eta) \mbK \leq \mbK+  \mbS \leq (1+\eta) \mbK.
+\end{equation}
+Note that for any two positive semidefinite matrices $\mbA$ and $\mbB$, if $\mbA \leq \mbB$, then $\lambda_{i}(\mbA) \leq \lambda_{i}(\mbB)$. Therefore, (\ref{eq::223}) is  equivalent to~\eqref{eq::20}~\cite{mathias1997spectral}.
+
+\section{Proof of Theorem \ref{th:th4}} \label{proofthm::layer_emperical}
+From Theorem ~\ref{th:th1}, we already know 
+\begin{align}
+\frac{\left(\lambda_{\text{min}}(\mbK)+\sigma\right)^2}{\sigma^2 \|\mbY\|^2} \leq  \frac{1}{\calR(\btheta)}  \leq \frac{\left(\lambda_{\text{max}}(\mbK)+\sigma\right)^2}{\sigma^2 \|\mbY\|^2}.
+\end{align}
+Theorem~\ref{th:th3}, states that 
+\begin{equation}
+\lambda_{\text{max}}(\mbK) +\sigma =\lambda_{\text{max}}(\mbK+\sigma\mbI)\leq \frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{1-\eta}
+\end{equation}
+and
+\begin{equation}
+\lambda_{\text{min}}(\mbK)+\sigma = \frac{\lambda_{\text{max}}(\mbK+\sigma \mbI)}{\kappa(\mbK+\sigma \mbI)} \geq  \frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{\kappa(\mbK+\sigma \mbI)(1+\eta)}.
+\end{equation}
+Therefore, we have 
+\begin{align}\label{eq::29}
+\frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{\sigma\|\mbY\|\kappa(\mbK+\sigma \mbI)(1+\eta)} \leq  \frac{1}{\calR(\btheta)^\frac{1}{2}}  \leq  \frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{\sigma\|\mbY\|(1-\eta)}.
+\end{align}
+On the other hand, it follows from Theorem~\ref{th:th1} that
+\begin{align}\label{eq::30}
+\frac{\sigma \|\mbY\|}{\lambda_{\text{max}}(\mbK+\mbS)+\sigma} \leq \calR(\btheta \cup \hat{\btheta})^{\frac{1}{2}} \leq \frac{\sigma \|\mbY\|}{\lambda_{\text{min}}(\mbK+\mbS)+\sigma},
+\end{align}
+and, from Theorem~\ref{th:th3} that
+ \begin{align}\label{eq::31}
+     \lambda_{\text{min}}(\mbK+\mbS)+\sigma &\geq (1-\eta) \lambda_{\text{min}}(\mbK+\sigma \mbI) \nonumber \\
+     &=\frac{(1-\eta)\lambda_{\text{max}}(\mbK+\sigma \mbI)}{\kappa({\mbK+\sigma \mbI})}, \nonumber\\
+     \lambda_{\text{max}}(\mbK+\mbS)+\sigma &\leq (1+\eta)  \lambda_{\text{max}}(\mbK+\sigma \mbI).
+\end{align}
+From~\eqref{eq::30} and~\eqref{eq::31}, we conclude \par \noindent \small
+\begin{align}\label{eq::32}
+\frac{\sigma \|\mbY\|}{(1+\eta)\lambda_{\text{max}}(\mbK+\sigma \mbI)} \leq \calR(\btheta \cup \hat{\btheta})^{\frac{1}{2}} \leq  \frac{\sigma \|\mbY\|\kappa(\mbK+\sigma \mbI)}{(1-\eta)\lambda_{\text{max}}(\mbK+\sigma \mbI)}.
+\end{align} \normalsize
+Considering that $\kappa(\mbK+\sigma \mbI) \leq c$, the inequalities~\eqref{eq::32} and~\eqref{eq::29} imply
+\begin{align}\label{eq::34}
+\frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{c(1+\eta)^2 \lambda_{\text{max}}(\mbK+\sigma \mbI)} \leq  \left(\frac{\calR(\btheta \cup \hat{\btheta})}{\calR(\btheta)}\right)^{\frac{1}{2}}  \leq 
+\frac{c\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{(1-\eta)^2\lambda_{\text{max}}(\mbK+\sigma \mbI)}.
+\end{align} \normalsize
+Note that $(1-\eta)^2 \leq (1+\eta)^{-2}$. By defining $a=\frac{c}{(1-\eta)^2}$, we can rewrite~\eqref{eq::34} in the desired form: 
+\begin{align}
+\frac{\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{a\lambda_{\text{max}}(\mbK+\sigma \mbI)}\leq \left(\frac{\calR(\btheta \cup \hat{\btheta})}{\calR(\btheta)}\right)^{\frac{1}{2}}  \leq \frac{a\lambda_{\text{max}}(\mbK+\mbS+\sigma \mbI)}{\lambda_{\text{max}}(\mbK+\sigma \mbI)}.
+\end{align}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{comment}
+\section{Additional Results}\label{app:additional-res}
+\begin{figure}[h!]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=1\textwidth]{Images/condition_task_opt_model.eps}
+        \caption{OPT-125M model by Facebook, $\sigma=1e^{-1}$.}
+        \label{fig:subfig1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=1\textwidth]{Images/condition_task_gpt2_model.eps}
+        \caption{GPT2 model by OpenAI, $\sigma=1e^{1}$.}
+        \label{fig:subfig2}
+    \end{subfigure}
+    \caption{Decoder-only models are fine-tuned for 10 epochs using  Adam optimizer. LoRA with $r=8$ is used to fine-tune $\{\mbW_k\}$ of the layers $\{0,5,11\}$. The negative correlation between evaluation accuracy  after 10 epochs of  training and condition number of the NTK is illustrated.}
+    \label{fig:condition_task_opt_model}
+\end{figure}
+\end{comment}
+
+
+\newpage
+%***********************************************************
+%***********************************************************
+\section{Robustness to Sampling for Estimating the NTK}\label{app:robustness}
+We empirically illustrate that the  eigenvalues of the NTK are robust to the choice of NTK samples. Sketching of the kernel matrices is studied in the literature, for instance, in~\cite{chen2025randomly}.  In~\cite{malladi2023kernel}, which also modeled fine-tuning as an NTK regression problem, the number of NTK samples is fixed to 16 and 64 
+(see Table 2 of~\cite{malladi2023kernel}).
+\begin{table}[h!]
+\centering
+\begin{tabular}{c c c c}
+% \hline
+\toprule
+\textbf{Random Seed} & $\lambda_{\text{min}}$ & $\lambda_{\text{max}}$ & \textbf{Condition Number} \\
+% \hline
+\midrule
+42   & $2.04 \times 10^{-6}$ & $0.0030$ & $32.43$ \\
+123  & $6.45 \times 10^{-7}$ & $0.0035$ & $36.85$ \\
+7    & $7.37 \times 10^{-8}$ & $0.0025$ & $26.22$ \\
+99   & $3.19 \times 10^{-9}$ & $0.0024$ & $25.82$ \\
+2024 & $6.78 \times 10^{-8}$ & $0.0025$ & $26.86$ \\
+% \hline
+\bottomrule
+\end{tabular}
+\vspace{0.1in}
+\caption{Condition numbers and eigenvalues for different random seeds. $\mathbf{W}_k$ of layer 11 is fine-tuned.}
+\label{tab:condition_numbers}
+\end{table} \vspace{-0.3in}
+\section{Additional Experiments}\label{app:Additional-experiments}
+ We fine-tuned decoder-only models GPT-2 and OPT-125M for 10 epochs using the Adam optimizer. LoRA with $r=8$ is used to fine-tune $\mathbf{W}_k$ of the layers $\{0,5,11\}$. The negative correlation between evaluation accuracy after 10 epochs of training and the condition number of the NTK is illustrated below. In GPT-2, Yelp with the lowest condition number, possesses the highest accuracy, and in OPT-125M, IMDb and  Yelp, with higher  accuracies, have lower  condition  numbers than the other  tasks.
+\begin{table}[h!]
+\centering
+\begin{tabular}{l|l|c|c}
+% \hline
+\toprule
+\textbf{Model} & \textbf{Dataset} & \textbf{Eval Accuracy (\%)} & \textbf{Condition Number} \\
+% \hline
+\midrule
+\multirow{3}{*}{GPT-2} 
+ & CoLA & 71.0 & 83 \\
+ & IMDb & 87.4 & 36 \\
+ & Yelp & 87.6 & 35 \\
+% \hline
+\midrule
+\multirow{4}{*}{OPT-125m} 
+ & SST-2 & 64.8 & 910 \\
+ & CoLA  & 69.1 & 720 \\
+ & IMDb  & 70.0 & 210 \\
+ & Yelp  & 82.1 & 310 \\
+% \hline
+\bottomrule
+\end{tabular}
+\vspace{0.1in}
+\caption{Evaluation results for GPT-2 and OPT-125M across different datasets.}
+\label{tab:gpt_opt_results}
+\end{table}\vspace{-0.3in}
+\section{Lipschitzness}\label{Lipschitzness} 
+To empirically estimate Lipschitzness for all models in balls around the initial model $\btheta_0$, we need to choose models $\btheta$ in this ball and calculate the Lipschitz constants for each using pairs of feature points $(\mbx,\mbx')$. Since it's not feasible to choose all models and all pairs, we have to sample them reasonably. In the table below, we report on $\btheta$ sampled uniformly on consecutive spherical shells with increasing radius and $(\mbx,\mbx')$ samples from pairs of training data points. We calculate the estimated Lipschitz constant for each $\btheta$ and report both the average and maximum estimates, for each radius. The accurate Lipschitz constant $\text{Lip}(f)$, technically, is the maximum. However, the average is also meaningful in that it represents more typical practical behavior.
+
+We  conducted the following procedure. We  first capture the maximum fluctuation, $R_{\text{max}}$, in parameters $\btheta$ as in Table~\ref{tab:cola_rmax} . 
+\begin{table}[h!]
+\centering
+\begin{tabular}{l l c}
+% \hline
+\toprule
+\textbf{Dataset} & \textbf{Layer} & $R_{\text{max}}$ \\
+% \hline
+\midrule
+CoLA & $\mathbf{W}_k \in \{0, 5, 11\}$ & 0.174 \\
+CoLA & $\mathbf{W}_k \in \{0, 11\}$ & 0.189 \\
+% \hline
+\bottomrule
+\end{tabular}
+\vspace{0.1in}
+\caption{ $R_\text{max} = \text{Max} |\btheta - \btheta_0|$ during 10 epochs of  fine-tuning.}
+\label{tab:cola_rmax}
+\end{table}
+%----------------------------------------
+\begin{algorithm}[H]
+\caption{Computation of $L_{\text{avg}}$ and $L_{\text{upper}}$ vs.\ $r$}
+\label{alg:lipschitz1}
+\begin{algorithmic}[1]
+\Statex \textbf{Input:} Set $\mathcal{S}$ of data samples $(\mathbf{x}, \mathbf{x}')$
+\State Initialize list $L_{\text{max}}$ (indexed by $\btheta$)
+\State Initialize lists $L_{\text{avg}}$, $L_{\text{upper}}$ (indexed by $r$)
+\For{$r = 0$ to $R_{\text{max}}$}
+    \State Generate a new set $T(r)$ of $n_T$ models using
+       \[ \btheta = \btheta_0 + \mathrm{distortion}(r),
+        \quad \text{where} \quad
+        \mathrm{distortion}(r) = \frac{r v}{\|v\|}, \quad v \sim \mathcal{N}(0, 1)\]
+    \ForAll{$\btheta \in T(r)$}
+        \State Initialize empty list $L_{\text{list}}$
+        \State Set model params to $\btheta$
+        \ForAll{$(\mathbf{x}, \mathbf{x}') \in \mathcal{S}$}
+            \State Compute $\displaystyle \frac{\|f_{\btheta}(\mathbf{x}') - f_{\btheta}(\mathbf{x})\|}{\|\mathbf{x}' - \mathbf{x}\|}$ and append to $L_{\text{list}}$
+        \EndFor
+        \State Append $\max(L_{\text{list}})$ to $L_{\text{max}}$
+    \EndFor
+    \State Append $\mathrm{mean}(L_{\text{max}})$ to $L_{\text{avg}}$
+    \State Append $\max(L_{\text{max}})$ to $L_{\text{upper}}$
+\EndFor
+\Statex \textbf{Output:} $L_{\text{avg}}$ and $L_{\text{upper}}$ vs.\ $r$
+\end{algorithmic}
+\end{algorithm}
+%-----------------------------------------
+Then we  used $R_{\text{max}}$ to calculate the Lipschitz continuity as  in Algorithm~\ref{alg:lipschitz1}. We used $|\calS| = 1000$ pairs of data points, $n_T = 100$ models, i.e., 100 different $\btheta$s, with $R_{\max} = 0.174$ according to Table~\ref{tab:cola_rmax},  $10$ steps to vary distortion $r$ in step 3 of the algorithm, and regularization value $\lambda = 5$. 
+Both the average, $L_{\text{avg}}$, and upper bound, $L_{\text{upper}}$, Lipschitz constants show a gradual and consistent increase as $r$ grows, indicating that the model’s sensitivity to perturbations increases mildly with distance from the original parameters $\theta_{0}$. On average, the model remains stable under small to moderate distortions.
+
+\begin{table}[h]
+\centering
+\scalebox{0.8}{
+\begin{tabular}{c c c}
+% \hline
+% \text{$r$} & \text{$L_{\text{avg}}$} & \text{$L_{\text{upper}}$} \\
+% \hline
+\toprule
+$r$ & $L_{\text{avg}}$ & $L_{\text{upper}}$ \\
+\midrule
+0.000000 & 0.020724 & 0.020724 \\
+0.019333 & 0.020725 & 0.020764 \\
+0.038667 & 0.020726 & 0.020803 \\
+0.058000 & 0.020727 & 0.020843 \\
+0.077333 & 0.020727 & 0.020883 \\
+0.096667 & 0.020728 & 0.020923 \\
+0.116000 & 0.020729 & 0.020962 \\
+0.135333 & 0.020730 & 0.021002 \\
+0.154667 & 0.020731 & 0.021042 \\
+0.174000 & 0.020732 & 0.021081 \\
+% \hline
+\bottomrule
+\end{tabular}}
+\vspace{0.05in}
+\caption{Lipschitz ratio of the model with selected layers $\{0, 5, 11\}$ and parameter type key ($\mbW_k$) for 1000 pairs of data samples $(\mbx, \mbx')$ with $R_{\max} = 0.174$.}
+\label{tab:lipschitz_key_layers}
+\end{table}
+
+\begin{table}[h]
+\centering
+\label{tab:lipschitz_key}
+\scalebox{0.8}{
+\begin{tabular}{ccc}
+\toprule
+$r$ & $L_{\text{avg}}$ & $L_{\text{upper}}$ \\
+\midrule
+0.000000 & 0.014479 & 0.014479 \\
+0.021000 & 0.014480 & 0.014505 \\
+0.042000 & 0.014482 & 0.014530 \\
+0.063000 & 0.014483 & 0.014556 \\
+0.084000 & 0.014484 & 0.014582 \\
+0.105000 & 0.014486 & 0.014608 \\
+0.126000 & 0.014487 & 0.014634 \\
+0.147000 & 0.014488 & 0.014660 \\
+0.168000 & 0.014490 & 0.014686 \\
+0.189000 & 0.014491 & 0.014712 \\
+\bottomrule
+\end{tabular}}
+\vspace{0.05in}
+\caption{Lipschitz ratio of the model with selected layers $\{0, 11\}$ and parameter type key ($\mbW_k$) for $100$ pairs of data samples $(\mbx, \mbx')$  with $R_{\max} = 0.189$.}
+\end{table}
+
+\newpage
+\section{Layer Selection Algorithm} \label{section::layer_selection}
+Building upon the foundation established by Theorem~\ref{th:th4}, Corollary~\ref{cor:1}, and Figure~\ref{fig:sgd_th4}, we distill our  proposed methodologies into the following PEFT layer selection strategy informed by our spectral perturbation bounds.
+\begin{algorithm}[h!]
+\caption{Trainable Parameter Selection via Spectral Perturbation}
+\begin{algorithmic}[1]
+\Statex \textbf{Input:} Pretrained parameters $\btheta$; scalar $\sigma>0$; training samples $\mbX=[\mbx_1,\ldots,\mbx_n]^\top$; candidates parameter subsets $\{\hat{\btheta}^{(1)},\ldots,\hat{\btheta}^{(L)}\}$; $\mathcal{C}=\{1,\ldots,L\}$
+\State Compute base NTK matrix $\mathbf{K}\in\mathbb{R}^{n\times n}$.
+\For{$l=1,\ldots,L$} 
+  \State Compute kernel contribution $\mathbf{S}_{l}$ for candidate $\hat{\btheta}^{(l)}$.
+\EndFor
+\For{each subset $C \in \mathcal{C}$}
+  \State Compute combined kernel $\mathbf{S}^{C} \gets \sum_{l\in C}\mathbf{S}_{l}$.
+  \State Compute spectral ratio
+  \[
+    r_{c} \gets \frac{\lambda_{\max}\!\left(\mathbf{K}+\mathbf{S}^{C}+\sigma\mathbf{I}\right)}
+                       {\lambda_{\max}\!\left(\mathbf{K}+\sigma\mathbf{I}\right)} .
+  \]
+\EndFor
+\State Select $C^{*} \gets
+\underset{C}{\textrm{argmin}}\ r_{c}$.
+\Statex \textbf{Output:} Selected parameters $\{\hat{\btheta}^{(l)}:l \in C^{*}\}$.
+\end{algorithmic}
+\end{algorithm}
+
+
+\begin{figure}[!h]
+    \centering
+\begin{subfigure}[t]{0.5\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{./Images/cola_dual_axis.eps}
+\caption{CoLA}
+\end{subfigure}%
+~ \begin{subfigure}[t]{0.5\textwidth}
+\centering
+\includegraphics[width=1\textwidth]{./Images/sst2_dual_axis.eps}
+\caption{SST-2}
+\end{subfigure} 
+\caption{\small Empirical risk ratio \( \log\left(\frac{\calR( \btheta \cup \hat{\btheta})}{\calR(\btheta)}\right) \) and maximum eigenvalue ratio \( \log \left(\frac{ \lambda_{\text{max}}(\mbK+{\mbS}+\sigma \mbI)}{\lambda_{\text{max}}(\mbK+\sigma \mbI)}\right) \) are used to evaluate the impact of candidate layers. Here, \( \btheta \) is fixed as the weights \( \{\mbW_k\} \) of layer $\{0\}$, while \( \hat{\btheta} \) represents the candidate layers. The horizontal axis represents the combination of layer $\{0\}$ and different candidate layers.}
+\label{fig:sgd_th4}
+\end{figure}
+
+
+\newpage
+\section{Discussion and Implication of Assumptions}
+\label{sec:assumptions}
+\begin{itemize}
+\item \textbf{Stochastic vs. deterministic gradient descent:} Our theoretical derivations are based on deterministic gradient descent, while  the AdamW optimizer, which is stochastic, is used in our  experiments. Our theory is designed to make a few key aspects precise: (1) that it is possible to directly elicit NTK regime behavior through regularization and (2) that, once we operate in the NTK regime, the spectrum of the kernel determines training performance. Note that (2) does not rely on any particular optimization scheme. As for (1), while it is true that the noisy gradient aspect of stochastic approaches is not part of the theory, gradient descent/flow captures the local-search approach of gradient-based methods, including SGD and its variants. Applying selective regularization (Eq. (8)) is as straightforward as applying gradient clipping with SGD and Adam. The bounds of Theorems 3 and 4 transfer to stochastic variants through standard bounds that link their respective trajectories. (These typically need strong convexity assumptions on the loss functions and bounds on the variance of the stochastic gradient~\cite{bottou2018optimization}.
+\item \textbf{Regularized vs. non-regularized fine-tuning} It is  crucial to emphasize that our linearity analysis only applies to the explicitly regularized variant of fine-tuning that we present. Even though we believe that this regularization may sometimes exist implicitly during fine-tuning, establishing bounds between non-regularized fine-tuning and linearized fine-tuning remains outside the scope of this paper and is an interesting avenue for future investigation.
+\item \textbf{Cross-entropy vs. mean squared loss:}
+Our theoretical results are derived for the squared loss, while our experiments succeed with cross-entropy. According to~\cite{bottou2018optimization}, we  provide  intuitions on why our theoretical  insights generalize well to different loss functions.
+Note that optimizing cross-entropy is equivalent to optimizing KL-divergence, and KL-divergence and squared loss are intimately related, given that they're both Bregman divergences. For two outputs that are close to each other, i.e., in the high-accuracy regime, the KL-divergence behaves very similarly to the squared loss ~\cite{borade2008euclidean}. As such, while the theory doesn't apply directly to cross-entropy, the behavior that we demonstrate qualitatively supports the behavior that we experimentally observe with cross-entropy.
+
+\item \textbf{Lipschitzness} The Lipschitz continuity assumption in Theorems \ref{thm::theta_bound}- \ref{thm::final} is not limiting. Almost every architecture and training methodology used in practice limits the complexity of the networks. Of particular relevance to our paper are the robust variants of low-rank adaptation, which explicitly enforce this kind of Lipschitz condition~\cite{savostianova2023robust}. In Appendix~\ref{Lipschitzness}, we  empirically estimate the Lipschitz constant for models in balls around the initial model. 
+
+\end{itemize}
+
+\section{Hyperparameters} \label{app:hyperparameters}
+%***********************************************************
+%***********************************************************
+
+\begin{table}[h]
+\centering
+\scalebox{0.7}{
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccc}
+% \hline
+\toprule
+ Dataset & CoLA & SST-2 & Yelp & IMDb \\
+% \hline
+\midrule
+ Optimizer &  & \hspace{0.35in}AdamW &  &  \\
+ Warmup Ratio &  &\hspace{0.35in} 0.06 &  &  \\
+ LR Schedule &  &\hspace{0.35in} Linear  &  &  \\
+  Max Sequence Length &  & \hspace{0.35in}512   &  &  \\
+LoRA Rank $r$ &  &  \hspace{0.35in}8 &  &  \\
+ LoRA $\alpha$ &  & \hspace{0.35in}8  &  &  \\
+  Number of Epochs & &\hspace{0.35in} 10 &  &  \\
+% \hline
+\midrule
+ Batch Size &  32&  16& 32 & 16 \\
+
+ Learning Rate & 4e-4 & 5e-4 & 4e-4 & 4e-4 \\
+ % \hline
+ \bottomrule
+\end{tabular}
+}} \vspace{0.1in}
+\caption{Hyperparameters used for the RoBERTa-base model on various benchmarks, including GLUE (CoLA, SST-2), Yelp, and IMDb.}
+\label{tab:supp1}
+\end{table}
+
+
+\end{document}

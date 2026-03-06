@@ -1,0 +1,21 @@
+\clearpage
+
+    \input{input/tab_topic_examples}
+
+\appendix
+
+
+\section{Model Implementation} \label{sec_appendix_model_implementation}
+    We conduct experiments on NVIDIA GPU, and it takes less than 0.5 GPU hours to train our model on each dataset.
+    For our model, the encoder network $f_{\Theta}$ is a two-layer MLP with softplus as the activation function, same as \citet{Wu2020short}, and we use Adam \cite{Kingma2014} to optimize model parameters.
+    We run our model for 200 epochs with
+    learning rate as 0.002 following \citet{Srivastava2017}, and $\lambda$ as 0.1 following \citet{VandenOord2017}.
+
+\section{Examples of Discovered Topics} \label{sec_appendix_topic_examples}
+    Following \citet{Nan2019,Wu2020short}, we randomly select some examples of discovered topics by ProdLDA, NQTM, and our TSCTM from Google News for qualitative study since they perform relatively better among baselines.
+    As shown in \Cref{tab_topic_examples},
+    ProdLDA produces several redundant topics including ``giraffe'', and these topics are less informative as they are associated with irrelevant words like ``fundamentalist'' and ``animation''.
+    NQTM also has repetitive topics about ``kanye''.
+    In contrast, our TSCTM only generates one coherent topic about ``animation'', ``kanye'', and ``giraffe'' with relevant words.
+    For example, the topic of TSCTM is more focused on ``animation'' with ``disney'', the movie name ``frozen'' and its theme song singer ``idina menzel''.
+

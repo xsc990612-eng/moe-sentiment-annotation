@@ -1,0 +1,23 @@
+\begin{table}[!t]
+    \centering
+    \setlength{\tabcolsep}{1.2mm}
+    \renewcommand{\arraystretch}{1.35}
+    \resizebox{\linewidth}{!}{
+        \begin{tabular}{lcccccccc}
+            \toprule
+            \multicolumn{1}{c}{\multirow{2}[4]{*}{Model}} & \multicolumn{2}{c}{TagMyNews title} &       & \multicolumn{2}{c}{AG News} &       & \multicolumn{2}{c}{Google News} \\
+            \cmidrule{2-3}\cmidrule{5-6}\cmidrule{8-9}      & Purity & NMI   &       & Purity & NMI   &       & Purity & NMI \\
+            \midrule
+            ProdLDA & 0.260 & 0.002 &       & 0.773 & 0.267 &       & 0.089 & 0.137 \\
+            WLDA  & 0.363 & 0.058 &       & 0.583 & 0.148 &       & 0.411 & 0.608 \\
+            CLNTM & 0.266 & 0.008 &       & 0.408 & 0.097 &       & 0.099 & 0.136 \\
+            NQTM  & 0.595 & 0.231 &       & 0.800 & 0.310 &       & 0.555 & 0.753 \\
+            WeTe  & 0.487 & 0.180 &       & 0.713 & 0.307 &       & 0.301 & 0.560 \\
+            \midrule
+            \textbf{TSCTM} & \textbf{0.610} & \textbf{0.239} &       & \textbf{0.811} & \textbf{0.317} &       & \textbf{0.563} & \textbf{0.766} \\
+            \bottomrule
+        \end{tabular}%
+    }
+    \caption{Text clustering results of Purity and NMI. The best scores of each dataset are highlighted in \textbf{bold}.}
+    \label{tab_clustering}%
+\end{table}%

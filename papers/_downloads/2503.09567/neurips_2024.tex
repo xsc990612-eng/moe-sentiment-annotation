@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage[nonatbib,final]{neurips_2024}
+\usepackage{fancyhdr}
+
+
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}
+\usepackage[numbers]{natbib}
+\usepackage{adjustbox}
+\usepackage[hyphens]{url}
+\usepackage{breakurl}    
+\usepackage{hyperref}
+\usepackage[most]{tcolorbox}
+\usepackage[edges]{forest}
+\usepackage[framemethod=tikz]{mdframed}
+\usepackage{subcaption}
+\usepackage{soul}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}    
+\usepackage{booktabs}       
+\usepackage{amsfonts}       
+\usepackage{nicefrac}      
+\usepackage{microtype}     
+\usepackage{xcolor}        
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{wrapfig}
+\usepackage{courier}
+
+
+\definecolor{hidden-red}{RGB}{205, 44, 36}
+\definecolor{hidden-blue}{RGB}{194,232,247}
+\definecolor{hidden-orange}{RGB}{243,202,120}
+\definecolor{hidden-green}{RGB}{34,139,34}
+\definecolor{hidden-pink}{RGB}{255,245,247}
+\definecolor{hidden-black}{RGB}{20,68,106}
+\definecolor{purple}{RGB}{144,153,196}
+\definecolor{yellow}{RGB}{255,228,123}
+\definecolor{hidden-yellow}{RGB}{255,248,203}
+\definecolor{tkcolor}{RGB}{224,223,255}
+\definecolor{darkblue}{rgb}{0, 0.40, 0.75}
+\newcommand{\eg}{\textit{e.g.,}}
+\hypersetup{colorlinks=true, citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
+\tcbset{
+  aibox/.style={
+    width=\linewidth,
+    top=8pt,
+    bottom=4pt,
+    colback=blue!6!white,
+    colframe=black,
+    colbacktitle=black,
+    enhanced,
+    center,
+    attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
+    boxed title style={boxrule=0pt,colframe=white,},
+  }
+}
+
+\fancypagestyle{headstyle}{
+    \fancyhead[L]{
+        \includegraphics[width=80pt]{logo/larg-logo.pdf}
+    }
+    \fancyhead[C]{}
+    \fancyhead[R]{}
+
+}
+
+
+\newtcolorbox{AIbox}[2][]{aibox,title=#2,#1}
+
+\tcbset{
+  takeawaybox/.style={
+    width=\linewidth,
+    top=8pt,
+    bottom=4pt,
+    colback=hidden-yellow,
+    colframe=black,
+    colbacktitle=black,
+    enhanced,
+    center,
+    attach boxed title to top left={yshift=-0.1in,xshift=0.15in},
+    boxed title style={boxrule=0pt,colframe=white,},
+  }
+}
+
+\newtcolorbox{TakeawayBox}[2][]{takeawaybox,title=#2,#1}
+
+\title{\vspace{-5pt}\raisebox{-0.5em}{\includegraphics[height=2em]{figures/icon.pdf}}\ \  Towards Reasoning Era: A Survey of \\ Long Chain-of-Thought for Reasoning Large Language Models }
+
+
+\author{
+  Qiguang Chen$^{\dagger}$ \quad Libo Qin$^{\ddagger}$ \quad Jinhao Liu$^{\dagger}$ \quad Dengyun Peng$^{\dagger}$ \quad Jiannan Guan$^{\dagger}$   \\
+  \textbf{Peng Wang$^{\ddagger}$ \quad Mengkang Hu$^{\diamondsuit}$ \quad Yuhang Zhou$^{\heartsuit}$ \quad Te Gao$^{\ddagger}$ \quad Wanxiang Che}$^{\dagger}$ \\
+  $^{\dagger}$ LARG, \\
+  $^{\dagger}$ Research Center for Social Computing and Interactive Robotics,\\
+	$^\dagger$ Harbin Institute of Technology\\
+	$^{\ddagger}$ School of Computer Science and Engineering, Central South University \\
+	$^\diamondsuit$ The University of Hong Kong \\
+  $^{\heartsuit}$ Fudan University\\
+	\texttt{\{qgchen,car\}@ir.hit.edu.cn},  \texttt{lbqin@csu.edu.cn} \\
+  \\
+  Project: \url{https://long-cot.github.io/}\\
+  \\
+  Github: \href{https://github.com/LightChen233/Awesome-Long-Chain-of-Thought-Reasoning}{\texttt{LightChen233/Awesome-Long-Chain-of-Thought-Reasoning}} \\
+  \\
+  \\
+  \\
+  \includegraphics[width=\textwidth]{figures/head_image.pdf}
+  \\
+  \\
+  \\
+}
+
+
+\begin{document}
+	
+	
+	\maketitle
+
+  \newpage
+	\begin{abstract}
+    Recent advancements in reasoning with large language models (RLLMs), such as OpenAI-o1 and DeepSeek-R1, have demonstrated their impressive capabilities in complex domains like mathematics and coding. A central factor in their success lies in the application of long chain-of-thought (Long CoT) characteristics, which enhance reasoning abilities and enable the solution of intricate problems. However, despite these developments, a comprehensive survey on Long CoT is still lacking, limiting our understanding of its distinctions from traditional short chain-of-thought (Short CoT) and complicating ongoing debates on issues like ``overthinking'' and ``inference-time scaling''.
+    This survey seeks to fill this gap by offering a unified perspective on Long CoT. Specifically, (1) We first distinguish Long CoT from Short CoT and introduce a novel taxonomy to categorize current reasoning paradigms. (2) Next, we explore the key characteristics of Long CoT: deep reasoning, extensive exploration, and feasible reflection, which enable models to handle more complex tasks and produce more efficient, coherent outcomes compared to the shallower Short CoT. (3) We then investigate key phenomena such as the emergence of Long CoT with these characteristics, including overthinking, and inference-time scaling, offering insights into how these processes manifest in practice.
+    (4) Finally, we identify significant research gaps and highlight promising future directions, including the integration of multi-modal reasoning, efficiency improvements, and enhanced knowledge frameworks.
+    By providing a structured overview, this survey aims to inspire future research and further the development of reasoning large language models~\footnote{Our logo refers to a cute cartoon image - Snake Puppy. Header Image is inspired by \citet{wang2025multimodal}}.
+
+	\end{abstract}
+  \pagestyle{headstyle}
+	\input{sections/introduction}
+	\input{sections/difference}
+  \input{sections/analysis}
+  
+	\input{sections/deep_reasoning}
+  \input{sections/feasible_reflection}
+	\input{sections/extensive_exploration}
+  \input{sections/resources}
+
+	
+	\input{sections/future}
+	\input{sections/related_work}
+  \input{sections/conclusion}
+	
+	
+	\bibliographystyle{./plainnat}
+	\bibliography{ref}
+
+\end{document}

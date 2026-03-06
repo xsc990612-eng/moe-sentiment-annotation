@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2602.02204",
+  "title": "vLLM-Omni: Fully Disaggregated Serving for Any-to-Any Multimodal Models",
+  "authors": ["Peiqi Yin", "Jiangyun Zhu", "Han Gao", "Chenguang Zheng", "Yongxiang Huang", "Taichang Zhou", "Ruirui Yang", "Weizhi Liu", "Weiqing Chen", "Canlin Guo", "Didan Deng", "Zifeng Mo", "Cong Wang", "James Cheng", "Roger Wang", "Hongsheng Liu"],
+  "abstract": "Any-to-any multimodal models that jointly handle text, images, video, and audio represent a significant advance in multimodal AI. However, their complex architectures pose substantial challenges for efficient serving.",
+  "score": 5,
+  "source_term": "vLLM inference optimization serving",
+  "direction": "vllm-inference-optimization",
+  "published": "2026-02-02",
+  "venue": "arXiv/OSDI/SOSP级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

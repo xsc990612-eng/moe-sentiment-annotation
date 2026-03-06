@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1904.07695",
+  "title": "Short Text Topic Modeling Techniques, Applications, and Performance: A Survey",
+  "authors": ["Qiang Jipeng", "Qian Zhenyu", "Li Yun", "Yuan Yunhao", "Wu Xindong"],
+  "abstract": "Analyzing short texts infers discriminative and coherent latent topics that is a critical and fundamental task since many real-world applications require semantic understanding of short texts. Traditional long text topic modeling algorithms (e.g., PLSA and LDA) based on word co-occurrences cannot solve this problem very well since short texts do not contain enough word co-occurrence information.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2019-04-13",
+  "venue": "TKDE/CSUR领域重要综述",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

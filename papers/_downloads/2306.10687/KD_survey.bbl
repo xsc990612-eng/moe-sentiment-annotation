@@ -1,0 +1,684 @@
+\begin{thebibliography}{100}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{aguinaldo2019compressing}
+Aguinaldo, A., et~al.: Compressing gans using knowledge distillation. arXiv
+  preprint arXiv:1902.00159  (2019)
+
+\bibitem{ahn2019variational}
+Ahn, S., et~al.: Variational information distillation for knowledge transfer.
+  In: CVPR. pp. 9163--9171 (2019)
+
+\bibitem{caron2021emerging}
+et~al., C.: Emerging properties in self-supervised vision transformers. In:
+  ICCV. pp. 9650--9660 (2021)
+
+\bibitem{chen2021exploring}
+et~al., C.: Exploring simple siamese representation learning. In: CVPR. pp.
+  15750--15758 (2021)
+
+\bibitem{chen2022dearkd}
+et~al, C.: Dearkd: Data-efficient early knowledge distillation for vision
+  transformers. In: CVPR. pp. 12052--12062 (2022)
+
+\bibitem{grill2020bootstrap}
+et~al., G.: Bootstrap your own latent-a new approach to self-supervised
+  learning. NeurIPS  \textbf{33},  21271--21284 (2020)
+
+\bibitem{he2020momentum}
+et~al, H.: Momentum contrast for unsupervised visual representation learning.
+  In: CVPR. pp. 9729--9738 (2020)
+
+\bibitem{jang2021self}
+et~al, J.: Self-distilled self-supervised representation learning. arXiv
+  preprint arXiv:2111.12958  (2021)
+
+\bibitem{jia2021efficient}
+et~al., J.: Efficient vision transformers via fine-grained manifold
+  distillation. arXiv preprint arXiv:2107.01378  (2021)
+
+\bibitem{wang2022attention}
+et~al., W.: Attention distillation: self-supervised vision transformer students
+  need more guidance. arXiv preprint arXiv:2210.00944  (2022)
+
+\bibitem{yang2022vitkd}
+et~al, Y.: Vitkd: Practical guidelines for vit feature knowledge distillation.
+  arXiv preprint arXiv:2209.02432  (2022)
+
+\bibitem{zhang2022bootstrapping}
+et~al, Z.: Bootstrapping vits: Towards liberating vision transformers from
+  pre-training. In: CVPR. pp. 8944--8953 (2022)
+
+\bibitem{anil2018large}
+Anil, R., et~al.: Large scale distributed neural network training through
+  online distillation. ICLR  (2018)
+
+\bibitem{belagiannis2018adversarial}
+Belagiannis, V., et~al.: Adversarial network compression. In: ECCV Workshops.
+  pp.~0--0 (2018)
+
+\bibitem{cazenavette2022dataset}
+Cazenavette, G., et~al.: Dataset distillation by matching training
+  trajectories. In: CVPR. pp. 4750--4759 (2022)
+
+\bibitem{chen2020online}
+Chen, D., et~al.: Online knowledge distillation with diverse peers. In: AAAI.
+  vol.~34, pp. 3430--3437 (2020)
+
+\bibitem{chen2021cross}
+Chen, D., et~al.: Cross-layer distillation with semantic calibration. In: AAAI.
+  vol.~35, pp. 7028--7036 (2021)
+
+\bibitem{chen2022knowledge}
+Chen, D., et~al.: Knowledge distillation with the reused teacher classifier.
+  In: CVPR. pp. 11933--11942 (2022)
+
+\bibitem{chen2017learning}
+Chen, G., et~al.: Learning efficient object detection models with knowledge
+  distillation. NeurIPS  \textbf{30} (2017)
+
+\bibitem{chen2020distilling}
+Chen, H., et~al.: Distilling portable generative adversarial networks for image
+  translation. In: AAAI. vol.~34, pp. 3585--3592 (2020)
+
+\bibitem{chen2021distilling}
+Chen, P., et~al.: Distilling knowledge via knowledge review. In: CVPR. pp.
+  5008--5017 (2021)
+
+\bibitem{chen2020simple}
+Chen, T., et~al.: A simple framework for contrastive learning of visual
+  representations. In: ICML. pp. 1597--1607. PMLR (2020)
+
+\bibitem{chen2019two}
+Chen, X., et~al.: A two-teacher framework for knowledge distillation. In:
+  International Symposium on Neural Networks. pp. 58--66. Springer (2019)
+
+\bibitem{chen2018darkrank}
+Chen, Y., et~al.: Darkrank: Accelerating deep metric learning via cross sample
+  similarities transfer. In: AAAI. vol.~32 (2018)
+
+\bibitem{chen2020improving}
+Chen, Z., et~al.: Improving knowledge distillation via category structure. In:
+  ECCV. pp. 205--219. Springer (2020)
+
+\bibitem{cho2019efficacy}
+Cho, J.H., Hariharan, B.: On the efficacy of knowledge distillation. In: ICCV.
+  pp. 4794--4802 (2019)
+
+\bibitem{chung2020feature}
+Chung, I., et~al.: Feature-map-level online adversarial knowledge distillation.
+  In: ICML. pp. 2006--2015. PMLR (2020)
+
+\bibitem{deng2009imagenet}
+Deng, J., et~al.: Imagenet: A large-scale hierarchical image database. In:
+  CVPR. pp. 248--255. IEEE (2009)
+
+\bibitem{devlin2018bert}
+Devlin, J., et~al.: Bert: Pre-training of deep bidirectional transformers for
+  language understanding. arXiv preprint arXiv:1810.04805  (2018)
+
+\bibitem{ding2019adaptive}
+Ding, Q., et~al.: Adaptive regularization of labels. arXiv preprint
+  arXiv:1908.05474  (2019)
+
+\bibitem{do2019compact}
+Do, T., et~al.: Compact trilinear interaction for visual question answering.
+  In: ICCV. pp. 392--401 (2019)
+
+\bibitem{dosovitskiy2020image}
+Dosovitskiy, A., et~al.: An image is worth 16x16 words: Transformers for image
+  recognition at scale. arXiv preprint arXiv:2010.11929  (2020)
+
+\bibitem{fang2019data}
+Fang, G., Song, J., Shen, C., Wang, X., Chen, D., Song, M.: Data-free
+  adversarial distillation. arXiv preprint arXiv:1912.11006  (2019)
+
+\bibitem{fang2021contrastive}
+Fang, G., et~al.: Contrastive model inversion for data-free knowledge
+  distillation. arXiv preprint arXiv:2105.08584  (2021)
+
+\bibitem{fang2022up}
+Fang, G., et~al.: Up to 100x faster data-free knowledge distillation. In: AAAI.
+  vol.~36, pp. 6597--6604 (2022)
+
+\bibitem{fukuda2017efficient}
+Fukuda, T., et~al.: Efficient knowledge distillation from an ensemble of
+  teachers. In: Interspeech. pp. 3697--3701 (2017)
+
+\bibitem{furlanello2018born}
+Furlanello, T., et~al.: Born again neural networks. In: ICML. pp. 1607--1616.
+  PMLR (2018)
+
+\bibitem{gatys2015neural}
+Gatys, L.A., et~al.: A neural algorithm of artistic style. arXiv preprint
+  arXiv:1508.06576  (2015)
+
+\bibitem{ge2020mutual}
+Ge, Y., et~al.: Mutual mean-teaching: Pseudo label refinery for unsupervised
+  domain adaptation on person re-identification. ICLR  (2020)
+
+\bibitem{ge2021self}
+Ge, Y., et~al.: Self-distillation with batch knowledge ensembling improves
+  imagenet classification. arXiv preprint arXiv:2104.13298  (2021)
+
+\bibitem{goodfellow2014generative}
+Goodfellow, I., et~al.: Generative adversarial nets. NeurIPS  \textbf{27}
+  (2014)
+
+\bibitem{gou2021knowledge}
+Gou, J., Yu, B., Maybank, S.J., Tao, D.: Knowledge distillation: A survey.
+  International Journal of Computer Vision  \textbf{129}(6),  1789--1819 (2021)
+
+\bibitem{guan2020differentiable}
+Guan, Y., et~al.: Differentiable feature aggregation search for knowledge
+  distillation. In: ECCV. pp. 469--484. Springer (2020)
+
+\bibitem{guo2021reducing}
+Guo, J.: Reducing the teacher-student gap via adaptive temperatures. openreview
+   (2021)
+
+\bibitem{guo2020online}
+Guo, Q., et~al.: Online knowledge distillation via collaborative learning. In:
+  CVPR. pp. 11020--11029 (2020)
+
+\bibitem{gupta2016cross}
+Gupta, S., et~al.: Cross modal distillation for supervision transfer. In: CVPR.
+  pp. 2827--2836 (2016)
+
+\bibitem{he2016deep}
+He, K., et~al.: Deep residual learning for image recognition. In: CVPR. pp.
+  770--778 (2016)
+
+\bibitem{he2018multi}
+He, X., et~al.: Multi-task zipping via layer-wise neuron sharing. NeurIPS
+  \textbf{31} (2018)
+
+\bibitem{heo2019comprehensive}
+Heo, B., et~al.: A comprehensive overhaul of feature distillation. In: ICCV.
+  pp. 1921--1930 (2019)
+
+\bibitem{heo2019knowledge}
+Heo, B., et~al.: Knowledge transfer via distillation of activation boundaries
+  formed by hidden neurons. In: AAAI. vol.~33, pp. 3779--3787 (2019)
+
+\bibitem{hinton2015distilling}
+Hinton, G., et~al.: Distilling the knowledge in a neural network. arXiv
+  preprint arXiv:1503.02531  (2015)
+
+\bibitem{hou2019learning}
+Hou, Y., et~al.: Learning lightweight lane detection cnns by self attention
+  distillation. In: ICCV. pp. 1013--1021 (2019)
+
+\bibitem{hu2018squeeze}
+Hu, J., et~al.: Squeeze-and-excitation networks. In: CVPR. pp. 7132--7141
+  (2018)
+
+\bibitem{huang2022knowledge}
+Huang, T., et~al.: Knowledge distillation from a stronger teacher. arXiv
+  preprint arXiv:2205.10536  (2022)
+
+\bibitem{huang2017like}
+Huang, Z., Wang, N.: Like what you like: Knowledge distill via neuron
+  selectivity transfer. arXiv preprint arXiv:1707.01219  (2017)
+
+\bibitem{jang2019learning}
+Jang, Y., Lee, H., Hwang, S.J., Shin, J.: Learning what and where to transfer.
+  In: ICML. pp. 3030--3039. PMLR (2019)
+
+\bibitem{ji2021refine}
+Ji, M., et~al.: Refine myself by teaching myself: Feature refinement via
+  self-knowledge distillation. In: CVPR. pp. 10664--10673 (2021)
+
+\bibitem{ji2021show}
+Ji, M., et~al.: Show, attend and distill: Knowledge distillation via
+  attention-based feature matching. In: AAAI. vol.~35, pp. 7945--7952 (2021)
+
+\bibitem{jiao2019tinybert}
+Jiao, X., et~al.: Tinybert: Distilling bert for natural language understanding.
+  arXiv preprint arXiv:1909.10351  (2019)
+
+\bibitem{jin2019knowledge}
+Jin, X., et~al.: Knowledge distillation via route constrained optimization. In:
+  ICCV. pp. 1345--1354 (2019)
+
+\bibitem{kim2018paraphrasing}
+Kim, J., et~al.: Paraphrasing complex network: Network compression via factor
+  transfer. NeurIPS  \textbf{31} (2018)
+
+\bibitem{kim2021feature}
+Kim, J., et~al.: Feature fusion for online mutual knowledge distillation. In:
+  ICPR. pp. 4619--4625. IEEE (2021)
+
+\bibitem{kim2021self}
+Kim, K., et~al.: Self-knowledge distillation with progressive refinement of
+  targets. In: ICCV. pp. 6567--6576 (2021)
+
+\bibitem{kim2017transferring}
+Kim, S.W., Kim, H.E.: Transferring knowledge to smaller network with
+  class-distance loss  (2017)
+
+\bibitem{kim2021comparing}
+Kim, T., et~al.: Comparing kullback-leibler divergence and mean squared error
+  loss in knowledge distillation. arXiv preprint arXiv:2105.08919  (2021)
+
+\bibitem{kim2021distilling}
+Kim, Y., et~al.: Distilling global and local logits with densely connected
+  relations. In: ICCV. pp. 6290--6300 (2021)
+
+\bibitem{kimura2018few}
+Kimura, A., et~al.: Few-shot learning of neural networks from scratch by pseudo
+  example optimization. arXiv preprint arXiv:1802.03039  (2018)
+
+\bibitem{komodakis2017paying}
+Komodakis, N., et~al.: Paying more attention to attention: improving the
+  performance of convolutional neural networks via attention transfer. In: ICLR
+  (2017)
+
+\bibitem{krizhevsky2009learning}
+Krizhevsky, A., Hinton, G., et~al.: Learning multiple layers of features from
+  tiny images. Technical Report  (2009)
+
+\bibitem{lee2018self}
+Lee, S.H., et~al.: Self-supervised knowledge distillation using singular value
+  decomposition. In: ECCV. pp. 335--350 (2018)
+
+\bibitem{lee2019graph}
+Lee, S., Song, B.C.: Graph-based knowledge distillation by multi-head attention
+  network. BMVC  (2019)
+
+\bibitem{li2020residual}
+Li, G., et~al.: Residual distillation: Towards portable deep neural networks
+  without shortcuts. NeurIPS  \textbf{33},  8935--8946 (2020)
+
+\bibitem{li2020gan}
+Li, M., et~al.: Gan compression: Efficient architectures for interactive
+  conditional gans. In: CVPR. pp. 5284--5294 (2020)
+
+\bibitem{li2020local}
+Li, X., et~al.: Local correlation consistency for knowledge distillation. In:
+  ECCV. pp. 18--33. Springer (2020)
+
+\bibitem{lin2022knowledge}
+Lin, S., et~al.: Knowledge distillation via the target-aware transformer. In:
+  CVPR. pp. 10915--10924 (2022)
+
+\bibitem{liu2020metadistiller}
+Liu, B., et~al.: Metadistiller: Network self-boosting via meta-learned top-down
+  distillation. In: ECCV. pp. 694--709. Springer (2020)
+
+\bibitem{liu2022meta}
+Liu, J., et~al.: Meta knowledge distillation. arXiv preprint arXiv:2202.07940
+  (2022)
+
+\bibitem{liu2021exploring}
+Liu, L., et~al.: Exploring inter-channel correlation for diversity-preserved
+  knowledge distillation. In: ICCV. pp. 8271--8280 (2021)
+
+\bibitem{liu2020ktan}
+Liu, P., et~al.: Ktan: knowledge transfer adversarial network. In: IJCNN.
+  pp.~1--7. IEEE (2020)
+
+\bibitem{liu2019ddflow}
+Liu, P., et~al.: Ddflow: Learning optical flow with unlabeled data
+  distillation. In: AAAI. vol.~33, pp. 8770--8777 (2019)
+
+\bibitem{liu2018teacher}
+Liu, R., et~al.: Teacher-student compression with generative adversarial
+  networks. arXiv preprint arXiv:1812.02271  (2018)
+
+\bibitem{liu2019structured}
+Liu, Y., et~al.: Structured knowledge distillation for semantic segmentation.
+  In: CVPR. pp. 2604--2613 (2019)
+
+\bibitem{liu2019knowledge}
+Liu, Y., et~al.: Knowledge distillation via instance relationship graph. In:
+  CVPR. pp. 7096--7104 (2019)
+
+\bibitem{lopes2017data}
+Lopes, R.G., et~al.: Data-free knowledge distillation for deep neural networks.
+  arXiv preprint arXiv:1710.07535  (2017)
+
+\bibitem{luo2019knowledge}
+Luo, S., et~al.: Knowledge amalgamation from heterogeneous networks by common
+  feature learning. arXiv preprint arXiv:1906.10546  (2019)
+
+\bibitem{micaelli2019zero}
+Micaelli, P., Storkey, A.J.: Zero-shot knowledge transfer via adversarial
+  belief matching. NeurIPS  \textbf{32} (2019)
+
+\bibitem{mirzadeh2020improved}
+Mirzadeh, S.I., et~al.: Improved knowledge distillation via teacher assistant.
+  In: AAAI. vol.~34, pp. 5191--5198 (2020)
+
+\bibitem{mobahi2020self}
+Mobahi, H., et~al.: Self-distillation amplifies regularization in hilbert
+  space. NeurIPS  \textbf{33},  3351--3361 (2020)
+
+\bibitem{muller2019does}
+Muller, R., et~al.: When does label smoothing help? NeurIPS  \textbf{32} (2019)
+
+\bibitem{nayak2019zero}
+Nayak, G.K., et~al.: Zero-shot knowledge distillation in deep networks. In:
+  ICML. pp. 4743--4751. PMLR (2019)
+
+\bibitem{nguyen2021stochasticity}
+Nguyen, L.T., et~al.: Stochasticity and skip connection improve knowledge
+  transfer. In: EUSIPCO. pp. 1537--1541. IEEE (2021)
+
+\bibitem{oord2018representation}
+Oord, A.v.d., et~al.: Representation learning with contrastive predictive
+  coding. arXiv preprint arXiv:1807.03748  (2018)
+
+\bibitem{park2021learning}
+Park, D.Y., et~al.: Learning student-friendly teacher networks for knowledge
+  distillation. NeurIPS  \textbf{34},  13292--13303 (2021)
+
+\bibitem{park2019feed}
+Park, S., Kwak, N.: Feed: Feature-level ensemble for knowledge distillation.
+  arXiv preprint arXiv:1909.10754  (2019)
+
+\bibitem{park2019relational}
+Park, W., et~al.: Relational knowledge distillation. In: CVPR. pp. 3967--3976
+  (2019)
+
+\bibitem{passalis2018learning}
+Passalis, N., Tefas, A.: Learning deep representations with probabilistic
+  knowledge transfer. In: ECCV. pp. 268--284 (2018)
+
+\bibitem{passalis2020heterogeneous}
+Passalis, N., et~al.: Heterogeneous knowledge distillation using information
+  flow modeling. In: CVPR. pp. 2339--2348 (2020)
+
+\bibitem{passban2021alp}
+Passban, P., et~al.: Alp-kd: Attention-based layer projection for knowledge
+  distillation. In: AAAI. vol.~35, pp. 13657--13665 (2021)
+
+\bibitem{peng2019correlation}
+Peng, B., et~al.: Correlation congruence for knowledge distillation. In: ICCV.
+  pp. 5007--5016 (2019)
+
+\bibitem{radosavovic2018data}
+Radosavovic, I., et~al.: Data distillation: Towards omni-supervised learning.
+  In: CVPR. pp. 4119--4128 (2018)
+
+\bibitem{roheda2018cross}
+Roheda, S., et~al.: Cross-modality distillation: A case for conditional
+  generative adversarial networks. In: ICASSP. pp. 2926--2930. IEEE (2018)
+
+\bibitem{romero2014fitnets}
+Romero, A., Ballas, N., Kahou, S.E., Chassang, A., Gatta, C., Bengio, Y.:
+  Fitnets: Hints for thin deep nets. ICLR  (2015)
+
+\bibitem{rusu2015policy}
+Rusu, A.A., et~al.: Policy distillation. ICLR  (2016)
+
+\bibitem{sandler2018mobilenetv2}
+Sandler, M., et~al.: Mobilenetv2: Inverted residuals and linear bottlenecks.
+  In: CVPR. pp. 4510--4520 (2018)
+
+\bibitem{sanh2019distilbert}
+Sanh, V., et~al.: Distilbert, a distilled version of bert: smaller, faster,
+  cheaper and lighter. arXiv preprint arXiv:1910.01108  (2019)
+
+\bibitem{shang2021lipschitz}
+Shang, Y., et~al.: Lipschitz continuity guided knowledge distillation. In:
+  ICCV. pp. 10675--10684 (2021)
+
+\bibitem{shen2019customizing}
+Shen, C., et~al.: Customizing student networks from heterogeneous teachers via
+  adaptive knowledge amalgamation. In: ICCV. pp. 3504--3513 (2019)
+
+\bibitem{shen2021progressive}
+Shen, C., et~al.: Progressive network grafting for few-shot knowledge
+  distillation. In: AAAI. vol.~35, pp. 2541--2549 (2021)
+
+\bibitem{shen2022self}
+Shen, Y., et~al.: Self-distillation from the last mini-batch for consistency
+  regularization. In: CVPR. pp. 11943--11952 (2022)
+
+\bibitem{shen2021label}
+Shen, Z., et~al.: Is label smoothing truly incompatible with knowledge
+  distillation: An empirical study. ICLR  (2021)
+
+\bibitem{shu2021channel}
+Shu, C., et~al.: Channel-wise knowledge distillation for dense prediction. In:
+  ICCV. pp. 5311--5320 (2021)
+
+\bibitem{son2021densely}
+Son, W., et~al.: Densely guided knowledge distillation using multiple teacher
+  assistants. In: ICCV. pp. 9395--9404 (2021)
+
+\bibitem{song2018collaborative}
+Song, G., Chai, W.: Collaborative learning for deep neural networks. In:
+  NeurIPS. pp. 1832--1841 (2018)
+
+\bibitem{song2021robust}
+Song, L., et~al.: Robust knowledge transfer via hybrid forward on the
+  teacher-student model. In: AAAI. pp. 2558--2566 (2021)
+
+\bibitem{srinivas2018knowledge}
+Srinivas, S., Fleuret, F.: Knowledge transfer with jacobian matching. In: ICML.
+  pp. 4723--4731. PMLR (2018)
+
+\bibitem{sun2019deeply}
+Sun, D., et~al.: Deeply-supervised knowledge synergy. In: CVPR. pp. 6997--7006
+  (2019)
+
+\bibitem{szegedy2016rethinking}
+Szegedy, C., et~al.: Rethinking the inception architecture for computer vision.
+  In: CVPR. pp. 2818--2826 (2016)
+
+\bibitem{tarvainen2017mean}
+Tarvainen, A., Valpola, H.: Mean teachers are better role models:
+  Weight-averaged consistency targets improve semi-supervised deep learning
+  results. NeurIPS  \textbf{30} (2017)
+
+\bibitem{thoker2019cross}
+Thoker, F.M., Gall, J.: Cross-modal knowledge distillation for action
+  recognition. In: ICIP. pp. 6--10. IEEE (2019)
+
+\bibitem{tian2019contrastive}
+Tian, Y., Krishnan, D., Isola, P.: Contrastive representation distillation.
+  ICLR  (2020)
+
+\bibitem{touvron2021going}
+Touvron, H., et~al.: Going deeper with image transformers. In: ICCV. pp. 32--42
+  (2021)
+
+\bibitem{tung2019similarity}
+Tung, F., Mori, G.: Similarity-preserving knowledge distillation. In: ICCV. pp.
+  1365--1374 (2019)
+
+\bibitem{vaswani2017attention}
+Vaswani, A., et~al.: Attention is all you need. In: NeurIPS. pp. 5998--6008
+  (2017)
+
+\bibitem{walawalkar2020online}
+Walawalkar, D., Shen, Z., Savvides, M.: Online ensemble model compression using
+  knowledge distillation. In: ECCV. pp. 18--35. Springer (2020)
+
+\bibitem{wang2021knowledge}
+Wang, L., Yoon, K.J.: Knowledge distillation and student-teacher learning for
+  visual intelligence: A review and new outlooks. IEEE Transactions on Pattern
+  Analysis and Machine Intelligence  (2021)
+
+\bibitem{wang2020gan}
+Wang, W., et~al.: Gan-knowledge distillation for one-stage object detection.
+  IEEE Access  \textbf{8},  60719--60727 (2020)
+
+\bibitem{wang2018adversarial}
+Wang, Y., et~al.: Adversarial learning of portable student networks. In: AAAI.
+  vol.~32 (2018)
+
+\bibitem{wu2019distilled}
+Wu, A., et~al.: Distilled person re-identification: Towards a more scalable
+  system. In: CVPR. pp. 1187--1196 (2019)
+
+\bibitem{wu2021peer}
+Wu, G., Gong, S.: Peer collaborative learning for online knowledge
+  distillation. In: AAAI. vol.~35, pp. 10302--10310 (2021)
+
+\bibitem{xiang2020learning}
+Xiang, L., et~al.: Learning from multiple experts: Self-paced knowledge
+  distillation for long-tailed classification. In: ECCV. pp. 247--263. Springer
+  (2020)
+
+\bibitem{xu2020knowledge}
+Xu, G., et~al.: Knowledge distillation meets self-supervision. In: ECCV. pp.
+  588--604. Springer (2020)
+
+\bibitem{xu2020feature}
+Xu, K., et~al.: Feature normalized knowledge distillation for image
+  classification. In: ECCV. pp. 664--680. Springer (2020)
+
+\bibitem{xu2019data}
+Xu, T.B., Liu, C.L.: Data-distortion guided self-distillation for deep neural
+  networks. In: AAAI. vol.~33, pp. 5565--5572 (2019)
+
+\bibitem{yang2019snapshot}
+Yang, C., et~al.: Snapshot distillation: Teacher-student optimization in one
+  generation. In: CVPR. pp. 2859--2868 (2019)
+
+\bibitem{yang2021hierarchical}
+Yang, C., et~al.: Hierarchical self-supervised augmented knowledge
+  distillation. In: IJCAI. pp. 1217--1223 (2021)
+
+\bibitem{yang2022cross}
+Yang, C., et~al.: Cross-image relational knowledge distillation for semantic
+  segmentation. In: CVPR. pp. 12319--12328 (2022)
+
+\bibitem{yang2022knowledge}
+Yang, C., et~al.: Knowledge distillation using hierarchical self-supervision
+  augmented distribution. TNNLS  (2022)
+
+\bibitem{yang2022mixskd}
+Yang, C., et~al.: Mixskd: Self-knowledge distillation from mixup for image
+  recognition. In: ECCV (2022)
+
+\bibitem{yang2022mutual}
+Yang, C., et~al.: Mutual contrastive learning for visual representation
+  learning. In: AAAI. vol.~36, pp. 3045--3053 (2022)
+
+\bibitem{yang2021knowledge}
+Yang, J., et~al.: Knowledge distillation via softmax regression representation
+  learning. ICLR (2021)
+
+\bibitem{yang2020mutualnet}
+Yang, T., et~al.: Mutualnet: Adaptive convnet via mutual learning from network
+  width and resolution. In: ECCV. pp. 299--315. Springer (2020)
+
+\bibitem{yao2020knowledge}
+Yao, A., Sun, D.: Knowledge transfer via dense cross-layer mutual-distillation.
+  In: ECCV. pp. 294--311. Springer (2020)
+
+\bibitem{ye2020distilling}
+Ye, H.J., et~al.: Distilling cross-task knowledge via relationship matching.
+  In: CVPR. pp. 12396--12405 (2020)
+
+\bibitem{ye2019amalgamating}
+Ye, J., et~al.: Amalgamating filtered knowledge: Learning task-customized
+  student from multi-task teachers. arXiv preprint arXiv:1905.11569  (2019)
+
+\bibitem{yim2017gift}
+Yim, J., et~al.: A gift from knowledge distillation: Fast optimization, network
+  minimization and transfer learning. In: CVPR. pp. 4133--4141 (2017)
+
+\bibitem{yin2020dreaming}
+Yin, H., et~al.: Dreaming to distill: Data-free knowledge transfer via
+  deepinversion. In: CVPR. pp. 8715--8724 (2020)
+
+\bibitem{yoo2019knowledge}
+Yoo, J., et~al.: Knowledge extraction with no observable data. NeurIPS
+  \textbf{32} (2019)
+
+\bibitem{you2017learning}
+You, S., et~al.: Learning from multiple teacher networks. In: SIGKDD. pp.
+  1285--1294 (2017)
+
+\bibitem{yuan2020revisiting}
+Yuan, L., et~al.: Revisiting knowledge distillation via label smoothing
+  regularization. In: CVPR. pp. 3903--3911 (2020)
+
+\bibitem{yue2020matching}
+Yue, K., et~al.: Matching guided distillation. In: ECCV. pp. 312--328 (2020)
+
+\bibitem{yun2020regularizing}
+Yun, S., et~al.: Regularizing class-wise predictions via self-knowledge
+  distillation. In: CVPR. pp. 13876--13885 (2020)
+
+\bibitem{zagoruyko2016wide}
+Zagoruyko, S., Komodakis, N.: Wide residual networks. arXiv preprint
+  arXiv:1605.07146  (2016)
+
+\bibitem{zagoruyko2016paying}
+Zagoruyko, S., Komodakis, N.: Paying more attention to attention: Improving the
+  performance of convolutional neural networks via attention transfer. ICLR
+  (2017)
+
+\bibitem{zhai2019lifelong}
+Zhai, M., et~al.: Lifelong gan: Continual learning for conditional image
+  generation. In: ICCV. pp. 2759--2768 (2019)
+
+\bibitem{zhang2019your}
+Zhang, L., et~al.: Be your own teacher: Improve the performance of
+  convolutional neural networks via self distillation. In: ICCV. pp. 3713--3722
+  (2019)
+
+\bibitem{zhang2020auxiliary}
+Zhang, L., et~al.: Auxiliary training: Towards accurate and robust models. In:
+  CVPR. pp. 372--381 (2020)
+
+\bibitem{zhang2020task}
+Zhang, L., et~al.: Task-oriented feature distillation. NeurIPS  \textbf{33},
+  14759--14771 (2020)
+
+\bibitem{zhang2021self}
+Zhang, L., et~al.: Self-distillation: Towards efficient and compact neural
+  networks. TPAMI  (2021)
+
+\bibitem{zhang2022wavelet}
+Zhang, L., et~al.: Wavelet knowledge distillation: Towards efficient
+  image-to-image translation. In: CVPR. pp. 12464--12474 (2022)
+
+\bibitem{zhang2020reliable}
+Zhang, W., et~al.: Reliable data distillation on graph convolutional network.
+  In: SIGMOD. pp. 1399--1414 (2020)
+
+\bibitem{zhang2020amln}
+Zhang, X., et~al.: Amln: adversarial-based mutual learning network for online
+  knowledge distillation. In: ECCV. pp. 158--173. Springer (2020)
+
+\bibitem{zhang2018deep}
+Zhang, Y., et~al.: Deep mutual learning. In: CVPR. pp. 4320--4328 (2018)
+
+\bibitem{zhang2020prime}
+Zhang, Y., et~al.: Prime-aware adaptive distillation. In: ECCV. pp. 658--674.
+  Springer (2020)
+
+\bibitem{zhao2022decoupled}
+Zhao, B., et~al.: Decoupled knowledge distillation. In: CVPR. pp. 11953--11962
+  (2022)
+
+\bibitem{zhou2021rethinking}
+Zhou, H., et~al.: Rethinking soft labels for knowledge distillation: A
+  bias-variance tradeoff perspective. ICLR  (2021)
+
+\bibitem{zhou2020channel}
+Zhou, Z., et~al.: Channel distillation: Channel-wise attention for knowledge
+  distillation. arXiv preprint arXiv:2006.01683  (2020)
+
+\bibitem{zhu2021complementary}
+Zhu, J., et~al.: Complementary relation contrastive distillation. In: CVPR. pp.
+  9260--9269 (2021)
+
+\bibitem{zhu2018knowledge}
+Zhu, X., et~al.: Knowledge distillation by on-the-fly native ensemble. In:
+  NeurIPS. pp. 7517--7527 (2018)
+
+\bibitem{zhu2021student}
+Zhu, Y., Wang, Y.: Student customized knowledge distillation: Bridging the gap
+  between student and teacher. In: ICCV. pp. 5057--5066 (2021)
+
+\end{thebibliography}

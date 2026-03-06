@@ -1,0 +1,203 @@
+%%%%%%%% ICML 2026 EXAMPLE LATEX SUBMISSION FILE %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs} % for professional tables
+
+% hyperref makes hyperlinks in the resulting PDF.
+% If your build breaks (sometimes temporarily if a hyperlink spans a page)
+% please comment out the following usepackage line and replace
+% \usepackage{icml2026} with \usepackage[nohyperref]{icml2026} above.
+\usepackage{hyperref}
+
+
+% Attempt to make hyperref and algorithmic work together better:
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Use the following line for the initial blind version submitted for review:
+% \usepackage{icml2026}
+
+% For preprint, use
+\usepackage[preprint]{icml2026}
+
+% If accepted, instead use the following line for the camera-ready submission:
+% \usepackage[accepted]{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{rotating}
+\usepackage{xcolor}
+% if you use cleveref..
+\usepackage[capitalize,noabbrev]{cleveref}
+\newcommand{\squishlist}{
+	\begin{list}{$\bullet$}
+		{ \setlength{\itemsep}{1pt}
+			\setlength{\parsep}{1pt}
+			\setlength{\topsep}{0.5pt}
+			\setlength{\partopsep}{0.5pt}
+			\setlength{\leftmargin}{1em}
+			\setlength{\labelwidth}{1em}
+			\setlength{\labelsep}{0.6em}
+		}
+	}
+	\newcommand{\squishend}{
+	\end{list}
+}
+
+\newcommand{\cgcomment}[1]{%
+    \textcolor{red}{\textbf{[cgzheng:#1]}}%
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% THEOREMS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Todonotes is useful during development; simply uncomment the next line
+%    and comment out the line below the next line to turn off comments
+%\usepackage[disable,textsize=tiny]{todonotes}
+\usepackage[textsize=tiny]{todonotes}
+
+\newcommand{\stitlestart}[1]{\noindent{\bf #1.\/}}
+
+\usepackage{color}
+\definecolor{ZpfGreen}{RGB}{0,100,0}
+\definecolor{ZpfRed}{RGB}{255,0,102}
+\newcommand{\pq}[1]{\textcolor{ZpfRed}{pq: #1}}
+
+\newcommand{\stitle}[1]{\vspace*{0.0em}\noindent{\bf #1.\/}}
+
+\newcommand{\name}{{vLLM-Omni}}
+% The \icmltitle you define below is probably too long as a header.
+% Therefore, a short form for the running title is supplied here:
+% \icmltitlerunning{Submission and Formatting Instructions for ICML 2026}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{\name{}: Fully Disaggregated Serving for Any-to-Any Multimodal Models}
+
+  % It is OKAY to include author information, even for blind submissions: the
+  % style file will automatically remove it for you unless you've provided
+  % the [accepted] option to the icml2026 package.
+
+  % List of affiliations: The first argument should be a (short) identifier you
+  % will use later to specify author affiliations Academic affiliations
+  % should list Department, University, City, Region, Country Industry
+  % affiliations should list Company, City, Region, Country
+
+  % You can specify symbols, otherwise they are numbered in order. Ideally, you
+  % should not use this facility. Affiliations will be numbered in order of
+  % appearance and this is the preferred way.
+  \icmlsetsymbol{equal}{*}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Peiqi Yin}{equal,hw,cuhk}
+    \icmlauthor{Jiangyun Zhu}{equal,cas}
+    \icmlauthor{Han Gao}{equal,hw}
+    \icmlauthor{Chenguang Zheng}{equal,hw}
+    \icmlauthor{Yongxiang Huang}{equal,hw}
+    \icmlauthor{Taichang Zhou}{equal,hw}
+    \icmlauthor{Ruirui Yang}{equal,hw}
+    \icmlauthor{Weizhi Liu}{equal,hw}
+    \icmlauthor{Weiqing Chen}{equal,hw}
+    \icmlauthor{Canlin Guo}{hw}
+    \icmlauthor{Didan Deng}{hw}
+    \icmlauthor{Zifeng Mo}{sysu}
+    \icmlauthor{Cong Wang}{hw}
+    % \icmlauthor{Ziming Huang}{ali}
+    % \icmlauthor{Baoyuan Qi}{xiaomi}
+    % \icmlauthor{XXX}{hw}
+    % \icmlauthor{XXX}{hw}
+    % \icmlauthor{...}{hw}
+    % \icmlauthor{XXX}{hw}
+    \icmlauthor{James Cheng}{cuhk}
+    \icmlauthor{Roger Wang}{ind}
+    \icmlauthor{Hongsheng Liu}{hw}
+    %\icmlauthor{}{sch}
+    %\icmlauthor{}{sch}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{hw}{AI Framework and Data Technology Lab, Huawei}
+  \icmlaffiliation{cuhk}{The Chinese University of Hong Kong}
+  \icmlaffiliation{cas}{Institute of Software, Chinese Academy of Sciences}
+  \icmlaffiliation{sysu}{Sun Yat-sen University}
+  \icmlaffiliation{ind}{Independent researcher }
+  % \icmlaffiliation{ali}{Alibaba Cloud}
+  % \icmlaffiliation{xiaomi}{Xiaomi}
+
+  \icmlcorrespondingauthor{Hongsheng Liu}{liuhongsheng4@huawei.com}
+
+  % You may provide any keywords that you find helpful for describing your
+  % paper; these are used to populate the "keywords" metadata in the PDF but
+  % will not be shown in the document
+  \icmlkeywords{Machine Learning, ICML}
+
+  \vskip 0.3in
+]
+
+% this must go after the closing bracket ] following \twocolumn[ ...
+
+% This command actually creates the footnote in the first column listing the
+% affiliations and the copyright notice. The command takes one argument, which
+% is text to display at the start of the footnote. The \icmlEqualContribution
+% command is standard text for equal contribution. Remove it (just {}) if you
+% do not need this facility.
+
+% Use ONE of the following lines. DO NOT remove the command.
+% If you have no special notice, KEEP empty braces:
+% \printAffiliationsAndNotice{}  % no special notice (required even if empty)
+% Or, if applicable, use the standard equal contribution text:
+\printAffiliationsAndNotice{\textsuperscript{*}Core Contributor. }
+
+\begin{abstract}
+Any-to-any multimodal models that jointly handle text, images, video, and audio represent a significant advance in multimodal AI. However, their complex architectures (typically combining multiple autoregressive LLMs, diffusion transformers, and other specialized components) pose substantial challenges for efficient model serving. Existing serving systems are mainly tailored to a single paradigm, such as autoregressive LLMs for text generation or diffusion transformers for visual generation. They lack support for any-to-any pipelines that involve multiple interconnected model components. As a result, developers must manually handle cross-stage interactions, leading to huge performance degradation. 
+We present \name{}, a fully disaggregated serving system for any-to-any models. \name{} features a novel stage abstraction that enables users to decompose complex any-to-any architectures into interconnected stages represented as a graph, and a disaggregated stage execution backend that optimizes resource utilization and throughput across stages. Each stage is independently served by an LLM or diffusion engine with per-stage request batching, flexible GPU allocation, and unified inter-stage connectors for data routing. Experimental results demonstrate that \name{} reduces job completion time (JCT) by up to 91.4\% compared to baseline methods. The code is public available at \href{https://github.com/vllm-project/vllm-omni}{https://github.com/vllm-project/vllm-omni}.
+
+\end{abstract}
+
+\input{sections/1_introduction}
+\input{sections/2_background}
+\input{sections/3_designs}
+\input{sections/4_evaluation}
+\input{sections/5_related_work}
+\input{sections/6_conclusion}
+
+\bibliography{main}
+\bibliographystyle{icml2026}
+
+
+\end{document}
+
+% This document was modified from the file originally made available by
+% Pat Langley and Andrea Danyluk for ICML-2K. This version was created
+% by Iain Murray in 2018, and modified by Alexandre Bouchard in
+% 2019 and 2021 and by Csaba Szepesvari, Gang Niu and Sivan Sabato in 2022.
+% Modified again in 2023 and 2024 by Sivan Sabato and Jonathan Scarlett.
+% Previous contributors include Dan Roy, Lise Getoor and Tobias
+% Scheffer, which was slightly modified from the 2010 version by
+% Thorsten Joachims & Johannes Fuernkranz, slightly modified from the
+% 2009 version by Kiri Wagstaff and Sam Roweis's 2008 version, which is
+% slightly modified from Prasad Tadepalli's 2007 version which is a
+% lightly changed version of the previous year's version by Andrew
+% Moore, which was in turn edited from those of Kristian Kersting and
+% Codrina Lauth. Alex Smola contributed to the algorithmic style files.

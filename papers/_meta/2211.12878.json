@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2211.12878",
+  "title": "Mitigating Data Sparsity for Short Text Topic Modeling by Topic-Semantic Contrastive Learning",
+  "authors": ["Xiaobao Wu", "Anh Tuan Luu", "Xinshuai Dong"],
+  "abstract": "To overcome the data sparsity issue in short text topic modeling, existing methods commonly rely on data augmentation or the data characteristic of short texts to introduce more word co-occurrence information.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2022-11-23",
+  "venue": "EMNLP/NAACL顶会级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

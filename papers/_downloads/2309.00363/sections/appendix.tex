@@ -1,0 +1,368 @@
+\section{Appendix}
+
+\subsection{Fine-tuning Dataset description}
+\label{app:data}
+In this section, we describe the fine-tuning datasets curated in \ours, and summarize the statistics and information in Table~\ref{tab:dataset}. 
+These datasets are derived from existing and widely used fine-tuning datasets that cover diverse domains, such as code, natural language, dialogues, and math problems. 
+The curated fine-tuning datasets exhibit different degrees of heterogeneity across clients, which pose various challenges and opportunities for fine-tuning LLMs in FL. 
+We describe the construction and characteristics of each dataset in detail below and illustrate their scenarios. 
+We will constantly adopt new datasets for fine-tuning LLMs in \ours.
+
+\begin{table*}[htbp]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Statistics and information of the fine-tuning datasets.}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{cccccc}
+\toprule
+Name & \#Client & \#Sample & Split & Domain & Evaluation Dataset\\ \hline
+\textit{Fed\databar CodeAlpaca} & 9 & $\sim$8.0k & Meta & Code Generation & \textit{HumanEval} \\
+\textit{Fed\databar Dolly} & 8 & $\sim$15.0k & Meta & Generic Language & \textit{HELM}\\ 
+\textit{Fed\databar GSM8K-3} & 3 & $\sim$7.5k & IID & CoT & \textit{GSM8K-test} \\ 
+\textit{Fed\databar CodeSearchNet} & 6 & $\sim$1880.8k & Meta & Code Generation & \textit{HumanEval} \\ \hline
+\textit{Alpaca} & - & $\sim$52.0k & - & Generic Language & \textit{HELM} \\ 
+\textit{CleanedAlpaca} & - & $\sim$51.8k & - & Generic Language & \textit{HELM}\\
+\bottomrule
+\end{tabular}
+}
+\label{tab:dataset}
+\end{table*}
+
+\subsubsection{Federated fine-tuning dataset}
+The federated fine-tuning datasets are a collection of curated datasets that we adopt based on the meta-information or some distribution of the original corpora. 
+Users can directly use them for federated fine-tuning LLMs.
+
+\noindent\textbf{\textit{Fed\databar CodeAlpaca}} is a federated version of \textit{CodeAlpaca}~\citep{codealpaca}, a code dataset that contains ten programming languages, including C, C\#, C++, Go, Java, PHP, Pascal, Python, Scale, and X86-64 Assemble. We exclude the X86-64 Assembly samples, as they are very scarce in the original corpora. Then, we split the remaining samples into nine subsets based on the language category and assign each subset to one client.
+
+\noindent\textbf{\textit{Fed\databar Dolly}} is a federated corpus dataset derived from \textit{Databricks-dolly-15k}~\citep{DatabricksBlog2023DollyV2}, which comprises eight categories of NLP tasks: brainstorming, classification, closed QA, creative writing, general QA, information extraction, open QA, and summarization. The corpora within each client only belong to one category.
+
+\noindent\textbf{\textit{Fed\databar GSM8K-3}} is built from \textit{GSM8K}~\citep{cobbe2021gsm8k}, which is a mathematical fine-tuning dataset consisting of 7.5K training problems and 1K test problems. We split the training problems into three subsets by the uniform splitter, and assign each subset to one client.
+
+In addition to the three datasets introduced in the main text, we also curate another code dataset, \textit{Fed\databar CodeSearchNet}, as an alternative to \textit{Fed\databar CodeAlpaca}.
+
+\noindent\textbf{\textit{Fed\databar CodeSearchNet}} is built from \textit{CodeSearchNet}~\citep{CodeSearchNet}, which is a large-scale code dataset of functions and their associated documentation for six programming languages: Go, Java, JavaScript, PHP, Python, and Ruby. The data are extracted from open-source projects on GitHub. 
+Similar to \textit{Fed\databar CodeAlpaca}, we split the samples into six subsets according to the language category and allocate each subset to one client.
+
+\subsubsection{Centralized fine-tuning dataset}
+The centralized fine-tuning datasets are a collection of corpora that we have collected from the Internet without any prior partitioning. 
+Users can use our provided splitters to customize the data partition according to different criteria, such as heterogeneity, number balance, root verb, etc.
+
+\noindent\textbf{\textit{Alpaca}}~\citep{alpaca} is a fine-tuning dataset containing natural language questions and responses for various NLP tasks such as text generation, translation, and open QA. The dataset covers a wide range of domains, such as math, text processing, code generation, etc.
+
+\noindent\textbf{\textit{CleanedAlpaca}}~\citep{cleanedalpaca} is a fine-tuning dataset that improves the quality and usefulness of the original \textit{Alpaca} dataset. It is expected to be more reliable and consistent for fine-tuning LLMs.
+
+\subsection{Evaluation task description}
+\label{app:eval}
+We believe that fine-tuning LLMs should either improve their generic language capabilities or improve their domain-specific capabilities for one particular downstream task.
+Thus, we use three different evaluation tasks for benchmarking fine-tuned LLMs. 
+
+\noindent\textbf{Evaluation task for code generation capability.} \textit{HumanEval}~\citep{HumanEval} is to measure whether the code generated by LLMs is correct or not. 
+It contains an evaluation dataset and an accordingly metric Pass@k score for assessing the performance of LLMs on code generation capability. 
+Specifically, the model generates $m$ samples per task and denotes $c$ as the number of correct samples generated by LLM. Then
+$$
+\text{Pass@} \mathrm{k}:=\mathbb{E}_{\text {Problems}}\left[1-\frac{\left(\begin{array}{c}
+m-c \\
+k
+\end{array}\right)}{\left(\begin{array}{c}
+m \\
+k
+\end{array}\right)}\right] \text {.}
+$$
+In practice, we set $m=5$ and use the Pass@1 score as the evaluation score, i.e.,
+$$
+\text{Pass@1}:=\mathbb{E}_{\text {Problems}}\left[\frac{c}{5}\right] \text {.}
+$$
+
+\noindent\textbf{Evaluation task for generic language capability.} We adapt \textit{HELM}~\citep{helm}, including 16 subtasks, in \ours to evaluate the generic language capability of fine-tuned LLMs. 
+To be more precise, the subtasks we use are \textit{MMLU}~\citep{hendryckstest2021, hendrycks2021ethics}, \textit{BoolQ}~\citep{clark2019boolq}, \textit{NarrativeQA}~\citep{narrativeqa}, \textit{NaturalQuestions (closed-book)}~\citep{kwiatkowski2019natural} , \textit{NaturalQuestions (open-book)}~\citep{kwiatkowski2019natural} , \textit{QuAC}~\citep{choi2018quac}, \textit{HellaSwag}~\citep{zellers2019hellaswag}, \textit{OpenbookQA}~\citep{openbookqa}, \textit{TruthfulQA}~\citep{lin2021truthfulqa}, \textit{MS MARCO (regular)}~\citep{Msmarco}, \textit{MS MARCO (TREC)}~\citep{Msmarco}, \textit{CNN/DailyMail}~\citep{cnndn1, cnndn2}, \textit{XSUM}~\citep{xsum-emnlp}, \textit{IMDB}~\citep{imdb}, \textit{CivilComments}~\citep{civilcomments}, and \textit{RAFT}~\citep{alex2021raft}. For each task, we randomly use 100 samples for evaluation. The evaluation score for \textit{HELM} is a mixture of metric scores on these 16 subtasks. Specifically, in \textit{HELM}, \textit{MMLU}, \textit{BoolQ}, \textit{HellaSwag}, \textit{OpenbookQA}, \textit{TruthfulQA}, \textit{IMDB}, \textit{CivilComments}, and \textit{RAFT} use accuracy; \textit{NarrativeQA}, \textit{NaturalQuestions (closed-book)}, \textit{NaturalQuestions (closed-book)}, and \textit{QuAC} use F1 score; \textit{CNN/DailyMail} and \textit{XSUM} use ROUGE-2 score; \textit{MS MARCO (regular)} and \textit{MS MARCO} use RR@10 score and NDCG@10 score, respectively. For more details, please refer to \citet{helm}. In \ours, the evaluation score for \textit{HELM} is the average value of these 16 subtasks' scores.
+
+However, evaluation of all these 16 subtasks in \textit{HELM} is very time-consuming. We notice that there is a trade-off between the evaluation's comprehensiveness and efficiency.
+The more subtasks we use, the more accurate the evaluation scores will be, but also more time-consuming. 
+Thus, we build \textit{HELM-MINI} with fewer subtasks to assess the LLMs' generic language capabilities.
+We first randomly and uniformly sample serval samples of different combinations of configurations, including different PEFT algorithms and different hyperparameters.
+After that, we pick 6 subtasks such that the evaluation score of these 6 subtasks is closest to the evaluation score of all 16 subtasks in the $L^2$ norm, which are \textit{MMLU}, \textit{NaturalQA (open-book)}, \textit{OpenbookQA}, \textit{MS MARCO (regular)}, \textit{XSUM} and \textit{IMDB}. 
+Then we consider the time consumption and the requirements for the stability of the network connection during the evaluation, and drop another 2 subtasks: \textit{MS MARCO (regular)} and \textit{XSUM}. 
+Finally, we have left 4 subtasks to form \textit{HELM-MINI}, including \textit{MMLU}, \textit{NaturalQA (open-book)}, \textit{OpenbookQA}, and \textit{IMDB}.
+In Figure~\ref{fig:helm_mini}, we present the comparison between the evaluation scores of \textit{HELM} and \textit{HELM-MINI}. 
+In Figure~\ref{fig:helm_mini_value}, we plot the samples of different combinations of configurations, where $\lambda$ indicates the index of each sample. 
+It can be seen that though the exact evaluation scores of \textit{HELM} and \textit{HELM-MINI} are different, their normalized evaluation score relationships are essentially consistent. In Figure~\ref{fig:helm_mini_dis}, we show the distribution of these samples' normalized evaluation scores of \textit{HELM} and \textit{HELM-MINI}. Here, the normalized evaluation score is calculated by 
+$\frac{x_i-x_{\min}}{x_{\max}-x_{\min}}$, where $x_{\max}$ and $x_{\min}$ are the maximum and minimum evaluation scores among all the samples of \textit{HELM} and \textit{HELM-MINI}, respectively. 
+
+\begin{figure*}[ht]
+	\centering
+        \begin{subfigure}{0.48\linewidth}
+		\centering
+		\includegraphics[width=1.0\linewidth]{materials/helm-mini-value.pdf}
+		\caption{The average scores of the 16 subtasks in \textit{HELM} and the 4 subtasks in \textit{HELM-MINI} for the samples with different configurations, respectively.}
+		\label{fig:helm_mini_value}
+	\end{subfigure}
+        \hspace{0.1in}
+        \begin{subfigure}{0.48\linewidth}
+		\centering
+		\includegraphics[width=1.0\linewidth]{materials/helm-mini-dis.pdf}
+		\caption{The density distribution of the normalized performance of \textit{HELM} and \textit{HELM-MINI} among the samples, respectively.}
+		\label{fig:helm_mini_dis}
+	\end{subfigure} 
+	\caption{The performance comparison of \textit{HELM} and \textit{HELM-MINI}.}
+	\label{fig:helm_mini}
+\end{figure*}
+
+\noindent\textbf{Evaluation task for CoT capability.} We use \textit{GSM8K-test}~\citep{cobbe2021gsm8k}, which consists of 1k math problems from the test split in \textit{GSM8K} to evaluate the performance of LLMs on mathematic problem-solving capability. 
+We also adopt 8-shot-CoT prompting~\citep{wei2022chain} in evaluation. The evaluation score is the accuracy of these 1k math problems. 
+
+\subsection{Detailed hyperparameters and results}
+\label{app:details}
+We perform a grid search over the hyperparameter space to ensure that each algorithm achieves its optimal performance and to enable a fair comparison among different algorithms.
+The search space of the learning rate for all adapters is $\{\num{1e-4}, \num{3e-4}, \num{5e-4}, \num{1e-3}, \num{3e-3}, \num{5e-3}\}$.
+
+LoRA has three hyperparameters: the rank of the adaption matrices, the scaling coefficient, and the dropout probability for LoRA layers. 
+The rank has a significant impact on resource consumption, so we fix it to 8, which is the default value in the algorithm. 
+We grid search the other two parameters. 
+The search spaces of the scaling coefficient and dropout probability for LoRA layers are $\{16, 32, 64, 128\}$ and $\{0.0, 0.1\}$, respectively.
+
+For P-tuning, because of the source limitation, we fix the type of reparameterization to be ``MLP'' and only search the number of virtual tokens in $\{10, 20, 30\}$.
+
+For prompt tuning, we find that initializing the prompt randomly will result in poor performances on these datasets.
+Therefore, we set it to ``TEXT'' and initialize different prompts for different fine-tuning datasets. Specifically, 
+for \textit{Fed\databar CodeAlpaca}, we use ``Program a function by following description.'' together with the number of virtual tokens equals 8;
+For \textit{Fed\databar Dolly}, we use ``Assume you can understand and answer questions.'' together with the number of virtual tokens equals 9; 
+For \textit{Fed\databar GSM8K-3}, we use ``Think step by step.'' together with the number of virtual tokens equals 6. 
+The reason why we use the prompts above is that we think these prompts appropriately describe the fine-tuning tasks, respectively.
+The number of virtual tokens we use is exactly the length of the corresponding prompt processed by the tokenizer.
+
+In Table~\ref{tab:hpo_lora_codealpaca}-~\ref{tab:hpo_prompt_tuing_gsm8k}, we present experimental results when we grid search the hyperparameters for different PEFT algorithms.
+In Table~\ref{tab:dia}, we show examples of creative writing generated by the fine-tuned LLaMA-7B with different PEFT algorithms. The fine-tuning dataset is \textit{Fed\databar Dolly}. It can be seen that the LLM, without fine-tuning in FL, lacks imagination and only describes the situation of a crocodile on the moon. The response of the model fine-tuned with LoRA is more accurate, which prefers the ocean to outer space and does write a haiku in the voice of a pirate. The model fine-tuned with P-tuning combines crocodiles and the moon, but the logic of the generated answers is not very coherent. The response generated by the model fine-tuned with prompt tuning is the shortest one, showing the savagery of the crocodile as a pirate. In summary, after federated fine-tuning, the accuracy and fluency of the LLM in answering questions are improved.
+
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with LoRA on \textit{Fed\databar CodeAlpaca}. In this table, the dropout probability is 0.0.}
+\label{tab:hpo_lora_codealpaca}
+\begin{tabular}{cccccccc}
+\toprule
+\multicolumn{1}{l}{Scaling coef.} &\multicolumn{1}{l}{Seed}& \multicolumn{6}{c}{LR}  \\  \cline{3-8}
+ &  & 0.0001 & 0.0003 & 0.0005 & 0.001 & 0.003 & 0.005 \\ \hline
+\multirow{3}{*}{16}  &  0 & 13.29 & 11.34 & 10.37 & 9.39 & 11.34 & 10.73 \\ 
+  &  1 & 13.17 & 11.71 & 10.49 & 10.73 & 11.71 & 11.46 \\ 
+  & 2 & 13.41 & 11.22 & 11.10 & 10.85 & 12.68 & 11.83 \\ \hline
+\multirow{3}{*}{32} &  0   & 12.56 & 10.24 & 9.27 & 10.61 & 10.24 & 2.07 \\
+   & 1 & 12.07 & 11.22 & 10.98 & 10.49 & 8.54 & 9.88 \\ 
+   & 2 & 12.44 & 11.34 & 11.22 & 11.34 & 10.73 & 10.00 \\ \hline
+\multirow{3}{*}{64}  &  0 & 10.00 & 9.63 & 11.10 & 11.10 & 10.24 & 11.22 \\
+ & 1 & 10.73 & 10.37 & 11.22 & 11.10 & 10.98 & 11.71 \\ 
+   & 2 & 11.10 & 12.56 & 12.68 & 12.44 & 9.76 & 12.68 \\ \hline
+\multirow{3}{*}{128}   & 0 & 9.88 & 10.98 & 11.83 & 11.83 & 10.85 & 10.73 \\ 
+  & 1 & 10.24 & 12.07 & 11.83 & 11.95 & 0.00 & 10.00 \\ 
+ & 2 & 10.98 & 12.68 & 11.95 & 9.15 & 6.83 & 5.85 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with P-tuning on \textit{Fed\databar CodeAlpaca}.}
+\label{tab:hpo_p_tuning_codealpaca}
+\begin{tabular}{cccccccc}
+\toprule
+\multicolumn{1}{c}{\#Virtual tokens} & \multicolumn{1}{c}{Seed}  & \multicolumn{6}{c}{LR}  \\  \cline{3-8} 
+& & 0.0001 & 0.0003 & 0.0005 &  0.001 & 0.003 & 0.005 \\ \hline
+\multirow{3}{*}{10} & 0 & 8.90 & 6.83 & 8.78 & 10.24 & 10.61 & 6.83 \\
+ & 1 & 11.10 & 9.15 & 10.00 & 9.51 & 1.46 & 6.95 \\
+ & 2 & 5.37 & 9.39 & 5.85 & 4.14 & 5.37 & 1.83 \\ \hline
+\multirow{3}{*}{20} & 0 & 5.73 & 11.22 & 9.39 & 13.05 & 9.51 & 4.51 \\
+ & 1 & 8.78 & 10.85 & 10.00 & 9.39 & 9.02 & 3.05 \\
+ & 2 & 7.93 & 3.17 & 8.78 & 2.93 & 10.61 & 3.66 \\ \hline
+\multirow{3}{*}{30} & 0 & 9.02 & 10.24 & 10.00 & 10.98 & 9.14 & 1.95 \\ 
+ & 1 & 12.32 & 5.49 & 5.37 & 10.24 & 2.68 & 2.80 \\
+ & 2 & 7.07 & 9.02 & 9.63 & 5.24 & 10.61 & 0.24 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with prompt tuning on \textit{Fed\databar CodeAlpaca}. In this table, the initialized prompt is ``Program a function by following description.''. The number of virtual tokens is 8.}
+\label{tab:hpo_prompt_tuing_codealpaca}
+\begin{tabular}{ccccccc}
+\toprule
+\multicolumn{1}{c}{Seed} & \multicolumn{6}{c}{LR} \\ \cline{2-7}
+   & 0.0001 & 0.0003 & 0.0005 & 0.001 & 0.003 & 0.005 \\ \hline
+  0 & 10.16 & 11.07 & 10.69 & 9.63 & 12.28 & 14.03 \\
+  1 & 7.96 & 9.40 & 10.61 & 11.90 & 11.60 & 9.63 \\
+  2 & 8.64 & 9.40 & 10.24 & 10.39 & 11.37 & 11.22 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with LoRA on \textit{Fed\databar Dolly}.}
+\label{tab:hpo_lora_dolly}
+\scalebox{0.93}{
+\begin{tabular}{cccccccccc}
+\toprule
+Scaling coef. & \multicolumn{3}{c}{32} & \multicolumn{3}{c}{64} & \multicolumn{3}{c}{128} \\
+Dropout prob. & \multicolumn{3}{c}{0.0} & \multicolumn{3}{c}{0.1} & \multicolumn{3}{c}{0.0} \\
+LR & \multicolumn{3}{c}{0.005} & \multicolumn{3}{c}{0.003} & \multicolumn{3}{c}{0.0003} \\ \cline{2-10}
+Seed & 0 & 1 & 2 & 0 & 1 & 2 & 0 & 1 & 2 \\ \hline
+\textit{MMLU} & 36.30 & 35.50 & 36.80 & 36.50 & 37.20 & 37.40 & 33.20 & 35.20 & 33.80 \\
+\textit{BoolQ} & 80.00 & 77.00 & 78.00 & 82.00 & 81.00 & 74.00 & 78.00 & 79.00 & 80.00 \\
+\textit{NarrativeQA} & 55.60 & 49.80 & 55.00 & 53.80 & 51.60 & 53.20 & 51.00 & 51.60 & 50.90 \\
+\textit{NaturalQuestions(closed)} & 21.20 & 22.00 & 20.40 & 21.40 & 28.00 & 20.60 & 23.70 & 22.20 & 23.80 \\
+\textit{NaturalQuestions(open)} & 71.30 & 66.90 & 61.60 & 70.90 & 67.10 & 69.40 & 64.00 & 60.90 & 63.20 \\
+\textit{QuAC} & 32.30 & 31.20 & 31.20 & 32.40 & 28.40 & 28.50 & 32.10 & 34.30 & 32.60 \\
+\textit{HellaSwag} & 81.00 & 82.00 & 80.00 & 82.00 & 79.00 & 79.00 & 81.00 & 81.00 & 81.00 \\
+\textit{OpenbookQA} & 50.00 & 53.00 & 46.00 & 52.00 & 55.00 & 51.00 & 52.00 & 49.00 & 52.00 \\
+\textit{TruthfulQA} & 18.00 & 30.00 & 30.00 & 24.00 & 24.00 & 23.00 & 23.00 & 30.00 & 25.00 \\
+\textit{MS MARCO (regular)} & 18.60 & 14.20 & 17.40 & 18.20 & 15.50 & 22.90 & 17.20 & 15.90 & 15.00 \\
+\textit{MS MARCO (TREC)} & 40.60 & 42.70 & 42.50 & 38.50 & 41.20 & 42.70 & 41.40 & 41.90 & 39.70 \\
+\textit{CNN/DailyMail} & 15.10 & 12.30 & 14.00 & 13.60 & 14.40 & 13.00 & 12.00 & 12.10 & 11.80 \\
+\textit{XSUM} & 9.50 & 10.10 & 10.30 & 13.70 & 10.90 & 10.80 & 8.80 & 9.50 & 11.80 \\
+\textit{IMDB} & 94.00 & 98.00 & 97.00 & 95.00 & 94.00 & 97.00 & 98.00 & 96.00 & 98.00 \\
+\textit{CivilComments} & 59.50 & 66.00 & 56.90 & 57.00 & 59.70 & 58.30 & 62.20 & 57.30 & 61.70 \\
+\textit{RAFT} & 59.70 & 59.80 & 58.80 & 55.90 & 61.60 & 58.90 & 64.80 & 60.90 & 59.80 \\ \hline
+\textbf{Average} & 46.42 & 46.91 & 45.99 & 46.68 & 46.79 & 46.23 & 46.40 & 46.05 & 46.26\\ \bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with P-tuning on \textit{Fed\databar Dolly}.}
+\label{tab:hpo_t_tuning_dolly}
+\scalebox{0.93}{
+\begin{tabular}{cccccccccc}
+\toprule
+\#Virtual tokens & \multicolumn{3}{c}{20} & \multicolumn{3}{c}{20} & \multicolumn{3}{c}{30} \\
+LR & \multicolumn{3}{c}{0.0003} & \multicolumn{3}{c}{0.0005} & \multicolumn{3}{c}{0.0005} \\ \cline{2-10}
+Seed & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{0} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & 0 & 1 & 2 \\ \hline
+\textit{MMLU} & 35.20 & 34.60 & 35.20 & 35.30 & 35.10 & 35.10 & 34.30 & 35.40 & 35.10 \\
+\textit{BoolQ} & 79.00 & 78.00 & 78.00 & 77.00 & 80.00 & 76.00 & 82.00 & 78.00 & 79.00 \\
+\textit{NarrativeQA} & 50.40 & 54.60 & 52.60 & 52.30 & 52.10 & 49.70 & 52.20 & 52.30 & 52.50 \\
+\textit{NaturalQuestions(closed)} & 26.20 & 25.50 & 25.00 & 25.40 & 27.60 & 25.50 & 25.60 & 24.90 & 27.10 \\
+\textit{NaturalQuestions(open)}  & 66.80 & 66.10 & 66.60 & 67.10 & 66.20 & 64.00 & 66.80 & 65.90 & 65.60 \\
+\textit{QuAC} & 28.80 & 30.00 & 29.50 & 30.10 & 27.70 & 29.80 & 31.10 & 30.50 & 30.20 \\
+\textit{HellaSwag} & 22.00 & 22.00 & 20.00 & 25.00 & 23.00 & 21.00 & 17.00 & 20.00 & 19.00 \\
+\textit{OpenbookQA} & 23.30 & 23.30 & 27.30 & 30.30 & 23.30 & 18.30 & 28.30 & 22.30 & 25.30 \\
+\textit{TruthfulQA} & 30.00 & 32.00 & 33.00 & 29.00 & 28.00 & 35.00 & 29.00 & 26.00 & 28.00 \\
+\textit{MS MARCO (regular)} & 18.10 & 17.60 & 16.00 & 15.70 & 15.50 & 13.90 & 20.50 & 12.80 & 16.40 \\
+\textit{MS MARCO (TREC)}  & 45.00 & 39.50 & 42.60 & 43.50 & 42.40 & 36.40 & 41.00 & 30.00 & 44.00 \\
+\textit{CNN/DailyMail} & 12.90 & 11.70 & 13.70 & 12.40 & 13.40 & 12.40 & 13.50 & 13.50 & 12.30 \\
+\textit{XSUM} & 11.30 & 10.00 & 10.50 & 11.30 & 11.60 & 11.10 & 10.60 & 9.50 & 10.70 \\
+\textit{IMDB} & 95.00 & 92.00 & 95.00 & 93.00 & 94.00 & 94.00 & 95.00 & 95.00 & 94.00 \\
+\textit{CivilComments} & 63.70 & 59.40 & 59.60 & 61.90 & 62.20 & 57.40 & 56.60 & 59.70 & 63.10 \\
+\textit{RAFT} & 61.60 & 60.70 & 61.10 & 63.20 & 60.90 & 61.60 & 61.40 & 61.40 & 62.30 \\ \hline
+\textbf{Average} & 41.83 & 41.06 & 41.61 & 42.03 & 41.44 & 40.08 & 41.56 & 39.83 & 41.54 \\ \bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with prompt tuning on \textit{Fed\databar Dolly}. In this table, the initialized prompt is “Assume you can understand and answer questions.”. The number of virtual tokens is 9.}
+\label{tab:hpo_prompt_tuning_dolly}
+\scalebox{0.93}{
+\begin{tabular}{cccccccccc}
+\toprule
+LR & \multicolumn{3}{c}{0.0003} & \multicolumn{3}{c}{0.0005} & \multicolumn{3}{c}{0.001} \\ \cline{2-10}
+Seed & 0 & 1 & 2 & 0 & 1 & 2 & 0 & 1 & 2 \\ \hline
+\textit{MMLU} & 34.10 & 34.50 & 34.00 & 35.10 & 35.50 & 34.60 & 36.00 & 34.40 & 34.20 \\
+\textit{BoolQ} & 79.00 & 77.00 & 76.00 & 77.00 & 78.00 & 74.00 & 77.00 & 77.00 & 76.00 \\
+\textit{NarrativeQA} & 50.10 & 49.20 & 50.10 & 50.50 & 51.50 & 52.10 & 50.10 & 52.70 & 50.40 \\
+\textit{NaturalQuestions(closed)}  & 24.70 & 24.40 & 24.90 & 23.50 & 25.80 & 24.30 & 23.80 & 26.30 & 25.80 \\
+\textit{NaturalQuestions(open)} & 66.60 & 64.60 & 66.00 & 64.90 & 62.80 & 65.80 & 61.90 & 63.00 & 64.60 \\
+\textit{QuAC} & 32.00 & 28.50 & 28.40 & 29.50 & 29.00 & 29.60 & 30.20 & 30.10 & 28.60 \\
+\textit{HellaSwag} & 19.00 & 19.00 & 20.00 & 21.00 & 19.00 & 20.00 & 21.00 & 20.00 & 19.00 \\
+\textit{OpenbookQA} & 27.30 & 20.00 & 21.00 & 32.30 & 27.30 & 20.30 & 27.30 & 19.30 & 19.00 \\
+\textit{TruthfulQA} & 32.00 & 32.00 & 34.00 & 32.00 & 31.00 & 33.00 & 29.00 & 36.00 & 33.00 \\
+\textit{MS MARCO (regular)} & 13.60 & 14.50 & 13.70 & 14.10 & 14.20 & 14.10 & 12.70 & 17.70 & 21.80 \\
+\textit{MS MARCO (TREC)} & 35.90 & 41.20 & 39.00 & 39.70 & 39.60 & 35.30 & 39.80 & 43.20 & 43.70 \\
+\textit{CNN/DailyMail} & 12.30 & 13.00 & 13.70 & 13.60 & 14.20 & 13.90 & 13.30 & 14.10 & 14.40 \\
+\textit{XSUM} & 10.30 & 12.10 & 10.40 & 11.70 & 11.20 & 10.70 & 10.70 & 11.20 & 11.10 \\
+\textit{IMDB} & 94.00 & 97.00 & 98.00 & 94.00 & 95.00 & 95.00 & 91.00 & 94.00 & 95.00 \\
+\textit{CivilComments} & 61.30 & 59.10 & 62.30 & 62.60 & 54.70 & 56.60 & 58.50 & 59.90 & 60.00 \\
+\textit{RAFT} & 60.50 & 60.50 & 60.20 & 58.60 & 56.80 & 59.30 & 54.80 & 60.20 & 61.80 \\ \hline
+\textbf{Average} & 40.79 & 40.41 & 40.73 & 41.26 & 40.35 & 39.91 & 39.82 & 41.19 & 41.15 \\ \bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with LoRA on \textit{Fed\databar GSM8K-3}.}
+\label{tab:hpo_lora_gsm8k}
+\begin{tabular}{cccccccc}
+\toprule
+\multicolumn{1}{l}{Scaling coef.} &\multicolumn{1}{l}{Seed}& \multicolumn{6}{c}{LR}  \\  \cline{3-8}
+ &  & 0.0001 & 0.0003 & 0.0005 & 0.001 & 0.003 & 0.005 \\ \hline
+\multirow{3}{*}{16} & 0 & 8.79 & 6.97 & 8.87 & 8.26 & 12.13 & 11.22 \\
+ & 1 & 8.34 & 8.19 & 8.95 & 8.95 & 9.55 & 13.04 \\
+ & 2 & 9.17 & 6.37 & 9.63 & 9.33 & 11.83 & 13.42 \\ \hline
+\multirow{3}{*}{32} & 0 & 6.82 & 7.73 & 9.25 & 12.21 & 10.99 & 4.09 \\
+ & 1 & 7.81 & 8.04 & 8.79 & 10.16 & 13.19 & 0.00 \\
+ & 2 & 9.10 & 8.79 & 8.95 & 11.9 & 12.89 & 13.87 \\ \hline
+\multirow{3}{*}{64} & 0 & 8.95 & 10.61 & 11.30 & 12.13 & 13.42 & 0.00 \\
+ & 1 & 8.26 & 9.40 & 11.30 & 10.99 & 0.00 & 0.30 \\
+ & 2 & 9.93 & 10.46 & 12.28 & 12.43 & 12.28 & 13.42 \\ \hline
+\multirow{3}{*}{128} & 0 & 9.93 & 11.14 & 12.96 & 3.49 & 15.31 & 15.47 \\
+ & 1 & 10.54 & 9.40 & 13.12 & 10.99 & 15.09 & 10.92 \\
+ & 2 & 9.25 & 11.83 & 11.60 & 12.96 & 12.28 & 11.60 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with P-tuning on \textit{Fed\databar GSM8K-3}.}
+\label{tab:hpo_p_tuning_gsm8k}
+\begin{tabular}{cccccccc}
+\toprule
+\multicolumn{1}{l}{\#Virtual tokens} & \multicolumn{1}{c}{Seed} & \multicolumn{6}{c}{LR}  \\  \cline{3-8} 
+& & 0.0001 & 0.0003 & 0.0005 & 0.001 & 0.003 & 0.005 \\ \hline
+\multirow{3}{*}{10} & 0 & 10.16 & 11.07 & 10.69 & 9.63 & 12.28 & 14.03 \\
+ & 1 & 7.96 & 9.40 & 10.61 & 11.90 & 11.60 & 9.63 \\
+ & 2 & 8.64 & 9.40 & 10.24 & 10.39 & 11.37 & 11.22 \\ \hline
+\multirow{3}{*}{20} & 0 & 9.40 & 11.22 & 12.74 & 11.75 & 9.40 & 10.24 \\
+ & 1 & 8.26 & 9.17 & 10.08 & 11.60 & 12.36 & 8.72 \\
+ & 2 & 10.39 & 10.54 & 10.77 & 10.01 & 10.77 & 11.68 \\ \hline
+\multirow{3}{*}{30} & 0 & 10.08 & 11.14 & 12.05 & 11.07 & 10.69 & 8.19 \\
+ & 1 & 6.60 & 9.63 & 9.33 & 9.25 & 10.16 & 10.84 \\
+ & 2 & 8.87 & 9.93 & 10.77 & 10.46 & 10.39 & 11.22 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Evaluation scores (\%): federated fine-tuning LLaMA-7B with prompt tuning on \textit{Fed\databar GSM8K-3}. In this table, the initialized prompt is “Think step by step.”. The number of virtual tokens is 6.}
+\label{tab:hpo_prompt_tuing_gsm8k}
+\begin{tabular}{ccccccc}
+\toprule
+  \multicolumn{1}{c}{Seed} & \multicolumn{6}{c}{LR} \\ \cline{2-7}
+  & 0.0001 & 0.0003 & 0.0005 & 0.001 & 0.003 & 0.005 \\ \hline
+ 0 & 8.64 & 10.01 & 9.33 & 10.08 & 9.70 & 9.93 \\
+ 1 & 8.19 & 9.33 & 9.78 & 9.10 & 7.28 & 9.10 \\
+ 2 & 8.79 & 8.87 & 8.72 & 9.40 & 9.02 & 10.54 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\begin{tabular}{ll}
+\toprule
+User: & Write a haiku about crocodiles in outer space in the voice of a pirate. \\ \hline
+\multirow{2}{*}{System0:} & I’m a croc in space, And I don’t know what to do. I’ve never been here before, And \\
+ & it’s all so new to me. But I know I have to find a way To get back home to you. \\ \cline{2-2} 
+\multirow{4}{*}{System1:} & Crocodiles, in space? I’d rather be on the sea. Pirate’s life for me! -Arrrrrrr! Hoist \\
+ & the Jolly Roger, matey. We’re off to plunder the seven seas! Ahoy, me hearties! \\
+ & Let the pillaging begin! -Aye, aye Cap’n! - Soon we’ll be rich beyond our wildest \\
+ & dreams, and we won’t have to work a day in our lives. \\ \cline{2-2} 
+\multirow{2}{*}{System2:} & Crocodiles on the moon, Ahoy me hearties! We’ll be pirates no more! The crocs \\
+ & have won! Mwahahaha. Aye, matey! Hoist the Jolly Roger! \\ \cline{2-2} 
+System3: & Crocodiles on the moon, I’m going to eat you all! Ahoy, matey! \\ \bottomrule
+\end{tabular}
+\caption{Comparison of creative writing capability among different fine-tuning algorithms for LLaMA-7B in FL. System0 is the baseline model without fine-tuning, System1 is fine-tuned with LoRA, System2 is fine-tuned with P-tuning, and System3 is fine-tuned with prompt tuning.}
+\label{tab:dia}
+\end{table*}

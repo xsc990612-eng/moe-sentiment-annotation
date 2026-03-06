@@ -1,0 +1,389 @@
+\begin{thebibliography}{10}
+
+\bibitem{appendix}
+Appendix.\url{https://anonymous.4open.science/r/infpop-0223/}, 2024.
+
+\bibitem{alizadeh2024green}
+Negar Alizadeh and Fernando Castor.
+\newblock Green ai: A preliminary empirical study on energy consumption in dl
+  models across different runtime infrastructures.
+\newblock {\em arXiv preprint arXiv:2402.13640}, 2024.
+
+\bibitem{Argerich2024Inference}
+Mauricio~Fadel Argerich and Marta Patiño-Martínez.
+\newblock Measuring and improving the energy efficiency of large language
+  models inference.
+\newblock {\em IEEE Access}, 12:80194--80207, 2024.
+
+\bibitem{bavarian2022efficient}
+Mohammad Bavarian, Heewoo Jun, Nikolas Tezak, John Schulman, Christine
+  McLeavey, Jerry Tworek, and Mark Chen.
+\newblock Efficient training of language models to fill in the middle, 2022.
+
+\bibitem{pmlr-v28-bergstra13Hyperopt}
+James Bergstra, Daniel Yamins, and David Cox.
+\newblock Making a science of model search: Hyperparameter optimization in
+  hundreds of dimensions for vision architectures.
+\newblock In Sanjoy Dasgupta and David McAllester, editors, {\em Proceedings of
+  the 30th International Conference on Machine Learning}, volume~28 of {\em
+  Proceedings of Machine Learning Research}, pages 115--123, Atlanta, Georgia,
+  USA, 17--19 Jun 2013. PMLR.
+
+\bibitem{cao2022understanding}
+Junming Cao, Bihuan Chen, Chao Sun, Longjie Hu, Shuaihong Wu, and Xin Peng.
+\newblock Understanding performance problems in deep learning systems.
+\newblock In {\em Proceedings of the 30th ACM Joint European Software
+  Engineering Conference and Symposium on the Foundations of Software
+  Engineering}, pages 357--369, 2022.
+
+\bibitem{chen2021evaluating}
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique~Ponde
+  de~Oliveira~Pinto, Jared Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph,
+  Greg Brockman, Alex Ray, Raul Puri, Gretchen Krueger, Michael Petrov, Heidy
+  Khlaaf, Girish Sastry, Pamela Mishkin, Brooke Chan, Scott Gray, Nick Ryder,
+  Mikhail Pavlov, Alethea Power, Lukasz Kaiser, Mohammad Bavarian, Clemens
+  Winter, Philippe Tillet, Felipe~Petroski Such, Dave Cummings, Matthias
+  Plappert, Fotios Chantzis, Elizabeth Barnes, Ariel Herbert-Voss,
+  William~Hebgen Guss, Alex Nichol, Alex Paino, Nikolas Tezak, Jie Tang, Igor
+  Babuschkin, Suchir Balaji, Shantanu Jain, William Saunders, Christopher
+  Hesse, Andrew~N. Carr, Jan Leike, Josh Achiam, Vedant Misra, Evan Morikawa,
+  Alec Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter
+  Welinder, Bob McGrew, Dario Amodei, Sam McCandlish, Ilya Sutskever, and
+  Wojciech Zaremba.
+\newblock Evaluating large language models trained on code, 2021.
+
+\bibitem{Choquette2021NvidiaA100}
+Jack Choquette, Wishwesh Gandhi, Olivier Giroux, Nick Stam, and Ronny
+  Krashinsky.
+\newblock Nvidia a100 tensor core gpu: Performance and innovation.
+\newblock {\em IEEE Micro}, 41(2):29--35, 2021.
+
+\bibitem{cliff1993dominance}
+Norman Cliff.
+\newblock Dominance statistics: Ordinal analyses to answer ordinal questions.
+\newblock {\em Psychological bulletin}, 114(3):494, 1993.
+
+\bibitem{coignion:hal-04525620}
+Tristan Coignion, Cl{\'e}ment Quinton, and Romain Rouvoy.
+\newblock {A Performance Study of LLM-Generated Code on Leetcode}.
+\newblock In {\em {28th International Conference on Evaluation and Assessment
+  in Software Engineering (EASE'24)}}, Proceedings of the 28th International
+  Conference on Evaluation and Assessment in Software Engineering (EASE'24),
+  Salerno, Italy, June 2024.
+
+\bibitem{llamaScripts}
+{Facebook Research,}.
+\newblock Llama.
+\newblock \url{https://github. com/facebookresearch/llama}, 2023.
+
+\bibitem{FairScale2021}
+{FairScale authors}.
+\newblock Fairscale: A general purpose modular pytorch library for high
+  performance and large scale training.
+\newblock \url{https://github.com/facebookresearch/fairscale}, 2021.
+
+\bibitem{fried2022incoder}
+Daniel Fried, Armen Aghajanyan, Jessy Lin, Sida Wang, Eric Wallace, Freda Shi,
+  Ruiqi Zhong, Wen-tau Yih, Luke Zettlemoyer, and Mike Lewis.
+\newblock Incoder: A generative model for code infilling and synthesis.
+\newblock {\em arXiv preprint arXiv:2204.05999}, 2022.
+
+\bibitem{Gao2024GPUlowIcse}
+Y.~Gao, Y.~He, X.~Li, B.~Zhao, H.~Lin, Y.~Liang, J.~Zhong, H.~Zhang, J.~Wang,
+  Y.~Zeng, K.~Gui, J.~Tong, and M.~Yang.
+\newblock An empirical study on low gpu utilization of deep learning jobs.
+\newblock In {\em 2024 IEEE/ACM 46th International Conference on Software
+  Engineering (ICSE)}, pages 880--880, Los Alamitos, CA, USA, apr 2024. IEEE
+  Computer Society.
+
+\bibitem{Gao2023RuntimePerformancePrediction}
+Yanjie Gao, Xianyu Gu, Hongyu Zhang, Haoxiang Lin, and Mao Yang.
+\newblock Runtime performance prediction for deep learning models with graph
+  neural network.
+\newblock In {\em 2023 IEEE/ACM 45th International Conference on Software
+  Engineering: Software Engineering in Practice (ICSE-SEIP)}, pages 368--380,
+  2023.
+
+\bibitem{Gao2020EstimatingGPUconsumption}
+Yanjie Gao, Yu~Liu, Hongyu Zhang, Zhengxian Li, Yonghao Zhu, Haoxiang Lin, and
+  Mao Yang.
+\newblock Estimating gpu memory consumption of deep learning models.
+\newblock In {\em Proceedings of the 28th ACM Joint Meeting on European
+  Software Engineering Conference and Symposium on the Foundations of Software
+  Engineering}, ESEC/FSE 2020, page 1342–1352, New York, NY, USA, 2020.
+  Association for Computing Machinery.
+
+\bibitem{gao2021resource}
+Yanjie Gao, Yonghao Zhu, Hongyu Zhang, Haoxiang Lin, and Mao Yang.
+\newblock Resource-guided configuration space reduction for deep learning
+  models.
+\newblock In {\em 2021 IEEE/ACM 43rd International Conference on Software
+  Engineering (ICSE)}, pages 175--187. IEEE, 2021.
+
+\bibitem{ghaemi2024transformers}
+Hadi Ghaemi, Zakieh Alizadehsani, Amin Shahraki, and Juan~M Corchado.
+\newblock Transformers in source code generation: A comprehensive survey.
+\newblock {\em Journal of Systems Architecture}, page 103193, 2024.
+
+\bibitem{accelerate}
+Sylvain Gugger, Lysandre Debut, Thomas Wolf, Philipp Schmid, Zachary Mueller,
+  Sourab Mangrulkar, Marc Sun, and Benjamin Bossan.
+\newblock Accelerate: Training and inference at scale made simple, efficient
+  and adaptable.
+\newblock \url{https://github.com/huggingface/accelerate}, 2022.
+
+\bibitem{gunasekar2023textbooksPhi_1}
+Suriya Gunasekar, Yi~Zhang, Jyoti Aneja, Caio C{\'e}sar~Teodoro Mendes, Allie
+  Del~Giorno, Sivakanth Gopi, Mojan Javaheripi, Piero Kauffmann, Gustavo
+  de~Rosa, Olli Saarikivi, et~al.
+\newblock Textbooks are all you need.
+\newblock {\em arXiv preprint arXiv:2306.11644}, 2023.
+
+\bibitem{hutter2019automated}
+Frank Hutter, Lars Kotthoff, and Joaquin Vanschoren.
+\newblock {\em Automated machine learning: methods, systems, challenges}.
+\newblock Springer Nature, 2019.
+
+\bibitem{javaheripi2023phi2}
+Mojan Javaheripi, S{\'e}bastien Bubeck, Marah Abdin, Jyoti Aneja, Sebastien
+  Bubeck, Caio C{\'e}sar~Teodoro Mendes, Weizhu Chen, Allie Del~Giorno, Ronen
+  Eldan, Sivakanth Gopi, et~al.
+\newblock Phi-2: The surprising power of small language models.
+\newblock {\em Microsoft Research Blog}, 2023.
+
+\bibitem{jiang2023mistral}
+Albert~Q Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford,
+  Devendra~Singh Chaplot, Diego de~las Casas, Florian Bressand, Gianna Lengyel,
+  Guillaume Lample, Lucile Saulnier, et~al.
+\newblock Mistral 7b.
+\newblock {\em arXiv preprint arXiv:2310.06825}, 2023.
+
+\bibitem{jiang2024mixtral}
+Albert~Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche
+  Savary, Chris Bamford, Devendra~Singh Chaplot, Diego de~las Casas, Emma~Bou
+  Hanna, Florian Bressand, et~al.
+\newblock Mixtral of experts.
+\newblock {\em arXiv preprint arXiv:2401.04088}, 2024.
+
+\bibitem{jiang2024survey}
+Juyong Jiang, Fan Wang, Jiasi Shen, Sungju Kim, and Sunghun Kim.
+\newblock A survey on large language models for code generation.
+\newblock {\em arXiv preprint arXiv:2406.00515}, 2024.
+
+\bibitem{kwon2023vllmBlog}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Yu,
+  Joey Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock vllm: Easy, fast, and cheap llm serving with pagedattention.
+\newblock \url{https://blog.vllm.ai/2023/06/20/vllm.html}, 2023.
+
+\bibitem{kwon2023efficient}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  pagedattention.
+\newblock In {\em Proceedings of the ACM SIGOPS 29th Symposium on Operating
+  Systems Principles}, 2023.
+
+\bibitem{li2024llm}
+Baolin Li, Yankai Jiang, Vijay Gadepally, and Devesh Tiwari.
+\newblock Llm inference serving: Survey of recent advances and opportunities.
+\newblock {\em arXiv preprint arXiv:2407.12391}, 2024.
+
+\bibitem{li2023starcoder}
+Raymond Li, Loubna~Ben Allal, Yangtian Zi, Niklas Muennighoff, Denis Kocetkov,
+  Chenghao Mou, Marc Marone, Christopher Akiki, Jia Li, Jenny Chim, et~al.
+\newblock Starcoder: may the source be with you!
+\newblock {\em arXiv preprint arXiv:2305.06161}, 2023.
+
+\bibitem{Li2023Phi1_5}
+Yuanzhi Li, S{\'e}bastien Bubeck, Ronen Eldan, Allie Del~Giorno, Suriya
+  Gunasekar, and Yin~Tat Lee.
+\newblock Textbooks are all you need ii: \textbf{phi-1.5} technical report.
+\newblock {\em arXiv preprint arXiv:2309.05463}, 2023.
+
+\bibitem{lozhkov2024starcoder}
+Anton Lozhkov, Raymond Li, Loubna~Ben Allal, Federico Cassano, Joel
+  Lamy-Poirier, Nouamane Tazi, Ao~Tang, Dmytro Pykhtar, Jiawei Liu, Yuxiang
+  Wei, et~al.
+\newblock Starcoder 2 and the stack v2: The next generation.
+\newblock {\em arXiv preprint arXiv:2402.19173}, 2024.
+
+\bibitem{luo2023wizardcoder}
+Ziyang Luo, Can Xu, Pu~Zhao, Qingfeng Sun, Xiubo Geng, Wenxiang Hu, Chongyang
+  Tao, Jing Ma, Qingwei Lin, and Daxin Jiang.
+\newblock Wizardcoder: Empowering code large language models with
+  evol-instruct.
+\newblock {\em arXiv preprint arXiv:2306.08568}, 2023.
+
+\bibitem{lustosa2023optimizingSNEAK}
+Andre Lustosa and Tim Menzies.
+\newblock Optimizing predictions for very small data sets: a case study on
+  open-source project health prediction.
+\newblock arXiv:2301.06577, 2023.
+
+\bibitem{martinez2023DAT}
+Matias Martinez, Jean-Rémy Falleri, and Martin Monperrus.
+\newblock Hyperparameter optimization for ast differencing.
+\newblock {\em IEEE Transactions on Software Engineering}, 49(10):4814--4828,
+  2023.
+
+\bibitem{mccandlish2018empirical}
+Sam McCandlish, Jared Kaplan, Dario Amodei, and OpenAI~Dota Team.
+\newblock An empirical model of large-batch training.
+\newblock {\em arXiv preprint arXiv:1812.06162}, 2018.
+
+\bibitem{miao2023towards}
+Xupeng Miao, Gabriele Oliaro, Zhihao Zhang, Xinhao Cheng, Hongyi Jin, Tianqi
+  Chen, and Zhihao Jia.
+\newblock Towards efficient generative large language model serving: A survey
+  from algorithms to systems.
+\newblock {\em arXiv preprint arXiv:2312.15234}, 2023.
+
+\bibitem{nijkamp2022codegen}
+Erik Nijkamp, Bo~Pang, Hiroaki Hayashi, Lifu Tu, Huan Wang, Yingbo Zhou, Silvio
+  Savarese, and Caiming Xiong.
+\newblock Codegen: An open large language model for code with multi-turn
+  program synthesis.
+\newblock {\em ICLR}, 2023.
+
+\bibitem{tensorRTLLM}
+{Nvidia}.
+\newblock Tensorrt-llm.
+\newblock \url{https://github.com/NVIDIA/TensorRT-LLM}, 2023.
+
+\bibitem{roziere2023codellama}
+Baptiste Roziere, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat,
+  Xiaoqing~Ellen Tan, Yossi Adi, Jingyu Liu, Tal Remez, J{\'e}r{\'e}my Rapin,
+  et~al.
+\newblock Code llama: Open foundation models for code.
+\newblock {\em arXiv preprint arXiv:2308.12950}, 2023.
+
+\bibitem{Samsi2023BenchmarkingInferenceLlama}
+Siddharth Samsi, Dan Zhao, Joseph McDonald, Baolin Li, Adam Michaleas, Michael
+  Jones, William Bergeron, Jeremy Kepner, Devesh Tiwari, and Vijay Gadepally.
+\newblock From words to watts: Benchmarking the energy costs of large language
+  model inference.
+\newblock In {\em 2023 IEEE High Performance Extreme Computing Conference
+  (HPEC)}, pages 1--9, 2023.
+
+\bibitem{Svyatkovskiy2020IntelliCode}
+Alexey Svyatkovskiy, Shao~Kun Deng, Shengyu Fu, and Neel Sundaresan.
+\newblock Intellicode compose: code generation using transformer.
+\newblock In {\em Proceedings of the 28th ACM Joint Meeting on European
+  Software Engineering Conference and Symposium on the Foundations of Software
+  Engineering}, ESEC/FSE 2020, page 1433–1443, New York, NY, USA, 2020.
+  Association for Computing Machinery.
+
+\bibitem{vllmcontinousbatching}
+Eric~Liang Sy~Cade~Daniel, Chen~Shen and Richard Liaw.
+\newblock How continuous batching enables 23x throughput in llm inference while
+  reducing p50 latency.
+\newblock
+  \url{https://www.anyscale.com/blog/continuous-batching-llm-inference}, 2023.
+
+\bibitem{team2024gemma}
+Gemma Team, Thomas Mesnard, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju,
+  Shreya Pathak, Laurent Sifre, Morgane Rivi{\`e}re, Mihir~Sanjay Kale,
+  Juliette Love, et~al.
+\newblock Gemma: Open models based on gemini research and technology.
+\newblock {\em arXiv preprint arXiv:2403.08295}, 2024.
+
+\bibitem{MosaicML2023Introducing}
+MosaicML~NLP Team.
+\newblock Introducing mpt-7b: A new standard for open-source, commercially
+  usable llms, 2023.
+\newblock Accessed: 2023-05-05.
+
+\bibitem{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N Gomez, {\L}ukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock {\em Advances in neural information processing systems}, 30, 2017.
+
+\bibitem{wang23HOPLLM}
+Chi Wang, Xueqing Liu, and Ahmed~Hassan Awadallah.
+\newblock Cost-effective hyperparameter optimization for large language model
+  generation inference.
+\newblock In Aleksandra Faust, Roman Garnett, Colin White, Frank Hutter, and
+  Jacob~R. Gardner, editors, {\em Proceedings of the Second International
+  Conference on Automated Machine Learning}, volume 228 of {\em Proceedings of
+  Machine Learning Research}, pages 21/1--17. PMLR, 12--15 Nov 2023.
+
+\bibitem{white2023navigating}
+Ryen~W. White.
+\newblock Navigating complex search tasks with ai copilots, 2023.
+
+\bibitem{wolf-etal-2020-transformers}
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
+  Anthony Moi, Pierric Cistac, Tim Rault, Remi Louf, Morgan Funtowicz, Joe
+  Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien
+  Plu, Canwen Xu, Teven Le~Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest,
+  and Alexander Rush.
+\newblock Transformers: State-of-the-art natural language processing.
+\newblock In Qun Liu and David Schlangen, editors, {\em Proceedings of the 2020
+  Conference on Empirical Methods in Natural Language Processing: System
+  Demonstrations}, pages 38--45, Online, October 2020. Association for
+  Computational Linguistics.
+
+\bibitem{workshop2022bloom}
+BigScience Workshop, Teven~Le Scao, Angela Fan, Christopher Akiki, Ellie
+  Pavlick, Suzana Ili{\'c}, Daniel Hesslow, Roman Castagn{\'e}, Alexandra~Sasha
+  Luccioni, Fran{\c{c}}ois Yvon, et~al.
+\newblock Bloom: A 176b-parameter open-access multilingual language model.
+\newblock {\em arXiv preprint arXiv:2211.05100}, 2022.
+
+\bibitem{Yarally2023BatchingGreenAI}
+Tim Yarally, Luís Cruz, Daniel Feitosa, June Sallou, and Arie van Deursen.
+\newblock Batching for green ai - an exploratory study on inference.
+\newblock In {\em 2023 49th Euromicro Conference on Software Engineering and
+  Advanced Applications (SEAA)}, pages 112--119, 2023.
+
+\bibitem{Orca2022Batching}
+Gyeong-In Yu, Joo~Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun.
+\newblock Orca: A distributed serving system for {Transformer-Based} generative
+  models.
+\newblock In {\em 16th USENIX Symposium on Operating Systems Design and
+  Implementation (OSDI 22)}, pages 521--538, Carlsbad, CA, July 2022. USENIX
+  Association.
+
+\bibitem{zhang2023survey}
+Quanjun Zhang, Chunrong Fang, Yang Xie, Yaxin Zhang, Yun Yang, Weisong Sun,
+  Shengcheng Yu, and Zhenyu Chen.
+\newblock A survey on large language models for software engineering.
+\newblock {\em arXiv preprint arXiv:2312.15223}, 2023.
+
+\bibitem{Zhang2020FailuresJobs}
+Ru~Zhang, Wencong Xiao, Hongyu Zhang, Yu~Liu, Haoxiang Lin, and Mao Yang.
+\newblock An empirical study on program failures of deep learning jobs.
+\newblock In {\em Proceedings of the ACM/IEEE 42nd International Conference on
+  Software Engineering}, ICSE '20, page 1159–1170, New York, NY, USA, 2020.
+  Association for Computing Machinery.
+
+\bibitem{zhang2023unifying}
+Ziyin Zhang, Chaoyu Chen, Bingchang Liu, Cong Liao, Zi~Gong, Hang Yu, Jianguo
+  Li, and Rui Wang.
+\newblock Unifying the perspectives of nlp and software engineering: A survey
+  on language models for code.
+\newblock {\em arXiv preprint arXiv:2311.07989}, 2023.
+
+\bibitem{zhou2024survey}
+Zixuan Zhou, Xuefei Ning, Ke~Hong, Tianyu Fu, Jiaming Xu, Shiyao Li, Yuming
+  Lou, Luning Wang, Zhihang Yuan, Xiuhong Li, et~al.
+\newblock A survey on efficient inference for large language models.
+\newblock {\em arXiv preprint arXiv:2404.14294}, 2024.
+
+\bibitem{Ziegler2022Copilot}
+Albert Ziegler, Eirini Kalliamvakou, X.~Alice Li, Andrew Rice, Devon Rifkin,
+  Shawn Simister, Ganesh Sittampalam, and Edward Aftandilian.
+\newblock Productivity assessment of neural code completion.
+\newblock In {\em Proceedings of the 6th ACM SIGPLAN International Symposium on
+  Machine Programming}, MAPS 2022, page 21–29, New York, NY, USA, 2022.
+  Association for Computing Machinery.
+
+\bibitem{Ziegler2024CopilotACM}
+Albert Ziegler, Eirini Kalliamvakou, X.~Alice Li, Andrew Rice, Devon Rifkin,
+  Shawn Simister, Ganesh Sittampalam, and Edward Aftandilian.
+\newblock Measuring github copilot's impact on productivity.
+\newblock {\em Commun. ACM}, 67(3):54–63, feb 2024.
+
+\end{thebibliography}

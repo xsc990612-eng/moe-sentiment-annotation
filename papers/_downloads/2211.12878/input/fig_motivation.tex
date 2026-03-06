@@ -1,0 +1,56 @@
+
+
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{\linewidth}
+        \centering
+        \small
+        \setlength{\tabcolsep}{1mm}
+        \renewcommand{\arraystretch}{1.5}
+        \resizebox{\linewidth}{!}{
+        \begin{tabular}{ll}
+            \toprule
+            $\mbf{x}^{(i)}$   & april fool's jokes range from hilarious to disastrous \\
+            \midrule
+            $\mbf{x}^{(i)}_{+}$  & april sucker ' s laugh range from hilarious to disastrous \\
+            $\mbf{x}^{(\ell)}$   & april fools' joke goes wrong for cleveland woman \\
+            $\mbf{x}^{(j)}$   & should airlines create separate sections for kids, larger fliers? \\
+            \bottomrule
+        \end{tabular}%
+        }
+        \caption{Examples of short texts.}
+        \label{fig_motivation_texts}
+    \end{subfigure}%
+    \vspace{1em}
+    \\
+    \begin{subfigure}[b]{0.5\linewidth}
+        \centering
+        \small
+        \begin{tabular}{p{0.85em} p{2em} p{2em} p{2em}}
+                & \multicolumn{1}{c}{$\mbf{x}^{(i)}_{+}$}     & \multicolumn{1}{c}{$\mbf{x}^{(\ell)}$} & \multicolumn{1}{c}{$\mbf{x}^{(j)}$} \\
+            \parbox[c][3.5em]{0.85em}{\centering $\mbf{x}^{(i)}$}   & \parbox[c][3.5em]{2em}{\centering  \cellcolor[rgb]{ .686,  .867,  .741}0.479} & \parbox[c][3.5em]{2em}{\centering \cellcolor[rgb]{ .745,  .89,  .792}0.377} & \parbox[c][3.5em]{2em}{\centering \cellcolor[rgb]{ .431,  .765,  .522}0.922} \\
+        \end{tabular}%
+        \caption{NQTM}
+        \label{fig_motivation_baseline}
+    \end{subfigure}%
+    \begin{subfigure}[b]{0.5\linewidth}
+        \centering
+        \small
+        \begin{tabular}{p{0.85em} p{2em} p{2em} p{2em}}
+                & \multicolumn{1}{c}{$\mbf{x}^{(i)}_{+}$}     & \multicolumn{1}{c}{$\mbf{x}^{(\ell)}$} & \multicolumn{1}{c}{$\mbf{x}^{(j)}$} \\
+                \parbox[c][3.5em]{0.85em}{\centering $\mbf{x}^{(i)}$}   & \parbox[c][3.5em]{2em}{\centering  \cellcolor[rgb]{ .388,  .745,  .482}0.995} & \parbox[c][3.5em]{2em}{\centering  \cellcolor[rgb]{ .396,  .749,  .49}0.984} & \parbox[c][3.5em]{2em}{\centering  \cellcolor[rgb]{ .918,  .961,  .937}0.078} \\
+        \end{tabular}%
+        \caption{\textbf{TSCTM}}
+        \label{fig_motivation_our}
+    \end{subfigure}%
+    \caption{
+        (a):
+        Examples of short texts from TagMyNews title dataset.
+        Text $\mbf{x}^{(i)}_{+}$ is an augmented view of $\mbf{x}^{(i)}$, and $\mbf{x}^{(i)}$ and $\mbf{x}^{(\ell)}$ are relevant while $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}$ are irrelevant.
+        (b, c):
+        Heat map of cosine similarity between learned topic distributions.
+        The similarities of our TSCTM are more reasonable than NQTM.
+    }
+    \vspace{-1em}
+    \label{fig_motivation}
+\end{figure}

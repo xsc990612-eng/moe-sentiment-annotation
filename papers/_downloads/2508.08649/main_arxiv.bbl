@@ -1,0 +1,154 @@
+\begin{thebibliography}{30}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Cai et~al.(2020)Cai, Tu, Zhou, Yu, and Xia}]{cai-etal-2020-aspect}
+Hongjie Cai, Yaofeng Tu, Xiangsheng Zhou, Jianfei Yu, and Rui Xia. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.coling-main.72} {Aspect-category based sentiment analysis with hierarchical graph convolutional network}.
+\newblock In \emph{Proceedings of the 28th International Conference on Computational Linguistics}, pages 833--843, Barcelona, Spain (Online). International Committee on Computational Linguistics.
+
+\bibitem[{Cai et~al.(2021)Cai, Xia, and Yu}]{cai-etal-2021-aspect}
+Hongjie Cai, Rui Xia, and Jianfei Yu. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-long.29} {Aspect-category-opinion-sentiment quadruple extraction with implicit aspects and opinions}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)}, pages 340--350, Online. Association for Computational Linguistics.
+
+\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. 2023.
+\newblock \href {https://arxiv.org/abs/2305.14314} {Qlora: Efficient finetuning of quantized llms}.
+\newblock \emph{Preprint}, arXiv:2305.14314.
+
+\bibitem[{Gao et~al.(2022)Gao, Fang, Liu, Liu, Liu, Liu, Bao, and Yan}]{gao-etal-2022-lego}
+Tianhao Gao, Jun Fang, Hanyu Liu, Zhiyuan Liu, Chao Liu, Pengzhang Liu, Yongjun Bao, and Weipeng Yan. 2022.
+\newblock \href {https://aclanthology.org/2022.coling-1.610} {{LEGO}-{ABSA}: A prompt-based task assemblable unified generative framework for multi-task aspect-based sentiment analysis}.
+\newblock In \emph{Proceedings of the 29th International Conference on Computational Linguistics}, pages 7002--7012, Gyeongju, Republic of Korea. International Committee on Computational Linguistics.
+
+\bibitem[{Gou et~al.(2023)Gou, Guo, and Yang}]{gou-etal-2023-mvp}
+Zhibin Gou, Qingyan Guo, and Yujiu Yang. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.acl-long.240} {{M}v{P}: Multi-view prompting improves aspect sentiment tuple prediction}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 4380--4397, Toronto, Canada. Association for Computational Linguistics.
+
+\bibitem[{He et~al.(2019)He, Lee, Ng, and Dahlmeier}]{he-etal-2019-interactive}
+Ruidan He, Wee~Sun Lee, Hwee~Tou Ng, and Daniel Dahlmeier. 2019.
+\newblock \href {https://doi.org/10.18653/v1/P19-1048} {An interactive multi-task learning network for end-to-end aspect-based sentiment analysis}.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}, pages 504--515, Florence, Italy. Association for Computational Linguistics.
+
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu~Wang, and Weizhu Chen. 2021.
+\newblock \href {https://arxiv.org/abs/2106.09685} {Lora: Low-rank adaptation of large language models}.
+\newblock \emph{Preprint}, arXiv:2106.09685.
+
+\bibitem[{Hu et~al.(2022)Hu, Wu, Gao, Bai, and Zhao}]{hu-etal-2022-improving-aspect}
+Mengting Hu, Yike Wu, Hang Gao, Yinhao Bai, and Shiwan Zhao. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.emnlp-main.538} {Improving aspect sentiment quad prediction via template-order data augmentation}.
+\newblock In \emph{Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing}, pages 7889--7900, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
+
+\bibitem[{Liu et~al.(2015)Liu, Joty, and Meng}]{liu-etal-2015-fine}
+Pengfei Liu, Shafiq Joty, and Helen Meng. 2015.
+\newblock \href {https://doi.org/10.18653/v1/D15-1168} {Fine-grained opinion mining with recurrent neural networks and word embeddings}.
+\newblock In \emph{Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing}, pages 1433--1443, Lisbon, Portugal. Association for Computational Linguistics.
+
+\bibitem[{Loshchilov and Hutter(2019)}]{loshchilov2019decoupled}
+Ilya Loshchilov and Frank Hutter. 2019.
+\newblock \href {https://arxiv.org/abs/1711.05101} {Decoupled weight decay regularization}.
+\newblock \emph{Preprint}, arXiv:1711.05101.
+
+\bibitem[{Lu et~al.(2022)Lu, Bartolo, Moore, Riedel, and Stenetorp}]{lu-etal-2022-fantastically}
+Yao Lu, Max Bartolo, Alastair Moore, Sebastian Riedel, and Pontus Stenetorp. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.acl-long.556} {Fantastically ordered prompts and where to find them: Overcoming few-shot prompt order sensitivity}.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 8086--8098, Dublin, Ireland. Association for Computational Linguistics.
+
+\bibitem[{Mitra et~al.(2023)Mitra, Corro, Mahajan, Codas, Simoes, Agarwal, Chen, Razdaibiedina, Jones, Aggarwal, Palangi, Zheng, Rosset, Khanpour, and Awadallah}]{mitra2023orca}
+Arindam Mitra, Luciano~Del Corro, Shweti Mahajan, Andres Codas, Clarisse Simoes, Sahaj Agarwal, Xuxi Chen, Anastasia Razdaibiedina, Erik Jones, Kriti Aggarwal, Hamid Palangi, Guoqing Zheng, Corby Rosset, Hamed Khanpour, and Ahmed Awadallah. 2023.
+\newblock \href {https://arxiv.org/abs/2311.11045} {Orca 2: Teaching small language models how to reason}.
+\newblock \emph{Preprint}, arXiv:2311.11045.
+
+\bibitem[{OpenAI(2022)}]{chatgpt-2022}
+OpenAI. 2022.
+\newblock \href {https://openai.com/blog/chatgpt} {Openai: Introducing chatgpt}.
+
+\bibitem[{Peng et~al.(2020)Peng, Xu, Bing, Huang, Lu, and Si}]{Peng_Xu_Bing_Huang_Lu_Si_2020}
+Haiyun Peng, Lu~Xu, Lidong Bing, Fei Huang, Wei Lu, and Luo Si. 2020.
+\newblock \href {https://doi.org/10.1609/aaai.v34i05.6383} {Knowing what, how and why: A near complete solution for aspect-based sentiment analysis}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 34(05):8600--8607.
+
+\bibitem[{Perez et~al.(2021)Perez, Kiela, and Cho}]{NEURIPS2021_5c049256}
+Ethan Perez, Douwe Kiela, and Kyunghyun Cho. 2021.
+\newblock \href {https://proceedings.neurips.cc/paper_files/paper/2021/file/5c04925674920eb58467fb52ce4ef728-Paper.pdf} {True few-shot learning with language models}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~34, pages 11054--11070. Curran Associates, Inc.
+
+\bibitem[{Pontiki et~al.(2016)Pontiki, Galanis, Papageorgiou, Androutsopoulos, Manandhar, AL-Smadi, Al-Ayyoub, Zhao, Qin, De~Clercq, Hoste, Apidianaki, Tannier, Loukachevitch, Kotelnikov, Bel, Jim{\'e}nez-Zafra, and Eryi{\u{g}}it}]{pontiki-etal-2016-semeval}
+Maria Pontiki, Dimitris Galanis, Haris Papageorgiou, Ion Androutsopoulos, Suresh Manandhar, Mohammad AL-Smadi, Mahmoud Al-Ayyoub, Yanyan Zhao, Bing Qin, Orph{\'e}e De~Clercq, V{\'e}ronique Hoste, Marianna Apidianaki, Xavier Tannier, Natalia Loukachevitch, Evgeniy Kotelnikov, Nuria Bel, Salud~Mar{\'\i}a Jim{\'e}nez-Zafra, and G{\"u}l{\c{s}}en Eryi{\u{g}}it. 2016.
+\newblock \href {https://doi.org/10.18653/v1/S16-1002} {{S}em{E}val-2016 task 5: Aspect based sentiment analysis}.
+\newblock In \emph{Proceedings of the 10th International Workshop on Semantic Evaluation ({S}em{E}val-2016)}, pages 19--30, San Diego, California. Association for Computational Linguistics.
+
+\bibitem[{Pontiki et~al.(2015)Pontiki, Galanis, Papageorgiou, Manandhar, and Androutsopoulos}]{pontiki-etal-2015-semeval}
+Maria Pontiki, Dimitris Galanis, Haris Papageorgiou, Suresh Manandhar, and Ion Androutsopoulos. 2015.
+\newblock \href {https://doi.org/10.18653/v1/S15-2082} {{S}em{E}val-2015 task 12: Aspect based sentiment analysis}.
+\newblock In \emph{Proceedings of the 9th International Workshop on Semantic Evaluation ({S}em{E}val 2015)}, pages 486--495, Denver, Colorado. Association for Computational Linguistics.
+
+\bibitem[{Pontiki et~al.(2014)Pontiki, Galanis, Pavlopoulos, Papageorgiou, Androutsopoulos, and Manandhar}]{pontiki-etal-2014-semeval}
+Maria Pontiki, Dimitris Galanis, John Pavlopoulos, Harris Papageorgiou, Ion Androutsopoulos, and Suresh Manandhar. 2014.
+\newblock \href {https://doi.org/10.3115/v1/S14-2004} {{S}em{E}val-2014 task 4: Aspect based sentiment analysis}.
+\newblock In \emph{Proceedings of the 8th International Workshop on Semantic Evaluation ({S}em{E}val 2014)}, pages 27--35, Dublin, Ireland. Association for Computational Linguistics.
+
+\bibitem[{Scaria et~al.(2023)Scaria, Gupta, Goyal, Sawant, Mishra, and Baral}]{scaria2023instructabsa}
+Kevin Scaria, Himanshu Gupta, Siddharth Goyal, Saurabh~Arjun Sawant, Swaroop Mishra, and Chitta Baral. 2023.
+\newblock Instructabsa: Instruction learning for aspect based sentiment analysis.
+\newblock \emph{arXiv preprint arXiv:2302.08624}.
+
+\bibitem[{Simmering and Huoviala(2023)}]{simmering2023large}
+Paul~F Simmering and Paavo Huoviala. 2023.
+\newblock Large language models for aspect-based sentiment analysis.
+\newblock \emph{arXiv preprint arXiv:2310.18025}.
+
+\bibitem[{Touvron et~al.(2023{\natexlab{a}})Touvron, Lavril, Izacard, Martinet, Lachaux, Lacroix, Rozière, Goyal, Hambro, Azhar, Rodriguez, Joulin, Grave, and Lample}]{touvron2023llama1}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. 2023{\natexlab{a}}.
+\newblock \href {https://arxiv.org/abs/2302.13971} {Llama: Open and efficient foundation language models}.
+\newblock \emph{Preprint}, arXiv:2302.13971.
+
+\bibitem[{Touvron et~al.(2023{\natexlab{b}})Touvron, Martin, Stone, Albert, Almahairi, Babaei, Bashlykov, Batra, Bhargava, Bhosale, Bikel, Blecher, Ferrer, Chen, Cucurull, Esiobu, Fernandes, Fu, Fu, Fuller, Gao, Goswami, Goyal, Hartshorn, Hosseini, Hou, Inan, Kardas, Kerkez, Khabsa, Kloumann, Korenev, Koura, Lachaux, Lavril, Lee, Liskovich, Lu, Mao, Martinet, Mihaylov, Mishra, Molybog, Nie, Poulton, Reizenstein, Rungta, Saladi, Schelten, Silva, Smith, Subramanian, Tan, Tang, Taylor, Williams, Kuan, Xu, Yan, Zarov, Zhang, Fan, Kambadur, Narang, Rodriguez, Stojnic, Edunov, and Scialom}]{touvron2023llama}
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher, Cristian~Canton Ferrer, Moya Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao, Vedanuj Goswami, Naman Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas, Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit~Singh Koura, Marie-Anne Lachaux, Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar Mishra, Igor Molybog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan Schelten, Ruan Silva, Eric~Michael Smith, Ranjan Subramanian, Xiaoqing~Ellen Tan, Binh Tang, Ross Taylor, Adina Williams, Jian~Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan, Melanie Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas
+  Scialom. 2023{\natexlab{b}}.
+\newblock \href {https://arxiv.org/abs/2307.09288} {Llama 2: Open foundation and fine-tuned chat models}.
+\newblock \emph{Preprint}, arXiv:2307.09288.
+
+\bibitem[{Wan et~al.(2020)Wan, Yang, Du, Liu, Qi, and Pan}]{tasd}
+Hai Wan, Yufei Yang, Jianfeng Du, Yanan Liu, Kunxun Qi, and Jeff~Z. Pan. 2020.
+\newblock \href {https://doi.org/10.1609/aaai.v34i05.6447} {Target-aspect-sentiment joint detection for aspect-based sentiment analysis}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 34(05):9122--9129.
+
+\bibitem[{Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac, Rault, Louf, Funtowicz, Davison, Shleifer, von Platen, Ma, Jernite, Plu, Xu, Le~Scao, Gugger, Drame, Lhoest, and Rush}]{wolf-etal-2020-transformers}
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue, Anthony Moi, Pierric Cistac, Tim Rault, Remi Louf, Morgan Funtowicz, Joe Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien Plu, Canwen Xu, Teven Le~Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest, and Alexander Rush. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.emnlp-demos.6} {Transformers: State-of-the-art natural language processing}.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations}, pages 38--45, Online. Association for Computational Linguistics.
+
+\bibitem[{Xu et~al.(2020)Xu, Li, Lu, and Bing}]{xu-etal-2020-position}
+Lu~Xu, Hao Li, Wei Lu, and Lidong Bing. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.emnlp-main.183} {Position-aware tagging for aspect sentiment triplet extraction}.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP)}, pages 2339--2349, Online. Association for Computational Linguistics.
+
+\bibitem[{Zhang et~al.(2021{\natexlab{a}})Zhang, Deng, Li, Yuan, Bing, and Lam}]{zhang-etal-2021-aspect-sentiment}
+Wenxuan Zhang, Yang Deng, Xin Li, Yifei Yuan, Lidong Bing, and Wai Lam. 2021{\natexlab{a}}.
+\newblock \href {https://doi.org/10.18653/v1/2021.emnlp-main.726} {Aspect sentiment quad prediction as paraphrase generation}.
+\newblock In \emph{Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing}, pages 9209--9219, Online and Punta Cana, Dominican Republic. Association for Computational Linguistics.
+
+\bibitem[{Zhang et~al.(2023)Zhang, Deng, Liu, Pan, and Bing}]{zhang2023sentiment}
+Wenxuan Zhang, Yue Deng, Bing Liu, Sinno~Jialin Pan, and Lidong Bing. 2023.
+\newblock Sentiment analysis in the era of large language models: A reality check.
+\newblock \emph{arXiv preprint arXiv:2305.15005}.
+
+\bibitem[{Zhang et~al.(2021{\natexlab{b}})Zhang, Li, Deng, Bing, and Lam}]{zhang-etal-2021-towards-generative}
+Wenxuan Zhang, Xin Li, Yang Deng, Lidong Bing, and Wai Lam. 2021{\natexlab{b}}.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-short.64} {Towards generative aspect-based sentiment analysis}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 2: Short Papers)}, pages 504--510, Online. Association for Computational Linguistics.
+
+\bibitem[{Zhang et~al.(2022)Zhang, Li, Deng, Bing, and Lam}]{absa}
+Wenxuan Zhang, Xin Li, Yang Deng, Lidong Bing, and Wai Lam. 2022.
+\newblock A survey on aspect-based sentiment analysis: tasks, methods, and challenges.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}.
+
+\bibitem[{Zhou et~al.(2015)Zhou, Wan, and Xiao}]{zhou2015representation}
+Xinjie Zhou, Xiaojun Wan, and Jianguo Xiao. 2015.
+\newblock \href {https://doi.org/10.1609/aaai.v29i1.9194} {Representation learning for aspect category detection in online reviews}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 29(1).
+
+\end{thebibliography}

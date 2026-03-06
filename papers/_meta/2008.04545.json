@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2008.04545",
+  "title": "Context Reinforced Neural Topic Modeling over Short Texts",
+  "authors": ["Jiachun Feng", "Zusheng Zhang", "Cheng Ding", "Yanghui Rao", "Haoran Xie"],
+  "abstract": "As one of the prevalent topic mining tools, neural topic modeling has attracted a lot of interests for the advantages of high efficiency in training and strong generalisation abilities. However, due to the lack of context in each short text, the existing neural topic models may suffer from feature sparsity.",
+  "score": 4,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2020-08-11",
+  "venue": "EMNLP/Coling会议级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

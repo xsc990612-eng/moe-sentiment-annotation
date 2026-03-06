@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2402.11163",
+  "title": "KG-Agent: An Efficient Autonomous Agent Framework for Complex Reasoning over Knowledge Graph",
+  "authors": ["Jinhao Jiang", "Kun Zhou", "Wayne Xin Zhao", "Yang Song", "Chen Zhu", "Hengshu Zhu", "Ji-Rong Wen"],
+  "abstract": "In this paper, we aim to improve the reasoning ability of large language models (LLMs) over knowledge graphs (KGs) to answer complex questions. Inspired by existing methods that design the interaction strategy between LLMs and KG.",
+  "score": 5,
+  "source_term": "knowledge distillation LLM agent",
+  "direction": "knowledge-distillation-agent",
+  "published": "2024-02-17",
+  "venue": "EMNLP 2024",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

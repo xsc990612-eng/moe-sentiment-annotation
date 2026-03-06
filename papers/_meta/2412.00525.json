@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2412.00525",
+  "title": "GloCOM: A Short Text Neural Topic Model via Global Clustering Context",
+  "authors": ["Quang Duc Nguyen", "Tung Nguyen", "Duc Anh Nguyen", "Linh Ngo Van", "Sang Dinh", "Thien Huu Nguyen"],
+  "abstract": "Uncovering hidden topics from short texts is challenging for traditional and neural models due to data sparsity, which limits word co-occurrence patterns, and label sparsity, stemming from incomplete reconstruction targets.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2024-12-01",
+  "venue": "arXiv preprint",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

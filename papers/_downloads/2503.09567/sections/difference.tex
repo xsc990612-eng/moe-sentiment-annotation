@@ -1,0 +1,115 @@
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/intro.pdf}
+	\caption{The differences between advanced Long CoT and traditional Short CoT are characterized by three key characteristics: deep reasoning, feasible reflection, and extensive exploration. Moreover, Long CoT integrates all these characteristics to achieve substantial logical efficacy.}
+	\label{fig:intro}
+\end{figure*}
+\section{Discussion of Long CoT v.s. Short CoT}
+This section formalizes the key differences between Long Chain-of-Thought (Long CoT) and Short Chain-of-Thought (Short CoT), emphasizing reasoning depth, revisiting connections, and logical node exploration~\citep{wu2024comparative}. These distinctions are clearly separate from System 1 and System 2 thinking. The comparison between Long CoT and Short CoT is framed within System 2, with Long CoT involving more thorough reasoning, reflection, and exploration, while Short CoT generally prioritizes shallow and efficient logic over exhaustive reasoning.
+
+\input{figures/tree.tex}
+
+\subsection{Overview of Short CoT}
+
+As illustrated by Figure~\ref{fig:intro}, Short CoT is typically characterized by a shallow, linear reasoning process, where conclusions are drawn sequentially, often relying on a limited number of logical nodes~\citep{mirzadeh2025gsmsymbolic}. This reasoning is usually rapid and straightforward, with simple, surface-level transitions and minimal exploration of alternative paths, which restricts its generalizability~\citep{sprague2024cot}.
+Formally, given a reasoning model $\mathcal{R}$, we can define the rationale of Short CoT ($\texttt{CoT}_{S}$) as follows:
+\begin{equation}
+    \texttt{CoT}_{S} = \mathcal{R}(\{n_i\}^k_{i=1}| (k\le\mathcal{B}_s) \wedge  (j\! =\! 1 \Leftrightarrow  \forall i\!\le\! k, n_{i} \!\rightarrow\! n_{i+j})
+    \wedge  (\forall i\!\neq\! j \!\le\! k,  n_i\! \neq\! n_j)),
+    \label{eq:short-cot}
+\end{equation}
+where \( n_1 \) to \( n_k \) represent a sequence of logical nodes, which naturally satisfy that $\forall i, n_{i} \rightarrow n_{i+1}$. Here, $\mathcal{B}_s$ denotes the upper boundary on the number of logical nodes, as defined by \citet{chen2024unlocking}. In this paradigm, the reasoning progresses sequentially from one node to the next, with minimal revisitation of previous nodes and little exploration of alternative logical paths.
+
+\subsection{Overview of Long CoT}
+In contrast, Long CoT involves deeper reasoning, reflective analysis, and a broader exploration of logical structures. It facilitates reasoning across a wider range of logical steps, addressing both known and unknown elements of a problem~\citep{gandhi2025cognitive,wu2024comparative}. Building on this, Long CoT expands upon the constraints presented in Equation~\ref{eq:short-cot} based on tree structures by incorporating three critical components: deep reasoning, exploration, and reflection.
+
+These components play distinct yet complementary roles in enhancing cognitive processes. Deep reasoning ensures each logical step is executed rigorously, even within complex structures, fostering robust logic across intricate relationships. Exploration encourages the identification of new pathways, revealing potential avenues that may not be immediately obvious. Reflection enables iterative analysis and reassessment of conclusions, allowing reasoning to evolve throughout problem-solving. By distinguishing these three categories, Long CoT enhances its ability to address a broader range of problems with precision and depth.
+As shown in Figure~\ref{fig:long-cot-survey}, we will now discuss these key differences in detail.
+
+
+
+\subsubsection{Deep Reasoning for Long CoT}
+As shown by Figure~\ref{fig:intro}, deep reasoning refers to the capability to perform deep and thorough logical analysis across multiple interconnected logical nodes, where Short CoT generally can never achieve. This capability is essential when tackling complex problems that require a massive number of logical deductions to arrive at a valid conclusion.
+To better define and understand deep reasoning, we frame it as a capability that primarily relaxes the first constraint in Equation~\ref{eq:short-cot}, as expressed by the following:
+\begin{equation}
+    k\le \mathcal{B}_s \rightarrowtail k\le \mathcal{B}_l \wedge \mathcal{B}_s \ll \mathcal{B}_l,
+    \label{eq:deep-reasoning}
+\end{equation}
+where $\mathcal{B}_l$ represents the upper boundary for Long CoT reasoning, which can accommodate much more intricate logical nodes compared to the smaller boundary $\mathcal{B}_s$ for Short CoT. The larger boundary $\mathcal{B}_l$ alleviates issues related to insufficient depth in reasoning, thereby reducing the risk of generating unresolved answers or hallucinated responses in short-form reasoning.
+
+
+\begin{AIbox}{Key Difference: Reasoning Depth}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item Short CoT typically addresses a limited set of logical nodes, involving shallow reasoning, and struggles with problems requiring complex or intricate logical structures.
+    
+        \item Long CoT is designed to accommodate a significantly larger set of logical nodes, allowing for deeper logic and more thorough analysis during the reasoning process.
+    \end{itemize}
+\end{AIbox}
+
+\subsubsection{Extensive Exploration for Long CoT}
+
+As shown by Figure~\ref{fig:intro}, Long CoT encourages branching out to extensively explore uncertain or unknown logical nodes, thereby expanding the potential set of reasoning paths. This exploration is particularly critical when solving problems characterized by ambiguity, incomplete information, or multiple possible solutions~\citep{bashir2025requirements,zeng2024b,wu2025depth}. More specifically, we describe how extensive exploration primarily addresses the relaxation of the second constraint in Equation~\ref{eq:short-cot}, which can be formalized as follows:
+\begin{equation}
+    j = 1 \Leftrightarrow  \forall i \le k, n_{i} \rightarrow n_{i+j} \rightarrowtail  \exists m, \forall i, \forall j \le m, n_{i} \rightarrow n_{i+j},
+    \label{eq:exploration}
+\end{equation}
+where the condition indicates that for a logical node $n_i$, there are $m$ nodes that are explored in parallel. The acceptability of parallel exploration allows for a more systematic approach, enabling the exploration of previously unconsidered logical paths. This, in turn, helps maximize the understanding of all possible solutions, ultimately leading to the correct final answer.
+
+\begin{AIbox}{Key Difference: Exploration of Logical Nodes}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item Short CoT generally restricts exploration to a fixed set of logical nodes, often resulting in oversimplified reasoning and limited exploration.
+        \item Long CoT explores more various paths, including uncertain or uncharted areas, fostering more nuanced and comprehensive problem-solving.
+    \end{itemize}
+\end{AIbox}
+
+
+\subsubsection{Feasible Reflection for Long CoT}
+
+As shown by Figure~\ref{fig:intro}, Long CoT involves revisiting previous logical nodes to verify their connections are valid and accurate, and then correcting them or selecting an alternative logical path.
+Formally, feasible reflection relaxes the third constraint in Equation~\ref{eq:short-cot}, which originally requires acyclic reasoning such that $n_i \ne n_j$ for all $i \ne j \le k$. In contrast, feasible reflection permits the reasoning path to return to a previously visited node, captured as:
+\begin{equation}
+    \forall i\neq j \le k,  n_i \neq n_j \rightarrowtail \exists i< j \le k, n_{i} = n_{j}, 
+\end{equation}
+where this condition indicates that, for a logical node $n_{j-1}$, the subsequent node is not limited to the original next node $\hat{n}_{j}$. Instead, it may transition to $n_{i}$ (i.e., the next logical node becomes $n_{j}$, where $n_{j}=n_{i}$).
+Practically, reflection implementation consists of two components:\vspace{-1mm}
+\paragraph{Feedback} refers to evaluating both overall and intermediate outputs for correctness and quality, also known as critique or verification. It can be derived from external sources, validation checks, or by reflecting on prior conclusions within the reasoning process.
+Formally, at each step \( n_i \), a verification process \( \mathcal{V}_i \) ensures the correctness, feasibility, and consistency of the reasoning. If an issue is identified, the process redirects $n_i$ to the nearest correct node $n_{j}$, where $j<i$. This relationship is formalized as:
+\begin{equation}
+    \mathcal{F}_i, n_{j} \leftarrow \text{Feedback}(\texttt{CoT}_L^i)
+    \label{eq:feedback}
+\end{equation}
+where \( \texttt{CoT}_L^i = \{n_1, \dots, n_i\} \) represents the current logical path up to the $i$-th logical node for Long CoT.\vspace{-1mm}
+
+
+
+\paragraph{Refinement} involves adjusting intermediate steps or modifying the logical flow to correct inconsistencies or address gaps based on the given feedback. This process can be expressed mathematically as follows:
+\begin{equation}
+\widetilde{n}_{i+1} \leftarrow \text{Refine}(n_{i+1}|\texttt{CoT}_L^i, \mathcal{F}_i, n_{j}),
+\label{eq:refinement}
+\end{equation}
+where \( \widetilde{n}_{i+1} \) represents the refined version of the subsequent logical node \( n_{i+1} \), according to the current logic $\texttt{CoT}_L^i$, feedback result $\mathcal{F}_i$, and previous logical node $n_{j}$.
+
+Overall, incorporating reflection ensures that errors are identified and corrected promptly. This capability enables LLMs to quickly shift to alternative reasoning paths or correct their current trajectory. By doing so, error propagation is minimized, resulting in more accurate conclusions.
+\begin{AIbox}{Key Difference: Feedback \& Refinement}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item Short CoT typically moves in a straightforward, non-repetitive manner from one node to the next, so that cannot correct their logic.
+        \item Long CoT allows for revisiting and revising earlier decisions by feedback and refinement, ensuring that optimizable and prior logical conclusions during the reasoning progress.
+    \end{itemize}
+\end{AIbox}
+
+\subsubsection{Unified Application and Development History of Three Capabilities}
+The Long CoT discussed here represents a unified reasoning system that seamlessly integrates and applies three key capabilities: deep reasoning, reflective mechanisms, and exploration capabilities. In contrast, during the Short CoT era, these capabilities developed independently, each evolving in isolation.
+
+
+As shown in Figure~\ref{fig:intro}, early efforts primarily focused on enhancing deep reasoning within traditional CoT paradigms. This was followed by the gradual introduction of reflective mechanisms, which were initially based on human-designed pipelines. Over time, exploration capabilities were added, and these components were ultimately merged, giving rise to the modern concept of Long CoT, a unified approach to reasoning that seeks to enhance all three capabilities in harmony.
+
+The progression of Long CoT is gradual, rather than a sudden emergence through isolated models like o1~\citep{jaech2024openai} and R1~\citep{guo2025deepseek}. Instead, it develops gradually. For example, earlier systems, such as ToT~\citep{yao2023tree}, enhance exploration but lack reflective mechanisms, disqualifying them as Long CoT~\citep{chen2024understanding}. While GoT~\citep{besta2024graph} incorporates self-reflection based on ToT, its original model still lacked robust deep reasoning, preventing it from qualifying as Long CoT at that time. It is also notable that modern Long CoT systems, often neglect earlier technologies. This article addresses this gap by tracing the evolution of each capability, with the final section offering a comprehensive analysis of the integrated Long CoT system.
+
+In summary, Long CoT and Short CoT represent distinct paradigms. Long CoT features a deeper, broader, and more reflective reasoning process, enhancing both accuracy and coherence. Short CoT, by contrast, is better suited to simpler, well-defined problems. This distinction highlights the scalability and adaptability of Long CoT, making it particularly effective for more complex reasoning.
+
+
+\begin{AIbox}{Key Difference: Unified Application of Three Capabilities}
+    It is important to highlight that Long CoT integrates these three distinct capabilities to perform complex reasoning. In contrast, traditional Short CoT optimization typically focuses on only one of these characteristics.
+\end{AIbox}
+
+

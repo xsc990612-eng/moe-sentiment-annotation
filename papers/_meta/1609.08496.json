@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1609.08496",
+  "title": "Topic Modeling over Short Texts by Incorporating Word Embeddings",
+  "authors": ["Jipeng Qiang", "Ping Chen", "Tong Wang", "Xindong Wu"],
+  "abstract": "Inferring topics from the overwhelming amount of short texts becomes a critical but challenging task for many content analysis tasks. Existing methods such as PLSA and LDA based on word co-occurrence cannot work well on short texts.",
+  "score": 4,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2016-09-27",
+  "venue": "KDD/CIKM数据挖掘顶会",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

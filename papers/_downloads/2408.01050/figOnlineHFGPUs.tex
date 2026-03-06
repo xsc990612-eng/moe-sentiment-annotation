@@ -1,0 +1,18 @@
+\begin{figure}[t]
+\centering
+                      \begin{subfigure}{0.265\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/gpus/plot_gpus_evol_a100_autohf_throughput.pdf}
+                        \caption{\hfinference{}}
+                        \label{fig:gpus_evol_a100_autohf_throughput}
+                    \end{subfigure}
+                   \begin{subfigure}{0.215\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/gpus/plot_gpus_evol_a100_vLLM_throughput_nolegend.pdf}  
+                        \caption{\vLLM{}}
+                        \label{fig:gpus_evol_a100_vLLM_throughput}
+                    \end{subfigure}
+                           
+\caption{Throughput Variation with Different Numbers of GPUs (\nvidia{} A100) during Online Inference (batch size $=$ 1).}
+\label{fig:onlineGPUsAutoHFvLLM}
+\end{figure}

@@ -1,0 +1,398 @@
+% Datasets
+@article{gsm8k,
+  title={Training verifiers to solve math word problems},
+  author={Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Hilton, Jacob and Nakano, Reiichiro and Hesse, Christopher and Schulman, John},
+  journal={arXiv preprint arXiv:2110.14168},
+  year={2021}
+}
+
+@inproceedings{svamp,
+    title = "Are {NLP} Models really able to Solve Simple Math Word Problems?",
+    author = "Patel, Arkil  and
+      Bhattamishra, Satwik  and
+      Goyal, Navin",
+    booktitle = "Proceedings of NAACL",
+    year = "2021",
+    url = "https://aclanthology.org/2021.naacl-main.168",
+    pages = "2080--2094",
+}
+
+@inproceedings{aqua,
+  title={Program Induction by Rationale Generation: Learning to Solve and Explain Algebraic Word Problems},
+  author={Ling, Wang and Yogatama, Dani and Dyer, Chris and Blunsom, Phil},
+  booktitle={Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages={158--167},
+  year={2017}
+}
+
+@inproceedings{mawps,
+    title = "{MAWPS}: A Math Word Problem Repository",
+    author = "Koncel-Kedziorski, Rik  and
+      Roy, Subhro  and
+      Amini, Aida  and
+      Kushman, Nate  and
+      Hajishirzi, Hannaneh",
+    booktitle = "Proceedings of NAACL",
+    year = "2016",
+    url = "https://aclanthology.org/N16-1136",
+    pages = "1152--1157",
+}
+
+@article{mutli_arith,
+  title={Solving general arithmetic word problems},
+  author={Roy, Subhro and Roth, Dan},
+  journal={arXiv preprint arXiv:1608.01413},
+  year={2016}
+}
+
+@inproceedings{addsub,
+  title={Learning to solve arithmetic word problems with verb categorization.},
+  author={Hosseini, Mohammad Javad and Hajishirzi, Hannaneh and Etzioni, Oren and Kushman, Nate},
+  booktitle={EMNLP},
+  pages={523--533},
+  year={2014}
+}
+
+@article{singleeq,
+  title={Parsing algebraic word problems into equations},
+  author={Koncel-Kedziorski, Rik and Hajishirzi, Hannaneh and Sabharwal, Ashish and Etzioni, Oren and Ang, Siena Dumas},
+  journal={Transactions of the Association for Computational Linguistics},
+  volume={3},
+  pages={585--597},
+  year={2015},
+  publisher={MIT Press}
+}
+
+@inproceedings{boolq,
+    title = "{B}ool{Q}: Exploring the Surprising Difficulty of Natural Yes/No Questions",
+    author = "Clark, Christopher  and
+      Lee, Kenton  and
+      Chang, Ming-Wei  and
+      Kwiatkowski, Tom  and
+      Collins, Michael  and
+      Toutanova, Kristina",
+    booktitle = "Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)",
+    month = jun,
+    year = "2019",
+    address = "Minneapolis, Minnesota",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/N19-1300",
+    doi = "10.18653/v1/N19-1300",
+    pages = "2924--2936",
+    abstract = "In this paper we study yes/no questions that are naturally occurring {---} meaning that they are generated in unprompted and unconstrained settings. We build a reading comprehension dataset, BoolQ, of such questions, and show that they are unexpectedly challenging. They often query for complex, non-factoid information, and require difficult entailment-like inference to solve. We also explore the effectiveness of a range of transfer learning baselines. We find that transferring from entailment data is more effective than transferring from paraphrase or extractive QA data, and that it, surprisingly, continues to be very beneficial even when starting from massive pre-trained language models such as BERT. Our best method trains BERT on MultiNLI and then re-trains it on our train set. It achieves 80.4{\%} accuracy compared to 90{\%} accuracy of human annotators (and 62{\%} majority-baseline), leaving a significant gap for future work.",
+}
+
+@inproceedings{piqa,
+  author = {Yonatan Bisk and Rowan Zellers and
+            Ronan Le Bras and Jianfeng Gao
+            and Yejin Choi},
+  title = {PIQA: Reasoning about Physical Commonsense in
+           Natural Language},
+  booktitle = {Thirty-Fourth AAAI Conference on
+               Artificial Intelligence},
+  year = {2020},
+}
+
+@article{siqa,
+  title={Socialiqa: Commonsense reasoning about social interactions},
+  author={Sap, Maarten and Rashkin, Hannah and Chen, Derek and LeBras, Ronan and Choi, Yejin},
+  journal={arXiv preprint arXiv:1904.09728},
+  year={2019}
+}
+
+@article{winogrande,
+  title={Winogrande: An adversarial winograd schema challenge at scale},
+  author={Sakaguchi, Keisuke and Bras, Ronan Le and Bhagavatula, Chandra and Choi, Yejin},
+  journal={Communications of the ACM},
+  volume={64},
+  number={9},
+  pages={99--106},
+  year={2021},
+  publisher={ACM New York, NY, USA}
+}
+
+@article{arc,
+      author    = {Peter Clark  and Isaac Cowhey and Oren Etzioni and Tushar Khot and
+                    Ashish Sabharwal and Carissa Schoenick and Oyvind Tafjord},
+      title     = {Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge},
+      journal   = {arXiv:1803.05457v1},
+      year      = {2018},
+}
+
+%% Pretrained Language Models
+@article{bloom,
+  title={Crosslingual generalization through multitask finetuning},
+  author={Muennighoff, Niklas and Wang, Thomas and Sutawika, Lintang and Roberts, Adam and Biderman, Stella and Scao, Teven Le and Bari, M Saiful and Shen, Sheng and Yong, Zheng-Xin and Schoelkopf, Hailey and others},
+  journal={arXiv preprint arXiv:2211.01786},
+  year={2022}
+}
+
+@article{llama,
+  title={Llama: Open and efficient foundation language models},
+  author={Touvron, Hugo and Lavril, Thibaut and Izacard, Gautier and Martinet, Xavier and Lachaux, Marie-Anne and Lacroix, Timoth{\'e}e and Rozi{\`e}re, Baptiste and Goyal, Naman and Hambro, Eric and Azhar, Faisal and others},
+  journal={arXiv preprint arXiv:2302.13971},
+  year={2023}
+}
+
+@misc{gpt-j,
+  author = {Wang, Ben and Komatsuzaki, Aran},
+  title = {{GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model}},
+  howpublished = {\url{https://github.com/kingoflolz/mesh-transformer-jax}},
+  year = 2021,
+  month = May
+}
+
+%% Prompt-based PEFT
+@inproceedings{prefix,
+    title = "Prefix-Tuning: Optimizing Continuous Prompts for Generation",
+    author = "Li, Xiang Lisa  and
+      Liang, Percy",
+    booktitle = "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)",
+    month = aug,
+    year = "2021",
+    address = "Online",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2021.acl-long.353",
+    doi = "10.18653/v1/2021.acl-long.353",
+    pages = "4582--4597",
+    abstract = "Fine-tuning is the de facto way of leveraging large pretrained language models for downstream tasks. However, fine-tuning modifies all the language model parameters and therefore necessitates storing a full copy for each task. In this paper, we propose prefix-tuning, a lightweight alternative to fine-tuning for natural language generation tasks, which keeps language model parameters frozen and instead optimizes a sequence of continuous task-specific vectors, which we call the prefix. Prefix-tuning draws inspiration from prompting for language models, allowing subsequent tokens to attend to this prefix as if it were {``}virtual tokens{''}. We apply prefix-tuning to GPT-2 for table-to-text generation and to BART for summarization. We show that by learning only 0.1{\%} of the parameters, prefix-tuning obtains comparable performance in the full data setting, outperforms fine-tuning in low-data settings, and extrapolates better to examples with topics that are unseen during training.",
+}
+
+@article{prompt_tuning,
+  title={The Power of Scale for Parameter-Efficient Prompt Tuning},
+  author={Brian Lester and Rami Al-Rfou and Noah Constant},
+  journal={ArXiv},
+  year={2021},
+  volume={abs/2104.08691}
+}
+
+@article{spot,
+  title={Spot: Better frozen model adaptation through soft prompt transfer},
+  author={Vu, Tu and Lester, Brian and Constant, Noah and Al-Rfou, Rami and Cer, Daniel},
+  journal={arXiv preprint arXiv:2110.07904},
+  year={2021}
+}
+
+@article{ipt,
+  title={Exploring Universal Intrinsic Task Subspace via Prompt Tuning},
+  author={Qin, Yujia and Wang, Xiaozhi and Su, Yusheng and Lin, Yankai and Ding, Ning and Yi, Jing and Chen, Weize and Liu, Zhiyuan and Li, Juanzi and Hou, Lei and others},
+  journal={arXiv e-prints},
+  pages={arXiv--2110},
+  year={2021}
+}
+
+%Series Adapter PEFT
+
+@inproceedings{adapters,
+  title={Parameter-Efficient Transfer Learning for NLP},
+  author={Neil Houlsby and Andrei Giurgiu and Stanislaw Jastrzebski and Bruna Morrone and Quentin de Laroussilhe and Andrea Gesmundo and Mona Attariyan and Sylvain Gelly},
+  booktitle={International Conference on Machine Learning},
+  year={2019}
+}
+
+@article{adamix,
+  title={AdaMix: Mixture-of-Adapter for Parameter-efficient Tuning of Large Language Models},
+  author={Yaqing Wang and Subhabrata Mukherjee and Xiaodong Liu and Jing Gao and Ahmed Hassan Awadallah and Jianfeng Gao},
+  journal={ArXiv},
+  year={2022},
+  volume={abs/2205.12410}
+}
+
+@inproceedings{sparseadapter,
+    title = "{S}parse{A}dapter: An Easy Approach for Improving the Parameter-Efficiency of Adapters",
+    author = "He, Shwai  and
+      Ding, Liang  and
+      Dong, Daize  and
+      Zhang, Jeremy  and
+      Tao, Dacheng",
+    booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2022",
+    month = dec,
+    year = "2022",
+    address = "Abu Dhabi, United Arab Emirates",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2022.findings-emnlp.160",
+    pages = "2184--2190",
+    abstract = "Adapter Tuning, which freezes the pretrained language models (PLMs) and only fine-tunes a few extra modules, becomes an appealing efficient alternative to the full model fine-tuning. Although computationally efficient, the recent Adapters often increase parameters (e.g. bottleneck dimension) for matching the performance of full model fine-tuning, which we argue goes against their original intention. In this work, we re-examine the parameter-efficiency of Adapter through the lens of network pruning (we name such plug-in concept as SparseAdapter) and find that SparseAdapter can achieve comparable or better performance than standard Adapters when the sparse ratio reaches up to 80{\%}. Based on our findings, we introduce an easy but effective setting {``}Large-Sparse{''} to improve the model capacity of Adapters under the same parameter budget. Experiments on five competitive Adapters upon three advanced PLMs show that with proper sparse method (e.g. SNIP) and ratio (e.g. 40{\%}) SparseAdapter can consistently outperform their corresponding counterpart. Encouragingly, with the Large-Sparse setting, we can obtain further appealing gains, even outperforming the full fine-tuning by a large margin.",
+}
+
+@InProceedings{lets,
+  title = 	 {Learn-to-Share: A Hardware-friendly Transfer Learning Framework Exploiting Computation and Parameter Sharing},
+  author =       {Fu, Cheng and Huang, Hanxian and Chen, Xinyun and Tian, Yuandong and Zhao, Jishen},
+  booktitle = 	 {Proceedings of the 38th International Conference on Machine Learning},
+  pages = 	 {3469--3479},
+  year = 	 {2021},
+  editor = 	 {Meila, Marina and Zhang, Tong},
+  volume = 	 {139},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {18--24 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {http://proceedings.mlr.press/v139/fu21a/fu21a.pdf},
+  url = 	 {https://proceedings.mlr.press/v139/fu21a.html},
+  abstract = 	 {Task-specific fine-tuning on pre-trained transformers has achieved performance breakthroughs in multiple NLP tasks. Yet, as both computation and parameter size grows linearly with the number of sub-tasks, it is increasingly difficult to adopt such methods to the real world due to unrealistic memory and computation overhead on computing devices. Previous works on fine-tuning focus on reducing the growing parameter size to save storage cost by parameter sharing. However, compared to storage, the constraint of computation is a more critical issue with the fine-tuning models in modern computing environments. In this work, we propose LeTS, a framework that leverages both computation and parameter sharing across multiple tasks. Compared to traditional fine-tuning, LeTS proposes a novel neural architecture that contains a fixed pre-trained transformer model, plus learnable additive components for sub-tasks. The learnable components reuse the intermediate activations in the fixed pre-trained model, decoupling computation dependency. Differentiable neural architecture search is used to determine a task-specific computation sharing scheme, and a novel early stage pruning is applied to additive components for sparsity to achieve parameter sharing. Extensive experiments show that with 1.4% of extra parameters per task, LeTS reduces the computation by 49.5% on GLUE benchmarks with only 0.2% accuracy loss compared to full fine-tuning.}
+}
+
+
+%Parallel Adapter PEFT
+@inproceedings{parallel_adapter,
+    title={Towards a Unified View of Parameter-Efficient Transfer Learning},
+    author={Junxian He and Chunting Zhou and Xuezhe Ma and Taylor Berg-Kirkpatrick and Graham Neubig},
+    booktitle={International Conference on Learning Representations},
+    year={2022},
+    url={https://openreview.net/forum?id=0RDcd5Axok}
+}
+
+%Reparametrization-based PEFT
+@article{lora,
+  title={LoRA: Low-Rank Adaptation of Large Language Models},
+  author={Edward J. Hu and Yelong Shen and Phillip Wallis and Zeyuan Allen-Zhu and Yuanzhi Li and Shean Wang and Weizhu Chen},
+  journal={ArXiv},
+  year={2021},
+  volume={abs/2106.09685}
+}
+
+@article{krona,
+  title={KronA: Parameter Efficient Tuning with Kronecker Adapter},
+  author={Ali Edalati and Marzieh S. Tahaei and Ivan Kobyzev and V. Nia and James J. Clark and Mehdi Rezagholizadeh},
+  journal={ArXiv},
+  year={2022},
+  volume={abs/2212.10650}
+}
+
+% Hybrid PEFT
+@article{unipelt,
+  title={UniPELT: A Unified Framework for Parameter-Efficient Language Model Tuning},
+  author={Yuning Mao and Lambert Mathias and Rui Hou and Amjad Almahairi and Hao Ma and Jiawei Han and Wen-tau Yih and Madian Khabsa},
+  journal={ArXiv},
+  year={2021},
+  volume={abs/2110.07577}
+}
+
+@article{mam,
+  title={Towards a unified view of parameter-efficient transfer learning},
+  author={He, Junxian and Zhou, Chunting and Ma, Xuezhe and Berg-Kirkpatrick, Taylor and Neubig, Graham},
+  journal={arXiv preprint arXiv:2110.04366},
+  year={2021}
+}
+
+@inproceedings{compacter,
+  title={Compacter: Efficient low-rank hypercomplex adapter layers},
+  author={Henderson, James and Ruder, Sebastian and others},
+  booktitle={Advances in Neural Information Processing Systems},
+  year={2021}
+}
+
+@article{s4_model,
+  title={Parameter-Efficient Fine-Tuning Design Spaces},
+  author={Chen, Jiaao and Zhang, Aston and Shi, Xingjian and Li, Mu and Smola, Alex and Yang, Diyi},
+  journal={arXiv preprint arXiv:2301.01821},
+  year={2023}
+}
+%Others
+@article{kojima2022large,
+  title={Large language models are zero-shot reasoners},
+  author={Kojima, Takeshi and Gu, Shixiang Shane and Reid, Machel and Matsuo, Yutaka and Iwasawa, Yusuke},
+  journal={arXiv preprint arXiv:2205.11916},
+  year={2022}
+}
+
+@article{wang2023plan,
+  title={Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models},
+  author={Wang, Lei and Xu, Wanyu and Lan, Yihuai and Hu, Zhiqiang and Lan, Yunshi and Lee, Roy Ka-Wei and Lim, Ee-Peng},
+  journal={arXiv preprint arXiv:2305.04091},
+  year={2023}
+}
+
+@misc{openai-chatgpt-2022,
+   author = {OpenAI},
+   title = {Introducing chatgpt},
+   howpublished = {\url{https://openai.com/blog/chatgpt}},
+   year = {2022}
+}
+
+@article{openai-gpt4-2023,
+  author       = {OpenAI},
+  title        = {{GPT-4} Technical Report},
+  journal      = {CoRR},
+  volume       = {abs/2303.08774},
+  year         = {2023}
+}
+
+@article{qin-chatgpt-2023,
+  title={Is ChatGPT a general-purpose natural language processing task solver?},
+  author={Qin, Chengwei and Zhang, Aston and Zhang, Zhuosheng and Chen, Jiaao and Yasunaga, Michihiro and Yang, Diyi},
+  journal={arXiv preprint arXiv:2302.06476},
+  year={2023}
+}
+
+@article{hugginggpt,
+  author       = {Yongliang Shen and
+                  Kaitao Song and
+                  Xu Tan and
+                  Dongsheng Li and
+                  Weiming Lu and
+                  Yueting Zhuang},
+  title        = {HuggingGPT: Solving {AI} Tasks with ChatGPT and its Friends in HuggingFace},
+  journal      = {CoRR},
+  volume       = {abs/2303.17580},
+  year         = {2023}
+}
+
+@misc{alpaca,
+  author = {Rohan Taori and Ishaan Gulrajani and Tianyi Zhang and Yann Dubois and Xuechen Li and Carlos Guestrin and Percy Liang and Tatsunori B. Hashimoto },
+  title = {Stanford Alpaca: An Instruction-following LLaMA model},
+  year = {2023},
+  publisher = {GitHub},
+  journal = {GitHub repository},
+  howpublished = {\url{https://github.com/tatsu-lab/stanford_alpaca}},
+}
+
+@article{yunxiang2023chatdoctor,
+  title={ChatDoctor: A Medical Chat Model Fine-tuned on LLaMA Model using Medical Domain Knowledge},
+  author={Yunxiang, Li and Zihan, Li and Kai, Zhang and Ruilong, Dan and You, Zhang},
+  journal={arXiv preprint arXiv:2303.14070},
+  year={2023}
+}
+
+@misc{peft,
+  title = {PEFT: State-of-the-art Parameter-Efficient Fine-Tuning methods},
+  author = {Sourab Mangrulkar and Sylvain Gugger and Lysandre Debut and Younes Belkada and Sayak Paul},
+  howpublished = {\url{https://github.com/huggingface/peft}},
+  year = {2022},
+}
+
+@article{devlin2018bert,
+  title={Bert: Pre-training of deep bidirectional transformers for language understanding},
+  author={Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  journal={arXiv preprint arXiv:1810.04805},
+  year={2018}
+}
+
+@inproceedings{intrinsic_said,
+  title={Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning},
+  author={Armen Aghajanyan and Luke Zettlemoyer and Sonal Gupta},
+  booktitle={Annual Meeting of the Association for Computational Linguistics},
+  year={2020}
+}
+
+@article{ladder_side_tuning,
+  title={LST: Ladder Side-Tuning for Parameter and Memory Efficient Transfer Learning},
+  author={Yi-Lin Sung and Jaemin Cho and Mohit Bansal},
+  journal={ArXiv},
+  year={2022},
+  volume={abs/2206.06522}
+}
+
+@inproceedings{vaswani2017attention,
+  title={Attention is all you need},
+  author={Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N and Kaiser, {\L}ukasz and Polosukhin, Illia},
+  booktitle={Advances in neural information processing systems},
+  pages={5998--6008},
+  year={2017}
+}
+
+@inproceedings{madx,
+  title={MAD-X: An Adapter-based Framework for Multi-task Cross-lingual Transfer},
+  author={Jonas Pfeiffer and Ivan Vulic and Iryna Gurevych and Sebastian Ruder},
+  booktitle={Conference on Empirical Methods in Natural Language Processing},
+  year={2020}
+}

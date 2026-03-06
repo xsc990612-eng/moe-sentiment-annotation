@@ -1,0 +1,204 @@
+\begin{thebibliography}{39}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Agrawal et~al.(2024a)Agrawal, Kedia, Mohan, Panwar, Kwatra, Gulavani, Ramjee and Tumanov}]{agrawal2024vidur}
+\bibinfo{author}{Agrawal, A.}, \bibinfo{author}{Kedia, N.}, \bibinfo{author}{Mohan, J.}, \bibinfo{author}{Panwar, A.}, \bibinfo{author}{Kwatra, N.}, \bibinfo{author}{Gulavani, B.S.}, \bibinfo{author}{Ramjee, R.}, \bibinfo{author}{Tumanov, A.}, \bibinfo{year}{2024}a.
+\newblock \bibinfo{title}{Vidur: A large-scale simulation framework for llm inference}.
+\newblock \bibinfo{journal}{Proceedings of Machine Learning and Systems} \bibinfo{volume}{6}, \bibinfo{pages}{351--366}.
+%Type = Inproceedings
+\bibitem[{Agrawal et~al.(2024b)Agrawal, Kedia, Panwar, Mohan, Kwatra, Gulavani, Tumanov and Ramjee}]{agrawal2024taming}
+\bibinfo{author}{Agrawal, A.}, \bibinfo{author}{Kedia, N.}, \bibinfo{author}{Panwar, A.}, \bibinfo{author}{Mohan, J.}, \bibinfo{author}{Kwatra, N.}, \bibinfo{author}{Gulavani, B.}, \bibinfo{author}{Tumanov, A.}, \bibinfo{author}{Ramjee, R.}, \bibinfo{year}{2024}b.
+\newblock \bibinfo{title}{Taming throughput-latency tradeoff in llm inference with sarathi-serve}, in: \bibinfo{booktitle}{18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)}, pp. \bibinfo{pages}{117--134}.
+%Type = Misc
+\bibitem[{anon8231489123(2023)}]{ShareGPT_Vicuna_unfiltered}
+\bibinfo{author}{anon8231489123}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Clean sharegpt dataset}.
+\newblock \URLprefix \url{https://huggingface.co/datasets/anon8231489123/ShareGPT_Vicuna_unfiltered}.
+%Type = Article
+\bibitem[{Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal, Neelakantan, Shyam, Sastry, Askell et~al.}]{brown2020language}
+\bibinfo{author}{Brown, T.}, \bibinfo{author}{Mann, B.}, \bibinfo{author}{Ryder, N.}, \bibinfo{author}{Subbiah, M.}, \bibinfo{author}{Kaplan, J.D.}, \bibinfo{author}{Dhariwal, P.}, \bibinfo{author}{Neelakantan, A.}, \bibinfo{author}{Shyam, P.}, \bibinfo{author}{Sastry, G.}, \bibinfo{author}{Askell, A.}, et~al., \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Language models are few-shot learners}.
+\newblock \bibinfo{journal}{Advances in neural information processing systems} \bibinfo{volume}{33}, \bibinfo{pages}{1877--1901}.
+%Type = Article
+\bibitem[{Br{\"u}el-Gabrielsson et~al.(2024)Br{\"u}el-Gabrielsson, Zhu, Bhardwaj, Choshen, Greenewald, Yurochkin and Solomon}]{bruel2024compress}
+\bibinfo{author}{Br{\"u}el-Gabrielsson, R.}, \bibinfo{author}{Zhu, J.}, \bibinfo{author}{Bhardwaj, O.}, \bibinfo{author}{Choshen, L.}, \bibinfo{author}{Greenewald, K.}, \bibinfo{author}{Yurochkin, M.}, \bibinfo{author}{Solomon, J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Compress then serve: Serving thousands of lora adapters with little overhead}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2407.00066} .
+%Type = Article
+\bibitem[{Chen et~al.(2024)Chen, Ye, Wu, Zhuo, Ceze and Krishnamurthy}]{chen2024punica}
+\bibinfo{author}{Chen, L.}, \bibinfo{author}{Ye, Z.}, \bibinfo{author}{Wu, Y.}, \bibinfo{author}{Zhuo, D.}, \bibinfo{author}{Ceze, L.}, \bibinfo{author}{Krishnamurthy, A.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Punica: Multi-tenant lora serving}.
+\newblock \bibinfo{journal}{Proceedings of Machine Learning and Systems} \bibinfo{volume}{6}, \bibinfo{pages}{1--13}.
+%Type = Inproceedings
+\bibitem[{Cho et~al.(2024)Cho, Kim, Choi, Heo and Park}]{cho2024llmservingsim}
+\bibinfo{author}{Cho, J.}, \bibinfo{author}{Kim, M.}, \bibinfo{author}{Choi, H.}, \bibinfo{author}{Heo, G.}, \bibinfo{author}{Park, J.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Llmservingsim: A hw/sw co-simulation infrastructure for llm inference serving at scale}, in: \bibinfo{booktitle}{2024 IEEE International Symposium on Workload Characterization (IISWC)}, \bibinfo{organization}{IEEE}. pp. \bibinfo{pages}{15--29}.
+%Type = Book
+\bibitem[{Garey and Johnson(1979)}]{garey1979computers}
+\bibinfo{author}{Garey, M.R.}, \bibinfo{author}{Johnson, D.S.}, \bibinfo{year}{1979}.
+\newblock \bibinfo{title}{Computers and Intractability: A Guide to the Theory of {NP}-Completeness}.
+\newblock \bibinfo{publisher}{W. H. Freeman and Company}, \bibinfo{address}{San Francisco}.
+%Type = Misc
+\bibitem[{Grattafiori et~al.(2024)}]{grattafiori2024llama3herdmodels}
+\bibinfo{author}{Grattafiori, A.}, et~al., \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{The llama 3 herd of models}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2407.21783}, \href{http://arxiv.org/abs/2407.21783}{{\tt arXiv:2407.21783}}.
+%Type = Inproceedings
+\bibitem[{Guo et~al.(2021)Guo, Rush and Kim}]{guo2020parameter}
+\bibinfo{author}{Guo, D.}, \bibinfo{author}{Rush, A.}, \bibinfo{author}{Kim, Y.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Parameter-efficient transfer learning with diff pruning}, in: \bibinfo{booktitle}{Proceedings of the 59th annual meeting of the association for computational linguistics and the 11th international joint conference on natural language processing (volume 1: Long papers)}, pp. \bibinfo{pages}{4884--4896}.
+%Type = Inproceedings
+\bibitem[{Houlsby et~al.(2019)Houlsby, Giurgiu, Jastrzebski, Morrone, De~Laroussilhe, Gesmundo, Attariyan and Gelly}]{houlsby2019parameter}
+\bibinfo{author}{Houlsby, N.}, \bibinfo{author}{Giurgiu, A.}, \bibinfo{author}{Jastrzebski, S.}, \bibinfo{author}{Morrone, B.}, \bibinfo{author}{De~Laroussilhe, Q.}, \bibinfo{author}{Gesmundo, A.}, \bibinfo{author}{Attariyan, M.}, \bibinfo{author}{Gelly, S.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Parameter-efficient transfer learning for nlp}, in: \bibinfo{booktitle}{International conference on machine learning}, \bibinfo{organization}{PMLR}. pp. \bibinfo{pages}{2790--2799}.
+%Type = Article
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, Chen et~al.}]{hu2022lora}
+\bibinfo{author}{Hu, E.J.}, \bibinfo{author}{Shen, Y.}, \bibinfo{author}{Wallis, P.}, \bibinfo{author}{Allen-Zhu, Z.}, \bibinfo{author}{Li, Y.}, \bibinfo{author}{Wang, S.}, \bibinfo{author}{Wang, L.}, \bibinfo{author}{Chen, W.}, et~al., \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Lora: Low-rank adaptation of large language models.}
+\newblock \bibinfo{journal}{ICLR} \bibinfo{volume}{1}, \bibinfo{pages}{3}.
+%Type = Inbook
+\bibitem[{Iliakopoulou et~al.(2025)Iliakopoulou, Stojkovic, Alverti, Xu, Franke and Torrellas}]{iliakopoulou2024chameleon}
+\bibinfo{author}{Iliakopoulou, N.}, \bibinfo{author}{Stojkovic, J.}, \bibinfo{author}{Alverti, C.}, \bibinfo{author}{Xu, T.}, \bibinfo{author}{Franke, H.}, \bibinfo{author}{Torrellas, J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Chameleon: Adaptive Caching and Scheduling for Many-Adapter LLM Inference Environments}. \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{New York, NY, USA}.
+\newblock p. \bibinfo{pages}{217–231}.
+\newblock \URLprefix \url{https://doi.org/10.1145/3725843.3756083}.
+%Type = Article
+\bibitem[{Johnson(1974)}]{JOHNSON1974272}
+\bibinfo{author}{Johnson, D.S.}, \bibinfo{year}{1974}.
+\newblock \bibinfo{title}{Fast algorithms for bin packing}.
+\newblock \bibinfo{journal}{Journal of Computer and System Sciences} \bibinfo{volume}{8}, \bibinfo{pages}{272--314}.
+\newblock \URLprefix \url{https://www.sciencedirect.com/science/article/pii/S0022000074800267}, \DOIprefix\doi{https://doi.org/10.1016/S0022-0000(74)80026-7}.
+%Type = Inproceedings
+\bibitem[{Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang and Stoica}]{kwon2023efficient}
+\bibinfo{author}{Kwon, W.}, \bibinfo{author}{Li, Z.}, \bibinfo{author}{Zhuang, S.}, \bibinfo{author}{Sheng, Y.}, \bibinfo{author}{Zheng, L.}, \bibinfo{author}{Yu, C.H.}, \bibinfo{author}{Gonzalez, J.}, \bibinfo{author}{Zhang, H.}, \bibinfo{author}{Stoica, I.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Efficient memory management for large language model serving with pagedattention}, in: \bibinfo{booktitle}{Proceedings of the 29th Symposium on Operating Systems Principles}, pp. \bibinfo{pages}{611--626}.
+%Type = Inproceedings
+\bibitem[{Lam et~al.(2015)Lam, Pitrou and Seibert}]{lam2015numba}
+\bibinfo{author}{Lam, S.K.}, \bibinfo{author}{Pitrou, A.}, \bibinfo{author}{Seibert, S.}, \bibinfo{year}{2015}.
+\newblock \bibinfo{title}{Numba: A llvm-based python jit compiler}, in: \bibinfo{booktitle}{Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC}, pp. \bibinfo{pages}{1--6}.
+%Type = Article
+\bibitem[{Li et~al.(2024)Li, Lu, Wu, Yu, Weng, Chen, Shan, Yuan and Wang}]{li2024caraserve}
+\bibinfo{author}{Li, S.}, \bibinfo{author}{Lu, H.}, \bibinfo{author}{Wu, T.}, \bibinfo{author}{Yu, M.}, \bibinfo{author}{Weng, Q.}, \bibinfo{author}{Chen, X.}, \bibinfo{author}{Shan, Y.}, \bibinfo{author}{Yuan, B.}, \bibinfo{author}{Wang, W.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Caraserve: Cpu-assisted and rank-aware lora serving for generative llm inference}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2401.11240} .
+%Type = Article
+\bibitem[{Li and Liang(2021)}]{li2021prefix}
+\bibinfo{author}{Li, X.L.}, \bibinfo{author}{Liang, P.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Prefix-tuning: Optimizing continuous prompts for generation}.
+\newblock \bibinfo{journal}{Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)} , \bibinfo{pages}{4582--4597}\URLprefix \url{https://api.semanticscholar.org/CorpusID:230433941}.
+%Type = Article
+\bibitem[{Liu et~al.(2022)Liu, Tam, Muqeeth, Mohta, Huang, Bansal and Raffel}]{liu2022few}
+\bibinfo{author}{Liu, H.}, \bibinfo{author}{Tam, D.}, \bibinfo{author}{Muqeeth, M.}, \bibinfo{author}{Mohta, J.}, \bibinfo{author}{Huang, T.}, \bibinfo{author}{Bansal, M.}, \bibinfo{author}{Raffel, C.A.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems} \bibinfo{volume}{35}, \bibinfo{pages}{1950--1965}.
+%Type = Inproceedings
+\bibitem[{López et~al.(2025)López, Oliveras, Wang, Gutierrez-Torre, Tardieu, Youssef, Torres and Berral}]{agullo2025data_driven_ml}
+\bibinfo{author}{López, F.A.}, \bibinfo{author}{Oliveras, J.}, \bibinfo{author}{Wang, C.}, \bibinfo{author}{Gutierrez-Torre, A.}, \bibinfo{author}{Tardieu, O.}, \bibinfo{author}{Youssef, A.}, \bibinfo{author}{Torres, J.}, \bibinfo{author}{Berral, J.L.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{A data-driven ml approach for maximizing performance in llm-adapter serving}, in: \bibinfo{booktitle}{9th Machine Learning for Systems (ML for Systems) Workshop, NeurIPS 2025}.
+\newblock \bibinfo{note}{Poster session, San Diego, CA}.
+%Type = Misc
+\bibitem[{Microsoft(2022--2025)}]{deepspeed-mii}
+\bibinfo{author}{Microsoft}, \bibinfo{year}{2022--2025}.
+\newblock \bibinfo{title}{{DeepSpeed-MII}}.
+\newblock \bibinfo{howpublished}{GitHub repository}.
+\newblock \URLprefix \url{https://github.com/deepspeedai/DeepSpeed-MII}.
+%Type = Misc
+\bibitem[{NVIDIA(2023--2025)}]{tensorrt-llm}
+\bibinfo{author}{NVIDIA}, \bibinfo{year}{2023--2025}.
+\newblock \bibinfo{title}{{TensorRT-LLM}}.
+\newblock \bibinfo{howpublished}{GitHub repository}.
+\newblock \URLprefix \url{https://github.com/NVIDIA/TensorRT-LLM}.
+%Type = Article
+\bibitem[{Pedregosa et~al.(2011)Pedregosa, Varoquaux, Gramfort, Michel, Thirion, Grisel, Blondel, Prettenhofer, Weiss, Dubourg, Vanderplas, Passos, Cournapeau, Brucher, Perrot and Duchesnay}]{scikitlearn}
+\bibinfo{author}{Pedregosa, F.}, \bibinfo{author}{Varoquaux, G.}, \bibinfo{author}{Gramfort, A.}, \bibinfo{author}{Michel, V.}, \bibinfo{author}{Thirion, B.}, \bibinfo{author}{Grisel, O.}, \bibinfo{author}{Blondel, M.}, \bibinfo{author}{Prettenhofer, P.}, \bibinfo{author}{Weiss, R.}, \bibinfo{author}{Dubourg, V.}, \bibinfo{author}{Vanderplas, J.}, \bibinfo{author}{Passos, A.}, \bibinfo{author}{Cournapeau, D.}, \bibinfo{author}{Brucher, M.}, \bibinfo{author}{Perrot, M.}, \bibinfo{author}{Duchesnay, E.}, \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Scikit-learn: Machine learning in {P}ython}.
+\newblock \bibinfo{journal}{Journal of Machine Learning Research} \bibinfo{volume}{12}, \bibinfo{pages}{2825--2830}.
+%Type = Inproceedings
+\bibitem[{Qin and Eisner(2021)}]{qin2021learning}
+\bibinfo{author}{Qin, G.}, \bibinfo{author}{Eisner, J.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Learning how to ask: Querying lms with mixtures of soft prompts}, in: \bibinfo{booktitle}{Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, pp. \bibinfo{pages}{5203--5212}.
+%Type = Inproceedings
+\bibitem[{Recasens et~al.(2025)Recasens, Agullo, Zhu, Wang, Lee, Tardieu, Torres and Berral}]{recasens2025mind}
+\bibinfo{author}{Recasens, P.G.}, \bibinfo{author}{Agullo, F.}, \bibinfo{author}{Zhu, Y.}, \bibinfo{author}{Wang, C.}, \bibinfo{author}{Lee, E.K.}, \bibinfo{author}{Tardieu, O.}, \bibinfo{author}{Torres, J.}, \bibinfo{author}{Berral, J.L.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Mind the memory gap: Unveiling gpu bottlenecks in large-batch llm inference}, in: \bibinfo{booktitle}{2025 IEEE 18th International Conference on Cloud Computing (CLOUD)}, \bibinfo{organization}{IEEE}. pp. \bibinfo{pages}{277--287}.
+%Type = Inproceedings
+\bibitem[{Recasens et~al.(2024)Recasens, Zhu, Wang, Lee, Tardieu, Youssef, Torres and Berral}]{recasens2024towards}
+\bibinfo{author}{Recasens, P.G.}, \bibinfo{author}{Zhu, Y.}, \bibinfo{author}{Wang, C.}, \bibinfo{author}{Lee, E.K.}, \bibinfo{author}{Tardieu, O.}, \bibinfo{author}{Youssef, A.}, \bibinfo{author}{Torres, J.}, \bibinfo{author}{Berral, J.L.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Towards pareto optimal throughput in small language model serving}, in: \bibinfo{booktitle}{Proceedings of the 4th Workshop on Machine Learning and Systems}, pp. \bibinfo{pages}{144--152}.
+%Type = Inproceedings
+\bibitem[{Shen et~al.(2019)Shen, Chen, Jin, Zhao, Kong, Philipose, Krishnamurthy and Sundaram}]{10.1145/3341301.3359658}
+\bibinfo{author}{Shen, H.}, \bibinfo{author}{Chen, L.}, \bibinfo{author}{Jin, Y.}, \bibinfo{author}{Zhao, L.}, \bibinfo{author}{Kong, B.}, \bibinfo{author}{Philipose, M.}, \bibinfo{author}{Krishnamurthy, A.}, \bibinfo{author}{Sundaram, R.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Nexus: a gpu cluster engine for accelerating dnn-based video analysis}, in: \bibinfo{booktitle}{Proceedings of the 27th ACM Symposium on Operating Systems Principles}, \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{New York, NY, USA}. p. \bibinfo{pages}{322–337}.
+\newblock \DOIprefix\doi{10.1145/3341301.3359658}.
+%Type = Inbook
+\bibitem[{Shen et~al.(2025)Shen, He, Wang, Zhang, Sun, Ye and Li}]{10.1145/3711875.3729141}
+\bibinfo{author}{Shen, Z.}, \bibinfo{author}{He, Y.}, \bibinfo{author}{Wang, Z.}, \bibinfo{author}{Zhang, Y.}, \bibinfo{author}{Sun, G.}, \bibinfo{author}{Ye, W.}, \bibinfo{author}{Li, A.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{EdgeLoRA: An Efficient Multi-Tenant LLM Serving System on Edge Devices}. \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{New York, NY, USA}.
+\newblock p. \bibinfo{pages}{138–153}.
+\newblock \URLprefix \url{https://doi.org/10.1145/3711875.3729141}.
+%Type = Article
+\bibitem[{Sheng et~al.(2024)Sheng, Cao, Li, Hooper, Lee, Yang, Chou, Zhu, Zheng, Keutzer et~al.}]{sheng2024slora}
+\bibinfo{author}{Sheng, Y.}, \bibinfo{author}{Cao, S.}, \bibinfo{author}{Li, D.}, \bibinfo{author}{Hooper, C.}, \bibinfo{author}{Lee, N.}, \bibinfo{author}{Yang, S.}, \bibinfo{author}{Chou, C.}, \bibinfo{author}{Zhu, B.}, \bibinfo{author}{Zheng, L.}, \bibinfo{author}{Keutzer, K.}, et~al., \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Slora: Scalable serving of thousands of lora adapters}.
+\newblock \bibinfo{journal}{Proceedings of Machine Learning and Systems} \bibinfo{volume}{6}, \bibinfo{pages}{296--311}.
+%Type = Article
+\bibitem[{Sung et~al.(2022)Sung, Cho and Bansal}]{sung2022lst}
+\bibinfo{author}{Sung, Y.L.}, \bibinfo{author}{Cho, J.}, \bibinfo{author}{Bansal, M.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Lst: Ladder side-tuning for parameter and memory efficient transfer learning}.
+\newblock \bibinfo{journal}{Advances in Neural Information Processing Systems} \bibinfo{volume}{35}, \bibinfo{pages}{12991--13005}.
+%Type = Misc
+\bibitem[{Touvron et~al.(2023)}]{touvron2023llama2openfoundation}
+\bibinfo{author}{Touvron, H.}, et~al., \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Llama 2: Open foundation and fine-tuned chat models}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2307.09288}, \href{http://arxiv.org/abs/2307.09288}{{\tt arXiv:2307.09288}}.
+%Type = Article
+\bibitem[{Wang et~al.(2025)Wang, Chen, Jiang, Pan, Cai, Yang and Yang}]{Wang2025}
+\bibinfo{author}{Wang, L.}, \bibinfo{author}{Chen, S.}, \bibinfo{author}{Jiang, L.}, \bibinfo{author}{Pan, S.}, \bibinfo{author}{Cai, R.}, \bibinfo{author}{Yang, S.}, \bibinfo{author}{Yang, F.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Parameter-efficient fine-tuning in large language models: a survey of methodologies}.
+\newblock \bibinfo{journal}{Artificial Intelligence Review} \bibinfo{volume}{58}, \bibinfo{pages}{227}.
+\newblock \URLprefix \url{https://doi.org/10.1007/s10462-025-11236-4}, \DOIprefix\doi{10.1007/s10462-025-11236-4}.
+%Type = Misc
+\bibitem[{Wengwengwhale(2024)}]{llama_3.1_8B_Instruct_Finance_lora_adapter}
+\bibinfo{author}{Wengwengwhale}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Finance lora adapter for llama-3.1-8b instruct}.
+\newblock \URLprefix \url{https://huggingface.co/Wengwengwhale/llama_3.1_8B_Instruct_Finance_lora_adapter}.
+%Type = Inproceedings
+\bibitem[{Wu et~al.(2024)Wu, Zhu, Zhang, Sun, Liu and Jin}]{wu2024dlora}
+\bibinfo{author}{Wu, B.}, \bibinfo{author}{Zhu, R.}, \bibinfo{author}{Zhang, Z.}, \bibinfo{author}{Sun, P.}, \bibinfo{author}{Liu, X.}, \bibinfo{author}{Jin, X.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{dlora: Dynamically orchestrating requests and adapters for lora llm serving}, in: \bibinfo{booktitle}{18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 24)}, pp. \bibinfo{pages}{911--927}.
+%Type = Misc
+\bibitem[{Yang et~al.(2025)}]{qwen2025qwen25technicalreport}
+\bibinfo{author}{Yang, A.}, et~al., \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Qwen2.5 technical report}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2412.15115}, \href{http://arxiv.org/abs/2412.15115}{{\tt arXiv:2412.15115}}.
+%Type = Misc
+\bibitem[{yard1(2024)}]{llama27bsqlloratest}
+\bibinfo{author}{yard1}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Sql lora for llama-2-7b}.
+\newblock \URLprefix \url{https://huggingface.co/yard1/llama-2-7b-sql-lora-test}.
+%Type = Inproceedings
+\bibitem[{Yu et~al.(2022)Yu, Jeong, Kim, Kim and Chun}]{yu2022orca}
+\bibinfo{author}{Yu, G.I.}, \bibinfo{author}{Jeong, J.S.}, \bibinfo{author}{Kim, G.W.}, \bibinfo{author}{Kim, S.}, \bibinfo{author}{Chun, B.G.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Orca: A distributed serving system for transformer-based generative models}, in: \bibinfo{booktitle}{16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)}, pp. \bibinfo{pages}{521--538}.
+%Type = Inproceedings
+\bibitem[{Zhang et~al.(2023)Zhang, Tang, Khandelwal and Stoica}]{zhang2023shepherd}
+\bibinfo{author}{Zhang, H.}, \bibinfo{author}{Tang, Y.}, \bibinfo{author}{Khandelwal, A.}, \bibinfo{author}{Stoica, I.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Shepherd: Serving dnns in the wild}, in: \bibinfo{booktitle}{20th USENIX Symposium on Networked Systems Design and Implementation (NSDI 23)}, pp. \bibinfo{pages}{787--808}.
+%Type = Misc
+\bibitem[{zjudai(2025)}]{flowertune-medical-lora-qwen2.5-7b-instruct}
+\bibinfo{author}{zjudai}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Medical lora for qwen2.5-7b-instruc}.
+\newblock \URLprefix \url{https://huggingface.co/zjudai/flowertune-medical-lora-qwen2.5-7b-instruct}.
+
+\end{thebibliography}

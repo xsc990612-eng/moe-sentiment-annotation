@@ -1,0 +1,684 @@
+\begin{thebibliography}{95}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alex et~al.(2021)Alex, Lifland, Tunstall, Thakur, Maham, Riedel, Hine,
+  Ashurst, Sedille, Carlier, et~al.]{alex2021raft}
+Neel Alex, Eli Lifland, Lewis Tunstall, Abhishek Thakur, Pegah Maham, C~Jess
+  Riedel, Emmie Hine, Carolyn Ashurst, Paul Sedille, Alexis Carlier, et~al.
+\newblock {RAFT: A Real-World Few-Shot Text Classification Benchmark}.
+\newblock \emph{arXiv preprint arXiv:2109.14076}, 2021.
+
+\bibitem[Anthropic(2023)]{claude}
+Anthropic.
+\newblock {Introducing Claude}, 2023.
+
+\bibitem[Bajaj et~al.(2016)Bajaj, Campos, Craswell, Deng, Gao, Liu, Majumder,
+  McNamara, Mitra, Nguyen, et~al.]{Msmarco}
+Payal Bajaj, Daniel Campos, Nick Craswell, Li~Deng, Jianfeng Gao, Xiaodong Liu,
+  Rangan Majumder, Andrew McNamara, Bhaskar Mitra, Tri Nguyen, et~al.
+\newblock {MS MARCO: A Human Generated MAchine Reading COmprehension Dataset}.
+\newblock \emph{arXiv preprint arXiv:1611.09268}, 2016.
+
+\bibitem[Bergstra \& Bengio(2012)Bergstra and Bengio]{randomsearch}
+James Bergstra and Yoshua Bengio.
+\newblock {Random Search for Hyper-Parameter Optimization}.
+\newblock \emph{Journal of machine learning research}, 13\penalty0 (2), 2012.
+
+\bibitem[Bi et~al.(2023)Bi, Xie, Zhang, Chen, Gu, and Tian]{pangu}
+Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi~Tian.
+\newblock {Accurate medium-range global weather forecasting with 3D neural
+  networks}.
+\newblock \emph{Nature}, 619:\penalty0 533 -- 538, 2023.
+
+\bibitem[Bonawitz et~al.(2019)Bonawitz, Eichner, Grieskamp, Huba, Ingerman,
+  Ivanov, Kiddon, Kone{\v{c}}n{\`y}, Mazzocchi, McMahan, et~al.]{tff}
+Keith Bonawitz, Hubert Eichner, Wolfgang Grieskamp, Dzmitry Huba, Alex
+  Ingerman, Vladimir Ivanov, Chloe Kiddon, Jakub Kone{\v{c}}n{\`y}, Stefano
+  Mazzocchi, Brendan McMahan, et~al.
+\newblock Towards federated learning at scale: System design.
+\newblock In \emph{Proc.\ of machine learning and systems (MLSys'19)},
+  volume~1, pp.\  374--388, 2019.
+
+\bibitem[Borkan et~al.(2019)Borkan, Dixon, Sorensen, Thain, and
+  Vasserman]{civilcomments}
+Daniel Borkan, Lucas Dixon, Jeffrey Sorensen, Nithum Thain, and Lucy Vasserman.
+\newblock {Nuanced Metrics for Measuring Unintended Bias with Real Data for
+  Text Classification}.
+\newblock In \emph{Companion Proceedings of the World Wide Web Conference
+  (WWW'19)}, pp.\  491--500, 2019.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal,
+  Neelakantan, Shyam, Sastry, Askell, et~al.]{gpt3}
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D Kaplan, Prafulla
+  Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell,
+  et~al.
+\newblock {Language Models are Few-Shot Learners}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'20)}, volume~33, pp.\  1877--1901, 2020.
+
+\bibitem[Caldas et~al.(2018)Caldas, Duddu, Wu, Li, Kone{\v{c}}n{\`y}, McMahan,
+  Smith, and Talwalkar]{leaf}
+Sebastian Caldas, Sai Meher~Karthik Duddu, Peter Wu, Tian Li, Jakub
+  Kone{\v{c}}n{\`y}, H~Brendan McMahan, Virginia Smith, and Ameet Talwalkar.
+\newblock {Leaf: A benchmark for federated settings}.
+\newblock \emph{arXiv preprint arXiv:1812.01097}, 2018.
+
+\bibitem[Chaudhary(2023)]{codealpaca}
+Sahil Chaudhary.
+\newblock Code alpaca: An instruction-following llama model for code
+  generation.
+\newblock \url{https://github.com/sahil280114/codealpaca}, 2023.
+
+\bibitem[Chen et~al.(2022)Chen, Gao, Kuang, Li, and Ding]{pFL-bench}
+Daoyuan Chen, Dawei Gao, Weirui Kuang, Yaliang Li, and Bolin Ding.
+\newblock {pFL-Bench: A Comprehensive Benchmark for Personalized Federated
+  Learning}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'22)}, pp.\  9344--9360, 2022.
+
+\bibitem[Chen et~al.(2023)Chen, Gao, Xie, Pan, Li, Li, Ding, and
+  Zhou]{chen2023fsreal}
+Daoyuan Chen, Dawei Gao, Yuexiang Xie, Xuchen Pan, Zitao Li, Yaliang Li, Bolin
+  Ding, and Jingren Zhou.
+\newblock {FS-Real: Towards Real-World Cross-Device Federated Learning}.
+\newblock In \emph{Proc.\ of the ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining (KDD'23)}, pp.\  3829–3841, 2023.
+
+\bibitem[Chen et~al.(2021)Chen, Tworek, Jun, et~al.]{HumanEval}
+Mark Chen, Jerry Tworek, Heewoo Jun, et~al.
+\newblock {Evaluating Large Language Models Trained on Code}.
+\newblock \emph{arXiv perprint arXiv:2107.03374}, 2021.
+
+\bibitem[Cheng et~al.(2021)Cheng, Fan, Jin, Liu, Chen, Papadopoulos, and
+  Yang]{cheng2021secureboost}
+Kewei Cheng, Tao Fan, Yilun Jin, Yang Liu, Tianjian Chen, Dimitrios
+  Papadopoulos, and Qiang Yang.
+\newblock Secureboost: A lossless federated learning framework.
+\newblock \emph{IEEE Intelligent Systems}, 36:\penalty0 87--98, 2021.
+
+\bibitem[Choi et~al.(2018)Choi, He, Iyyer, Yatskar, Yih, Choi, Liang, and
+  Zettlemoyer]{choi2018quac}
+Eunsol Choi, He~He, Mohit Iyyer, Mark Yatskar, Wen-tau Yih, Yejin Choi, Percy
+  Liang, and Luke Zettlemoyer.
+\newblock {QuAC: Question Answering in Context}.
+\newblock In \emph{Proc.\ of the Conference on Empirical Methods in Natural
+  Language Processing (EMNLP'18)}, pp.\  2174--2184, 2018.
+
+\bibitem[Chowdhery et~al.(2022)Chowdhery, Narang, Devlin, et~al.]{palm}
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, et~al.
+\newblock {PaLM: Scaling Language Modeling with Pathways}.
+\newblock \emph{arXiv preprint arXiv:2204.02311}, 2022.
+
+\bibitem[Clark et~al.(2019)Clark, Lee, Chang, Kwiatkowski, Collins, and
+  Toutanova]{clark2019boolq}
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael
+  Collins, and Kristina Toutanova.
+\newblock {BoolQ: Exploring the Surprising Difficulty of Natural Yes/No
+  Questions}.
+\newblock In \emph{Proc.\ of the Conference of the North {A}merican Chapter of
+  the Association for Computational Linguistics: Human Language Technologies
+  (NAACL'19)}, pp.\  2924--2936, 2019.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano,
+  Christopher Hesse, and John Schulman.
+\newblock {Training Verifiers to Solve Math Word Problems}.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Computer(2023)]{together2023redpajama}
+Together Computer.
+\newblock {RedPajama: An Open Source Recipe to Reproduce LLaMA training
+  dataset}.
+\newblock \url{https://github.com/togethercomputer/RedPajama-Data}, 2023.
+
+\bibitem[Conover et~al.(2023)Conover, Hayes, Mathur, Xie, Wan, Shah, Ghodsi,
+  Wendell, Zaharia, and Xin]{DatabricksBlog2023DollyV2}
+Mike Conover, Matt Hayes, Ankit Mathur, Jianwei Xie, Jun Wan, Sam Shah, Ali
+  Ghodsi, Patrick Wendell, Matei Zaharia, and Reynold Xin.
+\newblock {Free Dolly: Introducing the World's First Truly Open
+  Instruction-Tuned LLM}, 2023.
+
+\bibitem[Dai et~al.(2020)Dai, Low, and Jaillet]{FTS}
+Zhongxiang Dai, Bryan Kian~Hsiang Low, and Patrick Jaillet.
+\newblock {Federated Bayesian Optimization via Thompson Sampling}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'20)}, volume~33, pp.\  9687--9699, 2020.
+
+\bibitem[Deutsch(1996{\natexlab{a}})]{deflate}
+L.~Peter Deutsch.
+\newblock {DEFLATE Compressed Data Format Specification version 1.3}.
+\newblock RFC 1951, Network Working Group, 1996{\natexlab{a}}.
+
+\bibitem[Deutsch(1996{\natexlab{b}})]{gzip}
+L.~Peter Deutsch.
+\newblock {GZIP file format specification version 4.3}.
+\newblock RFC 1952, Network Working Group, 1996{\natexlab{b}}.
+
+\bibitem[Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova]{bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT: Pre-training of Deep Bidirectional Transformers for Language
+  Understanding}.
+\newblock In \emph{Proc.\ of NAACL-HLT (NAACL-HLT'19)}, pp.\  4171--4186, 2019.
+
+\bibitem[Dong et~al.(2022)Dong, Xie, Ding, Shen, and Li]{dong2022collaborating}
+Chenhe Dong, Yuexiang Xie, Bolin Ding, Ying Shen, and Yaliang Li.
+\newblock {Collaborating Heterogeneous Natural Language Processing Tasks via
+  Federated Learning}.
+\newblock \emph{arXiv preprint arXiv:2212.05789}, 2022.
+
+\bibitem[Driess et~al.(2023)Driess, Xia, Sajjadi, Lynch, Chowdhery, Ichter,
+  Wahid, Tompson, Vuong, Yu, et~al.]{mm1}
+Danny Driess, Fei Xia, Mehdi~SM Sajjadi, Corey Lynch, Aakanksha Chowdhery,
+  Brian Ichter, Ayzaan Wahid, Jonathan Tompson, Quan Vuong, Tianhe Yu, et~al.
+\newblock {PaLM-E: An Embodied Multimodal Language Model}.
+\newblock \emph{arXiv preprint arXiv:2303.03378}, 2023.
+
+\bibitem[Fang et~al.(2021)Fang, Zhao, Tan, Chen, Yu, Wang, Wang, Zhou, and
+  Zhang]{fang2021large}
+Wenjing Fang, Derun Zhao, Jin Tan, Chaochao Chen, Chaofan Yu, Li~Wang, Lei
+  Wang, Jun Zhou, and Benyu Zhang.
+\newblock Large-scale secure xgb for vertical federated learning.
+\newblock In \emph{Proc.\ of the Conference on Information \& Knowledge
+  Management (CIKM'21)}, pp.\  443--452, 2021.
+
+\bibitem[Gao et~al.(2023)Gao, Chen, Li, Xie, Pan, Li, Ding, and
+  Zhou]{gao2023fsreal}
+Dawei Gao, Daoyuan Chen, Zitao Li, Yuexiang Xie, Xuchen Pan, Yaliang Li, Bolin
+  Ding, and Jingren Zhou.
+\newblock {FS-Real: A Real-World Cross-Device Federated Learning Platform}.
+\newblock \emph{PVLDB}, 16\penalty0 (12):\penalty0 4046–4049, 2023.
+
+\bibitem[Hendrycks et~al.(2021{\natexlab{a}})Hendrycks, Burns, Basart, Critch,
+  Li, Song, and Steinhardt]{hendrycks2021ethics}
+Dan Hendrycks, Collin Burns, Steven Basart, Andrew Critch, Jerry Li, Dawn Song,
+  and Jacob Steinhardt.
+\newblock {Aligning AI With Shared Human Values}.
+\newblock In \emph{Proc.\ of the International Conference on Learning
+  Representations (ICLR'21)}, 2021{\natexlab{a}}.
+
+\bibitem[Hendrycks et~al.(2021{\natexlab{b}})Hendrycks, Burns, Basart, Zou,
+  Mazeika, Song, and Steinhardt]{hendryckstest2021}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn
+  Song, and Jacob Steinhardt.
+\newblock {Measuring Massive Multitask Language Understanding}.
+\newblock In \emph{Proc.\ of the International Conference on Learning
+  Representations (ICLR'21)}, 2021{\natexlab{b}}.
+
+\bibitem[Hermann et~al.(2015)Hermann, Kocisky, Grefenstette, Espeholt, Kay,
+  Suleyman, and Blunsom]{cnndn2}
+Karl~Moritz Hermann, Tomas Kocisky, Edward Grefenstette, Lasse Espeholt, Will
+  Kay, Mustafa Suleyman, and Phil Blunsom.
+\newblock {Teaching Machines to Read and Comprehend}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'15)}, volume~28, pp.\  1693--1701, 2015.
+
+\bibitem[Houlsby et~al.(2019)Houlsby, Giurgiu, Jastrzebski, Morrone,
+  De~Laroussilhe, Gesmundo, Attariyan, and Gelly]{adapter}
+Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin
+  De~Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly.
+\newblock {Parameter-Efficient Transfer Learning for NLP}.
+\newblock In \emph{Proc.\ of the International Conference on Machine Learning
+  (ICML'21)}, pp.\  2790--2799, 2019.
+
+\bibitem[Hu et~al.(2022)Hu, Wallis, Allen-Zhu, Li, Wang, Wang, Chen,
+  et~al.]{lora}
+Edward~J Hu, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu~Wang,
+  Weizhu Chen, et~al.
+\newblock {LoRA: Low-Rank Adaptation of Large Language Models}.
+\newblock In \emph{Proc.\ of the International Conference on Learning
+  Representations (ICLR'22)}, 2022.
+
+\bibitem[Huang et~al.(2023)Huang, Dong, Wang, Hao, Singhal, Ma, Lv, Cui,
+  Mohammed, Liu, et~al.]{mm2}
+Shaohan Huang, Li~Dong, Wenhui Wang, Yaru Hao, Saksham Singhal, Shuming Ma,
+  Tengchao Lv, Lei Cui, Owais~Khan Mohammed, Qiang Liu, et~al.
+\newblock {Language Is Not All You Need: Aligning Perception with Language
+  Models}.
+\newblock \emph{arXiv preprint arXiv:2302.14045}, 2023.
+
+\bibitem[Husain et~al.(2019)Husain, Wu, Gazit, Allamanis, and
+  Brockschmidt]{CodeSearchNet}
+Hamel Husain, Ho-Hsiang Wu, Tiferet Gazit, Miltiadis Allamanis, and Marc
+  Brockschmidt.
+\newblock {CodeSearchNet Challenge: Evaluating the State of Semantic Code
+  Search}.
+\newblock \emph{arXiv preprint arXiv:1909.09436}, 2019.
+
+\bibitem[Ippolito et~al.(2022)Ippolito, Yuan, Coenen, and
+  Burnam]{CreativeWriting}
+Daphne Ippolito, Ann Yuan, Andy Coenen, and Sehmon Burnam.
+\newblock {Creative Writing with an AI-Powered Writing Assistant: Perspectives
+  from Professional Writers}.
+\newblock \emph{arXiv preprint arXiv:2211.05030}, 2022.
+
+\bibitem[Jamieson \& Talwalkar(2016)Jamieson and
+  Talwalkar]{successivehalvingalgorithm}
+Kevin Jamieson and Ameet Talwalkar.
+\newblock {Non-stochastic Best Arm Identification and Hyperparameter
+  Optimization}.
+\newblock In \emph{Proc.\ of the Artificial intelligence and statistics
+  (AISTATS'16)}, pp.\  240--248, 2016.
+
+\bibitem[Ji et~al.(2023)Ji, Lee, Frieske, Yu, Su, Xu, Ishii, Bang, Madotto, and
+  Fung]{hallucination}
+Ziwei Ji, Nayeon Lee, Rita Frieske, Tiezheng Yu, Dan Su, Yan Xu, Etsuko Ishii,
+  Ye~Jin Bang, Andrea Madotto, and Pascale Fung.
+\newblock {Survey of Hallucination in Natural Language Generation}.
+\newblock \emph{{ACM} Computing Surveys}, 55:\penalty0 1--38, 2023.
+
+\bibitem[Karimi~Mahabadi et~al.(2021)Karimi~Mahabadi, Henderson, and
+  Ruder]{compacter}
+Rabeeh Karimi~Mahabadi, James Henderson, and Sebastian Ruder.
+\newblock {Compacter: Efficient Low-Rank Hypercomplex Adapter Layers}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'21)}, volume~34, pp.\  1022--1035, 2021.
+
+\bibitem[Ko{\v{c}}isk{\`y} et~al.(2018)Ko{\v{c}}isk{\`y}, Schwarz, Blunsom,
+  Dyer, Hermann, Melis, and Grefenstette]{narrativeqa}
+Tom{\'a}{\v{s}} Ko{\v{c}}isk{\`y}, Jonathan Schwarz, Phil Blunsom, Chris Dyer,
+  Karl~Moritz Hermann, G{\'a}bor Melis, and Edward Grefenstette.
+\newblock {The NarrativeQA Reading Comprehension Challenge}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  6:\penalty0 317--328, 2018.
+
+\bibitem[Kone{\v{c}}n{\'y} et~al.(2016)Kone{\v{c}}n{\'y}, McMahan, Ramage, and
+  Richt{\'{a}}rik]{fl1}
+Jakub Kone{\v{c}}n{\'y}, H.~Brendan McMahan, Daniel Ramage, and Peter
+  Richt{\'{a}}rik.
+\newblock {Federated Optimization: Distributed Machine Learning for On-Device
+  Intelligence}.
+\newblock \emph{arXiv preprint arXiv:1610.02527}, 2016.
+
+\bibitem[Kwiatkowski et~al.(2019)Kwiatkowski, Palomaki, Redfield, Collins,
+  Parikh, Alberti, Epstein, Polosukhin, Devlin, Lee,
+  et~al.]{kwiatkowski2019natural}
+Tom Kwiatkowski, Jennimaria Palomaki, Olivia Redfield, Michael Collins, Ankur
+  Parikh, Chris Alberti, Danielle Epstein, Illia Polosukhin, Jacob Devlin,
+  Kenton Lee, et~al.
+\newblock {Natural Questions: A Benchmark for Question Answering Research}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  7:\penalty0 453--466, 2019.
+
+\bibitem[Lai et~al.(2022)Lai, Dai, Singapuram, Liu, Zhu, Madhyastha, and
+  Chowdhury]{Lai2021FedScaleBM}
+Fan Lai, Yinwei Dai, Sanjay Singapuram, Jiachen Liu, Xiangfeng Zhu, Harsha
+  Madhyastha, and Mosharaf Chowdhury.
+\newblock {FedScale: Benchmarking Model and System Performance of Federated
+  Learning at Scale}.
+\newblock In \emph{Proc.\ of the International Conference on Machine Learning
+  (ICML'22)}, volume 162, pp.\  11814--11827, 2022.
+
+\bibitem[Lee et~al.(2022)Lee, Liang, and Yang]{CoAuthor}
+Mina Lee, Percy Liang, and Qian Yang.
+\newblock {C}o{A}uthor: {Designing a Human-AI Collaborative Writing Dataset for
+  Exploring Language Model Capabilities}.
+\newblock In \emph{Proc.\ of the CHI Conference on Human Factors in Computing
+  Systems (CHI'22)}, 2022.
+
+\bibitem[Lester et~al.(2021)Lester, Al-Rfou, and Constant]{prompttuning}
+Brian Lester, Rami Al-Rfou, and Noah Constant.
+\newblock {The Power of Scale for Parameter-Efficient Prompt Tuning}.
+\newblock In \emph{Proc.\ of the Conference on Empirical Methods in Natural
+  Language Processing (EMNLP'21)}, pp.\  3045--3059, 2021.
+
+\bibitem[Li et~al.(2021)Li, Hu, Beirami, and Smith]{ditto}
+Tian Li, Shengyuan Hu, Ahmad Beirami, and Virginia Smith.
+\newblock {Ditto: Fair and Robust Federated Learning Through Personalization}.
+\newblock In \emph{Proc.\ of the International Conference on Machine Learning
+  (ICML'21)}, volume 139, pp.\  6357--6368, 2021.
+
+\bibitem[Li \& Liang(2021)Li and Liang]{PrefixTuning}
+Xiang~Lisa Li and Percy Liang.
+\newblock {Prefix-Tuning: Optimizing Continuous Prompts for Generation}.
+\newblock In \emph{Proc.\ of the Annual Meeting of the Association for
+  Computational Linguistics and the International Joint Conference on Natural
+  Language Processing (ACL-IJCNLP'21)}, pp.\  4582--4597, 2021.
+
+\bibitem[Liang et~al.(2022)Liang, Bommasani, Lee, Tsipras, Soylu, Yasunaga,
+  Zhang, Narayanan, Wu, Kumar, et~al.]{helm}
+Percy Liang, Rishi Bommasani, Tony Lee, Dimitris Tsipras, Dilara Soylu,
+  Michihiro Yasunaga, Yian Zhang, Deepak Narayanan, Yuhuai Wu, Ananya Kumar,
+  et~al.
+\newblock {Holistic Evaluation of Language Models}.
+\newblock \emph{arXiv preprint arXiv:2211.09110}, 2022.
+
+\bibitem[Lin et~al.(2021)Lin, Hilton, and Evans]{lin2021truthfulqa}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock {TruthfulQA: Measuring How Models Mimic Human Falsehoods}.
+\newblock \emph{arXiv preprint arXiv:2109.07958}, 2021.
+
+\bibitem[Liu et~al.(2021{\natexlab{a}})Liu, Ji, Fu, Du, Yang, and
+  Tang]{PTuningV2}
+Xiao Liu, Kaixuan Ji, Yicheng Fu, Zhengxiao Du, Zhilin Yang, and Jie Tang.
+\newblock {P-Tuning v2: Prompt Tuning Can Be Comparable to Fine-tuning
+  Universally Across Scales and Tasks}.
+\newblock \emph{arXiv preprint arXiv:2110.07602}, 2021{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2021{\natexlab{b}})Liu, Zheng, Du, Ding, Qian, Yang, and
+  Tang]{ptuning}
+Xiao Liu, Yanan Zheng, Zhengxiao Du, Ming Ding, Yujie Qian, Zhilin Yang, and
+  Jie Tang.
+\newblock {GPT Understands, Too}.
+\newblock \emph{arXiv preprint arXiv:2103.10385}, 2021{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2019)Liu, Ott, Goyal, Du, Joshi, Chen, Levy, Lewis,
+  Zettlemoyer, and Stoyanov]{RoBERTa}
+Yinhan Liu, Myle Ott, Naman Goyal, Jingfei Du, Mandar Joshi, Danqi Chen, Omer
+  Levy, Mike Lewis, Luke Zettlemoyer, and Veselin Stoyanov.
+\newblock {RoBERTa: A Robustly Optimized BERT Pretraining Approach}.
+\newblock \emph{arXiv preprint arXiv:1907.11692}, 2019.
+
+\bibitem[Maas et~al.(2011)Maas, Daly, Pham, Huang, Ng, and Potts]{imdb}
+Andrew~L. Maas, Raymond~E. Daly, Peter~T. Pham, Dan Huang, Andrew~Y. Ng, and
+  Christopher Potts.
+\newblock {Learning Word Vectors for Sentiment Analysis}.
+\newblock In \emph{Proc.\ of the Annual Meeting of the Association for
+  Computational Linguistics: Human Language Technologies (AMACL'11)}, pp.\
+  142--150, 2011.
+
+\bibitem[Mangrulkar et~al.(2022)Mangrulkar, Gugger, Debut, Belkada, and
+  Paul]{peft}
+Sourab Mangrulkar, Sylvain Gugger, Lysandre Debut, Younes Belkada, and Sayak
+  Paul.
+\newblock {PEFT: State-of-the-art Parameter-Efficient Fine-Tuning methods}.
+\newblock \url{https://github.com/huggingface/peft}, 2022.
+
+\bibitem[McMahan et~al.(2017)McMahan, Moore, Ramage, Hampson, and Arcas]{fl2}
+H.~Brendan McMahan, Eider Moore, Daniel Ramage, Seth Hampson, and Blaise
+  Ag{\"{u}}era~y Arcas.
+\newblock {Communication-Efficient Learning of Deep Networks from Decentralized
+  Data}.
+\newblock In \emph{Proc.\ of the Artificial intelligence and statistics
+  (AISTATS'17)}, pp.\  1273--1282, 2017.
+
+\bibitem[Micikevicius et~al.(2018)Micikevicius, Narang, Alben, Diamos, Elsen,
+  Garcia, Ginsburg, Houston, Kuchaiev, Venkatesh, et~al.]{mixprec}
+Paulius Micikevicius, Sharan Narang, Jonah Alben, Gregory Diamos, Erich Elsen,
+  David Garcia, Boris Ginsburg, Michael Houston, Oleksii Kuchaiev, Ganesh
+  Venkatesh, et~al.
+\newblock {Mixed Precision Training}.
+\newblock In \emph{Proc.\ of the International Conference on Learning
+  Representations (ICLR'18)}, 2018.
+
+\bibitem[Mihaylov et~al.(2018)Mihaylov, Clark, Khot, and Sabharwal]{openbookqa}
+Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal.
+\newblock {Can a Suit of Armor Conduct Electricity? A New Dataset for Open Book
+  Question Answering}.
+\newblock \emph{arXiv preprint arXiv:1809.02789}, 2018.
+
+\bibitem[Narayan et~al.(2018)Narayan, Cohen, and Lapata]{xsum-emnlp}
+Shashi Narayan, Shay~B. Cohen, and Mirella Lapata.
+\newblock {Don't Give Me the Details, Just the Summary! {T}opic-Aware
+  Convolutional Neural Networks for Extreme Summarization}.
+\newblock In \emph{Proc.\ of the Conference on Empirical Methods in Natural
+  Language Processing (EMNLP'18)}, pp.\  1797--1807, 2018.
+
+\bibitem[OpenAI(2022)]{gpt35}
+OpenAI.
+\newblock {Introducing ChatGPT}, 2022.
+
+\bibitem[OpenAI(2023)]{gpt4}
+OpenAI.
+\newblock {GPT-4 Technical Report}.
+\newblock \emph{arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, Gimelshein, Antiga, et~al.]{pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et~al.
+\newblock {PyTorch: An Imperative Style, High-Performance Deep Learning
+  Library}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'19)}, pp.\  8024--8035, 2019.
+
+\bibitem[Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez]{Gorilla}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez.
+\newblock {Gorilla: Large Language Model Connected with Massive APIs}.
+\newblock \emph{arXiv preprint arXiv:2305.15334}, 2023.
+
+\bibitem[Peters et~al.(2018)Peters, Neumann, Iyyer, Gardner, Clark, Lee, and
+  Zettlemoyer]{ELMo}
+Matthew~E. Peters, Mark Neumann, Mohit Iyyer, Matt Gardner, Christopher Clark,
+  Kenton Lee, and Luke Zettlemoyer.
+\newblock {Deep Contextualized Word Representations}.
+\newblock In \emph{Proc.\ of North American Chapter of the Association for
+  Computational Linguistics (NAACL-HLT'18)}, pp.\  2227--2237, 2018.
+
+\bibitem[Pfeiffer et~al.(2020{\natexlab{a}})Pfeiffer, Kamath, R{\"u}ckl{\'e},
+  Cho, and Gurevych]{fusion}
+Jonas Pfeiffer, Aishwarya Kamath, Andreas R{\"u}ckl{\'e}, Kyunghyun Cho, and
+  Iryna Gurevych.
+\newblock {AdapterFusion: Non-Destructive Task Composition for Transfer
+  Learning}.
+\newblock \emph{arXiv preprint arXiv:2005.00247}, 2020{\natexlab{a}}.
+
+\bibitem[Pfeiffer et~al.(2020{\natexlab{b}})Pfeiffer, R\"uckl\'{e}, Poth,
+  Kamath, Vuli\'{c}, Ruder, Cho, and Gurevych]{adapterhub}
+Jonas Pfeiffer, Andreas R\"uckl\'{e}, Clifton Poth, Aishwarya Kamath, Ivan
+  Vuli\'{c}, Sebastian Ruder, Kyunghyun Cho, and Iryna Gurevych.
+\newblock {AdapterHub: A Framework for Adapting Transformers}.
+\newblock In \emph{Proceedings of the Conference on Empirical Methods in
+  Natural Language Processing: Systems Demonstrations (EMNLP'20)}, pp.\
+  46--54, 2020{\natexlab{b}}.
+
+\bibitem[Pfeiffer et~al.(2020{\natexlab{c}})Pfeiffer, Vuli{\'c}, Gurevych, and
+  Ruder]{invertible}
+Jonas Pfeiffer, Ivan Vuli{\'c}, Iryna Gurevych, and Sebastian Ruder.
+\newblock {MAD-X}: {A}n {A}dapter-{B}ased {F}ramework for {M}ulti-{T}ask
+  {C}ross-{L}ingual {T}ransfer.
+\newblock In \emph{Proc.\ of the Conference on Empirical Methods in Natural
+  Language Processing (EMNLP'20)}, pp.\  7654--7673, 2020{\natexlab{c}}.
+
+\bibitem[Qin et~al.(2023)Qin, Liang, Ye, Zhu, Yan, Lu, Lin, Cong, Tang, Qian,
+  et~al.]{ToolLLM}
+Yujia Qin, Shihao Liang, Yining Ye, Kunlun Zhu, Lan Yan, Yaxi Lu, Yankai Lin,
+  Xin Cong, Xiangru Tang, Bill Qian, et~al.
+\newblock {T}ool{LLM}: {Facilitating Large Language Models to Master 16000+
+  Real-world APIs}.
+\newblock \emph{arXiv preprint arXiv:2307.16789}, 2023.
+
+\bibitem[Radford \& Narasimhan(2018)Radford and Narasimhan]{GPT}
+Alec Radford and Karthik Narasimhan.
+\newblock {Improving Language Understanding by Generative Pre-Training}.
+\newblock 2018.
+
+\bibitem[Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever]{GPT2}
+Alec Radford, Jeff Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever.
+\newblock {Language Models are Unsupervised Multitask Learners}.
+\newblock 2019.
+
+\bibitem[Rasley et~al.(2020)Rasley, Rajbhandari, Ruwase, and He]{deepspeed}
+Jeff Rasley, Samyam Rajbhandari, Olatunji Ruwase, and Yuxiong He.
+\newblock {DeepSpeed: System Optimizations Enable Training Deep Learning Models
+  with Over 100 Billion Parameters}.
+\newblock In \emph{Proc.\ of the ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining (KDD'20)}, pp.\  3505–3506, 2020.
+
+\bibitem[Ren et~al.(2021)Ren, Rajbhandari, Aminabadi, Ruwase, Yang, Zhang, Li,
+  and He]{offloading}
+Jie Ren, Samyam Rajbhandari, Reza~Yazdani Aminabadi, Olatunji Ruwase,
+  Shuangyang Yang, Minjia Zhang, Dong Li, and Yuxiong He.
+\newblock {ZeRO-Offload: Democratizing Billion-Scale Model Training}.
+\newblock In \emph{Proc.\ of the USENIX Annual Technical Conference (USENIX
+  ATC'21)}, pp.\  551--564, 2021.
+
+\bibitem[Ruebsamen(2023)]{cleanedalpaca}
+Gene Ruebsamen.
+\newblock {Cleaned Alpaca Dataset}.
+\newblock \url{https://github.com/gururise/AlpacaDataCleaned}, 2023.
+
+\bibitem[Ryffel et~al.(2018)Ryffel, Trask, Dahl, Wagner, Mancuso, Rueckert, and
+  Passerat-Palmbach]{pysyft}
+Th{\'e}o Ryffel, Andrew Trask, Morten Dahl, Bobby Wagner, Jason~V. Mancuso,
+  Daniel Rueckert, and Jonathan Passerat-Palmbach.
+\newblock A generic framework for privacy preserving deep learning.
+\newblock \emph{arXiv preprint arXiv:1811.04017}, 2018.
+
+\bibitem[Scao et~al.(2022)Scao, Fan, Akiki, et~al.]{bloom}
+Teven~Le Scao, Angela Fan, Christopher Akiki, et~al.
+\newblock {BLOOM: A 176B-Parameter Open-Access Multilingual Language Model}.
+\newblock \emph{arXiv preprint arXiv:2211.05100}, 2022.
+
+\bibitem[See et~al.(2017)See, Liu, and Manning]{cnndn1}
+Abigail See, Peter~J. Liu, and Christopher~D. Manning.
+\newblock {Get To The Point: Summarization with Pointer-Generator Networks}.
+\newblock In \emph{Proc.\ of the Annual Meeting of the Association for
+  Computational Linguistics (AMACL'17)}, pp.\  1073--1083, 2017.
+
+\bibitem[Shahriari et~al.(2015)Shahriari, Swersky, Wang, Adams, and
+  De~Freitas]{bayesianoptimization}
+Bobak Shahriari, Kevin Swersky, Ziyu Wang, Ryan~P Adams, and Nando De~Freitas.
+\newblock {Taking the Human Out of the Loop: A Review of Bayesian
+  Optimization}.
+\newblock \emph{Proceedings of the IEEE}, 104\penalty0 (1):\penalty0 148--175,
+  2015.
+
+\bibitem[T~Dinh et~al.(2020)T~Dinh, Tran, and Nguyen]{pFedME}
+Canh T~Dinh, Nguyen Tran, and Josh Nguyen.
+\newblock {Personalized Federated Learning with Moreau Envelopes}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'20)}, volume~33, pp.\  21394--21405, 2020.
+
+\bibitem[Tan et~al.(2022)Tan, Yu, Cui, and Yang]{pFL}
+Alysa~Ziying Tan, Han Yu, Lizhen Cui, and Qiang Yang.
+\newblock {Towards Personalized Federated Learning}.
+\newblock \emph{{IEEE} Transactions on Neural Networks and Learning Systems},
+  pp.\  1--17, 2022.
+
+\bibitem[Taori et~al.(2023)Taori, Gulrajani, Zhang, Dubois, Li, Guestrin,
+  Liang, and Hashimoto]{alpaca}
+Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos
+  Guestrin, Percy Liang, and Tatsunori~B. Hashimoto.
+\newblock {Stanford Alpaca: An Instruction-following LLaMA model}.
+\newblock \url{https://github.com/tatsu-lab/stanford\_alpaca}, 2023.
+
+\bibitem[Touvron et~al.(2023)Touvron, Lavril, Izacard, Martinet, Lachaux,
+  Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar, et~al.]{llama}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne
+  Lachaux, Timoth{\'e}e Lacroix, Baptiste Rozi{\`e}re, Naman Goyal, Eric
+  Hambro, Faisal Azhar, et~al.
+\newblock {LLaMA: Open and Efficient Foundation Language Models}.
+\newblock \emph{arXiv preprint arXiv:2302.13971}, 2023.
+
+\bibitem[Wang et~al.(2022)Wang, Kuang, Xie, Yao, Li, Ding, and Zhou]{FS-GNN}
+Zhen Wang, Weirui Kuang, Yuexiang Xie, Liuyi Yao, Yaliang Li, Bolin Ding, and
+  Jingren Zhou.
+\newblock {FederatedScope-GNN: Towards a Unified, Comprehensive and Efficient
+  Package for Federated Graph Learning}.
+\newblock In \emph{Proc.\ of the ACM SIGKDD International Conference on
+  Knowledge Discovery and Data Mining (KDD'22)}, 2022.
+
+\bibitem[Wang et~al.(2023)Wang, Kuang, Zhang, Ding, and Li]{FedHPOBench}
+Zhen Wang, Weirui Kuang, Ce~Zhang, Bolin Ding, and Yaliang Li.
+\newblock {FedHPO-Bench: A Benchmark Suite for Federated Hyperparameter
+  Optimization}.
+\newblock In \emph{Proc.\ of the International Conference on Machine Learning
+  (ICML'23)}, pp.\  35908--35948, 2023.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Xia, Chi, Le, Zhou,
+  et~al.]{wei2022chain}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed~Chi, Quoc~V
+  Le, Denny Zhou, et~al.
+\newblock {Chain-of-Thought Prompting Elicits Reasoning in Large Language
+  Models}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'22)}, volume~35, pp.\  24824--24837, 2022.
+
+\bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac,
+  Rault, Louf, Funtowicz, Davison, Shleifer, von Platen, Ma, Jernite, Plu, Xu,
+  Scao, Gugger, Drame, Lhoest, and Rush]{hftransformers}
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
+  Anthony Moi, Pierric Cistac, Tim Rault, Rémi Louf, Morgan Funtowicz, Joe
+  Davison, Sam Shleifer, Patrick von Platen, Clara Ma, Yacine Jernite, Julien
+  Plu, Canwen Xu, Teven~Le Scao, Sylvain Gugger, Mariama Drame, Quentin Lhoest,
+  and Alexander~M. Rush.
+\newblock {Transformers: State-of-the-Art Natural Language Processing}.
+\newblock In \emph{Proc.\ of the Conference on Empirical Methods in Natural
+  Language Processing (EMNLP'20)}, pp.\  38--45, 2020.
+
+\bibitem[Wu et~al.(2023)Wu, Yin, Qi, Wang, Tang, and Duan]{mm3}
+Chenfei Wu, Sheng-Kai Yin, Weizhen Qi, Xiaodong Wang, Zecheng Tang, and Nan
+  Duan.
+\newblock {Visual ChatGPT: Talking, Drawing and Editing with Visual Foundation
+  Models}.
+\newblock \emph{arXiv preprint arXiv:2303.04671}, 2023.
+
+\bibitem[Wu et~al.(2020)Wu, Cai, Xiao, Chen, and Ooi]{wu13privacy}
+Yuncheng Wu, Shaofeng Cai, Xiaokui Xiao, Gang Chen, and Beng~Chin Ooi.
+\newblock Privacy preserving vertical federated learning for tree-based models.
+\newblock \emph{PVLDB}, 13:\penalty0 2090–2103, 2020.
+
+\bibitem[Xiao et~al.(2023)Xiao, Lin, and Han]{offsite}
+Guangxuan Xiao, Ji~Lin, and Song Han.
+\newblock {Offsite-Tuning: Transfer Learning without Full Model}.
+\newblock \emph{arXiv preprint arXiv:2302.04870}, 2023.
+
+\bibitem[Xie et~al.(2023)Xie, Wang, Chen, Gao, Yao, Kuang, Li, Ding, and
+  Zhou]{federatedscope}
+Yuexiang Xie, Zhen Wang, Daoyuan Chen, Dawei Gao, Liuyi Yao, Weirui Kuang,
+  Yaliang Li, Bolin Ding, and Jingren Zhou.
+\newblock {FederatedScope: A Flexible Federated Learning Platform for
+  Heterogeneity}.
+\newblock \emph{PVLDB}, 16\penalty0 (5):\penalty0 1059–1072, 2023.
+
+\bibitem[Yang et~al.(2019)Yang, Liu, Cheng, Kang, Chen, and Yu]{fl3}
+Qiang Yang, Yang Liu, Yong Cheng, Yan Kang, Tianjian Chen, and Han Yu.
+\newblock {Federated Learning}.
+\newblock \emph{Synthesis Lectures on Artificial Intelligence and Machine
+  Learning}, 13:\penalty0 1--207, 2019.
+
+\bibitem[Zellers et~al.(2019)Zellers, Holtzman, Bisk, Farhadi, and
+  Choi]{zellers2019hellaswag}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi.
+\newblock {HellaSwag: Can a Machine Really Finish Your Sentence?}
+\newblock In \emph{Proc.\ of the Annual Meeting of the Association for
+  Computational Linguistics (AMACL'19)}, 2019.
+
+\bibitem[Zeng et~al.(2023)Zeng, Liu, Du, Wang, Lai, Ding, Yang, Xu, Zheng, Xia,
+  et~al.]{GLM}
+Aohan Zeng, Xiao Liu, Zhengxiao Du, Zihan Wang, Hanyu Lai, Ming Ding, Zhuoyi
+  Yang, Yifan Xu, Wendi Zheng, Xiao Xia, et~al.
+\newblock {GLM-130B: An Open Bilingual Pre-trained Model}.
+\newblock In \emph{Proc.\ of the International Conference on Learning
+  Representations (ICLR'23)}, 2023.
+
+\bibitem[Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan,
+  Diab, Li, Lin, et~al.]{opt}
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui
+  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al.
+\newblock {OPT: Open Pre-trained Transformer Language Models}.
+\newblock \emph{arXiv preprint arXiv:2205.01068}, 2022.
+
+\bibitem[Zhang et~al.(2019)Zhang, Liu, Zhang, Liu, Huang, Zhou, Guo, Kang, Guo,
+  Du, and Chen]{quant}
+Xishan Zhang, Shaoli Liu, Rui Zhang, Chang Liu, Di~Huang, Shiyi Zhou, Jiaming
+  Guo, Yu~Kang, Qi~Guo, Zidong Du, and Yunji Chen.
+\newblock {Adaptive Precision Training: Quantify Back Propagation in Neural
+  Networks with Fixed-point Numbers}.
+\newblock \emph{arXiv preprint arXiv:1911.00361}, 2019.
+
+\bibitem[Zhao et~al.(2023)Zhao, Zhou, Li, Tang, Wang, Hou, Min, Zhang, Zhang,
+  Dong, et~al.]{zhao2023survey}
+Wayne~Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou,
+  Yingqian Min, Beichen Zhang, Junjie Zhang, Zican Dong, et~al.
+\newblock {A Survey of Large Language Models}.
+\newblock \emph{arXiv preprint arXiv:2303.18223}, 2023.
+
+\bibitem[Zhou et~al.(2021)Zhou, Ram, Salonidis, Angel, Samulowitz, and
+  Ludwig]{flora}
+Yi~Zhou, Parikshit Ram, Theodoros Salonidis, Nathalie~Baracaldo Angel, Horst
+  Samulowitz, and Heiko Ludwig.
+\newblock {FLoRA: Single-shot Hyper-parameter Optimization for Federated
+  Learning}.
+\newblock In \emph{Proc.\ of the Advances in Neural Information Processing
+  Systems (NeurIPS'21)}, 2021.
+
+\end{thebibliography}

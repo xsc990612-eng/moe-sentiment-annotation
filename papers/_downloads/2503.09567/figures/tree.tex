@@ -1,0 +1,232 @@
+\tikzstyle{my-box}=[
+rectangle,
+draw=hidden-black,
+rounded corners,
+text opacity=1,
+minimum height=1.5em,
+minimum width=5em,
+inner sep=2pt,
+align=center,
+fill opacity=.5,
+]
+\tikzstyle{leaf}=[
+my-box, 
+minimum height=1.5em,
+fill=yellow!32, 
+text=black,
+align=left,
+font=\normalsize,
+inner xsep=5pt,
+inner ysep=4pt,
+align=left,
+text width=45em,
+]
+\tikzstyle{leaf2}=[
+my-box, 
+minimum height=1.5em,
+fill=purple!27, 
+text=black,
+align=left,
+font=\normalsize,
+inner xsep=5pt,
+inner ysep=4pt,
+]
+\tikzstyle{leaf3}=[
+my-box, 
+minimum height=1.5em,
+fill=hidden-blue!57, 
+text=black,
+align=left,
+font=\normalsize,
+inner xsep=5pt,
+inner ysep=4pt,
+]
+\begin{figure*}[t]
+\vspace{-2mm}
+\centering
+\resizebox{\textwidth}{!}{
+	\begin{forest}
+		forked edges,
+		for tree={
+			grow=east,
+			reversed=true,
+			anchor=base west,
+			parent anchor=east,
+			child anchor=west,
+			base=left,
+			font=\large,
+			rectangle,
+			draw=hidden-black,
+			rounded corners,
+			align=left,
+			minimum width=4em,
+			edge+={darkgray, line width=1pt},
+			s sep=3pt,
+			inner xsep=2pt,
+			inner ysep=4pt,
+			line width=1.1pt,
+			ver/.style={rotate=90, child anchor=north, parent anchor=south, anchor=center},
+		},
+		where level=1{text width=9em,font=\normalsize,}{},
+        where level=2{text width=9em,font=\normalsize,}{},
+        where level=3{text width=9.5em,font=\normalsize,}{},
+        where level=4{text width=52em,font=\normalsize,}{},
+[Taxonomy, ver
+	% [Long CoT Analysis \& Benchmarks~(\S\ref{sec:Long CoT Analysis}), ver
+	% 	[\eg~Zebra~\cite{lin2025zebralogic}{,}   Evaluating~\cite{heyman2025evaluating}{,}
+	% 	MR-BEN~\cite{zeng2024mrben}{,}  PRMBENCH~\cite{song2025prmbench}{,}  GSM-Ranges~\cite{shrestha2025mathematical}{,}
+	% 	ToolComp~\cite{nath2025toolcomp}
+	% 	, leaf, text width=42em]
+	% ]
+	[\ \ \ Deep Reasoning \\ \ \ for Long CoT~(\S\ref{sec:deep-reasoning}),ver
+		[\ \ \ Deep Reasoning \\\ \ \ Formation~(\S\ref{sec:deep-reasoning-excution})
+			[\ \ \ Natural Language \\\ \ \ \ Deep Reasoning
+				[\eg~CoT~\citep{wei2022chain}{,} Reflection of thought~\citep{zhou2022reflection}{,} MathPrompter~\citep{imani2023mathprompter}{,} CLP~\citep{qin2023cross}{,} AutoCAP~\citep{zhang2024autocap}{,} Plan-\\
+				Search~\citep{wang2024planning}{,} NaturalProgram~\citep{ling2023deductive}{,} CodeI/O~\citep{li2025codei}{,} \citet{wang2025thoughts}{,}  \textit{etc.}, leaf, text width=42em]
+			]
+			[\ Structured Language \\\ \ \ \ Deep Reasoning
+				[\eg PoT~\citep{chen2023program}{,} CoC~\citep{li2024chain}{,} Brain~\citep{chen2024brain}{,} SIaM~\citep{yu2024siam}{,} ENVISIONS~\citep{xu2024interactive}{,} SKIntern~\citep{liao2025skintern}{,} QuaSAR~\citep{ranaldi2025improving}{,}\\
+				TinyGSM~\citep{liu2023tinygsm}{,} MathDivide~\citep{srivastava2024mathdivide}{,} \citet{payoungkhamdee2025towards}{,} GPT-f~\citep{polu2020generative}{,} STP~\citep{dong2025stp}{,} \textit{etc.}, leaf, text width=42em]
+			]
+			[\ \ \ \ \ \ Latent Space \\\ \ \ \ Deep Reasoning
+				[\eg Quiet-STaR~\citep{zelikman2024quiet}{,} 
+				PlaningToken~\citep{wang2023guiding}{,} Coconut~\citep{hao2024training}{,}
+				RecurrentBlock\citep{geiping2025scaling}{,} MuSR~\citep{sprague2024musr}{,} SERT\\
+				\citep{zhang2025self}{,} Heima~\citep{shen2025efficient}{,} LTMs~\citep{kong2025scalable}{,} ITT~\citep{chen2025inner}{,} \citet{deng2024explicit}{,} \textit{etc.}, leaf, text width=42em]
+			]
+		]
+		[\ \ \ Deep Reasoning \\ \ \ \ Learning~(\S\ref{sec:deep-reasoning-learning})
+			[\ \ \ \ Deep Reasoning \\ \ \ \ \ \ \ \ Imitation
+				[\eg~GSM8K~\citep{cobbe2021training}{,} AceMath~\citep{liu2024acemath}{,} DART-Math~\citep{tong2024dart}{,} O1-Journey-P2\citep{huang2024o1}{,} STILL-2~\citep{min2024imitate}{,} LIMO\\
+				\citep{ye2025limo}{,} s1~\citep{muennighoff2025s1}{,} RedSTaR~\citep{xu2025redstar}{,} Fine-tune-CoT~\citep{ho-etal-2023-large}{,} CoT-Collection~\citep{kim-etal-2023-cot}{,} FastMCTS~\citep{li2025fastmcts}{,} \textit{etc.}
+				% Brain~\citep{chen2024brain}{,} \citet{bansal2024smaller}{,} \citet{turtel2025llms}{,} ALT~\citep{morishita2024enhancing}{,} EIT~\citep{cai2024system}{,} \citet{chen2025advancing}{,} \citet{busbridge2025distillation}{,} \citet{yao2025unveiling}{,} Procedure Cloning~\citep{yang2022chain}{,}  \citet{yeo2025demystifying}{,} 
+				, leaf, text width=42em]
+			]
+			[\ \ \ \ Deep Reasoning \\ \ \ \ \ \ Self-Learning
+				[\eg~STaR~\citep{zelikman2022star}{,} ReST~\cite{gulcehre2023reinforced}{,}
+				DynaThink~\cite{pan-etal-2024-dynathink}{,} V-STaR~\citep{hosseini2024v}{,} PGTS~\citep{li2025policy}{,} CPO~\citep{zhang2024chain}{,} TPO~\citep{liao2024tpo}{,} \\
+				OpenRFT~\citep{zhang2024openrft}{,} MCMC-EM~\citep{hoffman2023training}{,} BOLT~\citep{pang2025bolt}{,} Weak2Strong~\citep{yang-etal-2024-weak}{,} Iterative RPO~\citep{pang2024iterative}{,} \textit{etc.}
+				% ExIt~\citep{anthony2017thinking}{,} Self-Explore~\citep{hwang-etal-2024-self}{,} HaluSearch~\cite{cheng2025think}
+				% \citet{singh2024beyond}{,} A3T~\citep{yang2024react}{,} \citet{chen2024alphamath}{,} AlphaLLM-CPL~\citep{wang2024towards}{,} TongGeometry~\citep{zhang2024proposing}{,} DCoT~\citep{puerto2024fine}{,} \citet{li2025enhancing}{,}
+				, leaf, text width=42em]
+			]
+		]
+	]
+	[\ \ Feasible Reflection \\ \ \ for Long CoT~(\S\ref{sec:reflection}), ver
+		[\ \ \ Feedback~(\S\ref{sec:reflection-feedback})
+			[\ \ \ Overall Feedback
+				[\eg Self-Critique~\citep{saunders2022self}{,} SelfCheck~\citep{miao2024selfcheck}{,} Self-Verification~\citep{weng-etal-2023-large}{,} Critic-CoT~\citep{zheng2024critic}{,} Verifier~\citep{cobbe2021training}{,} STaR\\
+				\citep{zelikman2022star}{,}ReST~\citep{gulcehre2023reinforced}{,}Critic~\citep{gou2023critic}{,}
+				ReFT~\citep{trung-etal-2024-reft}{,}  AceCoder~\citep{zeng2025acecoder}{,} DeepSeek-R1~\citep{guo2025deepseek}{,} Critic-RM~\citep{yu2024self}{,} o1-\\
+				coder~\citep{zhang2024o1}{,} 
+				RM~\citep{ma2025dynamic}{,}
+				Logic-RL~\citep{xie2025logic}{,}  Self-Contrast~\citep{zhang-etal-2024-self-contrast}{,}AGSER~\citep{liu2025attention}{,}DeepSeek-Math~\citep{shao2024deepseekmath}{,} \textit{etc.}
+				% LLM-Reasoners~\citep{hao2024llm}{,} SCIR~\citep{zhou2025self}{,} ToT~\citep{yao2023tree}{,} 
+				% \citet{huang2024large}{,}  \citet{mcaleese2024llm}{,} \citet{zheng2025what}{,} \citet{zhang2024generative}{,} \citet{hao-etal-2023-reasoning}{,} \citet{gao2024designing}{,} VerMCTS~\citep{brandfonbrener2024vermcts}{,} LEVER~\citep{ni2023lever}{,} \citet{zhou2024solving}{,} ConstitutionalAI~\citep{bai2022constitutional}{,} \citet{renze2024self}{,}  \citet{gero2023selfverification}{,} PromptBreeder~\citep{fernando24promptbreeder}{,} \citet{zhang-etal-2024-small}{,} PhysicsLM-P2.2~\citep{ye2025physics}{,} RoT~\citep{yuan2024reversal}{,} RefineCoder~\citep{zhou2025refinecoder}{,} \citet{ji-etal-2023-towards}{,} \citet{saha2025learning}{,} 
+				, leaf3, text width=42em]
+			]
+			[\ \ \ Process Feedback
+				[\eg ReAct~\citep{yao2023react}{,}Reflexion~\citep{shinn2023reflexion}{,}Math-Minos~\citep{gao2024llm}{,}Math-Shepherd~\citep{wang2024math}{,} ER-PRM~\citep{zhang2024entropy}{,}Eurus~\citep{yuan2025advancing}{,} \\
+				PAD~\citep{gu2025capturing}{,} PAVs~\citep{setlur2025rewarding}{,} CTRL~\citep{xie2025teaching}{,} QwQ~\citep{team2025qwq}{,} Skywork-o1\citep{team2025skywork}{,} AceMath~\citep{liu2024acemath}{,} PRIME~\citep{cui2025process}{,} \\
+				AURORA~\citep{tan2025aurora}{,} RewardAgent~\citep{peng2025agentic}{,} PDS~\citep{xu2024can}{,} COT STEP~\citep{chowdhury2025zero}{,} Step-DPO~\citep{lai2024step}{,} ORPS~\citep{yu2024outcome}{,} \textit{etc.}
+				% Full-Step-DPO~\citep{xu2025full}{,} OVM~\citep{yu2024ovm}{,} SePO~\citep{yang2024selective}{,} TVM~\citep{lee2024token}{,} TLCR~\citep{yoon2024tlcr}{,} MWPES-300K~\citep{sun2025error}{,} MCTS-DPO~\citep{xie2024monte}{,} Tree-PLV~\citep{he-etal-2024-advancing}{,} UAG~\citep{yin-etal-2024-reasoning}{,} UQ~\citep{ye2025uncertainty}{,} SCM~\citep{fu2025unveiling}{,} \citet{drori2025diverse}{,} \citet{shrestha2025mathematical}{,} ENVISIONS~\citep{xu2024interactive}{,} \citet{uesato2022solving}{,} VinePPO~\citep{kazemnejad2024vineppo}{,} AgentPRM~\citep{choudhury2025process}{,} HunyuanProver~\citep{li2024hunyuanprover}{,} \citet{ma2023let}{,} SVPO~\citep{chen-etal-2024-step}{,} VersaPRM~\citep{zeng2025versaprm}{,} implicit PRM~\citep{yuan2024free}{,} AutoPSV~\citep{lu2024auto}{,} DVO~\citep{zhang2025direct}{,} \citet{saha2025learning}{,} \citet{yu2025uncertainty}{,} \citet{hu2024uncertainty}{,} \citet{amodei2016concrete}{,} \citet{di2022goal}{,} \citet{pan2022effects}{,}  
+				% \citet{zhang2025distill}{,} 
+				, leaf3, text width=42em]
+			]
+			[\ \ \ Hybrid Feedback
+				[\eg Step-KTO~\citep{lin2025step}{,} \citet{zhang2025lessons}{,} \textit{etc.}
+				, leaf3, text width=42em]
+			]
+		]
+		[\ \ Refinement~(\S\ref{sec:reflection-refinement})
+			[\ Prompt-based Refine-\\\ \ \ \ ment Generation
+				[\eg Reflexion~\citep{shinn2023reflexion}{,} SelfCheck~\citep{miao2024selfcheck}{,} Self-Critique~\citep{saunders2022self}{,} Self-Refine~\citep{madaan2023self}{,} Refiner~\citep{paul-etal-2024-refiner}{,} MCTSr\\
+				\citep{zhang2024accessing}{,} ReST-MCTS*~\citep{zhang2024restmcts}{,}LLM2~\citep{yang2024llm2}{,} GLoRe~\citep{havrilla2024glore}{,}\citet{yang2024confidence}{,}RR-MP~\citep{he2024enhancing}{,} PAD~\citep{pan2023automatically}{,} De-\\
+				CRIM~\citep{ferraz2024llm}{,}StepCo~\citep{wu2024enhancing}{,} BackMATH~\citep{zhang-xiong-2025-backmath}{,} ReARTeR~\citep{sun2025rearter}{,} START~\citep{huang-etal-2024-advancing}{,} PHP~\citep{zheng2024progressivehint}{,} \textit{etc.}
+				% Grace~\citep{khalifa2023grace}{,} \citet{zhao-etal-2024-enhancing-zero}{,} TR~\citep{chen2024adaptive}{,} \citet{liu2024large}{,} Step-CoT-Check~\citep{zhang2024learning}{,} \citet{vacareanu2024general}{,} CoT-Rerailer~\citep{wan2024cot}{,} \citet{ji-etal-2023-towards}{,} \citet{yang2025step}{,}  \citet{zhang2024understanding}{,}
+				, leaf3, text width=42em]
+			]
+			[SFT-based Refinement \\ \ \ \ \ \ \ \ \ \ Imitation
+				[\eg RealCritic~\citep{tang2025realcritic}{,} Self-Debugging~\citep{chen2024teaching}{,} ProgCo~\citep{song2025progco}{,} S3c-Math~\citep{yan2024s}{,} Math-Minos~\citep{gao2024llm}{,} LEMA\\
+				\citep{an2023learning}{,} Reflection-tuning~\citep{li2023reflection}{,} CFT~\citep{wang2025critique}{,} \citet{chen2025iterative}{,}\citet{xi2024enhancing}{,} rStar~\citep{qi2024mutual}{,} RISE~\citep{qu2024recursive}{,}R3V\\
+				\citep{cheng2024vision}{,} MM-Verify~\citep{sun2025mm}{,} URSA~\citep{luo2025ursa}{,} SIMA~\citep{wang2024enhancingvisual}{,}  CoT-based Synthesizer~\citep{zhang2025cot}{,} \citet{qin2024o1}{,} \textit{etc.}
+				% \citet{li2025llms}{,} 
+				, leaf3, text width=42em]
+			]
+			[\ RL-based Refinement \\\ \ \ \ \ \ \ \ \ Learning
+				[\eg SCoRe~\citep{kumar2024training}{,} DeepSeek-r1~\citep{guo2025deepseek}{,} \citet{zeng2025simplerl}{,} S$^{2}$R~\citep{ma2025s}{,} ReasonFlux~\citep{yang2025reasonflux}{,} ReVISE~\citep{lee2025revise}{,} \\
+				ARIES~\citep{zeng2025aries}{,} \textit{etc.}
+				, leaf3, text width=42em]
+			]
+		]
+	]
+	[Extensive Exploration \\ \ \ for Long CoT~(\S\ref{sec:exploration}), ver
+    [\ Exploration Scaling\\\ \ \ \ \ \ \ \ \ \ (\S\ref{sec:exploration-scaling})
+		[\ \ \ \ Vertical Scaling
+			[\eg 
+			OpenAI~\cite{jaech2024openai}{,} \citet{fu2023complexitybased}{,} \citet{jaech2024openai}{,} s1~\citep{muennighoff2025s1}{,} \citet{geiping2025scaling}{,} ITT~\citep{chen2025inner}{,} METAL\\
+			\citep{li2025metal}{,} RaLU~\citep{li2025reasoning}{,} \citet{ji2025test}{,} \textit{etc.}, leaf2, text width=42em]
+		]
+		[\ \ \ \ \ Parallel Scaling
+			[\eg Self-Consistency~\citep{wang2023selfconsistency}{,}Inference Scaling Law~\citep{wu2024inference}{,}\citet{liu2025can}{,} \citet{zhao2025sample}{,}WoT~\citep{zhang-etal-2024-wrong}{,} \\
+			DIVERSE~\citep{li-etal-2023-making}{,} DnA-Eval~\citep{li2025dna}{,}  SSC-CoT~\citep{zhao2024stepwise}{,} ExACT~\citep{yu2025exact}{,}
+			\citet{kim2025fostering}{,} S*~\citep{li2025s}{,} 
+			CISC\\
+			\citep{taubenfeld2025confidence}{,} 
+			OmegaPRM~\citep{luo2024improve}{,} 
+			AFT~\citep{li2025drafts}{,}Seed-CTS~\citep{wang2024seed}{,}CLSP~\citep{qin2023cross}{,} MultiPoT~\citep{luo-etal-2024-python}{,} ECM~\citep{chen2025ecm}{,} \textit{etc.}
+			% HiAR-ICL~\citep{wu2024beyond}{,} GSM-Range~\citep{shrestha2025mathematical}{,} 
+			%  \citet{wang2023selfconsistency}{,} \citet{nye2022show}{,} \citet{weir2024learning}{,} Lachesis~\citep{kim2024lachesis}{,} MIMG~\citep{chen2024essential}{,} \citet{vacareanu2024general}{,} \citet{snell2024scaling}{,} \citet{wu2024inference}{,} OmegaPRM~\citep{luo2024improve}{,} \citet{liu2025can}{,}  \citet{zeng2025revisiting}{,} \citet{du2025optimizing}{,} OSCA~\citep{zhang2024scaling}{,} \citet{liu2025bag}{,} CoR~\citep{yu2025chain}{,} Thinking-Optimal Scaling~\citep{yang2025towards}{,} \citet{chu2025sft}{,} Satori~\citep{shen2025satori}{,} \citet{yeo2025demystifying}{,} \citet{abdelhameed2024inference}{,} \citet{zhou2024dont}{,} MiPS~\citep{wang2024multi}{,} \citet{zhao2025sample}{,} SETS~\citep{chen2025sets}{,} TestNUC~\citep{zou2025testnuc}{,} WoT~\citep{zhang-etal-2024-wrong}{,} CISC~\citep{taubenfeld2025confidence}{,} S*~\citep{li2025s}{,} SSV~\citep{raza2025instantiation}{,} RLEF~\citep{gehring2024rlef}{,} \citet{zhang2025lessons}{,} MAgICoRe~\citep{chen2024magicore}{,} NaturalProgram~\citep{ling2023deductive}{,}  \citet{chen2024simple}{,} \citet{wu2025depth}{,} \citet{setlur2024rl}{,} 
+			, leaf2, text width=42em]
+		]
+	]
+	[\ Internal Exploration\\\ \ \ \ \ \ \ \ \ \ (\S\ref{sec:exploration-internal})
+		[\ \ \ \ \ \ RL Strategies
+		[\eg PPO~\citep{schulman2017proximal}{,} GRPO~\citep{shao2024deepseekmath}{,} REINFORCE++~\citep{hu2025reinforce++}{,} OREO~\citep{wang2024offline}{,} DAPO~\cite{liu2024improving}{,} LIMR~\citep{li2025limr} DAPO\\~\citep{liu2024improving}{,} LIMR~\citep{li2025limr}{,} TRPO~\citep{schulman2017proximal}{,} DVPO~\citep{huang2025lean}{,} RPO~\citep{sun2025reward}{,}PRIME~\citep{cui2025process}{,} DivPO~\citep{lanchantin2025diverse}{,}COS(M+O)S\\
+		\citep{materzok2025cos}{,}CPL~\citep{wang2024cpl}{,}  Focused-DPO~\citep{zhang2025focused}{,}RFTT~\citep{zhang2025reasoning}{,}OREO~\citep{wang2024offline}{,} DeepSeekMath~\citep{shao2024deepseekmath}{,}TPO~\citep{yang2025thinking}{,} \textit{etc.}
+			% \citet{sun2025reward}{,}  \citet{ji2024steiner}{,} \citet{lin2024critical}{,}
+			% \citet{xiao2024comprehensive}{,}  \citet{ivison2024unpacking}{,} ReMax~\citep{li2024remax}{,} 
+			% \citet{vassoyan2025ignore}{,} \citet{lanchantin2025diverse}{,}  
+			% Focused-DPO~\citep{zhang2025focused}{,} RFTT~\citep{zhang2025reasoning}{,} 
+			, leaf2, text width=42em]
+		]
+		[\ \ \ Reward Strategies
+			[\eg  DeepSeek-R1~\citep{guo2025deepseek}{,}Kimi-k1.5~\citep{team2025kimi}{,}
+			T1~\citep{hou2025advancing}{,}ReST-EM~\citep{singh2024beyond}{,}SWE-RL~\citep{wei2025swerl}{,}
+			DeepScaleR~\citep{deepscaler2025}{,}\\
+			ReST-MCTS*~\citep{zhang2024restmcts}{,} rSTaR-Math~\citep{guan2025rstar}{,} Logic-RL~\citep{xie2025logic}{,} OREAL~\citep{lyu2025exploring}{,} StepCoder~\citep{dou2024stepcoder}{,} RLSP~\citep{ye2025emergence}{,} \\
+			Verifier~\citep{cobbe2021training}{,} TS-LLM~\citep{wan2024alphazerolike}{,} STeCa~\citep{wang2025steca}{,} OREO\citep{wang2024offline}{,} \citet{chu2025sft,shen2025satori}{,} \textit{etc.} 
+			% \\ \citet{arora2025training}{,} \citet{el2025competitive}{,} 
+			% \citet{parmar2025challenges}{,} 
+			% \citet{vassoyan2025ignore}{,}
+			% RBF~\citep{chen2024unlocking}{,} Sys2Bench~\citep{parashar2025inference}{,} \citet{kim2025metastable}{,} \citet{cuadron2025danger}{,} \citet{hou2024does}{,} \citet{singh2024beyond}{,} \citet{zhang2024o1}{,}
+			% \citet{yeo2025demystifying}
+			, leaf2, text width=42em]
+		]
+    ]
+	[\ External Exploration\\\ \ \ \ \ \ \ \ \ \ (\S\ref{sec:exploration-external})
+		[\ \ \ \ \ Human-driven \\\ \ \ \ \ \ \ Exploration
+			[\eg SPaR~\citep{cheng2024spar}{,} Forest-of-thought~\citep{bi2024forest}{,}Scattered ForestSearch~\citep{light2024scattered}{,}\citet{kang-etal-2024-empirical}{,}AlphaLLM~\citep{ye2024advances}{,}\\
+			PATHFINDER~\citep{golovneva2023pathfinder}{,}Least-to-Most~\citep{zhou2023leasttomost}{,} ToT~\citep{yao2023tree}{,} TreeBoN~\citep{qiu2024treebon}{,} CodeTree~\citep{li2024codetree}{,} Tree-of-Code\\
+			\citep{ni2024tree} TouT~\citep{mo2024tree}{,} GoT~\citep{besta2024graph}{,} GraphReason~\citep{cao-2024-graphreason}{,} \citet{besta2024demystifying}{,} AoT~\citep{teng2025atom}{,} \citet{chen2024understanding}{,} \textit{etc.}
+			% \citet{puerta2025roadmap}{,}
+			, leaf2, text width=42em]
+		]
+		[\ \ \ \ \ \ Model-driven\\\ \ \ \ \ \ \ Exploration
+			[\eg 
+			DBS~\citep{zhu2024deductive}{,} \citet{lehnert2024beyond}{,} MindSTaR~\citep{kang2024mindstar}{,} Residual-EBM~\citep{xu2023no}{,} Mulberry~\citep{yao2024mulberry}{,} C-MCTS\\
+			\citep{lin2025leveraging}{,} PPO-MCTS~\citep{liu2024making}{,} Llama-Berry~\citep{zhang2024llama}{,}  Marco-o1~\citep{zhao2024marco}{,} AtomThink~\citep{xiang2024atomthink}{,} \citet{puri2025probabilistic}{,} LE-\\
+			MCTS~\citep{park2024ensembling}{,} rStar-Math~\citep{guan2025rstar}{,} MC-NEST~\citep{rabby2024mc}{,} CoAT~\citep{pan2025coat}{,} CoPlanner~\citep{wang2024cooperative}{,} CritiQ~\citep{guo2025critiq}{,} \textit{etc.}
+			% PQM~\citep{li2024process}{,} 
+			% \citet{lee2025evolving}{,} \citet{kim2025hypothesis}{,} \citet{jiang2024technical}{,} SRA-MCTS~\citep{xu2024sra}{,} Aflow~\citep{zhang2024aflow}{,} RethinkMCTS~\citep{li2024rethinkmcts}{,} SR-MCTS~\citep{kadam2024gpt}{,} \citet{jiang2024towards}{,} \citet{xie2023selfevaluation}{,}  MCTS-AHD~\citep{zheng2025monte}{,} Agent Q~\citep{putta2024agent}{,} \citet{koh2024tree}{,} Strategist~\citep{light2024strategist}{,} SWAP~\citep{xiong2024deliberate}{,} \citet{zhai2024finetuning}{,} QLASS~\citep{lin2025qlass}{,} DQO~\citep{liu2024enhancing}{,} 
+			, leaf2, text width=42em]
+		]
+	]
+]
+]
+	\end{forest}
+}
+\caption{Taxonomy of Long CoT, which includes deep reasoning, feasible reflection, and extensive exploration methodologies.}
+\label{fig:long-cot-survey}
+
+\end{figure*}

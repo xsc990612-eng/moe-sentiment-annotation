@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2304.01933",
+  "title": "LLM-Adapters: An Adapter Family for Parameter-Efficient Fine-Tuning of Large Language Models",
+  "authors": ["Zhiqiang Hu", "Lei Wang", "Yihuai Lan", "Wanyu Xu", "Ee-Peng Lim", "Lidong Bing", "Xing Xu", "Soujanya Poria", "Roy Ka-Wei Lee"],
+  "abstract": "The success of large language models (LLMs), like GPT-4 and ChatGPT, has led to the development of numerous cost-effective and accessible alternatives that are created by finetuning open-access LLMs with task-specific data.",
+  "score": 5,
+  "source_term": "QLoRA efficient LLM fine-tuning",
+  "direction": "llm-efficient-finetuning",
+  "published": "2023-04-04",
+  "venue": "EMNLP 2023",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

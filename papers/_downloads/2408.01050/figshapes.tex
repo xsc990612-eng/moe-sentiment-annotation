@@ -1,0 +1,56 @@
+\begin{figure*}
+\centering
+
+            \begin{subfigure}{0.32\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_a100_autohf_Bloom-1b7_mtg_5_throughput.pdf}
+                        \caption{Bloom-1b7 \hfinference{} \nvidia{} A100}
+                \label{fig:plot:space:a100_autohf_Bloom-1b7}
+                    \end{subfigure}
+             \begin{subfigure}{0.32\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_a100_autohf_Codellama-7b_mtg_5_throughput.pdf}
+                        \caption{Codellama-7b \hfinference{} \nvidia{} A100}
+                        \label{fig:plot:space:a100_autohf_Codellama-7b-hf}
+                    \end{subfigure}
+      \begin{subfigure}{0.31\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_a100_autohf_Mistral-7b_mtg_5_throughput.pdf}
+                        \caption{Mistral-7b \hfinference{} \nvidia{} A100}
+                        \label{fig:plot:space:a100_autohf_Mistral-7b}
+                    \end{subfigure}
+                    
+
+         %  \begin{subfigure}{0.32\textwidth}
+        %                \centering
+         %   \includegraphics[width=0.9\textwidth]{plots/hyperplane/plot_hyperplane_a100_autohf_Codestral-22b-v0.1_mtg_5_throughput.pdf}
+         %               \caption{vLLM-A100}
+         %               \label{fig:plot:space:autohf_Codestral-22b}
+         %           \end{subfigure}
+           \begin{subfigure}{0.32\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_a100_vLLM_Gemma-2b_mtg_5_throughput.pdf}
+                        \caption{Gemma-2b \vLLM{} \nvidia{} A100}
+                    \label{fig:plot:space:vLLM_Gemma-2b}
+                    \end{subfigure}
+          \begin{subfigure}{0.32\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_a100_autohf_Starcoder-15b_mtg_5_throughput.pdf}
+                        \caption{Starcoder-15b \hfinference{} \nvidia{} A100}
+                        \label{fig:plot:space:a100_autohf_Starcoder}
+                    \end{subfigure}
+  \begin{subfigure}{0.32\textwidth}
+                        \centering
+                         \includegraphics[width=\textwidth]{plots/hyperplane/plot_hyperplane_tesla_autohf_Starcoder-15b_mtg_5_throughput.pdf}
+\caption{Starcoder-15b \hfinference{} \nvidia{} V100}
+\label{fig:plot:space:tesla_autohf_Starcoder}
+                    \end{subfigure}
+                   
+\caption{Throughput landscape across the hyperparameter space (batch size and GPUs).}
+\label{fig:landscapes}
+\end{figure*}
+%\begin{figure}
+%\includegraphics[width=0.4\textwidth]{plots/hyperplane/plot_hyperplane_tesla_autohf_Starcoder_mtg_5_throughput.pdf}
+%\caption{Throughput landscape of StarCoder-15b using a \nvidia{} V100.}
+%\label{fig:plot:space:tesla_autohf_Starcoder}
+%\end{figure}           

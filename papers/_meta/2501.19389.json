@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2501.19389",
+  "title": "Federated Sketching LoRA: A Flexible Framework for Heterogeneous Collaborative Fine-Tuning of LLMs",
+  "authors": ["Wenzhi Fang", "Dong-Jun Han", "Liangqi Yuan", "Seyyedali Hosseinalipour", "Christopher G. Brinton"],
+  "abstract": "Fine-tuning large language models (LLMs) on resource-constrained clients remains a challenging problem. Recent works have fused low-rank adaptation (LoRA) techniques with federated fine-tuning to mitigate challenges associated with client model sizes and data scarcity.",
+  "score": 4,
+  "source_term": "QLoRA efficient LLM fine-tuning",
+  "direction": "llm-efficient-finetuning",
+  "published": "2025-01-31",
+  "venue": "arXiv preprint",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

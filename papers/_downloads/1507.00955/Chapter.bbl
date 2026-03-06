@@ -1,0 +1,540 @@
+\begin{thebibliography}{}
+
+\bibitem[Aisopos et~al., 2012]{Aisopos:2012:CVC:2309996.2310028}
+Aisopos, F., Papadakis, G., Tserpes, K., and Varvarigou, T. (2012).
+\newblock Content vs. context for sentiment analysis: A comparative analysis
+  over microblogs.
+\newblock In {\em Proceedings of the 23rd ACM Conference on Hypertext and
+  Social Media}, HT '12, pages 187--196, New York, NY, USA. ACM.
+
+\bibitem[Antenucci et~al., 2014]{Unemployment-2014}
+Antenucci, D., Cafarella, M., Levenstein, M.~C., Ré, C., and Shapiro, M.
+  (2014).
+\newblock Using social media to measure labor market flows.
+\newblock http://www.nber.org/papers/w20010.
+\newblock Accessed: 2015-04-10.
+
+\bibitem[Asur and Huberman, 2010]{Asur:2010}
+Asur, S. and Huberman, B.~A. (2010).
+\newblock Predicting the future with social media.
+\newblock In {\em Proceedings of the 2010 IEEE/WIC/ACM International Conference
+  on Web Intelligence and Intelligent Agent Technology - Volume 01}, WI-IAT
+  '10, pages 492--499, Washington, DC, USA. IEEE Computer Society.
+
+\bibitem[Barbosa and Feng, 2010]{Barbosa:2010:RSD:1944566.1944571}
+Barbosa, L. and Feng, J. (2010).
+\newblock Robust sentiment detection on twitter from biased and noisy data.
+\newblock In {\em Proceedings of the 23rd International Conference on
+  Computational Linguistics: Posters}, COLING '10, pages 36--44, Stroudsburg,
+  PA, USA. Association for Computational Linguistics.
+
+\bibitem[Basili et~al., 2000]{basili00languagesensitive}
+Basili, R., Moschitti, A., and Pazienza, M.~T. (2000).
+\newblock {Language-Sensitive Text Classification}.
+\newblock In {\em Proceeding of {RIAO}-00, 6th International Conference
+  ``Recherche d'Information Assistee par Ordinateur''}, pages 331--343, Paris,
+  France.
+
+\bibitem[Benamara et~al., 2007]{Benamara07}
+Benamara, F., Irit, S., Cesarano, C., Federico, N., and Reforgiato, D. (2007).
+\newblock {Sentiment Analysis: Adjectives and Adverbs are better than
+  Adjectives Alone}.
+\newblock In {\em In Proc of Int Conf on Weblogs and Social Media}.
+
+\bibitem[Bing, 2012]{Bing:2012}
+Bing, L. (2012).
+\newblock Sentiment analysis: A fascinating problem.
+\newblock In {\em Sentiment Analysis and Opinion Mining}, pages 7--143. Morgan
+  and Claypool Publishers.
+
+\bibitem[Bollen et~al., 2010]{TwitterPredicts}
+Bollen, J., Mao, H., and Zeng, X. (2010).
+\newblock Twitter mood predicts the stock market.
+\newblock In {\em CoRR}, volume abs/1010.3003.
+
+\bibitem[Caropreso et~al., 2001]{Caropreso:2001:LEU:374247.374254}
+Caropreso, M.~F., Matwin, S., and Sebastiani, F. (2001).
+\newblock A learner-independent evaluation of the usefulness of statistical
+  phrases for automated text categorization.
+\newblock In Chin, A.~G., editor, {\em Text Databases and Document Management},
+  pages 78--102, Hershey, PA, USA. IGI Global.
+
+\bibitem[Carvalho et~al., 2014]{Carvalho:2014:SEA:2682648.2682836}
+Carvalho, J., Prado, A., and Plastino, A. (2014).
+\newblock A statistical and evolutionary approach to sentiment analysis.
+\newblock In {\em Proceedings of the 2014 IEEE/WIC/ACM International Joint
+  Conferences on Web Intelligence (WI) and Intelligent Agent Technologies (IAT)
+  - Volume 02}, WI-IAT '14, pages 110--117, Washington, DC, USA. IEEE Computer
+  Society.
+
+\bibitem[Cortes and Vapnik, 1995]{Cortes:1995:SN:218919.218929}
+Cortes, C. and Vapnik, V. (1995).
+\newblock Support-vector networks.
+\newblock In {\em Machine Learning}, volume~20, pages 273--297, Hingham, MA,
+  USA. Kluwer Academic Publishers.
+
+\bibitem[Councill et~al., 2010]{Councill:2010:WGW:1858959.1858969}
+Councill, I.~G., McDonald, R., and Velikovich, L. (2010).
+\newblock What's great and what's not: Learning to classify the scope of
+  negation for improved sentiment analysis.
+\newblock In {\em Proceedings of the Workshop on Negation and Speculation in
+  Natural Language Processing}, NeSp-NLP '10, pages 51--59, Stroudsburg, PA,
+  USA. Association for Computational Linguistics.
+
+\bibitem[Das and Chen, 2001]{opinion.stock.2001}
+Das, S. and Chen, M. (2001).
+\newblock Yahoo! for amazon: Extracting market sentiment from stock message
+  boards.
+\newblock In {\em Asia Pacific Finance Association Annual Conf. (APFA)}.
+
+\bibitem[Dash and Liu, 1997]{dash1997feature}
+Dash, M. and Liu, H. (1997).
+\newblock Feature selection for classification.
+\newblock In {\em Intelligent data analysis}, volume~1, pages 131--156. No
+  longer published by Elsevier.
+
+\bibitem[Diederich et~al., 2003]{Diederich:2003:AAS:776973.776982}
+Diederich, J., Kindermann, J., Leopold, E., and Paass, G. (2003).
+\newblock Authorship attribution with support vector machines.
+\newblock In {\em Applied Intelligence}, volume~19, pages 109--123, Hingham,
+  MA, USA. Kluwer Academic Publishers.
+
+\bibitem[Ding et~al., 2008]{Ding:2008:HLA:1341531.1341561}
+Ding, X., Liu, B., and Yu, P.~S. (2008).
+\newblock A holistic lexicon-based approach to opinion mining.
+\newblock In {\em Proceedings of the 2008 International Conference on Web
+  Search and Data Mining}, WSDM '08, pages 231--240, New York, NY, USA. ACM.
+
+\bibitem[Dumais et~al., 1998]{288651}
+Dumais, S., Platt, J., Heckerman, D., and Sahami, M. (1998).
+\newblock Inductive learning algorithms and representations for text
+  categorization.
+\newblock In {\em CIKM '98: Proceedings of the seventh international conference
+  on Information and knowledge management}, pages 148--155, New York, NY, USA.
+  ACM.
+
+\bibitem[Esuli and Sebastiani, 2006]{Esuli06}
+Esuli, A. and Sebastiani, F. (2006).
+\newblock Sentiwordnet: A publicly available lexical resource for opinion
+  mining.
+\newblock
+  http://www.bibsonomy.org/bibtex/25231975d0967b9b51502fa03d87d106b/mkroell.
+\newblock Accessed: 2014-07-07.
+
+\bibitem[Fersini et~al., 2014]{Fersini201426}
+Fersini, E., Messina, E., and Pozzi, F. (2014).
+\newblock Sentiment analysis: Bayesian ensemble learning.
+\newblock In {\em Decision Support Systems}, volume~68, pages 26 -- 38.
+
+\bibitem[Fersini et~al., 2015]{Fersini2015}
+Fersini, E., Messina, E., and Pozzi, F. (2015).
+\newblock Expressive signals in social media languages to improve polarity
+  detection.
+\newblock In {\em Information Processing and Management}.
+
+\bibitem[Forman, 2003]{Forman:2003:EES:944919.944974}
+Forman, G. (2003).
+\newblock An extensive empirical study of feature selection metrics for text
+  classification.
+\newblock In {\em J. Mach. Learn. Res.}, volume~3, pages 1289--1305. JMLR.org.
+
+\bibitem[Ghiassi et~al., 2013]{Ghiassi:2013:TBS:2506578.2506879}
+Ghiassi, M., Skinner, J., and Zimbra, D. (2013).
+\newblock Twitter brand sentiment analysis: A hybrid system using n-gram
+  analysis and dynamic artificial neural network.
+\newblock In {\em Expert Syst. Appl.}, volume~40, pages 6266--6282, Tarrytown,
+  NY, USA. Pergamon Press, Inc.
+
+\bibitem[Gimpel et~al., 2011]{Gimpel:2011:PTT:2002736.2002747}
+Gimpel, K., Schneider, N., O'Connor, B., Das, D., Mills, D., Eisenstein, J.,
+  Heilman, M., Yogatama, D., Flanigan, J., and Smith, N.~A. (2011).
+\newblock Part-of-speech tagging for twitter: Annotation, features, and
+  experiments.
+\newblock In {\em Proceedings of the 49th Annual Meeting of the Association for
+  Computational Linguistics: Human Language Technologies: Short Papers - Volume
+  2}, HLT '11, pages 42--47, Stroudsburg, PA, USA. Association for
+  Computational Linguistics.
+
+\bibitem[Hall, 2012]{MHall}
+Hall, M. (2012).
+\newblock Twitter labelled dataset.
+\newblock
+  http://markahall.blogspot.co.uk/2012/03/sentiment-analysis-with-weka.html.
+\newblock Accessed: 06-Feb-2013.
+
+\bibitem[Hatzivassiloglou and McKeown, 1997]{hatzivassilogloumckeown1997}
+Hatzivassiloglou, V. and McKeown, K. (1997).
+\newblock Predicting the semantic orientation of adjectives.
+\newblock pages 174--181, Madrid, Spain.
+
+\bibitem[Hogenboom et~al., 2013]{Hogenboom:2013:EES:2480362.2480498}
+Hogenboom, A., Bal, D., Frasincar, F., Bal, M., de~Jong, F., and Kaymak, U.
+  (2013).
+\newblock Exploiting emoticons in sentiment analysis.
+\newblock In {\em Proceedings of the 28th Annual ACM Symposium on Applied
+  Computing}, SAC '13, pages 703--710, New York, NY, USA. ACM.
+
+\bibitem[Hu and Liu, 2004]{BingLexicon}
+Hu, M. and Liu, B. (2004).
+\newblock Opinion lexicon.
+\newblock http://www.cs.uic.edu/~liub/FBS/sentiment-analysis.html.
+\newblock Accessed: 2014-03-20.
+
+\bibitem[Hu et~al., 2013]{Hu:2013:ESR:2433396.2433465}
+Hu, X., Tang, L., Tang, J., and Liu, H. (2013).
+\newblock Exploiting social relations for sentiment analysis in microblogging.
+\newblock In {\em Proceedings of the Sixth ACM International Conference on Web
+  Search and Data Mining}, WSDM '13, pages 537--546, New York, NY, USA. ACM.
+
+\bibitem[Ikonomakis et~al., 2005]{ikonomakis2005text}
+Ikonomakis, M., Kotsiantis, S., and Tampakas, V. (2005).
+\newblock Text classification using machine learning techniques.
+\newblock In {\em WSEAS Transactions on Computers}, volume~4, pages 966--974.
+
+\bibitem[Jacobs, 1992]{conf/anlp/Jacobs92}
+Jacobs, P.~S. (1992).
+\newblock Joining statistics with nlp for text categorization.
+\newblock http://dblp.uni-trier.de/db/conf/anlp/anlp1992.html.
+\newblock Accessed: 2014-05-07.
+
+\bibitem[Joachims, 1999]{Joachims:1999}
+Joachims, T. (1999).
+\newblock Transductive inference for text classification using support vector
+  machines.
+\newblock In {\em Proceedings of the Sixteenth International Conference on
+  Machine Learning}, ICML '99, pages 200--209, San Francisco, CA, USA. Morgan
+  Kaufmann Publishers Inc.
+
+\bibitem[Kaji and Kitsuregawa, 2007]{conf/emnlp/KajiK07}
+Kaji, N. and Kitsuregawa, M. (2007).
+\newblock Building lexicon for sentiment analysis from massive collection of
+  html documents.
+\newblock In {\em EMNLP-CoNLL}, pages 1075--1083. ACL.
+
+\bibitem[Kim and Hovy, 2004]{kimhovy2004}
+Kim, S.-M. and Hovy, E. (2004).
+\newblock Determining the sentiment of opinions.
+\newblock pages 1267--1373, Geneva, Switzerland.
+
+\bibitem[Kotsiantis, 2007]{Kotsiantis:2007}
+Kotsiantis, S.~B. (2007).
+\newblock Supervised machine learning: A review of classification techniques.
+\newblock In {\em Proceedings of the 2007 Conference on Emerging Artificial
+  Intelligence Applications in Computer Engineering: Real Word AI Systems with
+  Applications in eHealth, HCI, Information Retrieval and Pervasive
+  Technologies}, pages 3--24, Amsterdam, The Netherlands, The Netherlands. IOS
+  Press.
+
+\bibitem[Kouloumpis et~al., 2011]{conf/icwsm/KouloumpisWM11}
+Kouloumpis, E., Wilson, T., and Moore, J. (2011).
+\newblock Twitter sentiment analysis: The good the bad and the omg!
+\newblock In Adamic, L.~A., Baeza-Yates, R.~A., and Counts, S., editors, {\em
+  ICWSM}. The AAAI Press.
+
+\bibitem[Ladha and Deepa, 2011a]{ladha2011}
+Ladha, L. and Deepa, T. (2011a).
+\newblock Feature selection methods and algorithms.
+\newblock In {\em International Journal on Computer Science and Engineering},
+  volume~3, pages 1787--1797.
+
+\bibitem[Ladha and Deepa, 2011b]{Ladha-featuresSelection}
+Ladha, L. and Deepa, T. (2011b).
+\newblock Feature selection methods and algorithms, international journal on
+  computer science and engineering.
+\newblock In {\em International Journal on Computer Science and Engineering},
+  volume~3, pages 1787--1800.
+
+\bibitem[Ling and Sheng, 2007]{LingS2007}
+Ling, C.~X. and Sheng, V.~S. (2007).
+\newblock {Cost-sensitive Learning and the Class Imbalanced Problem}.
+\newblock In Sammut, C., editor, {\em Encyclopedia of Machine Learning}.
+
+\bibitem[Liu et~al., 2012]{Liu20121678}
+Liu, K.-L., Li, W.-J., and Guo, M. (2012).
+\newblock Emoticon smoothed language models for twitter sentiment analysis.
+\newblock In {\em Proceedings of the National Conference on Artificial
+  Intelligence}, volume~2, pages 1678--1684.
+\newblock cited By 2.
+
+\bibitem[Lovins, 1968]{Lovins}
+Lovins, J.~B. (1968).
+\newblock Development of a stemming algorithm.
+\newblock In {\em Mechanical Translation and Computational Linguistics 11},
+  pages 22--31.
+
+\bibitem[Manning and Sch{\"u}tze, 1999]{manning1999foundations}
+Manning, C.~D. and Sch{\"u}tze, H. (1999).
+\newblock {\em Foundations of Statistical Natural Language Processing}.
+\newblock MIT Press, Cambridge, Massachusetts.
+
+\bibitem[Marsland, 2011]{marsland2011machine}
+Marsland, S. (2011).
+\newblock {\em Machine Learning: An Algorithmic Perspective}.
+\newblock CRC Press.
+
+\bibitem[Mitchell, 1996]{Mitchell:1996}
+Mitchell, T.~M. (1996).
+\newblock {\em Machine Learning}.
+\newblock McGrwa Hill, New York, New York, NY, USA.
+
+\bibitem[Mohammad et~al., 2013]{NRC}
+Mohammad, S.~M., Kiritchenko, S., and Zhu, X. (2013).
+\newblock Nrc-canada: Building the state-of-the-art in sentiment analysis of
+  tweets.
+\newblock In {\em Proceedings of the seventh international workshop on Semantic
+  Evaluation Exercises (SemEval-2013)}.
+
+\bibitem[Moilanen and Pulman, 2007]{Moilanen:Sentiment}
+Moilanen, K. and Pulman, S. (2007).
+\newblock Sentiment composition.
+\newblock In {\em Proceedings of Recent Advances in Natural Language Processing
+  (RANLP 2007)}, pages 378--382.
+
+\bibitem[Morinaga et~al., 2002]{Morinaga:2002:MPR:775047.775098}
+Morinaga, S., Yamanishi, K., Tateishi, K., and Fukushima, T. (2002).
+\newblock Mining product reputations on the web.
+\newblock In {\em Proceedings of the Eighth ACM SIGKDD International Conference
+  on Knowledge Discovery and Data Mining}, KDD '02, pages 341--349, New York,
+  NY, USA. ACM.
+
+\bibitem[Nakov et~al., 2013]{SemEval-2013}
+Nakov, P., Kozareva, Z., Ritter, A., Rosenthal, S., Stoyanov, V., and Wilson,
+  T. (2013).
+\newblock Semeval-2013 task 2: Sentiment analysis in twitter.
+\newblock In {\em Seventh International Workshop on Semantic Evaluation
+  (SemEval 2013)}, volume~2, pages 312--320.
+
+\bibitem[Narayanan et~al., 2013]{NaiveBayesSent}
+Narayanan, V., Arora, I., and Bhatia, A. (2013).
+\newblock Fast and accurate sentiment classification using an enhanced naive
+  bayes model.
+\newblock In Yin, H., Tang, K., Gao, Y., Klawonn, F., Lee, M., Weise, T., Li,
+  B., and Yao, X., editors, {\em Intelligent Data Engineering and Automated
+  Learning – IDEAL 2013}, volume 8206 of {\em Lecture Notes in Computer
+  Science}, pages 194--201. Springer Berlin Heidelberg.
+
+\bibitem[Nielsen, 2011]{AFINN}
+Nielsen, F.~. (2011).
+\newblock A new anew: evaluation of a word list for sentiment analysis in
+  microblogs.
+\newblock In {\em Proceedings of the ESWC2011 Workshop on 'Making Sense of
+  Microposts': Big things come in small packages 718 in CEUR Workshop
+  Proceedings}, pages 93--98.
+
+\bibitem[Ohana and Tierney, 2009]{ohana2009sentiment}
+Ohana, B. and Tierney, B. (2009).
+\newblock Sentiment classification of reviews using sentiwordnet.
+\newblock
+  http://www.bibsonomy.org/bibtex/2443c5ba60fab3ce8bb93a6e74c8cf87d/bsc.
+
+\bibitem[Pak and Paroubek, 2010]{PAK10.385}
+Pak, A. and Paroubek, P. (2010).
+\newblock Twitter as a corpus for sentiment analysis and opinion mining.
+\newblock In Chair), N. C.~C., Choukri, K., Maegaard, B., Mariani, J., Odijk,
+  J., Piperidis, S., Rosner, M., and Tapias, D., editors, {\em Proceedings of
+  the Seventh International Conference on Language Resources and Evaluation
+  (LREC'10)}, Valletta, Malta. European Language Resources Association (ELRA).
+
+\bibitem[Pang et~al., 2002]{Pang:2002:TUS:1118693.1118704}
+Pang, B., Lee, L., and Vaithyanathan, S. (2002).
+\newblock Thumbs up?: Sentiment classification using machine learning
+  techniques.
+\newblock In {\em Proceedings of the ACL-02 Conference on Empirical Methods in
+  Natural Language Processing - Volume 10}, EMNLP '02, pages 79--86,
+  Stroudsburg, PA, USA. Association for Computational Linguistics.
+
+\bibitem[Piantadosi, 2014]{Piantadosi:2014}
+Piantadosi, S. (2014).
+\newblock Zipf’s word frequency law in natural language: A critical review
+  and future directions.
+\newblock In {\em Psychonomic Bulletin and Review}, volume~21, pages
+  1112--1130. Springer US.
+
+\bibitem[Polanyi and Zaenen, 2006]{polanyi2006}
+Polanyi, L. and Zaenen, A. (2006).
+\newblock {Contextual Valence Shifters}.
+\newblock In Croft, W.~B., Shanahan, J., Qu, Y., and Wiebe, J., editors, {\em
+  Computing Attitude and Affect in Text: Theory and Applications}, volume~20 of
+  {\em The Information Retrieval Series}, chapter~1, pages 1--10. Springer
+  Netherlands.
+
+\bibitem[Porter, 2002]{Snowball}
+Porter, M. (2002).
+\newblock Snowball: Quick introduction.
+\newblock http://snowball.tartarus.org/texts/quickintro.html.
+\newblock Accessed: 2014-10-16.
+
+\bibitem[Porter, 1980]{Porter1980}
+Porter, M.~F. (1980).
+\newblock An algorithm for suffix stripping.
+\newblock In {\em Program}, volume~14, pages 130--137.
+
+\bibitem[Pozzi et~al., 2013a]{conf/aiia/PozziFMB13}
+Pozzi, F.~A., Fersini, E., Messina, E., and Blanc, D. (2013a).
+\newblock Enhance polarity classification on social media through
+  sentiment-based feature expansion.
+\newblock In Baldoni, M., Baroglio, C., Bergenti, F., and Garro, A., editors,
+  {\em WOA@AI*IA}, volume 1099 of {\em CEUR Workshop Proceedings}, pages
+  78--84. CEUR-WS.org.
+
+\bibitem[Pozzi et~al., 2013b]{conf/aiia/PozziMFM13}
+Pozzi, F.~A., Maccagnola, D., Fersini, E., and Messina, E. (2013b).
+\newblock Enhance user-level sentiment analysis on microblogs with approval
+  relations.
+\newblock In Baldoni, M., Baroglio, C., Boella, G., and Micalizio, R., editors,
+  {\em AI*IA}, volume 8249 of {\em Lecture Notes in Computer Science}, pages
+  133--144. Springer.
+
+\bibitem[Rajaraman and Ullman, 2011]{Rajaraman:2011:MMD:2124405}
+Rajaraman, A. and Ullman, J.~D. (2011).
+\newblock {\em Mining of Massive Datasets}.
+\newblock Cambridge University Press, New York, NY, USA.
+
+\bibitem[Raskutti et~al., 2001]{Raskutti:2001:SOF:645328.650032}
+Raskutti, B., Ferr\'{a}, H.~L., and Kowalczyk, A. (2001).
+\newblock Second order features for maximising text classification performance.
+\newblock In {\em Proceedings of the 12th European Conference on Machine
+  Learning}, EMCL '01, pages 419--430, London, UK, UK. Springer-Verlag.
+
+\bibitem[Rijsbergen, 1979]{Rijsbergen:1979}
+Rijsbergen, C. J.~V. (1979).
+\newblock {\em Information Retrieval}.
+\newblock Butterworth-Heinemann, Newton, MA, USA, 2nd edition.
+
+\bibitem[Rocchio, 1971]{rocchio71relevance}
+Rocchio, J.~J. (1971).
+\newblock Relevance feedback in information retrieval.
+\newblock In Salton, G., editor, {\em The Smart retrieval system - experiments
+  in automatic document processing}, pages 313--323. Englewood Cliffs, NJ:
+  Prentice-Hall.
+
+\bibitem[Saif et~al., 2012]{Saif:2012:SSA:2426516.2426549}
+Saif, H., He, Y., and Alani, H. (2012).
+\newblock Semantic sentiment analysis of twitter.
+\newblock In {\em Proceedings of the 11th International Conference on The
+  Semantic Web - Volume Part I}, ISWC'12, pages 508--524, Berlin, Heidelberg.
+  Springer-Verlag.
+
+\bibitem[Salton and McGill, 1983]{Salton:1983}
+Salton, G. and McGill, M.~J. (1983).
+\newblock In {\em Introduction to Modern Information Retrieval}. McGraw Hill
+  Book Co.
+
+\bibitem[Schapire and Singer, 2000]{schapire00boostexter}
+Schapire, R.~E. and Singer, Y. (2000).
+\newblock {BoosTexter: A Boosting-based System for Text Categorization}.
+\newblock In {\em Machine Learning}, volume~39, pages 135--168.
+
+\bibitem[Souza et~al., 2015]{Souza:2015}
+Souza, T. T.~P., Kolchyna, O., Treleaven, P.~C., and Aste, T. (2015).
+\newblock Twitter sentiment analysis applied to finance: A case study in the
+  retail industry.
+\newblock http://arxiv.org/abs/1507.00784.
+
+\bibitem[Stone and Hunt, 1963]{Stone:1963}
+Stone, P.~J. and Hunt, E.~B. (1963).
+\newblock A computer approach to content analysis: Studies using the general
+  inquirer system.
+\newblock In {\em Proceedings of the May 21-23, 1963, Spring Joint Computer
+  Conference}, AFIPS '63 (Spring), pages 241--256, New York, NY, USA. ACM.
+
+\bibitem[Taboada et~al., 2011]{Taboada:2011:LMS:2000517.2000518}
+Taboada, M., Brooke, J., Tofiloski, M., Voll, K., and Stede, M. (2011).
+\newblock Lexicon-based methods for sentiment analysis.
+\newblock In {\em Comput. Linguist.}, volume~37, pages 267--307, Cambridge, MA,
+  USA. MIT Press.
+
+\bibitem[Tan et~al., 2002]{Tan02theuse}
+Tan, C.-M., Wang, Y.-F., and Lee, C.-D. (2002).
+\newblock The use of bigrams to enhance text categorization.
+\newblock In {\em INF. PROCESS. MANAGE}, pages 529--546.
+
+\bibitem[Tong, 2001]{Tong2001}
+Tong, R. (2001).
+\newblock An operational system for detecting and tracking opinions in on-line
+  discussions.
+\newblock In {\em Working Notes of the SIGIR Workshop on Operational Text
+  Classification}, pages 1--6, New Orleans, Louisianna.
+
+\bibitem[Turney, 2002]{Turney:2002:TUT:1073083.1073153}
+Turney, P.~D. (2002).
+\newblock Thumbs up or thumbs down?: Semantic orientation applied to
+  unsupervised classification of reviews.
+\newblock In {\em Proceedings of the 40th Annual Meeting on Association for
+  Computational Linguistics}, ACL '02, pages 417--424, Stroudsburg, PA, USA.
+  Association for Computational Linguistics.
+
+\bibitem[Vapnik, 1995]{Vapnik:1995:NSL:211359}
+Vapnik, V.~N. (1995).
+\newblock {\em The Nature of Statistical Learning Theory}.
+\newblock Springer-Verlag New York, Inc., New York, NY, USA.
+
+\bibitem[Vapnik, 1998]{vapnik98statlearn}
+Vapnik, V.~N. (1998).
+\newblock {\em Statistical Learning Theory}.
+\newblock Wiley, New York, NY, USA.
+
+\bibitem[Wang et~al., 2014]{Wang201477}
+Wang, G., Sun, J., Ma, J., Xu, K., and Gu, J. (2014).
+\newblock Sentiment classification: The contribution of ensemble learning.
+\newblock In {\em Decision Support Systems}, volume~57, pages 77 -- 93.
+
+\bibitem[Weiss et~al., 1999]{Weiss:1999:MTP:630307.630474}
+Weiss, S.~M., Apte, C., Damerau, F.~J., Johnson, D.~E., Oles, F.~J., Goetz, T.,
+  and Hampp, T. (1999).
+\newblock Maximizing text-mining performance.
+\newblock In {\em IEEE Intelligent Systems}, volume~14, pages 63--69,
+  Piscataway, NJ, USA. IEEE Educational Activities Department.
+
+\bibitem[Wiebe, 2000]{Wiebe:2000:LSA:647288.721121}
+Wiebe, J. (2000).
+\newblock Learning subjective adjectives from corpora.
+\newblock In {\em Proceedings of the Seventeenth National Conference on
+  Artificial Intelligence and Twelfth Conference on Innovative Applications of
+  Artificial Intelligence}, pages 735--740. AAAI Press.
+
+\bibitem[Wiebe and Wilson, 2002]{Wiebe02}
+Wiebe, J. and Wilson, T. (2002).
+\newblock Learning to disambiguate potentially subjective expressions.
+\newblock pages 112--118, Taipei, Taiwan.
+
+\bibitem[Wiebe et~al., 2005]{wiebeetal2005a}
+Wiebe, J., Wilson, T., and Cardie, C. (2005).
+\newblock Annotating expressions of opinions and emotions in language.
+\newblock In {\em Language Resources and Evaluation}, volume~39, pages
+  164--210.
+
+\bibitem[Wilson et~al., 2005]{wilsonetal2005b}
+Wilson, T., Wiebe, J., and Hoffmann, P. (2005).
+\newblock Recognizing contextual polarity in phrase-level sentiment analysis.
+\newblock In {\em hltemnlp2005}, pages 347--354, Vancouver, Canada.
+
+\bibitem[You and Luo, 2013]{You:2013:TSI:2501217.2501220}
+You, Q. and Luo, J. (2013).
+\newblock Towards social imagematics: Sentiment analysis in social multimedia.
+\newblock In {\em Proceedings of the Thirteenth International Workshop on
+  Multimedia Data Mining}, MDMKDD '13, pages 3:1--3:8, New York, NY, USA. ACM.
+
+\bibitem[Zhang, 2003]{Zhang03questionclassification}
+Zhang, D. (2003).
+\newblock Question classification using support vector machines.
+\newblock In {\em In Proceedings of the 26th annual international ACM SIGIR
+  conference on Research and development in informaion retrieval}, pages
+  26--32. ACM Press.
+
+\bibitem[Zhao et~al., 2012]{DBLP:conf/kdd/ZhaoDWX12}
+Zhao, J., Dong, L., Wu, J., and Xu, K. (2012).
+\newblock Moodlens: an emoticon-based sentiment analysis system for chinese
+  tweets.
+\newblock In {\em The 18th {ACM} {SIGKDD} International Conference on Knowledge
+  Discovery and Data Mining, {KDD} '12, Beijing, China, August 12-16, 2012},
+  pages 1528--1531.
+
+\bibitem[Zhu et~al., 2014]{Zhu:2014:TGC:2588555.2593682}
+Zhu, L., Galstyan, A., Cheng, J., and Lerman, K. (2014).
+\newblock Tripartite graph clustering for dynamic sentiment analysis on social
+  media.
+\newblock In {\em Proceedings of the 2014 ACM SIGMOD International Conference
+  on Management of Data}, SIGMOD '14, pages 1531--1542, New York, NY, USA. ACM.
+
+\end{thebibliography}

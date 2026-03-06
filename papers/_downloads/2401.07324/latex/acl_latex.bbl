@@ -1,0 +1,216 @@
+\begin{thebibliography}{42}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Anthropic(2023)}]{claude-2}
+Anthropic. 2023.
+\newblock Claude-2.
+\newblock Website.
+\newblock \url{https://www.anthropic.com/news/claude-2}.
+
+\bibitem[{Chen et~al.(2023)Chen, Shu, Shareghi, Collier, Narasimhan, and Yao}]{chen2023fireact}
+Baian Chen, Chang Shu, Ehsan Shareghi, Nigel Collier, Karthik Narasimhan, and Shunyu Yao. 2023.
+\newblock Fireact: Toward language agent fine-tuning.
+\newblock \emph{arXiv preprint arXiv:2310.05915}.
+
+\bibitem[{Chung et~al.(2022)Chung, Hou, Longpre, Zoph, Tay, Fedus, Li, Wang, Dehghani, Brahma et~al.}]{flan2}
+Hyung~Won Chung, Le~Hou, Shayne Longpre, Barret Zoph, Yi~Tay, William Fedus, Yunxuan Li, Xuezhi Wang, Mostafa Dehghani, Siddhartha Brahma, et~al. 2022.
+\newblock Scaling instruction-finetuned language models.
+\newblock \emph{arXiv preprint arXiv:2210.11416}.
+
+\bibitem[{Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano et~al.}]{gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et~al. 2021.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}.
+
+\bibitem[{Dong et~al.(2023)Dong, Yuan, Lu, Li, Xue, Liu, Wang, Yuan, Zhou, and Zhou}]{dong2023abilities}
+Guanting Dong, Hongyi Yuan, Keming Lu, Chengpeng Li, Mingfeng Xue, Dayiheng Liu, Wei Wang, Zheng Yuan, Chang Zhou, and Jingren Zhou. 2023.
+\newblock How abilities in large language models are affected by supervised fine-tuning data composition.
+\newblock \emph{arXiv preprint arXiv:2310.05492}.
+
+\bibitem[{Gou et~al.(2023)Gou, Shao, Gong, Yang, Huang, Duan, Chen et~al.}]{gou2023tora}
+Zhibin Gou, Zhihong Shao, Yeyun Gong, Yujiu Yang, Minlie Huang, Nan Duan, Weizhu Chen, et~al. 2023.
+\newblock Tora: A tool-integrated reasoning agent for mathematical problem solving.
+\newblock \emph{arXiv preprint arXiv:2309.17452}.
+
+\bibitem[{Gravitas(2023)}]{autogpt}
+Significant Gravitas. 2023.
+\newblock Autogpt: the heart of the open-source agent ecosystem.
+\newblock Github repository.
+\newblock \url{https://github.com/Significant-Gravitas/Auto-GPT}.
+
+\bibitem[{Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart, Tang, Song, and Steinhardt}]{math}
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song, and Jacob Steinhardt. 2021.
+\newblock Measuring mathematical problem solving with the math dataset.
+\newblock In \emph{Thirty-fifth Conference on Neural Information Processing Systems Datasets and Benchmarks Track (Round 2)}.
+
+\bibitem[{Hong et~al.(2023)Hong, Zheng, Chen, Cheng, Zhang, Wang, Yau, Lin, Zhou, Ran et~al.}]{hong2023metagpt}
+Sirui Hong, Xiawu Zheng, Jonathan Chen, Yuheng Cheng, Ceyao Zhang, Zili Wang, Steven Ka~Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu Ran, et~al. 2023.
+\newblock Metagpt: Meta programming for multi-agent collaborative framework.
+\newblock \emph{arXiv preprint arXiv:2308.00352}.
+
+\bibitem[{Li et~al.(2023)Li, Chen, Yan, Shen, Xu, Wu, Zhang, Zhou, Chen, Cheng, Shi, Zhang, Huang, and Zhou}]{li2023modelscopeagent}
+Chenliang Li, Hehong Chen, Ming Yan, Weizhou Shen, Haiyang Xu, Zhikai Wu, Zhicheng Zhang, Wenmeng Zhou, Yingda Chen, Chen Cheng, Hongzhu Shi, Ji~Zhang, Fei Huang, and Jingren Zhou. 2023.
+\newblock \href {http://arxiv.org/abs/2309.00986} {Modelscope-agent: Building your customizable agent system with open-source large language models}.
+
+\bibitem[{Nakajima(2023)}]{babyagi}
+Yohei Nakajima. 2023.
+\newblock Babyagi.
+\newblock Github repository.
+\newblock \url{https://github.com/yoheinakajima/babyagi}.
+
+\bibitem[{Nakano et~al.(2021)Nakano, Hilton, Balaji, Wu, Ouyang, Kim, Hesse, Jain, Kosaraju, Saunders et~al.}]{nakano2021webgpt}
+Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, Long Ouyang, Christina Kim, Christopher Hesse, Shantanu Jain, Vineet Kosaraju, William Saunders, et~al. 2021.
+\newblock Webgpt: Browser-assisted question-answering with human feedback.
+\newblock \emph{arXiv preprint arXiv:2112.09332}.
+
+\bibitem[{OpenAI(2022)}]{chatgpt}
+OpenAI. 2022.
+\newblock Chatgpt: Conversational ai language model.
+\newblock Website.
+\newblock \url{https://openai.com/chatgpt}.
+
+\bibitem[{OpenAI(2023{\natexlab{a}})}]{code_interpertor}
+OpenAI. 2023{\natexlab{a}}.
+\newblock Gpt-4 code interpreter.
+\newblock Website.
+\newblock \url{https://chat.openai.com/?model=gpt-4-code-interpreter}.
+
+\bibitem[{OpenAI(2023{\natexlab{b}})}]{openai2023gpt4}
+OpenAI. 2023{\natexlab{b}}.
+\newblock \href {http://arxiv.org/abs/2303.08774} {Gpt-4 technical report}.
+
+\bibitem[{Park et~al.(2023)Park, O'Brien, Cai, Morris, Liang, and Bernstein}]{park2023generative}
+Joon~Sung Park, Joseph O'Brien, Carrie~Jun Cai, Meredith~Ringel Morris, Percy Liang, and Michael~S Bernstein. 2023.
+\newblock Generative agents: Interactive simulacra of human behavior.
+\newblock In \emph{Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology}, pages 1--22.
+
+\bibitem[{Patil et~al.(2023)Patil, Zhang, Wang, and Gonzalez}]{gorilla}
+Shishir~G. Patil, Tianjun Zhang, Xin Wang, and Joseph~E. Gonzalez. 2023.
+\newblock \href {http://arxiv.org/abs/2305.15334} {Gorilla: Large language model connected with massive apis}.
+\newblock \emph{arXiv preprint arXiv:2305.15334}.
+
+\bibitem[{Qian et~al.(2023)Qian, Cong, Yang, Chen, Su, Xu, Liu, and Sun}]{qian2023communicative}
+Chen Qian, Xin Cong, Cheng Yang, Weize Chen, Yusheng Su, Juyuan Xu, Zhiyuan Liu, and Maosong Sun. 2023.
+\newblock Communicative agents for software development.
+\newblock \emph{arXiv preprint arXiv:2307.07924}.
+
+\bibitem[{Qin et~al.(2023{\natexlab{a}})Qin, Hu, Lin, Chen, Ding, Cui, Zeng, Huang, Xiao, Han et~al.}]{qin2023tool}
+Yujia Qin, Shengding Hu, Yankai Lin, Weize Chen, Ning Ding, Ganqu Cui, Zheni Zeng, Yufei Huang, Chaojun Xiao, Chi Han, et~al. 2023{\natexlab{a}}.
+\newblock Tool learning with foundation models.
+\newblock \emph{arXiv preprint arXiv:2304.08354}.
+
+\bibitem[{Qin et~al.(2023{\natexlab{b}})Qin, Liang, Ye, Zhu, Yan, Lu, Lin, Cong, Tang, Qian, Zhao, Tian, Xie, Zhou, Gerstein, Li, Liu, and Sun}]{qin2023toolllm}
+Yujia Qin, Shihao Liang, Yining Ye, Kunlun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xiangru Tang, Bill Qian, Sihan Zhao, Runchu Tian, Ruobing Xie, Jie Zhou, Mark Gerstein, Dahai Li, Zhiyuan Liu, and Maosong Sun. 2023{\natexlab{b}}.
+\newblock \href {http://arxiv.org/abs/2307.16789} {Toolllm: Facilitating large language models to master 16000+ real-world apis}.
+
+\bibitem[{Rajbhandari et~al.(2021)Rajbhandari, Ruwase, Rasley, Smith, and He}]{rajbhandari2021zero}
+Samyam Rajbhandari, Olatunji Ruwase, Jeff Rasley, Shaden Smith, and Yuxiong He. 2021.
+\newblock Zero-infinity: Breaking the gpu memory wall for extreme scale deep learning.
+\newblock In \emph{SC21: International Conference for High Performance Computing, Networking, Storage and Analysis}, pages 1--15. IEEE Computer Society.
+
+\bibitem[{Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`\i}, Raileanu, Lomeli, Zettlemoyer, Cancedda, and Scialom}]{schick2023toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`\i}, Roberta Raileanu, Maria Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom. 2023.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock \emph{arXiv preprint arXiv:2302.04761}.
+
+\bibitem[{Shen et~al.(2023)Shen, Song, Tan, Li, Lu, and Zhuang}]{hugginggpt}
+Yongliang Shen, Kaitao Song, Xu~Tan, Dongsheng Li, Weiming Lu, and Yueting Zhuang. 2023.
+\newblock \href {http://arxiv.org/abs/2303.17580} {Hugginggpt: Solving ai tasks with chatgpt and its friends in hugging face}.
+\newblock \emph{arXiv preprint arXiv:2303.17580}.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Gopinath, Narasimhan, and Yao}]{shinn2023reflexion}
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik~R Narasimhan, and Shunyu Yao. 2023.
+\newblock Reflexion: Language agents with verbal reinforcement learning.
+\newblock In \emph{Thirty-seventh Conference on Neural Information Processing Systems}.
+
+\bibitem[{Tang et~al.(2023)Tang, Deng, Lin, Han, Liang, and Sun}]{toolalpaca}
+Qiaoyu Tang, Ziliang Deng, Hongyu Lin, Xianpei Han, Qiao Liang, and Le~Sun. 2023.
+\newblock \href {http://arxiv.org/abs/2306.05301} {Toolalpaca: Generalized tool learning for language models with 3000 simulated cases}.
+\newblock \emph{arXiv preprint arXiv:2306.05301}.
+
+\bibitem[{Touvron et~al.(2023{\natexlab{a}})Touvron, Lavril, Izacard, Martinet, Lachaux, Lacroix, Rozière, Goyal, Hambro, Azhar, Rodriguez, Joulin, Grave, and Lample}]{touvron2023llama}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and Guillaume Lample. 2023{\natexlab{a}}.
+\newblock \href {http://arxiv.org/abs/2302.13971} {Llama: Open and efficient foundation language models}.
+\newblock \emph{arXiv preprint arXiv:2302.13971}.
+
+\bibitem[{Touvron et~al.(2023{\natexlab{b}})Touvron, Martin, Stone, Albert, Almahairi, Babaei, Bashlykov, Batra, Bhargava, Bhosale et~al.}]{llama2}
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et~al. 2023{\natexlab{b}}.
+\newblock Llama 2: Open foundation and fine-tuned chat models.
+\newblock \emph{arXiv preprint arXiv:2307.09288}.
+
+\bibitem[{Wang et~al.(2023)Wang, Xie, Jiang, Mandlekar, Xiao, Zhu, Fan, and Anandkumar}]{wang2023voyager}
+Guanzhi Wang, Yuqi Xie, Yunfan Jiang, Ajay Mandlekar, Chaowei Xiao, Yuke Zhu, Linxi Fan, and Anima Anandkumar. 2023.
+\newblock Voyager: An open-ended embodied agent with large language models.
+\newblock \emph{arXiv preprint arXiv:2305.16291}.
+
+\bibitem[{Wang et~al.(2022)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery, and Zhou}]{self-consistant}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc~V Le, Ed~H Chi, Sharan Narang, Aakanksha Chowdhery, and Denny Zhou. 2022.
+\newblock Self-consistency improves chain of thought reasoning in language models.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}.
+
+\bibitem[{Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Xia, Chi, Le, Zhou et~al.}]{cot}
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed~Chi, Quoc~V Le, Denny Zhou, et~al. 2022.
+\newblock Chain-of-thought prompting elicits reasoning in large language models.
+\newblock \emph{Advances in Neural Information Processing Systems}, 35:24824--24837.
+
+\bibitem[{Wei et~al.(2023)Wei, Shuster, Szlam, Weston, Urbanek, and Komeili}]{wei2023multi}
+Jimmy Wei, Kurt Shuster, Arthur Szlam, Jason Weston, Jack Urbanek, and Mojtaba Komeili. 2023.
+\newblock Multi-party chat: Conversational agents in group settings with humans and models.
+\newblock \emph{arXiv preprint arXiv:2304.13835}.
+
+\bibitem[{Wu et~al.(2023{\natexlab{a}})Wu, Yin, Qi, Wang, Tang, and Duan}]{wu2023visual}
+Chenfei Wu, Shengming Yin, Weizhen Qi, Xiaodong Wang, Zecheng Tang, and Nan Duan. 2023{\natexlab{a}}.
+\newblock Visual chatgpt: Talking, drawing and editing with visual foundation models.
+\newblock \emph{arXiv preprint arXiv:2303.04671}.
+
+\bibitem[{Wu et~al.(2023{\natexlab{b}})Wu, Bansal, Zhang, Wu, Zhang, Zhu, Li, Jiang, Zhang, and Wang}]{wu2023autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Shaokun Zhang, Erkang Zhu, Beibin Li, Li~Jiang, Xiaoyun Zhang, and Chi Wang. 2023{\natexlab{b}}.
+\newblock Autogen: Enabling next-gen llm applications via multi-agent conversation framework.
+\newblock \emph{arXiv preprint arXiv:2308.08155}.
+
+\bibitem[{Yang et~al.(2023{\natexlab{a}})Yang, Chen, Li, Ding, and Wu}]{yang2023chatgpt}
+Linyao Yang, Hongyang Chen, Zhao Li, Xiao Ding, and Xindong Wu. 2023{\natexlab{a}}.
+\newblock Chatgpt is not enough: Enhancing large language models with knowledge graphs for fact-aware language modeling.
+\newblock \emph{arXiv preprint arXiv:2306.11489}.
+
+\bibitem[{Yang et~al.(2023{\natexlab{b}})Yang, Song, Li, Zhao, Ge, Li, and Shan}]{yang2023gpt4tools}
+Rui Yang, Lin Song, Yanwei Li, Sijie Zhao, Yixiao Ge, Xiu Li, and Ying Shan. 2023{\natexlab{b}}.
+\newblock Gpt4tools: Teaching large language model to use tools via self-instruction.
+\newblock \emph{arXiv preprint arXiv:2305.18752}.
+
+\bibitem[{Yang et~al.(2023{\natexlab{c}})Yang, Li, Wang, Lin, Azarnasab, Ahmed, Liu, Liu, Zeng, and Wang}]{yang2023mm}
+Zhengyuan Yang, Linjie Li, Jianfeng Wang, Kevin Lin, Ehsan Azarnasab, Faisal Ahmed, Zicheng Liu, Ce~Liu, Michael Zeng, and Lijuan Wang. 2023{\natexlab{c}}.
+\newblock Mm-react: Prompting chatgpt for multimodal reasoning and action.
+\newblock \emph{arXiv preprint arXiv:2303.11381}.
+
+\bibitem[{Yao et~al.(2023)Yao, Yu, Zhao, Shafran, Griffiths, Cao, and Narasimhan}]{tot}
+Shunyu Yao, Dian Yu, Jeffrey Zhao, Izhak Shafran, Thomas~L Griffiths, Yuan Cao, and Karthik Narasimhan. 2023.
+\newblock Tree of thoughts: Deliberate problem solving with large language models.
+\newblock \emph{arXiv preprint arXiv:2305.10601}.
+
+\bibitem[{Yao et~al.(2022)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and Cao}]{yao2022react}
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik~R Narasimhan, and Yuan Cao. 2022.
+\newblock React: Synergizing reasoning and acting in language models.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}.
+
+\bibitem[{Yujia et~al.(2023)Yujia, Shengding~Hu, Chen, Ding, Cui, Zeng et~al.}]{tool_learn_survey}
+Qin Yujia, Yankai~Lin Shengding~Hu, Weize Chen, Ning Ding, Ganqu Cui, Zheni Zeng, et~al. 2023.
+\newblock \href {http://arxiv.org/abs/2304.08354} {Tool learning with foundation models}.
+\newblock \emph{arXiv preprint arXiv:2304.08354}.
+
+\bibitem[{Zeng et~al.(2023)Zeng, Liu, Lu, Wang, Liu, Dong, and Tang}]{zeng2023agenttuning}
+Aohan Zeng, Mingdao Liu, Rui Lu, Bowen Wang, Xiao Liu, Yuxiao Dong, and Jie Tang. 2023.
+\newblock Agenttuning: Enabling generalized agent abilities for llms.
+\newblock \emph{arXiv preprint arXiv:2310.12823}.
+
+\bibitem[{Zhong et~al.(2023)Zhong, Guo, Gao, and Wang}]{zhong2023memorybank}
+Wanjun Zhong, Lianghong Guo, Qiqi Gao, and Yanlin Wang. 2023.
+\newblock Memorybank: Enhancing large language models with long-term memory.
+\newblock \emph{arXiv preprint arXiv:2305.10250}.
+
+\bibitem[{Zhu et~al.(2023)Zhu, Chen, Tian, Tao, Su, Yang, Huang, Li, Lu, Wang et~al.}]{zhu2023ghost}
+Xizhou Zhu, Yuntao Chen, Hao Tian, Chenxin Tao, Weijie Su, Chenyu Yang, Gao Huang, Bin Li, Lewei Lu, Xiaogang Wang, et~al. 2023.
+\newblock Ghost in the minecraft: Generally capable agents for open-world enviroments via large language models with text-based knowledge and memory.
+\newblock \emph{arXiv preprint arXiv:2305.17144}.
+
+\end{thebibliography}

@@ -1,0 +1,104 @@
+\section{ Annotation Example}\label{sec:appendix_annotation_example}
+Figure \ref{fig:inception} in the appendix shows segments from screenshots of one text being annotated for two different entities, two members of the same band: \textit{Julian Casablancas}, the band leader and vocalist, and \textit{Nick Valensi}, the guitarist in the band. The text is machine translated from Norwegian and just briefly corrected. Green labels are at the segment level: The sequence is annotated for relation to the entity and for sentiment. Blue labels are the overall, document-level sentiment towards an entity. Each document therefore, has one such annotation. Pink labels are for sentences expressing sentiment with an unspecified relation to the entity. We see that the annotators found some sentiments towards the band to imply sentiment towards the band leader Julian Casablancas. For the guitar player Nick Valensi, only sentiment regarding him directly was recorded. 
+
+\begin{figure*}[hb!]
+	\centering
+\includegraphics[width=\textwidth]{img/inception-eksempel.pdf}
+	\caption{Annotations for two of the entities identified in the same text. Blue labels are document-level, green labels are segment-level, red labels are sentence-level. Sentence 19 is labeled as conveying a negative sentiment regarding Casablancas, since he is the vocalist.}
+	\label{fig:inception}
+\end{figure*}
+
+
+\section{Baseline Details}
+\label{sec:appendix_baseline}
+Table \ref{tab:seq_label_params} shows the hyperparameters search space for the sequence labelling model we trained for predicting an entity's overall sentiment based on the sentiment expressed towards each entity mention. The code employed is a copy from the HuggingFace token classification task.
+
+\begin{table} %
+    \centering
+    \small
+    \begin{tabular}{ll}
+    \toprule
+    Parameter & Settings \\
+    \midrule
+     Models    &  NbAiLab/nb-bert base and large\\
+     & \textbf{ltg/norbert3-large} \\
+    Seeds     &  101, 202, 303\\
+     Batch size    & \textbf{32}, 64\\
+    Learning rate     & 1e-05, \textbf{5e-05}\\
+    Epochs (best)    & 12 (\textbf{6})\\
+    \bottomrule
+    \end{tabular}
+    \caption{Hyperparameters explored for fine-tuning a model for identifying and labeling name mentions and their polarity. Best options in bold. The narrow selection of models and hyperparameters is based on preliminary experiments with the material.}
+    \label{tab:seq_label_params}
+\end{table}
+
+
+
+\section{Annotator Guidelines}\label{sec:appendix_guidelines}
+
+These are the guidelines used for annotating the texts of \nrf for entity-level sentiment. This annotation was done as part of the ELSA project, using INCEpTION. The original guidelines are written in Norwegian. The following is a translation into English.
+
+The guidelines are based on the guidelines for \nrf and the work that \nrf refers to:
+Kauter, Marjan Van de et al. “The good, the bad and the implicit: a comprehensive approach to annotating explicit and implicit sentiment.” Language Resources and Evaluation 49 (2015): 685-720.
+
+
+
+\subsection{Objective}
+The main objective of the annotation is to create a dataset where sentiment expressed against entities in the document is annotated. "Entities" are limited to persons and organisations. First, the sentiment that the document as a whole expresses towards the entity is annotated, before the sentences that contribute to conveying sentiment towards the entity are derived. If possible, the recipient of the expressed sentiment in the sentence should be annotated with the sentiment and how this recipient relates to the main entity.
+\paragraph{List of terms}
+
+\begin{itemize}
+    \item \textbf{Sentiment}: A positive or negative attitude towards something or someone.
+    \item \textbf{Sentiment analysis}: An inference of the sentiment expressed in a text. This can occur both when the author conveys their sentiment directly, and when the author conveys statements or information that can be said to convey a positive or negative impression of the entity.
+    \item \textbf{Annotate}: Labelling words or phrases and entering information about these items.
+    \item \textbf{(Volitional) entity}: Individual people and groupings of people who have a proper name. This includes organisations, companies and parties. Geopolitical organisations, such as countries or cities, are also considered volitional entities where they function as actors with intent. Made-up characters and organisations are also volitional entities in the given text. Examples of volitional entities include "Elsa", "Beatles", "Jens Stoltenberg", "Black Widow", "Norske Skog" and "Oslo City Council". In this project, \textit{entity} is used as short form for volitional entity.
+    \item \textbf{(Entity) mention}: Where an entity is mentioned either with all of or part of its proper name. In the text "Jens Stoltenberg came to visit. Stoltenberg seems tired at the moment." there are two mentions, "Jens Stoltenberg" and "Stoltenberg", where we can interpret it as both referring to the same entity.
+    \item \textbf{Coreference}: Where an entity is mentioned without using the entity's proper name. This can be done by using nouns or pronouns such as "these", "the band", "the prime minister" or "he".
+    \item \textbf{(Sentiment) target:} If a sentence expresses positivity or negativity towards something, the target is the word or words that represent this "something" that the sentiment is directed towards. 
+    
+\end{itemize}
+
+
+\subsection{Degree of detail for the annotation}
+
+The expressed sentiment should be directly related to the main entity we are annotating for. The annotation should take little consideration of domain knowledge, other than that which may be found in the text. Factual information should not be interpreted as carrying sentiment, unless a clear sentiment is also expressed. Irony and sarcasm where a negative sentiment can be expressed using otherwise positive words are annotated as negative sentiment.
+The annotation distinguishes between 2 levels of intensity:
+
+    \paragraph{"Standard"} is used where the sentiment is clear.
+    \paragraph{"Slight"} is used where the sentiment is weaker in intensity. "Slight" is also used where the sentiment appears vague or uncertain.
+
+\subsubsection{Document level}
+For each entity, you must specify the sentiment that the document as a whole conveys towards this entity. This sentiment should be the annotator's impression of the document's sentiment towards the entity after reading, which is not necessarily an aggregate of the sentiment analysis at sentence and entity level.
+
+The sentiment "Neutral" is used for all entities that are only mentioned in the text, without the text conveying any further sentiment towards the entity.
+\subsubsection{Sentence level}
+
+In cases where you find sentences that are relevant for conveying sentiment towards the entity, without finding a target that represents the entity or is related to the entity, the entire sentence should be annotated with the sentiment that is conveyed.
+\subsubsection{Segment level}
+At segment level, we annotate sentiment targets. The sentiment must appear in the same sentence as where the target is located. If it does not, the sentiment-bearing sentence should be annotated at sentence level.
+
+For each annotated sentiment, the relationship to the sentiment target must be specified.
+
+    \verb"-name_mention" is used where the entity is fully or partially mentioned by name. The name corresponds to the name of the main entity in the document.
+    
+    \verb"-anaphoric" is used where the entity has an anaphoric representation in the sentence through coreference.
+    
+    \verb"-is_member" is used where someone or something in the text is part of the main entity.
+    
+    \verb"-has_member" is used where the main entity is part of a larger group and the sentiment expressed towards the larger entity affects the sentiment towards the main entity.
+    
+    \verb"-created_by" is used where some kind of product is created by the main entity.
+
+The word span that constitutes the sentiment target should be as short as possible, with the exception of proper names, where each part of the name that appears should be annotated together ("Barack Obama", not just "Barack" or just "Obama").
+
+Where several possible sentiment targets appear in the relevant sentence, the following hierarchy is used to choose which relation to annotate:
+
+\begin{enumerate} [ itemsep=1pt, topsep=2pt]
+    \item  \verb"name_mention"
+    \item \verb"anaphoric" 
+    \item \verb"-is_member", \verb"has_member" or \verb"created_by"
+    \item  Annotate at the sentence level
+\end{enumerate}
+
+
+If conflicting sentiment is expressed towards the same entity in the same sentence, the first representation of the entity (following the hierarchy above) should be annotated with the sentiment conveyed by the sentence as a whole.

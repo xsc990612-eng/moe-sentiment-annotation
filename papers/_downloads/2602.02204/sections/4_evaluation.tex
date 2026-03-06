@@ -1,0 +1,100 @@
+\section{Experimental Evaluation}
+
+\subsection{Experiment Settings}
+
+% \stitle{Datasets}
+
+\stitle{Models}
+\name{} extends the serving capabilities of vLLM to any-to-any tasks with support for multimodal outputs. Specifically, we evaluate the system using a set of representative and state-of-the-art models: (i) Thinker-Talker architecture that connects two autoregressive (AR) models within the execution pipeline, i.e., Qwen3-Omni~\cite{Qwen3-Omni} and Qwen2.5-Omni~\cite{Qwen2.5-Omni}, which are any-to-any models with both text and audio outputs. (ii) two-stage models that couple an AR LLM with additional modality-specific components for generation: e.g., BAGEL~\cite{bagel} employs a Mixture-of-Transformer-Experts design with separate experts for multimodal understanding and generation (paired with separate visual encoders), while MiMo-Audio~\cite{MiMo-Audio} combines a patch encoder, an AR LLM backbone, and a patch decoder to generate audio tokens autoregressively. (iii) diffusion models with image or video outputs, i.e., Qwen-Image~\cite{Qwen-Image}, Qwen-Image-Edit~\cite{Qwen-Image}, and Wan2.2 series~\cite{wan}, built primarily on diffusion transformers.
+
+
+\stitle{Baseline Systems}
+For Qwen-Omni models, we use their default Hugging Face Transformers~\cite{Transformers} implementations to evaluate offline inference performance, as vLLM and SGLang only support their thinker part. For BAGEL and MiMo-Audio, we adopt its original implementation as our baseline. For Diffusion-based models, we adopt Diffusers library~\cite{diffusers} as our baseline.
+
+
+\stitle{Metrics}
+For models with audio outputs (i.e., the Qwen-Omni series and MiMo-Audio), we primarily evaluate Real-Time Factor (RTF) and Job Completion Time (JCT) as our performance metrics. RTF is defined as the ratio between the end-to-end processing time and the duration of the generated audio. JCT measures the end-to-end latency of each request, from submission to completion.
+For the Qwen-Omni models, we further report Tokens Per Second (TPS) for both the thinker and the talker components. Thinker TPS denotes the throughput of generated text tokens per second, while talker TPS denotes the throughput of generated audio tokens per second. For visual generation models, we adopt JCT as our main performance metric.
+
+\stitle{Testbed}
+The experiments were conducted on a server equipped with two accelerator devices (80GB memory each), 24 CPU cores, and 192 GB of system memory. The environment was configured with a virtual setup, and vLLM version 0.12.0 was used.
+
+
+
+
+\subsection{End-to-End Performance}
+
+\stitle{Thinker-Talker architecture}
+Figure~\ref{fig:omni result} shows the end-to-end performance of \name{} and the baseline on the Qwen-Omni series. We use the \textit{librispeech\_asr}~\cite{panayotov2015librispeech}, \textit{food101}~\cite{bossard2014food}, and \textit{ucf101-subset}~\cite{soomro2012ucf101} datasets as the audio, image, and video inputs, respectively. All evaluations use the first 100 queries from each dataset as input. The experiments are run on 2 accelerators with 80GB memory, where the baseline uses the default tensor-parallel configuration of the Transformers implementation. \name{} applies tensor parallelism to the Thinker across both accelerators, while placing the Talker on device-1 and the Vocoder on device-0.
+
+\begin{figure}[!t]
+	\setlength{\abovecaptionskip}{0.06cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/omni_result_bar.pdf}
+	\caption{End-to-end results on Qwen-Omni models.}
+	\label{fig:omni result}
+	\vspace{-2mm}
+\end{figure}
+
+For Qwen2.5-Omni, compared with the baseline Transformers implementation, \name{} reduces RTF by 61.4\% and JCT by 61.6\%. For Qwen3-Omni, \name{} reduces RTF by 90.7\% and JCT by 91.4\%. These results indicate that \name{} delivers substantial end-to-end performance gains over the existing implementation.
+To further analyze the bottlenecks, we report Thinker TPS and Talker TPS. \name{} achieves 1.29× and 1.97× higher TPS on the Thinker and Talker, respectively, for Qwen2.5-Omni, and 12.97× and 7.98× higher Thinker TPS and Talker TPS for Qwen3-Omni. These results show that \name{} significantly accelerates Qwen3-Omni, with more than 10× speedup on the Thinker.
+This large improvement on Qwen3-Omni is attributed to the additional optimizations implemented in \name{}, while the baseline implementation does not fully exploit modern LLM serving techniques such as execution graph compilation. Since Qwen3-Omni has a much larger Thinker model (30B) than Qwen2.5-Omni (7B), \name{} can better amortize its optimized execution pipeline and thus achieves higher relative gains.
+
+
+
+\begin{figure}[!t]
+	\setlength{\abovecaptionskip}{0.06cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/omni_time_decompose.pdf}
+	\caption{Execution time decompose for Qwen3-Omni.}
+	\label{fig:time decompose}
+	\vspace{-2mm}
+\end{figure}
+
+Figure~\ref{fig:time decompose} illustrates the time decomposition across different stages for the Qwen3-Omni model. The results show that, for both systems, the Talker stage accounts for most of the overall latency because it needs to generate substantially more tokens for audio than the Thinker does for text.
+For example, on video-input tasks, the average input token count (including video tokens) is 841.6, the average number of output text tokens is 150.9, while the average number of output audio tokens reaches 545.4. Consequently, the Talker runs many more decoding iterations than the Thinker and results in longer latency.
+
+% \stitle{Online Serving Performance}
+% \pq{TODO: run it}
+
+\stitle{BAGEL Model}
+We evaluated BAGEL on an accelerator with 80 GB memory on Vbench~\cite{huang2024vbench}. For image generation tasks with 1024×1024 resolution, the baseline implementation achieves a JCT (Job Completion Time) of 23.12s for text-to-image (T2I) and 41.39s for image-to-image (I2I). Our method reduces JCT to 9.64s for T2I and 11.12s for I2I, yielding a 2.40× speedup for T2I and 3.72× speedup for I2I over the baseline.
+
+\stitle{Mimo-Audio model} We evaluated Mimo-Audio on one accelerator on SeedTTS (text-to-speech)~\cite{seedtts}. The baseline implementation achieves an RTF of 1.39, while our method reduces RTF to 0.60 without execution-graph compilation and to 0.12 with graph compilation, yielding an 11.58× speedup over the baseline. 
+
+
+
+
+\subsection{Micro Experiments}
+
+\stitle{Diffusion engine}
+We compare \name{} with Diffusers on DiT-based image and video generation models using the VBench~\cite{huang2024vbench} dataset. For text-to-image and image-to-image generation, we employ Qwen-Image and Qwen-Image-Edit, respectively. For video generation, we use Wan2.2-T2V and Wan2.2-I2V for text-to-video and image-to-video tasks. The output image resolution is 1024x1024 for Qwen-Image and 480x640 for Wan2.2, with 80 output frames. Results demonstrate that \name{} consistently outperforms Diffusers with a 1.26x overall speedup. This performance gain stems from \name{}'s diffusion engine, which reuses operator optimizations and the flash-attention backend from vLLM, enabling efficient execution across diverse generation tasks.
+
+\begin{figure}[!t]
+	\setlength{\abovecaptionskip}{0.06cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/diffusion_result_bar.pdf}
+	\caption{End-to-end results on DiT-based models.}
+	\label{fig:diffusion}
+	\vspace{-2mm}
+\end{figure}
+
+\begin{table}[t]
+	\setlength{\abovecaptionskip}{0.05cm}
+  \centering
+  \caption{Data transfer time with using \name{}'s unified connector. The model is Qwen2.5-Omni.}
+  \label{tab:unified-connector-overhead}
+  \renewcommand{\arraystretch}{0.9} % 默认 1，减小行距[web:1]
+  \begin{tabular}{l|c|c}
+    \toprule
+    Latency (ms) & Thinker2Talker & Talker2Vocoder \\
+    \midrule
+    Shared Memory & 5.49 & 0.53 \\
+    Mooncake & 8.28 & 3.34 \\
+    \bottomrule
+  \end{tabular}
+	\vspace{-3mm}
+\end{table}
+
+\stitle{Unified connector}
+We evaluate the data transfer overhead of \name{}'s unified connector in Table~\ref{tab:unified-connector-overhead}. Results demonstrate that the connector overhead is negligible relative to overall inference latency (tens of seconds), making it a practical solution for disaggregated execution. Despite the minimal performance cost, the unified connector provides substantial flexibility by abstracting data movement across heterogeneous deployment topologies.

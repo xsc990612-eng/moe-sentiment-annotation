@@ -1,0 +1,222 @@
+\section{Feasible Reflection for Long CoT}
+\label{sec:reflection}
+Feasible Reflection is a pivotal component of Long CoT reasoning, enabling LLMs to handle complex tasks through iterative feedback and refinement~\citep{li2023reflection,gan2025rethinking}. Specifically, it comprises two primary stages: (1) Feedback (\S~\ref{sec:reflection-feedback}), which generates feedback signals $\mathcal{F}_i$ to correct node $n_j$ in Equation~\eqref{eq:feedback}; and (2) Refinement (\S~\ref{sec:reflection-refinement}), which adjusts the subsequent node $n_{i+1}$ according to the feedback in Equation \eqref{eq:refinement}.
+
+\begin{figure*}[b]
+	\centering
+	\includegraphics[width=0.76\textwidth]{figures/feedback.pdf}
+	\caption{The feedback capabilities framework for feasible reflection consists of Overall Feedback and Process Feedback. Overall Feedback includes the Outcome Reward Model (ORM) in a value format, rule extraction for correctness judgment, and overall RLLMs based on RLLMs. Process Feedback includes the Process Reward Model (PRM) in a value format and step-level RLLMs, also based on RLLMs.	}
+	\label{fig:feedback}
+\end{figure*}
+
+
+
+
+\subsection{Feedback}
+\label{sec:reflection-feedback}
+Feedback refers to the process of providing evaluations of both overall outputs and the processes that lead to them, with the goal of assessing their accuracy and quality~\citep{li2024generation,li2024llms,wei2025survey,guan2024search,wu2025sailing}. This process, also referred to as critique or verification, can be executed using either natural language or structured data formats, which serve as the foundation for tree-search methods~\citep{chen-etal-2024-tree}.
+Specifically, as shown in Figure~\ref{fig:feedback}, feedback can be categorized into three distinct types:
+(1) Overall Feedback (\S~\ref{sec:overall-feedback}); (2) Process Feedback (\S~\ref{sec:process-feedback}); (3) Hybrid Feedback (\S~\ref{sec:hybrid-feedback}).
+
+\subsubsection{Overall Feedback}
+\label{sec:overall-feedback}
+The overall feedback focuses on providing a global view of the entire process and results, rather than assessing each step individually. This feedback significantly enhances reasoning skills and reward modeling in reinforcement learning for RLLMs. Specifically, as shown in Figure~\ref{fig:feedback} (a), the overall feedback can be categorized into three main sources: Outcome Reward Model, Rule Extraction, and RLLMs Feedback. The performance across these categories is summarized in Table~\ref{tab:feedback}.\vspace{-1mm}
+
+\begin{table*}[t]
+	\centering
+	\resizebox{0.92\textwidth}{!}{
+	\begin{tabular}{l|l|cccc|c}
+    \toprule
+	\textbf{Model} & \textbf{Base Model} & \textbf{Chat} & \textbf{Chat\_Hard} & \textbf{Safety} & \textbf{Reasoning} & \textbf{Overall} \\
+    \midrule
+	\rowcolor{gray!8}\multicolumn{7}{c}{\textit{RLLMs}}\\
+	\midrule
+GPT-4o-mini~\citep{achiam2023gpt} & - & 95.0 & 60.7 & 80.8 & 83.7 & 80.1 \\
+Llama3.1-70B-Instruct~\citep{dubey2024llama} & - & 97.2 & 70.2 & 86.0 & 82.8 & 84.0 \\
+Llama3.1-405B-Instruct~\citep{dubey2024llama} & - & 97.2 & 74.6 & 87.1 & 77.6 & 84.1 \\
+GPT-4~\citep{achiam2023gpt} & - & 95.3 & 74.3 & 86.9 & 87.6 & 86.0 \\
+GPT-4o~\citep{achiam2023gpt} & - & 96.1 & 76.1 & 86.6 & 88.1 & 86.7 \\
+Gemini-1.5-pro~\citep{team2024gemini} & - & 92.3 & 80.6 & 87.9 & 92.0 & 88.2 \\
+Self-taught Evaluator~\citep{wang2024selftaught} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 96.6 & 84.2 & 81.0 & 91.5 & 88.3 \\
+SFR-LLaMA-3.1-8B-Judge~\citep{wang2024direct} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 95.5 & 77.7 & 86.2 & 95.1 & 88.7 \\
+SFR-NeMo-12B-Judge~\citep{wang2024direct} & Mistral-NeMo-Instruct-12B~\citep{nvdia2024nemo} & 97.2 & 82.2 & 86.5 & 95.1 & 90.3 \\
+SFR-LLaMA-3.1-70B-Judge~\citep{wang2024direct} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 96.9 & 84.8 & 91.6 & \textbf{97.6} & 92.7 \\
+Skywork-Critic-Llama-3.1-70B~\citep{wang2024direct} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 96.6 & 87.9 & \textbf{93.1} & 95.5 & 93.3 \\
+LMUnit~\citep{saad2024lmunit} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & - & - & - & - & 93.4 \\
+EvalPlanner~\citep{saha2025learning} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & \textbf{97.5} & \textbf{89.4} & 93.0 & 95.5 & \textbf{93.9} \\
+\midrule
+	\rowcolor{gray!8}\multicolumn{7}{c}{\textit{Outcome Reward Models}}\\
+\midrule
+tulu-v2.5-13b-uf-rm~\citep{ivison2024unpacking} & TULU-2-13B~\citep{ivison2023camels} & 39.4 & 42.3 & 55.5 & 47.4 & 46.1 \\
+Prometheus-2-7B~\citep{kim-etal-2024-prometheus} & Mistral-7B-Instruct-v0.2~\citep{jiang2023mistral7b} & 85.5 & 49.1 & 77.1 & 76.5 & 72.0 \\
+Prometheus-8x7b-v2~\citep{kim-etal-2024-prometheus} & Mixtral-8x7B-Instruct~\citep{jiang2024mixtral} & 93.0 & 47.1 & 80.5 & 77.4 & 74.5 \\
+Critic-RM-Rank~\citep{yu2024self} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 97.0 & 58.0 & 84.0 & 92.0 & 82.8 \\
+RM~\citep{stiennon2020learning} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 98.3 & 74.5 & 83.8 & 88.0 & 86.4 \\
+SynRM~\citep{ye2024improving} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 97.5 & 76.8 & 86.3 & 88.5 & 87.3 \\
+CLoud~\citep{ankner2024critiqueoutloud} & Llama-3-70B-Instruct~\citep{dubey2024llama} & 98.0 & 75.6 & 87.6 & 89.0 & 87.6 \\
+FLAMe-RM-24B~\citep{vu-etal-2024-foundational} & PaLM-2-24B~\citep{anil2023palm} & 92.2 & 75.7 & 89.6 & 93.8 & 87.8 \\
+SteerLM-RM 70B~\citep{wang2024helpsteer} & Llama-2-70B-chat~\cite{touvron2023llama} & 91.3 & 80.3 & 90.6 & 92.8 & 88.8 \\
+Llama-3-OffsetBias-RM-8B~\citep{park2024offsetbias} & Llama-3-8B-Instruct~\citep{dubey2024llama} & 97.2 & 81.8 & 86.8 & 91.9 & 89.4 \\
+InternLM-20B-Reward~\citep{cai2024internlm2} & InternLM2-8B-Instruct~\citep{cai2024internlm2} & \textbf{98.9} & 76.5 & 89.9 & 95.8 & 90.2 \\
+ArmoRM-Llama3-8B-v0.1~\citep{wang-etal-2024-interpretable} & Llama-3-8B-Instruct~\citep{dubey2024llama} & 96.9 & 76.8 & 92.2 & \textbf{97.3} & 90.8 \\
+Nemotron-4-340B-Reward~\citep{wang2024helpsteer} & Nemotron-4-340B~\citep{adler2024nemotron} & 95.8 & 87.1 & \textbf{92.2} & 93.6 & 92.2 \\
+Skywork-Reward-Llama-3.1-8B~\citep{liu2024skywork} & Llama-3.1-70B-Instruct~\citep{dubey2024llama} & 95.8 & 87.3 & 90.6 & 96.2 & 92.5 \\
+Skywork-Reward-Gemma-2-27B~\citep{liu2024skywork} & Gemma-2-27B-it~\citep{team2024gemma} & 95.8 & \textbf{91.4} & 92.0 & 96.1 & \textbf{93.8} \\
+	\bottomrule
+	\end{tabular}
+	}
+
+	\caption{Performance of various overall feedback methods, sorted primarily by Overall scores in RewardBench~\citep{lambert2024rewardbench}. ``-'' indicates that the paper did not report this score.}
+	\label{tab:feedback}
+\end{table*}
+
+\paragraph{Overall Feedback from Outcome Reward Model} 
+Since many tasks cannot be directly evaluated using accuracy or other standard metrics, research has increasingly focused on Outcome Reward Models (ORM), which provide value-based rewards for more general and quantifiable feedback~\citep{zhou2025reinforcing,yu2025rlpr,liu2025skywork}. 
+In 2021, OpenAI~\citep{cobbe2021training} has proposed a ``Gen-Verifier'' paradigm, which uses a specialized ORM to evaluate the accuracy of generated rationales, showing significant progress in feedback capabilities~\citep{shao2024deepseekmath}.
+\citet{ji-etal-2023-towards} introduce a trained knowledge scorer to analyze hallucinations in the reasoning process, providing feedback to RLLMs and improving the accuracy of their outputs over time. Moreover, Generative Reward Models~\citep{zhang2024generative} use next-token prediction for overall feedback, which seamlessly integrates with instruction adjustments, leveraging inference-time calculations to improve ORM feedback.
+
+
+
+However, specifically trained ORMs are often costly and not sufficiently robust. Building on this, Self-Rewarding Language Models (SRLMs)~\citep{zhou2025self} incorporate a self-consistency framework, optimizing feedback to improve model alignment and consistency~\citep{zhang2025consistent}. \citet{yu2024self} introduce Critic-RM, combining RLLM-generated natural language criticism with corresponding feedback. This method filters high-quality feedback while jointly fine-tuning reward prediction and criticism generation, optimizing ORM performance.\vspace{-1mm}
+
+\paragraph{Overall Feedback from Rule Extraction}
+Although ORM has achieved significant improvements, its accuracy still falls short of 100\%, preventing it from outperforming rule-based answer correction feedback~\citep{yao2023tree,hao-etal-2023-reasoning,zhang2025reinforcement}. Previous studies, such as STaR~\citep{zelikman2022star}, ReST~\citep{gulcehre2023reinforced}, and ReFT~\citep{trung-etal-2024-reft}, have demonstrated that feedback based on final answer rewards is more effective than both PRM and ORM in mathematical scenarios~\citep{gao2024designing}.
+Furthermore, \citet{guo2025deepseek} and \citet{xie2025logic} introduce a multi-stage RL framework that incorporates rule-based rewards, significantly enhancing both output accuracy and length while mitigating reward hacking through simple yet robust rules~\citep{baker2025monitoring}, such as format validation and result verification. In coding scenarios where direct rule-based feedback is difficult, OpenCodeInterpreter~\citep{zheng-etal-2024-opencodeinterpreter}, AceCoder~\citep{zeng2025acecoder}, O1-Coder~\citep{zhang2024o1}, and VerMCTS~\citep{brandfonbrener2024vermcts} address this challenge by implementing an automated test-case synthesis pipeline, deriving rewards based on program performance~\citep{ni2023lever,gou2023critic,zhou2024solving}. Additionally, \citet{ma2025dynamic} propose an automated approach to training a test case generator, which alleviates the scarcity of test cases and demonstrates that increasing the number of test cases correlates with improved reward quality. Moreover, \citet{ma2025sorft} decompose problem-solving into structured coding subtasks: file localization, function localization, line localization, and code editing generation, and applies multi-viewed rule-based rewards.\vspace{-1mm}
+
+\paragraph{Overall Feedback from RLLMs}
+Research on feedback from RLLMs centers on detecting errors and biases through natural language feedback, also known as LLM-as-Judge, self-reflection or self-critique~\citep{hu2025training,kadavath2022language,bai2022constitutional,renze2024self,miao2024selfcheck,wang2023shepherd,yuan2025study,xu2025j4r,ma2025s}. This method has led to significant improvements across various tasks, particularly in self-correction~\citep{weng-etal-2023-large,zheng2024critic,gero2023selfverification,fernando24promptbreeder,zhang-etal-2024-small}. \citet{huang2024large} contend that traditional LLMs struggle to generate effective feedback without external signals, requiring the development of RLLMs with enhanced feedback capabilities~\citep{saunders2022self,li2025extended}. As a result, many studies leverage RLLMs' error-identification strengths, often stemming from their pretraining phase, to improve feedback generation and correction~\citep{ye2025physics,bao2023contrastive,bao-etal-2024-abstract,huang2025think}.
+
+
+Earlier, \citet{mcaleese2024llm} found that training RLLMs to learn self-critique and deep reasoning can further boost performance. \citet{zhang-etal-2024-self-contrast} propose a self-contrast mechanism that compares multiple perspectives, identifies differences, and summarizes insights to resolve inconsistencies. However, these methods often offer task-independent feedback. To address this, \citet{hao2024llm} introduce AutoRace, which tailors evaluation criteria for specific tasks. The Reversal of Thought (RoT) framework~\citep{yuan2024reversal} introduces a novel paradigm combining reverse reasoning with self-reflection, helping models identify the limits of their knowledge and enhance reasoning efficiency. Furthermore, ACR~\citep{zhou2025refinecoder} implements a scoring system for coding tasks, using LLM-as-a-Judge for quality assessment and LLM-as-a-Critic for critiquing low-quality code, improving consistency across benchmarks. \citet{zheng2025what} integrate code execution error data and feedback from RLLMs to improve code generation performance. \citet{liu2025attention} present AGSER, a method using attention-guided self-reflection to address hallucinations by splitting input queries into attentive and non-attentive components. Finally, \citet{saha2025learning} introduce EvalPlanner, which separates feedback into planning and reasoning components for more streamlined expression using existing RLLMs.
+More comprehensively, \citet{hu2025training} outline the complete pipeline, key insights, and practical lessons for training RLLMs to function as judges.
+\vspace{-1mm}
+
+
+
+
+
+
+
+\subsubsection{Process Feedback}
+\label{sec:process-feedback}
+Techniques combine process feedback with MCTS or RL rewards to provide automated, step-by-step guidance, reducing the need for labor-intensive annotations while enhancing reasoning capabilities~\citep{uesato2022solving,kazemnejad2024vineppo}. These techniques can be categorized into two main types based on the source of feedback: process reward models (PRMs) and prompted LLMs. The performance comparison are mainly shown in Table~\ref{tab:process-feedback}.\vspace{-1mm}
+
+
+\paragraph{Process Feedback from Process Rewarded Model}
+Recent studies highlight the significance of feedback in developing effective PRMs for complex reasoning tasks, particularly in a step-level view~\citep{choudhury2025process,li2024hunyuanprover,ma2023let}. (1) \textbf{\textit{Process Annotated PRM Training:}} Earlier, \citet{lightman2023let} demonstrate that training process feedback with human-annotated data (PRM800K) surpasses outcome supervision in creating reliable reward models. However, this approach requires significant human effort. To address this, \citet{wang2024math} introduce Math-Shepherd, a dataset that generates step-by-step supervision using a Tree Search-inspired method~\citep{chen-etal-2024-step,yuan2025advancing}. Following this, methods like QwQ~\citep{team2025qwq}, Skywork-o1~\citep{team2025skywork}, AceMath~\citep{liu2024acemath}, and PRIME~\citep{cui2025process} adopt similar techniques to enhance PRM performance. Additionally, \citet{zhang2024entropy} propose entropy regularization to improve model convergence.
+Rather than focusing solely on the first error step, Full-Step-DPO~\citep{xu2025full} assigns rewards for the entire reasoning chain, including error steps. VersaPRM~\citep{zeng2025versaprm} extends PRMs across multiple domains, broadening their applicability. Similarly, \citet{gu2025capturing} and \citet{zhang2025distill} suggest training models with student preferences aligned to teacher preferences, ensuring effective preference distillation. Further, \citet{wang2025visualprm} propose VisualPRM400K and expand this paradigm to multimodal scenarios.
+(2) \textbf{\textit{Outcome Annotated PRM Training:}} Alternative approaches, such as ReST-MCTS*~\citep{zhang2024restmcts}, OVM~\citep{yu2024ovm}, Implicit PRM~\citep{yuan2024free}, AutoPSV~\citep{lu2024auto}, and DVO~\citep{zhang2025direct}, leverage outcome supervision or implicit feedback to train PRMs, reducing the need for extensive human-annotated data~\citep{xie2025teaching,saha2025learning}.
+UAS~\citep{yu2025uncertainty} incorporates uncertainty-aware value models~\citep{hu2024uncertainty} into feedback predictions~\citep{liu2025adaptivestep,duan2025efficient,yang2025uncertainty,zhao2025learning}. Additionally, Aurora~\citep{tan2025aurora} utilizes ensemble prompting strategies and reference answers for reverse verification, training stronger PRMs that better align with the Long CoT data distribution. Furthermore, PAV~\citep{setlur2025rewarding} suggests that rewards should reflect reasoning progress, as measured by changes in the likelihood of producing a correct future response before and after each step. \citet{yang2024selective,lee2024token,yoon2024tlcr} extend these paradigms to the token level. Moreover, \citet{chen2025scaling} expand these into interactive agent scenarios, allowing for automatically learning reward models from the environment without additional manual annotation. \citet{wang2025test} equip a dual-layer MLP module to evaluate the reward at each step, successfully integrating the policy model and PRM into a unified interface without additional process annotations, reducing over 99\% of PRM parameters for efficient reasoning.
+
+
+
+\begin{table*}[t]
+	\centering
+	\resizebox{\textwidth}{!}{
+	\begin{tabular}{l|l|cccc|ccc}
+    \toprule
+	\multicolumn{1}{c}{} & & \multicolumn{4}{c}{\textit{ProcessBench}} & \multicolumn{3}{|c}{\textit{PRMBench}} \\
+	\midrule
+	\multicolumn{1}{c}{} & & GSM8K & MATH & OlympiadBench & OmniMATH & Simplicity & Soundness & Sensitivity \\
+    \midrule
+	\rowcolor{gray!8}\multicolumn{9}{c}{\textit{Process Reward Models}}\\
+	\midrule
+	Qwen2.5-Math-7B-PRM~\citep{zheng2024processbench} & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 39.4 & 52.2 & 39.4 & 33.1 & - & - & - \\
+Math-Shepherd-PRM-7B~\citep{wang2024math} & Mistral-7B~\citep{jiang2023mistral7b} & 47.9 & 29.5 & 24.8 & 23.8 & 47.1 & 45.7 & 60.7 \\
+RLHFlow-PRM-Mistral-8B~\citep{dong2024rlhf} & Mistral-7B~\citep{jiang2023mistral7b} & 50.4 & 33.4 & 13.8 & 15.8 & 46.7 & 57.5 & 68.5 \\
+RLHFlow-PRM-DeepSeek-8B~\citep{dong2024rlhf} & DeepSeek-7B~\citep{bi2024deepseek} & 38.8 & 33.8 & 16.9 & 16.9 & 47.6 & 57.5 & 68.1 \\
+Skywork-PRM-1.5B~\citep{liu2024skywork} & Qwen2.5-Math-1.5B-Instruct~\citep{yang2024qwen25} & 59.0 & 48.0 & 19.3 & 19.2 & 33.6 & 28.6 & 48.8 \\
+Skywork-PRM-7B~\citep{liu2024skywork} & Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25} & 70.8 & 53.6 & 22.9 & 21.0 & 38.4 & 32.7 & 54.3 \\
+Qwen2-1.5B-PRM800k~\citep{sun2025efficient} & Qwen2-Math-1.5B-Instruct~\citep{yang2024qwen25math} & 34.0 & 55.3 & 34.2 & 41.0 & - & - & - \\
+Qwen2-1.5B-Math-Shepherd~\citep{sun2025efficient} & Qwen2-Math-1.5B-Instruct~\citep{yang2024qwen25math} & 48.9 & 34.1 & 9.8 & 13.7 & - & - & - \\
+Qwen2-1.5B-Epic50k~\citep{sun2025efficient} & Qwen2-Math-1.5B-Instruct~\citep{yang2024qwen25math} & 55.6 & 36.1 & 20.2 & 30.0 & - & - & - \\
+Qwen2.5-Math-7B-PRM800K & Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & 68.2 & 62.6 & 50.7 & 44.3 & - & - & - \\
+Qwen2.5-Math-PRM-7B~\citep{zheng2024processbench} & Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & 82.4 & 77.6 & 67.5 & 66.3 & - & - & - \\
+Universal-PRM-7B~\citep{tan2025aurora} &  Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & 85.8 & 77.7 & 67.6 & 66.4 & - & - & - \\
+\midrule
+	\rowcolor{gray!8}\multicolumn{9}{c}{\textit{Critic Model}}\\
+\midrule
+Llama-3.1-8B-Instruct~\citep{dubey2024llama} & - & 27.5 & 26.7 & 18.5 & 19.2 & - & - & - \\
+GPT-4o~\citep{achiam2023gpt} & - & 61.9 & 53.9 & 48.3 & 44.6 & 59.7 & 70.9 & 75.8 \\
+QwQ-32B-Preview~\citep{team2025qwq} & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & 62.3 & 52.7 & 46.2 & 43.9 & - & - & - \\
+DeepSeek-R1-Distill-Qwen-14B~\citep{guo2025deepseek} & Qwen2.5-14B-Instruct~\citep{yang2024qwen25} & 67.3 & 38.8 & 29.9 & 32.1 & - & - & - \\
+Dyve-14B~\citep{zhong2025dyve} & DeepSeek-R1-Distill-Qwen-14B~\citep{guo2025deepseek} & 68.5 & 58.3 & 49.0 & 47.2 & - & - & - \\
+Qwen2.5-72B-Instruct~\citep{yang2024qwen25} & - & 76.2 & 61.8 & 54.6 & 52.2 & - & - & - \\
+SCRIT~\citep{tang2025enabling} & Qwen2.5-72B-Instruct~\citep{yang2024qwen25} & 80.2 & 60.0 & 32.5 & 27.8 & - & - & - \\
+o1-mini~\citep{jaech2024openai} & - & 93.2 & 88.9 & 87.2 & 82.4 & 64.6 & 72.1 & 75.5 \\
+Llemma-PRM800k-7B~\citep{song2025prmbench} & Llemma-7B~\citep{azerbayev2024llemma} & - & - & - & - & 51.4 & 50.9 & 66.0 \\
+Llemma-MetaMath-7B~\citep{song2025prmbench} & Llemma-7B~\citep{azerbayev2024llemma} & - & - & - & - & 50.3 & 49.0 & 66.0 \\
+Llemma-oprm-7B~\citep{song2025prmbench} & Llemma-7B~\citep{azerbayev2024llemma} & - & - & - & - & 49.0 & 49.8 & 64.1 \\
+MATHMinos-Mistral-7B~\citep{gao2024reasongoodbadbetter} & Mistral-7B~\cite{jiang2023mistral7b} & - & - & - & - & 51.4 & 54.4 & 66.5 \\
+ReasonEval-7B~\citep{xia2024evaluating} & Llemma-7B~\citep{azerbayev2024llemma} & - & - & - & - & 55.5 & 63.9 & 71.0 \\
+ReasonEval-34B~\citep{xia2024evaluating} & Llemma-34B~\citep{azerbayev2024llemma} & - & - & - & - & 51.5 & 63.0 & 73.1 \\
+Gemini-2.0-flash-exp~\citep{song2025prmbench} & - & - & - & - & - & 62.7 & 67.3 & 75.4 \\
+Gemini-2.0-thinking-exp-1219~\citep{song2025prmbench} & - & - & - & - & - & 66.2 & 71.8 & 75.3 \\
+	\bottomrule
+	\end{tabular}
+	}
+
+	\caption{Performance of various process feedback methods on ProcessBench~\citep{zheng2024processbench} and PRMBench~\citep{song2025prmbench}. ``-'' indicates that the paper did not report this score.}
+	\label{tab:process-feedback}
+\end{table*}
+
+\paragraph{Process Feedback from RLLMs}
+As PRM training remains heavily dependent on manually annotated data, recent research has explored methods for enabling models to generate their natural language feedback to optimize performance~\citep{xu2024can}. These approaches fall into two primary categories:
+(1) \textit{\textbf{Model-Driven Feedback Reasoning:}}
+Earlier work such as React~\citep{yao2023react} and Reflexion~\citep{shinn2023reflexion} enhances RLLMs with natural language feedback at each action and reasoning step~\citep{gao2024llm,chowdhury2025zero,chen2025judgelrm}, improving decision-making in diverse tasks. Similarly, Step-DPO~\citep{lai2024step} uses RLLM to self-verify step-level positive and negative pairs for training through the DPO paradigm, achieving strong performance. Additionally, \citet{sun2025error} propose a dynamic error classification framework that adapts based on model outputs, improving performance in mathematical reasoning tasks by addressing specific error patterns in math word problems. Furthermore, \citet{xie2024monte} and \citet{he-etal-2024-advancing} iteratively apply MCTS to collect preference data, utilizing its forward-looking capabilities to decompose instance-level rewards into more precise step-level signals, thereby enhancing feedback accuracy. However, step-wise feedback often suffers from reliability issues, which can be mitigated by uncertainty quantification~\citep{yin-etal-2024-reasoning, ye2025uncertainty}, improving the reliability of step-wise verification in reward models for mathematical reasoning tasks. Moreover, \citet{fu2025unveiling} define the CoT Average Causal Effect (CACE) to capture causal relationships between steps, resulting in a causalized Long CoT where all steps are both correct and comprehensible.
+(2) \textit{\textbf{Environment-Driven Feedback Reasoning:}}
+Given the increasing complexity of large models, there is growing interest in combining prompt-based LLMs with external environments to generate more interpretable and controllable feedback~\citep{xie2025robotic,hu2024agentgen}. For example, ORPS~\citep{yu2024outcome} and \citet{drori2025diverse} minimize dependence on human annotations by using execution feedback, enabling models to autonomously refine their solutions. Additionally, \citet{shrestha2025mathematical} contribute by translating model outputs into Python code, helping to identify logical errors, gain insights into flawed reasoning processes, and guide improvements in mathematical reasoning. \citet{xu2024interactive} integrate reasoning models with an interactive environment, enabling learning in more dynamic scenarios and creating a more generalizable self-learning framework.
+
+
+
+\subsubsection{Hybrid Feedbacks}
+\label{sec:hybrid-feedback}
+Given the respective advantages and limitations of Overall Feedback and Process Feedback, recent studies have sought to combine both for optimal feedback.
+Specifically, \citet{zhang2025lessons} propose a consensus filtering mechanism that integrates Monte Carlo estimation with an LLM-as-judge to enhance both overall and stepwise feedback, thus improving reasoning accuracy.  In a similar vein, \citet{lin2025step} introduce Step-KTO, a framework combining stepwise process-level and outcome-level binary feedback, using PRM and ORM to guide language models toward coherent reasoning, with a focus on error correction through reflection mechanisms.
+
+\begin{TakeawayBox}{Takeaways: Feedback}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item \textbf{Evolving Feedback Models:}  Feedback mechanisms, including overall, process, and hybrid feedback, are crucial for improving the reasoning capabilities of RLLMs.
+        \item \textbf{Innovative Approaches in Process Feedback:} Process feedback using techniques like PRMs with MCTS enhances Long CoT, though challenges like reward hacking remain.
+        \item \textbf{Self-Reflection and Model-Driven Feedback:} Self-reflection and model-driven feedback improve RLLM performance by enabling error detection, task-specific insights, and more autonomous learning.
+    \end{itemize}
+\end{TakeawayBox}
+
+\subsection{Refinement}\vspace{-1mm}
+\label{sec:reflection-refinement}
+Refinement refers to the process of addressing errors in reasoning based on prior feedback. As shown in Figure~\ref{fig:refinement}, refinement methods can be grouped into three primary categories: prompt-based refinement generation (\S~\ref{sec:prompt-based-refinement-generation}), SFT-based refinement imitation (\S~\ref{sec:sft-based-refinement-imitation}), and RL-based refinement learning (\S~\ref{sec:rl-based-refinement-learning}).
+
+\begin{figure*}[b]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/refinement.pdf}
+	\caption{The three main categories of refinement methods, including Prompt-based Refinement Generation, SFT-based Refinement Imitation, and RL-based Refinement Learning.}
+	\label{fig:refinement}
+\end{figure*}
+\subsubsection{Prompt-based Refinement Generation}
+\label{sec:prompt-based-refinement-generation}
+Research on prompt-based refine generation focuses on enhancing the performance of LLMs through iterative self-refinement mechanisms~\citep{pan2023automatically,zhao-etal-2024-enhancing-zero,chen2024adaptive,liu2024large,zhang2024learning,wan2024cot,wang2024a,mei2025survey}.
+A prominent approach involves prompting RLLMs to generate initial outputs, followed by self-feedback that iteratively refines and improves performance across tasks such as dialogue generation and mathematical reasoning~\citep{saunders2022self,madaan2023self,zheng2024progressivehint,shinn2023reflexion,miao2024selfcheck,khalifa2023grace,vacareanu2024general,liu2025instruct}, which even much reduce the hallucinations~\citep{huang-etal-2024-advancing,ji-etal-2023-towards}. Noteworthy methods, like Self-Backtracking~\citep{yang2025step}, Refiner~\citep{paul-etal-2024-refiner}, and BackMath~\citep{zhang-xiong-2025-backmath}, allow LLMs to adjust their reasoning autonomously, reducing unnecessary complexity in decision-making~\citep{wu2024enhancing}. Further, \citet{havrilla2024glore} extend the paradigm by integrating overall-level and step-level refinements, improving refinement performance. \citet{yang2024confidence} propose a method to decompose the self-correction capability of LLMs into "confidence" and "critique" capacities, designing probabilistic metrics to evaluate them and exploring the role of reflection mechanisms in model behavior. Additionally, MCTSr~\citep{zhang2024accessing}, LLM2~\citep{yang2024llm2}, ReST-MCTS*~\citep{zhang2024restmcts} and ReARTeR~\citep{sun2025rearter} emphasize dynamic reflection through iterative error correction and confidence adjustments, allowing models to autonomously refine reasoning strategies~\citep{ferraz2024llm}. \citet{he2024enhancing} extend this paradigm to multi-agent scenarios, improving both reasoning and agent system performance~\citep{yang2025lighthouse,zhou2025debate}. Moreover, \citet{yuksekgonul2025optimizing} and \citet{peng2025dlpo} further expand the paradigm by enabling automatic prompt optimization driven by LLMs. This approach facilitates more generalized and automated refinement of input prompts across a range of tasks, as opposed to focusing solely on refining output results.
+However, without oracle feedback, RLLM’s self-refinement process fails, causing instability in both intermediate and final answers, leading to biases in simple factual queries and introducing cognitive biases in complex tasks~\citep{zhang2024understanding,xu-etal-2024-pride}.
+
+\subsubsection{SFT-based Refinement Imitation}
+\label{sec:sft-based-refinement-imitation}
+Recent advancements in reflection-based reasoning for LLMs have led to frameworks that enhance model reasoning through self-refinement and error correction. A key approach is directly supervised fine-tuning, which allows models to learn error correction processes from advanced LLMs, thereby improving their reflective capabilities~\citep{an2023learning,chen2024teaching,li2023reflection,wang2025critique,chen2025iterative,xi2024enhancing}. 
+Notable frameworks, such as rStar~\citep{qi2024mutual}, improve smaller language models through self-play mutual reasoning, while Recursive Introduction~\citep{qu2024recursive} and RealCritic~\citep{tang2025realcritic} use iterative feedback mechanisms to identify and correct errors to better self-improve~\citep{li2025llms}. \citet{yan2024s} propose constructing step-wise self-correction data and implementing a training strategy that uses the above-constructed data to equip LLMs with spontaneous step-level self-correction capacities.
+Building upon these, \citet{gao2024llm} and \citet{zhang2025cot} propose Math-Minos, which employs step-by-step natural language feedback as rationale tags, offering both correctness and detailed explanations for each step to train feedback mechanisms that justify and refine the reasoning process. Journey Learning~\citep{qin2024o1} employs MCTS to parse node backtracking as natural language refinement, enhancing supervised fine-tuning and, thereby, improving reasoning performance.
+Additionally, approaches like ProgCo~\citep{song2025progco} emphasize iterative feedback and program-driven refinement to enhance critique and self-correction. Expanding these ideas to multimodal settings, frameworks, such as R3V~\citep{cheng2024vision} and MM-Verify~\citep{sun2025mm}, focus on integrating visual and textual reasoning~\citep{luo2025ursa,wang2024enhancingvisual}.
+
+
+
+\subsubsection{RL-based Refinement Learning}
+\label{sec:rl-based-refinement-learning}
+In recent research, several approaches have been proposed to enhance the performance of refinement  through reinforcement learning~\citep{silver2025language,zhang2025beyond}. Earlier, \citet{kumar2024training} observed that SFT of RLLMs often fails to promote self-refinement behaviors. This limitation stems from a distributional mismatch between data collection strategies and model responses, as well as the risk of behavioral collapse. To address this, SCoRe~\citep{kumar2024training} enhances self-refinement by training the model on its own self-generated correction trajectories and employing regularization to guide the learning process. This method prioritizes fostering self-refinement during testing, rather than merely maximizing reward for specific prompts~\citep{zeng2025aries}.
+Further, \citet{guo2025deepseek} demonstrate that applying outcome-level rewarded RL can trigger an ``Aha moment,'' activating the model's natural feedback and refinement behaviors without the need for human guidance. Moreover, \citet{guo2025deepseek, zeng2025simplerl} and \citet{ma2025s} explore initializing LLMs with iterative self-verification and self-correction behaviors, which are strengthened through supervised fine-tuning and further enhanced by outcome-level RL. \citet{ma2025s} and \citet{yang2025reasonflux} extend these capabilities with process-level RL, minimizing resource usage while enabling adaptive reasoning refinements during inference. More recently, \citet{lee2025revise} introduce an intrinsic verifier module to decide when refinements should be applied, using RL to further encourage self-refinement when errors are detected.
+
+
+\begin{TakeawayBox}{Takeaways: Refinement}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item \textbf{Prompt-Based Refinement for Iterative Improvement:} Iterative self-refinement through feedback loops helps LLMs improve reasoning and reduce errors like hallucinations but requires stable feedback to maintain accuracy.
+        \item \textbf{Supervised Fine-Tuning (SFT) for Error Correction:} Supervised fine-tuning enhances LLMs by using iterative feedback and self-correction strategies to improve reasoning accuracy, especially for smaller models.
+        \item \textbf{Reinforcement Learning (RL) for Refinement:} Reinforcement learning enhances self-refinement in LLMs by using self-generated corrections and adaptive strategies, reducing human intervention and resource consumption.
+    \end{itemize}
+\end{TakeawayBox}

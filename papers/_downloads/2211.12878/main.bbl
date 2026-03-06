@@ -1,0 +1,384 @@
+\begin{thebibliography}{58}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Blei et~al.(2017)Blei, Kucukelbir, and
+  McAuliffe}]{blei2017variational}
+David~M Blei, Alp Kucukelbir, and Jon~D McAuliffe. 2017.
+\newblock Variational inference: A review for statisticians.
+\newblock \emph{Journal of the American statistical Association},
+  112(518):859--877.
+
+\bibitem[{Blei et~al.(2003)Blei, Ng, and Jordan}]{blei2003latent}
+David~M Blei, Andrew~Y Ng, and Michael~I Jordan. 2003.
+\newblock {Latent dirichlet allocation}.
+\newblock \emph{Journal of Machine Learning Research}, 3(Jan):993--1022.
+
+\bibitem[{Boyd-Graber et~al.(2017)Boyd-Graber, Hu, Mimno
+  et~al.}]{boyd2017applications}
+Jordan~L Boyd-Graber, Yuening Hu, David Mimno, et~al. 2017.
+\newblock \emph{Applications of topic models}, volume~11.
+\newblock now Publishers Incorporated.
+
+\bibitem[{Card et~al.(2018)Card, Tan, and Smith}]{Card2018a}
+Dallas Card, Chenhao Tan, and Noah~A Smith. 2018.
+\newblock {Neural Models for Documents with Metadata}.
+\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, volume~1, pages
+  2031--2040.
+
+\bibitem[{Chen and Kao(2015)}]{chen2015word}
+Guan-Bin Chen and Hung-Yu Kao. 2015.
+\newblock Word co-occurrence augmented topic model in short text.
+\newblock In \emph{International Journal of Computational Linguistics \&
+  Chinese Language Processing, Volume 20, Number 2, December 2015-Special Issue
+  on Selected Papers from ROCLING XXVII}.
+
+\bibitem[{Chen et~al.(2020)Chen, Kornblith, Norouzi, and
+  Hinton}]{chen2020simple}
+Ting Chen, Simon Kornblith, Mohammad Norouzi, and Geoffrey Hinton. 2020.
+\newblock A simple framework for contrastive learning of visual
+  representations.
+\newblock In \emph{International conference on machine learning}, pages
+  1597--1607. PMLR.
+
+\bibitem[{Devlin et~al.(2018)Devlin, Chang, Lee, and
+  Toutanova}]{devlin2018bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018.
+\newblock Bert: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock \emph{arXiv preprint arXiv:1810.04805}.
+
+\bibitem[{Dieng et~al.(2020)Dieng, Ruiz, and Blei}]{dieng2020topic}
+Adji~B Dieng, Francisco~JR Ruiz, and David~M Blei. 2020.
+\newblock Topic modeling in embedding spaces.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  8:439--453.
+
+\bibitem[{Frosst et~al.(2019)Frosst, Papernot, and
+  Hinton}]{frosst2019analyzing}
+Nicholas Frosst, Nicolas Papernot, and Geoffrey Hinton. 2019.
+\newblock Analyzing and improving representations with the soft nearest
+  neighbor loss.
+\newblock In \emph{International conference on machine learning}, pages
+  2012--2020. PMLR.
+
+\bibitem[{Gao et~al.(2021)Gao, Yao, and Chen}]{gao2021simcse}
+Tianyu Gao, Xingcheng Yao, and Danqi Chen. 2021.
+\newblock Simcse: Simple contrastive learning of sentence embeddings.
+\newblock \emph{arXiv preprint arXiv:2104.08821}.
+
+\bibitem[{Griffiths and Steyvers(2004)}]{griffiths2004finding}
+Thomas~L Griffiths and Mark Steyvers. 2004.
+\newblock Finding scientific topics.
+\newblock \emph{Proceedings of the National academy of Sciences}, 101(suppl
+  1):5228--5235.
+
+\bibitem[{Hadsell et~al.(2006)Hadsell, Chopra, and
+  LeCun}]{hadsell2006dimensionality}
+Raia Hadsell, Sumit Chopra, and Yann LeCun. 2006.
+\newblock Dimensionality reduction by learning an invariant mapping.
+\newblock In \emph{2006 IEEE Computer Society Conference on Computer Vision and
+  Pattern Recognition (CVPR'06)}, volume~2, pages 1735--1742. IEEE.
+
+\bibitem[{He et~al.(2020)He, Fan, Wu, Xie, and Girshick}]{he2020momentum}
+Kaiming He, Haoqi Fan, Yuxin Wu, Saining Xie, and Ross Girshick. 2020.
+\newblock Momentum contrast for unsupervised visual representation learning.
+\newblock In \emph{Proceedings of the IEEE/CVF conference on computer vision
+  and pattern recognition}, pages 9729--9738.
+
+\bibitem[{Hjelm et~al.(2018)Hjelm, Fedorov, Lavoie-Marchildon, Grewal, Bachman,
+  Trischler, and Bengio}]{hjelm2018learning}
+R~Devon Hjelm, Alex Fedorov, Samuel Lavoie-Marchildon, Karan Grewal, Phil
+  Bachman, Adam Trischler, and Yoshua Bengio. 2018.
+\newblock Learning deep representations by mutual information estimation and
+  maximization.
+\newblock \emph{arXiv preprint arXiv:1808.06670}.
+
+\bibitem[{Hofmann(1999)}]{hofmann1999probabilistic}
+Thomas Hofmann. 1999.
+\newblock {Probabilistic latent semantic analysis}.
+\newblock In \emph{Proceedings of the Fifteenth conference on Uncertainty in
+  artificial intelligence}, pages 289--296. Morgan Kaufmann Publishers Inc.
+
+\bibitem[{Jin et~al.(2011)Jin, Liu, Zhao, Yu, and Yang}]{jin2011transferring}
+Ou~Jin, Nathan~N Liu, Kai Zhao, Yong Yu, and Qiang Yang. 2011.
+\newblock {Transferring topical knowledge from auxiliary long texts for short
+  text clustering}.
+\newblock In \emph{Proceedings of the 20th ACM international conference on
+  Information and knowledge management}, pages 775--784. ACM.
+
+\bibitem[{Khosla et~al.(2020)Khosla, Teterwak, Wang, Sarna, Tian, Isola,
+  Maschinot, Liu, and Krishnan}]{khosla2020supervised}
+Prannay Khosla, Piotr Teterwak, Chen Wang, Aaron Sarna, Yonglong Tian, Phillip
+  Isola, Aaron Maschinot, Ce~Liu, and Dilip Krishnan. 2020.
+\newblock Supervised contrastive learning.
+\newblock \emph{arXiv preprint arXiv:2004.11362}.
+
+\bibitem[{Kingma and Ba(2014)}]{Kingma2014}
+Diederik~P Kingma and Jimmy Ba. 2014.
+\newblock {Adam: A method for stochastic optimization}.
+\newblock \emph{arXiv preprint arXiv:1412.6980}.
+
+\bibitem[{Kingma and Welling(2014)}]{Kingma2014a}
+Diederik~P Kingma and Max Welling. 2014.
+\newblock {Auto-encoding variational bayes}.
+\newblock In \emph{The International Conference on Learning Representations
+  (ICLR)}.
+
+\bibitem[{Kobayashi(2018)}]{kobayashi2018contextual}
+Sosuke Kobayashi. 2018.
+\newblock Contextual augmentation: Data augmentation by words with paradigmatic
+  relations.
+\newblock In \emph{NAACL-HLT (2)}.
+
+\bibitem[{Lee et~al.(2020)Lee, Bindel, and Mimno}]{lee2020prior}
+Moontae Lee, David Bindel, and David Mimno. 2020.
+\newblock Prior-aware composition inference for spectral topic models.
+\newblock In \emph{International Conference on Artificial Intelligence and
+  Statistics}, pages 4258--4268. PMLR.
+
+\bibitem[{Li et~al.(2016)Li, Wang, Zhang, Sun, and Ma}]{Li2016}
+Chenliang Li, Haoran Wang, Zhiqian Zhang, Aixin Sun, and Zongyang Ma. 2016.
+\newblock {Topic modeling for short texts with auxiliary word embeddings}.
+\newblock In \emph{Proceedings of the 39th International ACM SIGIR conference
+  on Research and Development in Information Retrieval}, pages 165--174. ACM.
+
+\bibitem[{Li et~al.(2021)Li, Wang, Ouyang, and Wang}]{li2021topic}
+Ximing Li, Yang Wang, Jihong Ouyang, and Meng Wang. 2021.
+\newblock Topic extraction from extremely short texts with variational manifold
+  regularization.
+\newblock \emph{Machine Learning}, 110(5):1029--1066.
+
+\bibitem[{Ma(2019)}]{ma2019nlpaug}
+Edward Ma. 2019.
+\newblock Nlp augmentation.
+\newblock https://github.com/makcedward/nlpaug.
+
+\bibitem[{Ma et~al.(2012)Ma, Sun, Yuan, and Cong}]{Ma2012}
+Zongyang Ma, Aixin Sun, Quan Yuan, and Gao Cong. 2012.
+\newblock {Topic-driven reader comments summarization}.
+\newblock In \emph{Proceedings of the 21st ACM international conference on
+  Information and knowledge management}, pages 265--274. ACM.
+
+\bibitem[{Manning et~al.(2008)Manning, Raghavan, and
+  Sch{\"{u}}tze}]{Manning2008}
+Christopher~D Manning, Prabhakar Raghavan, and Hinrich Sch{\"{u}}tze. 2008.
+\newblock \emph{{Introduction to Information Retrieval}}.
+\newblock Cambridge University Press, New York, NY, USA.
+
+\bibitem[{Mehrotra et~al.(2013)Mehrotra, Sanner, Buntine, and
+  Xie}]{mehrotra2013improving}
+Rishabh Mehrotra, Scott Sanner, Wray Buntine, and Lexing Xie. 2013.
+\newblock {Improving LDA topic models for microblogs via tweet pooling and
+  automatic labeling}.
+\newblock In \emph{Proceedings of the 36th international ACM SIGIR conference
+  on Research and development in information retrieval}, pages 889--892. ACM.
+
+\bibitem[{Miao et~al.(2017)Miao, Grefenstette, and Blunsom}]{Miao2017}
+Yishu Miao, Edward Grefenstette, and Phil Blunsom. 2017.
+\newblock {Discovering discrete latent topics with neural variational
+  inference}.
+\newblock In \emph{Proceedings of the 34th International Conference on Machine
+  Learning-Volume 70}, pages 2410--2419. JMLR. org.
+
+\bibitem[{Miao et~al.(2016)Miao, Yu, and Blunsom}]{Miao2016}
+Yishu Miao, Lei Yu, and Phil Blunsom. 2016.
+\newblock {Neural variational inference for text processing}.
+\newblock In \emph{International conference on machine learning}, pages
+  1727--1736.
+
+\bibitem[{Nan et~al.(2019)Nan, Ding, Nallapati, and Xiang}]{Nan2019}
+Feng Nan, Ran Ding, Ramesh Nallapati, and Bing Xiang. 2019.
+\newblock Topic modeling with {W}asserstein autoencoders.
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association
+  for Computational Linguistics}, pages 6345--6381, Florence, Italy.
+  Association for Computational Linguistics.
+
+\bibitem[{Nguyen and Luu(2021)}]{nguyen2021contrastive}
+Thong Nguyen and Anh~Tuan Luu. 2021.
+\newblock Contrastive learning for neural topic model.
+\newblock \emph{Advances in Neural Information Processing Systems}, 34.
+
+\bibitem[{Oh~Song et~al.(2016)Oh~Song, Xiang, Jegelka, and
+  Savarese}]{Song2016deep}
+Hyun Oh~Song, Yu~Xiang, Stefanie Jegelka, and Silvio Savarese. 2016.
+\newblock Deep metric learning via lifted structured feature embedding.
+\newblock In \emph{Proceedings of the IEEE conference on computer vision and
+  pattern recognition}, pages 4004--4012.
+
+\bibitem[{Phan et~al.(2008)Phan, Nguyen, and Horiguchi}]{phan2008learning}
+Xuan-Hieu Phan, Le-Minh Nguyen, and Susumu Horiguchi. 2008.
+\newblock {Learning to classify short and sparse text {\&} web with hidden
+  topics from large-scale data collections}.
+\newblock In \emph{Proceedings of the 17th international conference on World
+  Wide Web}, pages 91--100. ACM.
+
+\bibitem[{Qiang et~al.(2020)Qiang, Qian, Li, Yuan, and Wu}]{qiang2020short}
+Jipeng Qiang, Zhenyu Qian, Yun Li, Yunhao Yuan, and Xindong Wu. 2020.
+\newblock Short text topic modeling techniques, applications, and performance:
+  a survey.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering}.
+
+\bibitem[{Rakib et~al.(2020)Rakib, Zeh, Jankowska, and
+  Milios}]{rakib2020enhancement}
+Md~Rashadul~Hasan Rakib, Norbert Zeh, Magdalena Jankowska, and Evangelos
+  Milios. 2020.
+\newblock Enhancement of short text clustering by iterative classification.
+\newblock In \emph{International Conference on Applications of Natural Language
+  to Information Systems}, pages 105--117. Springer.
+
+\bibitem[{Rezende et~al.(2014)Rezende, Mohamed, and Wierstra}]{Rezende2014}
+Danilo~Jimenez Rezende, Shakir Mohamed, and Daan Wierstra. 2014.
+\newblock {Stochastic backpropagation and approximate inference in deep
+  generative models}.
+\newblock \emph{In Proceedings ofthe 31th International Conference on Machine
+  Learning}.
+
+\bibitem[{R{\"{o}}der et~al.(2015)R{\"{o}}der, Both, and
+  Hinneburg}]{roder2015exploring}
+Michael R{\"{o}}der, Andreas Both, and Alexander Hinneburg. 2015.
+\newblock {Exploring the space of topic coherence measures}.
+\newblock In \emph{Proceedings of the eighth ACM international conference on
+  Web search and data mining}, pages 399--408. ACM.
+
+\bibitem[{Srivastava and Sutton(2017)}]{Srivastava2017}
+Akash Srivastava and Charles Sutton. 2017.
+\newblock {Autoencoding variational inference for topic models}.
+\newblock In \emph{ICLR}.
+
+\bibitem[{Tolstikhin et~al.(2018)Tolstikhin, Bousquet, Gelly, and
+  Schoelkopf}]{tolstikhin2018wasserstein}
+Ilya Tolstikhin, Olivier Bousquet, Sylvain Gelly, and Bernhard Schoelkopf.
+  2018.
+\newblock Wasserstein auto-encoders.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Van~den Oord et~al.(2018)Van~den Oord, Li, and
+  Vinyals}]{van2018representation}
+Aaron Van~den Oord, Yazhe Li, and Oriol Vinyals. 2018.
+\newblock Representation learning with contrastive predictive coding.
+\newblock \emph{arXiv e-prints}, pages arXiv--1807.
+
+\bibitem[{van~den Oord and Vinyals(2017)}]{VandenOord2017}
+Aaron van~den Oord and Oriol Vinyals. 2017.
+\newblock {Neural discrete representation learning}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pages
+  6306--6315.
+
+\bibitem[{van~der Maaten and Hinton(2008)}]{Maaten2008}
+Laurens van~der Maaten and Geoffrey Hinton. 2008.
+\newblock {Visualizing data using t-SNE}.
+\newblock \emph{Journal of machine learning research}, 9(Nov):2579--2605.
+
+\bibitem[{Vitale et~al.(2012)Vitale, Ferragina, and Scaiella}]{Vitale2012}
+Daniele Vitale, Paolo Ferragina, and Ugo Scaiella. 2012.
+\newblock {Classification of short texts by deploying topical annotations}.
+\newblock In \emph{European Conference on Information Retrieval}, pages
+  376--387. Springer.
+
+\bibitem[{Wang et~al.(2022)Wang, Guo, Zhao, Zheng, Tanwisuth, Chen, and
+  Zhou}]{wang2022representing}
+Dongsheng Wang, Dandan Guo, He~Zhao, Huangjie Zheng, Korawat Tanwisuth,
+  Bo~Chen, and Mingyuan Zhou. 2022.
+\newblock Representing mixtures of word embeddings with mixtures of topic
+  embeddings.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Wang and Isola(2020)}]{wang2020understanding}
+Tongzhou Wang and Phillip Isola. 2020.
+\newblock Understanding contrastive representation learning through alignment
+  and uniformity on the hypersphere.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  9929--9939. PMLR.
+
+\bibitem[{Wang et~al.(2019)Wang, Han, Huang, Dong, and Scott}]{wang2019multi}
+Xun Wang, Xintong Han, Weilin Huang, Dengke Dong, and Matthew~R Scott. 2019.
+\newblock Multi-similarity loss with general pair weighting for deep metric
+  learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 5022--5030.
+
+\bibitem[{Wang et~al.(2021)Wang, Li, Zhou, and Ouyang}]{wang2021extracting}
+Yiming Wang, Ximing Li, Xiaotang Zhou, and Jihong Ouyang. 2021.
+\newblock Extracting topics with simultaneous word co-occurrence and semantic
+  correlation graphs: Neural topic modeling for short texts.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2021}, pages 18--27.
+
+\bibitem[{Wu and Li(2019)}]{Wu2019}
+Xiaobao Wu and Chunping Li. 2019.
+\newblock {Short Text Topic Modeling with Flexible Word Patterns}.
+\newblock In \emph{International Joint Conference on Neural Networks}.
+
+\bibitem[{Wu et~al.(2021)Wu, Li, and Miao}]{wu2021discovering}
+Xiaobao Wu, Chunping Li, and Yishu Miao. 2021.
+\newblock Discovering topics in long-tailed corpora with causal intervention.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL-IJCNLP 2021}, pages 175--185, Online. Association for Computational
+  Linguistics.
+
+\bibitem[{Wu et~al.(2020{\natexlab{a}})Wu, Li, Zhu, and Miao}]{Wu2020}
+Xiaobao Wu, Chunping Li, Yan Zhu, and Yishu Miao. 2020{\natexlab{a}}.
+\newblock {Learning Multilingual Topics with Neural Variational Inference}.
+\newblock In \emph{International Conference on Natural Language Processing and
+  Chinese Computing}.
+
+\bibitem[{Wu et~al.(2020{\natexlab{b}})Wu, Li, Zhu, and Miao}]{Wu2020short}
+Xiaobao Wu, Chunping Li, Yan Zhu, and Yishu Miao. 2020{\natexlab{b}}.
+\newblock Short text topic modeling with topic distribution quantization and
+  negative sampling decoder.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 1772--1782, Online.
+
+\bibitem[{Wu et~al.(2018)Wu, Xiong, Yu, and Lin}]{wu2018unsupervised}
+Zhirong Wu, Yuanjun Xiong, Stella~X Yu, and Dahua Lin. 2018.
+\newblock Unsupervised feature learning via non-parametric instance
+  discrimination.
+\newblock In \emph{Proceedings of the IEEE conference on computer vision and
+  pattern recognition}, pages 3733--3742.
+
+\bibitem[{Xie et~al.(2021)Xie, Ding, Wang, Zhan, Xu, Sun, Li, and
+  Luo}]{xie2021detco}
+Enze Xie, Jian Ding, Wenhai Wang, Xiaohang Zhan, Hang Xu, Peize Sun, Zhenguo
+  Li, and Ping Luo. 2021.
+\newblock Detco: Unsupervised contrastive learning for object detection.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 8392--8401.
+
+\bibitem[{Yan et~al.(2013)Yan, Guo, Lan, and Cheng}]{yan2013biterm}
+Xiaohui Yan, Jiafeng Guo, Yanyan Lan, and Xueqi Cheng. 2013.
+\newblock {A biterm topic model for short texts}.
+\newblock In \emph{Proceedings of the 22nd international conference on World
+  Wide Web}, pages 1445--1456. ACM.
+
+\bibitem[{Yin and Wang(2014)}]{yin2014dirichlet}
+Jianhua Yin and Jianyong Wang. 2014.
+\newblock {A dirichlet multinomial mixture model-based approach for short text
+  clustering}.
+\newblock In \emph{Proceedings of the 20th ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pages 233--242. ACM.
+
+\bibitem[{Zhang et~al.(2021)Zhang, Nan, Wei, Li, Zhu, McKeown, Nallapati,
+  Arnold, and Xiang}]{zhang2021supporting}
+Dejiao Zhang, Feng Nan, Xiaokai Wei, Shang-Wen Li, Henghui Zhu, Kathleen
+  McKeown, Ramesh Nallapati, Andrew~O Arnold, and Bing Xiang. 2021.
+\newblock Supporting clustering with contrastive learning.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 5419--5430.
+
+\bibitem[{Zhang et~al.(2015)Zhang, Zhao, and LeCun}]{Zhang2015}
+Xiang Zhang, Junbo Zhao, and Yann LeCun. 2015.
+\newblock {Character-level convolutional networks for text classification}.
+\newblock In \emph{Advances in neural information processing systems}, pages
+  649--657.
+
+\bibitem[{Zhao et~al.(2021)Zhao, Vemulapalli, Mansfield, Gong, Green, Shapira,
+  and Wu}]{zhao2021contrastive}
+Xiangyun Zhao, Raviteja Vemulapalli, Philip~Andrew Mansfield, Boqing Gong,
+  Bradley Green, Lior Shapira, and Ying Wu. 2021.
+\newblock Contrastive learning for label efficient semantic segmentation.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 10623--10633.
+
+\end{thebibliography}

@@ -1,0 +1,85 @@
+
+\begin{figure*}[t] 
+	\centering
+	\includegraphics[scale = 0.12]{figures/adapters.pdf} 
+	\vspace{-2pt}
+	\caption{A detailed illustration of the model architectures of three different adapters: (a) Prefix-Tuning, (b) LoRA, (c) Series Adapter, and (d) Parallel Adapter.}
+        \label{fig:peft_overview}
+	\vspace{-8pt}
+\end{figure*}
+
+
+
+
+\begin{table}[tb]
+\centering\small
+% \vspace{2.8mm}
+\vspace{-5pt}
+\setlength{\tabcolsep}{1pt}
+\resizebox{0.48\textwidth}{!}{
+\begin{tabular}
+{l|cccc}
+\hline
+Method & Prompt & Repara & Series & Parallel  \\\hline
+Prompt Tuning \cite{prompt_tuning}      &$\surd$ & & & \\
+Prefix-Tuning  \cite{prefix}    & $\surd$& & & \\
+Spot   \cite{spot}            & $\surd$& & & \\
+IPT    \cite{ipt}        &$\surd$ & & & \\
+LoRA     \cite{lora}       & &$\surd$ & & \\
+KronA   \cite{krona}       & &$\surd$ & & \\
+Adapters \cite{adapters}  & & &$\surd$ &        \\
+AdaMix \cite{adamix}  & & &$\surd$ & \\
+SparseAdapter \cite{sparseadapter}       & & &$\surd$ & \\
+LeTS    \cite{lets}      & & &$\surd$ & \\
+Parallel Adapter \cite{parallel_adapter} & & & & $\surd$ \\
+MAM Adapter  \cite{mam}    &$\surd$ &$\surd$ &$\surd$ & \\
+UniPELT   \cite{unipelt}      &$\surd$ & $\surd$ &$\surd$ & \\
+Compacter  \cite{compacter}     & &$\surd$ &$\surd$ & \\
+S4-model  \cite{s4_model}     &$\surd$ &$\surd$ & & \\
+\hline
+\end{tabular}
+}
+\vspace{-2pt}
+\caption{The PEFT methods are categorized based on the four common basic methods. "Prompt" represents prompt-based learning methods, "Repara" denotes reparametrization-based methods, "Series" is Series Adapter, while "Parallel" represents Parallel Adapter.
+% \sj{Could fit it in single column format to save some space.}
+}
+\label{tab:peft_category}
+\vspace{-8pt}
+\end{table}
+
+In this section, we provide a brief overview of four parameter-efficient fine-tuning (PEFT) methods: prompt-based learning, reparametrization-based methods, series adapters, and parallel adapters. \cite{prefix,lora,adapters,parallel_adapter}%\sj{Cite corresponding papers here.}
+
+\paragraph{Prompt-based learning.} As shown in Figure~\ref{fig:peft_overview}(a), prompt-based learning transforms the discrete optimization problem of finding the optimal hard prompt into a continuous (soft) prompt. To achieve this, \citet{prompt_tuning} proposed the concept of prompt tuning, where a trainable tensor is added as a prefix to the input embeddings. Another approach called Prefix Tuning\cite{prefix} independently explored the addition of soft prompts to the hidden states of all layers. Intrinsic Prompt Tuning~\cite{ipt} employs an autoencoder to compress and decompress the soft prompt.
+We take learnable vectors incorporated into the attention layer as an example of prompt-based learning, which can be formulated as follows:
+\begin{align}
+    & H_{o}^{} = \text{Attn}(H_{i}W_{Q},[P_{K};H_{i}W_{K}], [P_{V};H_{i}W_{V}]),
+\end{align}
+where $H_i\in\mathrm{R}^{T\times d}$ and $H_o\in\mathrm{R}^{T\times d}$ are the input and output of the attention layer respectively. Note that $T$ is the maximum input length and $d$ is the vector dimension. $P_{K}\in\mathrm{R}^{L\times d}$ and $P_{V}\in\mathrm{R}^{L\times d}$ are the learnable vectors for PEFT. 
+$L$ is the number of learnable tokens, which is discussed in the experiment section in detail.
+$Q, K, V$ denote the query, key, value vectors of th attention module, respectively.
+
+\paragraph{Reparametrization-based method.} This type of methods aim to transform network weights using a low-rank technique. This approach effectively reduces the number of trainable parameters while preserving the ability to handle high-dimensional matrices. Intrinsic SAID~\cite{intrinsic_said} investigates the intrinsic dimensionality of fine-tuning within a low-rank subspace. LoRA~\cite{lora} introduces a simple approach to update the parameters of a weight matrix by decomposing it into a product of two low-rank matrices. KronA~\cite{krona} improves upon the matrix factorization aspect of LoRA by utilizing the Kronecker product in its technique.
+We take LoRA as an example of  Reparametrization-based learning, which can be formulated below:
+\begin{align}
+H_{o}=H_{i}W_{0}+H_{i}\Delta W=H_{i}W_{0}+ H_{i}BA,
+\end{align}
+where $W_0\in\mathrm{R}^{d\times d}$ can be any pre-trained weight matrix, including weights in the MLP or Attention layer. $B\in\mathrm{R}^{r\times d}$ and $A\in\mathrm{R}^{r\times d}$ are lower-rank matrix intended for covering $\Delta W$. $r \ll d$ is an important hyper-parameter for LoRA.
+
+
+\paragraph{Series Adapter.} Series adapters involve incorporating additional learnable modules in a sequential manner within a specific sublayer. In their study, \citet{adapters} proposed integrating fully-connected networks after the attention and FFN layers in the Transformer model~\cite{vaswani2017attention}. Another finding by \citet{madx} revealed that achieving comparable performance is possible by inserting the adapter solely after the self-attention layer, instead of using two adapters per transformer block. AdaMix~\citep{adamix} introduces a method that utilizes multiple series adapters in a mixture-of-experts (MoE) fashion. Compacter~\citep{compacter} utilizes the Kronecker product, low-rank matrices, and parameter sharing across layers to generate adapter weights. This technique aims to reduce the computational complexity associated with the adapters while maintaining their performance. 
+Series Adapter can be formulated as follows:
+\begin{equation}
+     H_{o} \gets  H_{o}+f( H_{o}W_{down})W_{up},
+\end{equation}
+where the output $H_{o}$ of a specific layer, such as the MLP layer, is first down-projected by $W_{down}\in\mathrm{R}^{d\times r}$ to a lower dimension $r$, and then up-projected back by $W_{up}\in\mathrm{R}^{r\times d}$ to the original dimension $d$. $f$ is a non-linear function. We discuss the choice of $r$ in the experiment Section.
+
+\paragraph{Parallel Adapter.} Parallel adapters \cite{parallel_adapter}  aim to incorporate additional learnable modules in parallel with distinct sublayers within the backbone model. 
+The parallel adapter can be formulated below:
+\begin{equation}
+     H_{o} \gets  H_{o}+f( H_{i}W_{down})W_{up},
+\end{equation}
+where $H_{i}$ ($H_{o}$) is the input (output) of a specific layer.
+% The Simple Parallel Adapter introduces adapters in parallel. 
+Expanding on this concept, the Multi-head Parallel Adapter takes it a step further by using parallel adapters to modify the outputs of head attention. On the other hand, the Scaled Parallel Adapter is a variant that applies the composition and insertion format of LoRA~\cite{lora} to adapters. Another approach, called Ladder Side-Tuning~\cite{ladder_side_tuning}, involves training a lightweight ladder side network. This network accepts intermediate activations from the backbone networks through shortcut connections (ladders).
+ % \sj{This paragraph is very vague. The summary is not correct. You better first explain the equation and then justify why we call this parallel adapter. You do not need to mention other works that you do not use in your paper. Doing that makes the text confusing. Be succinct.}
+

@@ -1,0 +1,27 @@
+\begin{table}[!t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{1.2mm}
+    \renewcommand{\arraystretch}{1.35}
+    \resizebox{\linewidth}{!}{
+        \begin{tabular}{lrrrrrrrr}
+        \toprule
+        \multicolumn{1}{c}{\multirow{2}[4]{*}{Model}} & \multicolumn{2}{c}{TagMyNews title} &       & \multicolumn{2}{c}{AG News} &       & \multicolumn{2}{c}{Google News} \\
+        \cmidrule{2-3}\cmidrule{5-6}\cmidrule{8-9}      & \multicolumn{1}{c}{$K$=50} & \multicolumn{1}{c}{$K$=100} &       & \multicolumn{1}{c}{$K$=50} & \multicolumn{1}{c}{$K$=100} &       & \multicolumn{1}{c}{$K$=50} & \multicolumn{1}{c}{$K$=100} \\
+        \midrule
+        ProdLDA & 0.412 & 0.272 &       & 0.612 & 0.549 &       & 0.304 & 0.433 \\
+        WLDA  & 0.640 & 0.620 &       & 0.860 & 0.866 &       & 0.887 & 0.870 \\
+        CLNTM & 0.541 & 0.477 &       & 0.425 & 0.405 &       & 0.572 & 0.511 \\
+        NQTM  & 0.870 & 0.858 &       & 0.962 & 0.963 &       & 0.947 & 0.942 \\
+        WeTe  & 0.839 & 0.816 &       & 0.938 & 0.926 &       & 0.914 & 0.907 \\
+        \midrule
+        \textbf{TSCTM} & \textbf{0.946} & \textbf{0.945} &       & \textbf{0.986} & \textbf{0.987} &       & \textbf{0.974} & \textbf{0.974} \\
+        \bottomrule
+        \end{tabular}%
+    }
+    \caption{
+        Cosine similarity between topic distributions of original and augmented short texts.
+        The highest are in \textbf{bold}.
+    }
+    \label{tab_sim_topic_distribution}
+\end{table}

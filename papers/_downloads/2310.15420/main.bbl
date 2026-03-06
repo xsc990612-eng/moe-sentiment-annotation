@@ -1,0 +1,266 @@
+\begin{thebibliography}{41}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Bianchi et~al.(2020)Bianchi, Terragni, and Hovy}]{bianchi2020pre}
+Federico Bianchi, Silvia Terragni, and Dirk Hovy. 2020.
+\newblock Pre-training is a hot topic: Contextualized document embeddings
+  improve topic coherence.
+\newblock \emph{arXiv preprint arXiv:2004.03974}.
+
+\bibitem[{Blei et~al.(2003)Blei, Ng, and Jordan}]{blei2003latent}
+David~M Blei, Andrew~Y Ng, and Michael~I Jordan. 2003.
+\newblock Latent dirichlet allocation.
+\newblock \emph{Journal of machine Learning research}, 3(Jan):993--1022.
+
+\bibitem[{Breiman(2001)}]{breiman2001random}
+Leo Breiman. 2001.
+\newblock Random forests.
+\newblock \emph{Machine learning}, 45(1):5--32.
+
+\bibitem[{Cortes and Vapnik(1995)}]{cortes1995support}
+Corinna Cortes and Vladimir Vapnik. 1995.
+\newblock Support-vector networks.
+\newblock \emph{Machine learning}, 20(3):273--297.
+
+\bibitem[{Devlin et~al.(2018)Devlin, Chang, Lee, and
+  Toutanova}]{devlin2018bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018.
+\newblock Bert: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock \emph{arXiv preprint arXiv:1810.04805}.
+
+\bibitem[{Fang et~al.(2016)Fang, Macdonald, Ounis, and Habel}]{fang2016using}
+Anjie Fang, Craig Macdonald, Iadh Ounis, and Philip Habel. 2016.
+\newblock Using word embedding to evaluate the coherence of topics from twitter
+  data.
+\newblock In \emph{Proceedings of the 39th International ACM SIGIR conference
+  on Research and Development in Information Retrieval}, pages 1057--1060.
+
+\bibitem[{Feng et~al.(2022)Feng, Zhang, Ding, Rao, Xie, and
+  Wang}]{feng2022context}
+Jiachun Feng, Zusheng Zhang, Cheng Ding, Yanghui Rao, Haoran Xie, and Fu~Lee
+  Wang. 2022.
+\newblock Context reinforced neural topic modeling over short texts.
+\newblock \emph{Information Sciences}.
+
+\bibitem[{Grootendorst(2022)}]{grootendorst2022bertopic}
+Maarten Grootendorst. 2022.
+\newblock Bertopic: Neural topic modeling with a class-based tf-idf procedure.
+\newblock \emph{arXiv preprint arXiv:2203.05794}.
+
+\bibitem[{Hofmann(1999)}]{hofmann1999probabilistic}
+Thomas Hofmann. 1999.
+\newblock Probabilistic latent semantic indexing.
+\newblock In \emph{Proceedings of the 22nd annual international ACM SIGIR
+  conference on Research and development in information retrieval}, pages
+  50--57.
+
+\bibitem[{Kibriya et~al.(2004)Kibriya, Frank, Pfahringer, and
+  Holmes}]{kibriya2004multinomial}
+Ashraf~M Kibriya, Eibe Frank, Bernhard Pfahringer, and Geoffrey Holmes. 2004.
+\newblock Multinomial naive bayes for text categorization revisited.
+\newblock In \emph{Australasian Joint Conference on Artificial Intelligence},
+  pages 488--499. Springer.
+
+\bibitem[{Kingma and Welling(2013)}]{kingma2013auto}
+Diederik~P Kingma and Max Welling. 2013.
+\newblock Auto-encoding variational bayes.
+\newblock \emph{arXiv preprint arXiv:1312.6114}.
+
+\bibitem[{Lau et~al.(2014)Lau, Newman, and Baldwin}]{lau2014machine}
+Jey~Han Lau, David Newman, and Timothy Baldwin. 2014.
+\newblock Machine reading tea leaves: Automatically evaluating topic coherence
+  and topic model quality.
+\newblock In \emph{Proceedings of the 14th Conference of the European Chapter
+  of the Association for Computational Linguistics}, pages 530--539.
+
+\bibitem[{Lewis et~al.(2019)Lewis, Liu, Goyal, Ghazvininejad, Mohamed, Levy,
+  Stoyanov, and Zettlemoyer}]{lewis2019bart}
+Mike Lewis, Yinhan Liu, Naman Goyal, Marjan Ghazvininejad, Abdelrahman Mohamed,
+  Omer Levy, Ves Stoyanov, and Luke Zettlemoyer. 2019.
+\newblock Bart: Denoising sequence-to-sequence pre-training for natural
+  language generation, translation, and comprehension.
+\newblock \emph{arXiv preprint arXiv:1910.13461}.
+
+\bibitem[{Lin et~al.(2010)Lin, Zhao, Mei, and Han}]{lin2010pet}
+Cindy~Xide Lin, Bo~Zhao, Qiaozhu Mei, and Jiawei Han. 2010.
+\newblock Pet: a statistical model for popular events tracking in social
+  communities.
+\newblock In \emph{Proceedings of the 16th ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pages 929--938.
+
+\bibitem[{Lin et~al.(2020)Lin, Jiang, and Rao}]{lin2020copula}
+Lihui Lin, Hongyu Jiang, and Yanghui Rao. 2020.
+\newblock Copula guided neural topic modelling for short texts.
+\newblock In \emph{Proceedings of the 43rd International ACM SIGIR Conference
+  on Research and Development in Information Retrieval}, pages 1773--1776.
+
+\bibitem[{Ma et~al.(2012)Ma, Sun, Yuan, and Cong}]{ma2012topic}
+Zongyang Ma, Aixin Sun, Quan Yuan, and Gao Cong. 2012.
+\newblock Topic-driven reader comments summarization.
+\newblock In \emph{Proceedings of the 21st ACM international conference on
+  Information and knowledge management}, pages 265--274.
+
+\bibitem[{Mehrotra et~al.(2013)Mehrotra, Sanner, Buntine, and
+  Xie}]{mehrotra2013improving}
+Rishabh Mehrotra, Scott Sanner, Wray Buntine, and Lexing Xie. 2013.
+\newblock Improving lda topic models for microblogs via tweet pooling and
+  automatic labeling.
+\newblock In \emph{Proceedings of the 36th international ACM SIGIR conference
+  on Research and development in information retrieval}, pages 889--892.
+
+\bibitem[{Miao et~al.(2016)Miao, Yu, and Blunsom}]{miao2016neural}
+Yishu Miao, Lei Yu, and Phil Blunsom. 2016.
+\newblock Neural variational inference for text processing.
+\newblock In \emph{International conference on machine learning}, pages
+  1727--1736. PMLR.
+
+\bibitem[{Nan et~al.(2019)Nan, Ding, Nallapati, and Xiang}]{nan2019topic}
+Feng Nan, Ran Ding, Ramesh Nallapati, and Bing Xiang. 2019.
+\newblock Topic modeling with wasserstein autoencoders.
+\newblock \emph{arXiv preprint arXiv:1907.12374}.
+
+\bibitem[{Nguyen and Luu(2021)}]{nguyen2021contrastive}
+Thong Nguyen and Anh~Tuan Luu. 2021.
+\newblock Contrastive learning for neural topic model.
+\newblock \emph{Advances in Neural Information Processing Systems},
+  34:11974--11986.
+
+\bibitem[{Nigam et~al.(2000)Nigam, McCallum, Thrun, and
+  Mitchell}]{nigam2000text}
+Kamal Nigam, Andrew~Kachites McCallum, Sebastian Thrun, and Tom Mitchell. 2000.
+\newblock Text classification from labeled and unlabeled documents using em.
+\newblock \emph{Machine learning}, 39(2):103--134.
+
+\bibitem[{Phan et~al.(2008)Phan, Nguyen, and Horiguchi}]{phan2008learning}
+Xuan-Hieu Phan, Le-Minh Nguyen, and Susumu Horiguchi. 2008.
+\newblock Learning to classify short and sparse text \& web with hidden topics
+  from large-scale data collections.
+\newblock In \emph{Proceedings of the 17th international conference on World
+  Wide Web}, pages 91--100.
+
+\bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, and
+  Sutskever}]{radford2019language}
+Alec Radford, Jeff Wu, Rewon Child, David Luan, Dario Amodei, and Ilya
+  Sutskever. 2019.
+\newblock Language models are unsupervised multitask learners.
+
+\bibitem[{Raffel et~al.(2020)Raffel, Shazeer, Roberts, Lee, Narang, Matena,
+  Zhou, Li, Liu et~al.}]{raffel2020exploring}
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael
+  Matena, Yanqi Zhou, Wei Li, Peter~J Liu, et~al. 2020.
+\newblock Exploring the limits of transfer learning with a unified text-to-text
+  transformer.
+\newblock \emph{J. Mach. Learn. Res.}, 21(140):1--67.
+
+\bibitem[{Ramage et~al.(2010)Ramage, Dumais, and
+  Liebling}]{ramage2010characterizing}
+Daniel Ramage, Susan Dumais, and Dan Liebling. 2010.
+\newblock Characterizing microblogs with topic models.
+\newblock In \emph{Fourth international AAAI conference on weblogs and social
+  media}.
+
+\bibitem[{Ranganath et~al.(2014)Ranganath, Gerrish, and
+  Blei}]{ranganath2014black}
+Rajesh Ranganath, Sean Gerrish, and David Blei. 2014.
+\newblock Black box variational inference.
+\newblock In \emph{Artificial intelligence and statistics}, pages 814--822.
+  PMLR.
+
+\bibitem[{Reimers and Gurevych(2019)}]{reimers2019sentence}
+Nils Reimers and Iryna Gurevych. 2019.
+\newblock Sentence-bert: Sentence embeddings using siamese bert-networks.
+\newblock \emph{arXiv preprint arXiv:1908.10084}.
+
+\bibitem[{Sriram et~al.(2010)Sriram, Fuhry, Demir, Ferhatosmanoglu, and
+  Demirbas}]{sriram2010short}
+Bharath Sriram, Dave Fuhry, Engin Demir, Hakan Ferhatosmanoglu, and Murat
+  Demirbas. 2010.
+\newblock Short text classification in twitter to improve information
+  filtering.
+\newblock In \emph{Proceedings of the 33rd international ACM SIGIR conference
+  on Research and development in information retrieval}, pages 841--842.
+
+\bibitem[{Srivastava and Sutton(2017)}]{srivastava2017autoencoding}
+Akash Srivastava and Charles Sutton. 2017.
+\newblock Autoencoding variational inference for topic models.
+\newblock \emph{arXiv preprint arXiv:1703.01488}.
+
+\bibitem[{Vitale et~al.(2012)Vitale, Ferragina, and
+  Scaiella}]{vitale2012classification}
+Daniele Vitale, Paolo Ferragina, and Ugo Scaiella. 2012.
+\newblock Classification of short texts by deploying topical annotations.
+\newblock In \emph{European Conference on Information Retrieval}, pages
+  376--387. Springer.
+
+\bibitem[{Webber et~al.(2010)Webber, Moffat, and Zobel}]{webber2010similarity}
+William Webber, Alistair Moffat, and Justin Zobel. 2010.
+\newblock A similarity measure for indefinite rankings.
+\newblock \emph{ACM Transactions on Information Systems (TOIS)}, 28(4):1--38.
+
+\bibitem[{Weng et~al.(2010)Weng, Lim, Jiang, and He}]{weng2010twitterrank}
+Jianshu Weng, Ee-Peng Lim, Jing Jiang, and Qi~He. 2010.
+\newblock Twitterrank: finding topic-sensitive influential twitterers.
+\newblock In \emph{Proceedings of the third ACM international conference on Web
+  search and data mining}, pages 261--270.
+
+\bibitem[{Wright(1995)}]{wright1995logistic}
+Raymond~E Wright. 1995.
+\newblock Logistic regression.
+
+\bibitem[{Wu et~al.(2020)Wu, Li, Zhu, and Miao}]{wu2020short}
+Xiaobao Wu, Chunping Li, Yan Zhu, and Yishu Miao. 2020.
+\newblock Short text topic modeling with topic distribution quantization and
+  negative sampling decoder.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 1772--1782.
+
+\bibitem[{Xu et~al.(2015)Xu, Wang, Tian, Xu, Zhao, Wang, and Hao}]{xu2015short}
+Jiaming Xu, Peng Wang, Guanhua Tian, Bo~Xu, Jun Zhao, Fangyuan Wang, and
+  Hongwei Hao. 2015.
+\newblock Short text clustering via convolutional neural networks.
+\newblock In \emph{Proceedings of the 1st Workshop on Vector Space Modeling for
+  Natural Language Processing}, pages 62--69.
+
+\bibitem[{Yan et~al.(2013)Yan, Guo, Lan, and Cheng}]{yan2013biterm}
+Xiaohui Yan, Jiafeng Guo, Yanyan Lan, and Xueqi Cheng. 2013.
+\newblock A biterm topic model for short texts.
+\newblock In \emph{Proceedings of the 22nd international conference on World
+  Wide Web}, pages 1445--1456.
+
+\bibitem[{Yin and Wang(2014)}]{yin2014dirichlet}
+Jianhua Yin and Jianyong Wang. 2014.
+\newblock A dirichlet multinomial mixture model-based approach for short text
+  clustering.
+\newblock In \emph{Proceedings of the 20th ACM SIGKDD international conference
+  on Knowledge discovery and data mining}, pages 233--242.
+
+\bibitem[{Zeng et~al.(2018)Zeng, Li, Song, Gao, Lyu, and King}]{zeng2018topic}
+Jichuan Zeng, Jing Li, Yan Song, Cuiyun Gao, Michael~R Lyu, and Irwin King.
+  2018.
+\newblock Topic memory networks for short text classification.
+\newblock \emph{arXiv preprint arXiv:1809.03664}.
+
+\bibitem[{Zhao et~al.(2011)Zhao, Jiang, Weng, He, Lim, Yan, and
+  Li}]{zhao2011comparing}
+Wayne~Xin Zhao, Jing Jiang, Jianshu Weng, Jing He, Ee-Peng Lim, Hongfei Yan,
+  and Xiaoming Li. 2011.
+\newblock Comparing twitter and traditional media using topic models.
+\newblock In \emph{European conference on information retrieval}, pages
+  338--349. Springer.
+
+\bibitem[{Zhu et~al.(2018)Zhu, Feng, and Li}]{zhu2018graphbtm}
+Qile Zhu, Zheng Feng, and Xiaolin Li. 2018.
+\newblock Graphbtm: Graph enhanced autoencoded variational inference for biterm
+  topic model.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP 2018)}.
+
+\bibitem[{Zuo et~al.(2016)Zuo, Wu, Zhang, Lin, Wang, Xu, and
+  Xiong}]{zuo2016topic}
+Yuan Zuo, Junjie Wu, Hui Zhang, Hao Lin, Fei Wang, Ke~Xu, and Hui Xiong. 2016.
+\newblock Topic modeling of short texts: A pseudo-document view.
+\newblock In \emph{Proceedings of the 22nd ACM SIGKDD international conference
+  on knowledge discovery and data mining}, pages 2105--2114.
+
+\end{thebibliography}

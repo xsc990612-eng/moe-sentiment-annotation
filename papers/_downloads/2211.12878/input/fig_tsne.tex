@@ -1,0 +1,27 @@
+\begin{figure*}
+    \centering
+    \begin{subfigure}[b]{0.333\linewidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{input/img/theta_tsne_ProdLDA}
+        \caption{ProdLDA}
+        \label{fig_tsne_ProdLDA}
+    \end{subfigure}%
+    \begin{subfigure}[b]{0.333\linewidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{input/img/theta_tsne_NQTM}
+        \caption{NQTM}
+        \label{fig_tsne_NQTM}
+    \end{subfigure}%
+    \begin{subfigure}[b]{0.333\linewidth}
+        \centering
+        \includegraphics[width=0.8\linewidth]{input/img/theta_tsne_TSCTM}
+        \caption{\textbf{TSCTM}}
+        \label{fig_tsne_TSCTM}
+    \end{subfigure}%
+    \caption{
+        t-SNE visualization of learned topic distributions of original ({\color{red} $\blacktriangle$}) and augmented ({\color{blue} $\bullet$}) short texts.
+        Compared to ProdLDA and NQTM,
+        the points of TSCTM are better aggregated and separately scattered in the space.
+    }
+    \label{fig_tsne}
+\end{figure*}

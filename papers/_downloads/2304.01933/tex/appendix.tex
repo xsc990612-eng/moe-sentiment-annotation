@@ -1,0 +1,245 @@
+\subsection{Math Reasoning Prompt Templates}
+\label{sec:math_templates}
+We utilize ChatGPT to collect the math reasoning data for fine-tuning. Table \ref{tab:p_math} show the prompt template used to query ChatGPT. The expression "Please give the steps" is employed to guide ChatGPT to generate reasoning steps, thus, we can use the rationale information to fine-tune adapters. "Give the arabic numerals as the answer." is utilized to guide ChatGPT to generate arabic numbers as the final answer making it easier to extract the answer from the outputs.
+
+
+\begin{table*}[t]\centering
+%\footnotesize
+\small
+\begin{tabular}{lp{13cm}}\hline
+Template &  [QUESTION] Please give the steps and the arabic numerals as the answer. \\
+\hline
+Prompt & Albert is wondering how much pizza he can eat in one day. He buys 2 large pizzas and 2 small pizzas. A large pizza has 16 slices and a small pizza has 8 slices. If he eats it all, how many pieces does he eat that day? 
+
+Please give the steps and the arabic numerals as the answer. \\ \hline
+
+ChatGPT Output & To solve the problem, we need to first find out how many slices are in 2 large pizzas and 2 small pizzas: 2 large pizzas x 16 slices per pizza = 32 slices
+
+2 small pizzas x 8 slices per pizza = 16 slices. 
+
+Next, we add the number of slices in each size pizza to find the total number of slices: 32 slices + 16 slices = 48 slices. 
+
+Therefore, if Albert eats all 2 large pizzas and 2 small pizzas, he will eat 48 slices of pizza that day. 
+
+Answer: 48 slices. \\ 
+
+
+\hline
+\end{tabular}
+\caption{The prompt template used to collect math reasoning dataset for fine-tuning. An example from GSM8K is also included.}
+\label{tab:p_math}
+\end{table*}
+
+\subsection{Commonsense Data Templates}
+\label{sec:commonsense_templates}
+
+As each dataset in the commonsense reasoning domain entails distinct tasks, we adopt a structured template by initially describing the task’s goal, followed by the corresponding content and answer. Table \ref{tab:p_commonsense} shows the templates used to collect commonsense reasoning data for fine-tuning. 
+
+\begin{table*}[t]\centering
+\small
+\begin{tabular}{lp{13cm}}\hline
+Dataset & Fine-tuning Data Template \\
+\hline
+BoolQ & Please answer the following question with true or false, question: [QUESTION]
+
+Answer format: true/false
+
+the correct answer is [ANSWER] \\ \hline
+
+PIQA & Please choose the correct solution to the question: [QUESTION]
+
+Solution1: [SOLUTION\_1]
+
+Solution2: [SOLUTION\_2]
+
+Answer format: solution1/solution2 
+
+the correct answer is [ANSWER]\\ \hline
+SIQA & Please choose the correct answer to the question: [QUESTION]
+
+Answer1: [ANSWER\_1]
+
+Answer2: [ANSWER\_2]
+
+Answer3: [ANSWER\_3]
+
+Answer format: answer1/answer2/answer3 
+
+the correct answer is [ANSWER]\\ \hline
+HellaSwag & Please choose the correct ending to complete the given sentence: [ACTIVITY\_lABEL]: [CONTEXT]
+
+Ending1: [ENDING\_1] 
+
+Ending2: [ENDING\_2] 
+
+Ending3: [ENDING\_3] 
+
+Ending4: [ENDING\_4] 
+
+Answer format: ending1/ending2/ending3/ending4 
+
+the correct answer is [ANSWER]\\ \hline
+WinoGrande &  Please choose the correct answer to fill in the blank to complete the given sentence: [SENTENCE]
+
+Option1: [OPTION\_1]
+
+Option2: [OPTION\_2]
+
+the correct answer is [ANSWER]\\ \hline
+ARC-e\&ARC-c & Please choose the correct answer to the question: [QUESTION] 
+
+Answer1: [ANSWER\_1]
+
+Answer2: [ANSWER\_2]
+
+Answer3: [ANSWER\_3]
+
+Answer4: [ANSWER\_4]
+
+Answer format: answer1/answer2/answer3/answer4
+
+the correct answer is [ANSWER]
+\\    \hline
+OBQA &     Please choose the correct answer to the question: [QUESTION] 
+
+Answer1: [ANSWER\_1]
+
+Answer2: [ANSWER\_2]
+
+Answer3: [ANSWER\_3]
+
+Answer4: [ANSWER\_4]
+
+Answer format: answer1/answer2/answer3/answer4
+
+the correct answer is [ANSWER]  \\    \hline
+
+
+
+\hline
+\end{tabular}
+\caption{The data template of each dataset used to create commonsense reasoning data for fine-tuning.}
+\label{tab:p_commonsense}
+\end{table*}
+
+\subsection{Placement Analysis}
+\label{placement_analysis}
+
+Table \ref{tab:placement_results} shows the performance regarding the placement of adapters in various locations on math reasoning datasets. The fine-tuning dataset utilized for this study is Math10K. Meanwhile, the base models employed is LLaMA-7B. We can observe that for the Series Adapter, the best position is to place it after the MLP layers, achieving an average accuracy of $59.5\%$ on the math reasoning datasets. As for the Parallel Adapter, when we place it within the MLP layers, it achieves the best performance of $61.7\%$. Regarding LoRA, we need to insert it simultaneously into both the Multi-head Attention layers and MLP layers to achieve the best performance of $60\%$.
+
+\begin{table*}[t]\centering
+% \setlength{\tabcolsep}{3.5pt}
+% \small
+\begin{tabular}{llccccccc}
+\hline
+Model & Location & MultiArith  &GSM8K &AddSub &AQuA &SingleEq &SVAMP & Average \\\hline
+
+% GPT-3.5 &  - & - &  {83.8}  & {56.4}& {85.3}& {38.9} & {88.1} & {69.9} & 70.4\\
+% \hline
+
+\multirow{3}{*}{Series}& Attn & 92.3 & 32.0 & 80.0 & 16.9 & 80.5 & 47.9 & 58.3 \\
+& MLP  & 92.8 & 33.3 & 80.0 & 15.0 & 83.5 & 52.3 & 59.5 \\
+& Both & 94 & 29.8 & 84.1 & 17.3 & 83.5 & 45.1 & 59.0\\
+\hline
+
+\multirow{3}{*}{Parallel}& Attn & 94.5 & 33.5 & 83.0 & 17.3 & 80.5 & 46.9 & 59.3 \\
+& MLP  &94.5& 35.3& \textbf{86.6}& \textbf{18.1}& \textbf{86.0}& \textbf{49.6}& \textbf{61.7 }\\
+& Both &94.3& 30.2& 84.8& 17.7& 84.3& 47.2& 59.8\\
+
+\hline
+
+\multirow{3}{*}{LoRA}& Attn &94.2& 35.3& 79.7& 16.9& 78.7& 45.9& 58.5\\
+& MLP & 95.8& 35.0& 80.0& 15.7& 81.7& 47.0& 59.2 \\
+& Both & \textbf{96.2} & \textbf{35.6} & 80.5 & 15.7 & 82.3 & \textbf{49.6} & 60.0\\
+
+\hline
+\end{tabular}
+\caption{An evaluation of the accuracy regarding the placement of adapters in various locations is conducted on math reasoning datasets. The fine-tuning dataset used for this analysis is Math10K. In this context, "Attn" refers to the multi-head attention layer, while "MLP" denotes the MLP layer. The base model employed for this study is LLaMA-7B.
+}
+\label{tab:placement_results}
+
+\end{table*}
+
+
+\subsection{Configuration Analysis}
+\label{configuration_analysis}
+
+Table \ref{tab:configuration_results} shows the accuracy comparison regarding different settings of variable for PEFT methods on math reasoning datasets. The fine-tuning dataset used for this study is Math10K. It can be noted that when the number of virtual tokens in Prefix-Tuning is set to 10, Prefix-Tuning attains an average accuracy of $42.0\%$ on math reasoning datasets. By configuring the bottleneck dimension to 256, Series and Parallel Adapter demonstrate the highest level of performance. However, when the bottleneck size is increased to 512, the accuracy of both Series and Parallel Adapter decreases. The typical setting for LoRA rank is set to 8, but we have discovered that a larger rank can enhance the performance of LoRA. Remarkably, when the rank is increased to 32, LoRA achieves an accuracy of $61.9\%$.
+
+\begin{table*}[t]\centering
+% \setlength{\tabcolsep}{3.5pt}
+% \small
+\begin{tabular}{llccccccc}
+\hline
+Model & Variable & MultiArith  &GSM8K &AddSub &AQuA &SingleEq &SVAMP & Average \\\hline
+
+% GPT-3.5 &  - & - &  {83.8}  & {56.4}& {85.3}& {38.9} & {88.1} & {69.9} & 70.4\\
+% \hline
+
+
+\multirow{4}{*}{Prefix}& vt=10 & 63.2&	24.4&	57.0&	14.2&	55.3&	38.1&	42.0 \\
+& vt=20  & 60.3&	22.9&	46.1&	16.1&	51.8&	30.6&	38.0\\
+& vt=30 & 51.2&	16.9&	42.3&	15.4&	41.9&	31.1&	33.1\\
+& vt=40 & 54.2&	17.8&	49.6&	\textbf{21.7}&	52.0&	33.2&	38.1 \\
+
+\hline
+
+\multirow{4}{*}{Series}& bn=64 & 93.0 &31.6&	80.5&	14.6&	79.9&	44.1&	57.3 \\
+& bn=128  & 93.8&	33.4&	81.5&	18.5&	79.9&	48.1&	59.2 \\
+& bn=256 & 92.8&	33.3&	80.0&	15.0&	83.5&	\textbf{52.3}&	59.5 \\
+& bn=512 & 95.3&	33.7&	77.2&	14.9&	76.6&	42.0&	56.6 \\
+
+\hline
+
+\multirow{4}{*}{Parallel}& bn=64 & 92.7&	36.8&	77.5&	16.9&	81.9&	48.5&	59.1 \\
+& bn=128  &95.8	&36.9&	83.0&	17.7&	83.3&	47.8&	60.8 \\
+& bn=256 &94.5&	35.3&	86.6&	18.1&	\textbf{86.0}&	49.6&	61.7 \\
+& bn=512 &95.0&	31.5&	81.8&	14.6&	81.5&	43.4&	58.0 \\
+\hline
+
+\multirow{4}{*}{LoRA}& r=4 & 95.2&	34.7&	78.5&	16.1&	77.8&	45.4&	57.9 \\
+& r=8  &\textbf{96.2}&	35.6&	80.5&	15.7&	82.3&	49.6&	60.0 \\
+& r=16 & 95.5&	36.2&	82.8&	13.8&	84.4&	50.9&	60.6\\
+& r=32 &95.0&	\textbf{37.5}&	\textbf{83.3}&	18.9&	84.4&	52.1&	\textbf{61.9} \\
+
+\hline
+\end{tabular}
+\caption{The accuracy comparison regarding different settings of variable for PEFT methods on math reasoning datasets. The fine-tuning dataset used for this analysis is Math10K. In this context, "vt" refers to the number of virtual tokens, "bn" denotes the bottleneck size, while "r" is the LoRA rank. The base model employed for this study is LLaMA-7B.
+}
+\label{tab:configuration_results}
+
+\end{table*}
+
+
+\subsection{Qualitative Examples}
+\label{sec:examples}
+
+We will show examples randomly sampled from math reasoning and commonsense reasoning datasets in this section. 
+
+\input{examples/multiarith}
+
+\input{examples/gsm8k}
+
+\input{examples/addsub}
+
+\input{examples/aqua}
+
+\input{examples/singleeq}
+
+\input{examples/svamp}
+
+\input{examples/boolq}
+
+\input{examples/piqa}
+
+\input{examples/siqa}
+
+\input{examples/hellaswag}
+
+\input{examples/winogrande}
+
+\input{examples/arc-e}
+
+\input{examples/arc-c}
+
+\input{examples/obqa}

@@ -1,0 +1,51 @@
+
+%% Background: LLM, FULL TUNING,
+Large language models (LLMs), such as ChatGPT~\cite{openai-chatgpt-2022} and GPT-4~\cite{openai-gpt4-2023}, have demonstrated unprecedented performance across various natural language processing (NLP) tasks~\cite{qin-chatgpt-2023} and multi-modal tasks~\cite{hugginggpt}. These LLMs often possess sizes exceeding hundreds of billions of parameters and are closed-source. Consequently, this has spurred the development of accessible and cost-effective alternatives such as LLaMA~\cite{llama}.
+These alternatives involve fine-tuning open-source LLMs utilizing either task-specific data (e.g., ChatDoctor~\cite{yunxiang2023chatdoctor}) or instructional data (e.g., Alpaca~\cite{alpaca}). However, full-model fine-tuning (FFT) is computationally and storage-intensive, thereby presenting significant challenges in practical implementation.
+
+%% Background: PEFT -> Motivation
+% Before Alpaca, a compelling solution known as parameter-efficient fine-tuning (PEFT)~\cite{adapters} has emerged, 
+
+% \sj{this is perhaps wrong. PEFT is still very popular in the LLM region.}
+Prior to the emergence of FFT of LLMs (e.g., LLaMA), a compelling solution called parameter-efficient fine-tuning (PEFT)~\cite{adapters} has been proposed in the NLP field, specifically for pre-trained models (e.g., BERT~\cite{devlin2018bert}), offering a promising approach for efficiently fine-tuning LLMs. 
+The advantage of PEFT lies in its ability to fine-tune only a small set of external parameters rather than the entire backbone model while still achieving comparable or even superior performance~\cite{peft}.
+Moreover, PEFT can effectively mitigate catastrophic forgetting in comparison to FFT~\cite{adamix}.
+As shown in Table~\ref{tab:peft_category}, the advantage of PEFT has resulted in the developing of diverse PEFT modules, encompassing series adapters~\cite{adapters, adamix, sparseadapter, lets}, parallel adapters~\cite{parallel_adapter}, reparameterization-based methods~\cite{lora, krona}, and prompt-based learning methods~\cite{prompt_tuning, prefix}.
+% \sj{PEFT methods are less prone to catastrophic forgetting.}
+
+By incorporating these PEFT modules into backbone models (i.e., LLMs), we can capitalize on the remarkable capabilities of backbone models without requiring extensive computational resources. 
+This opens up opportunities for a broader range of applications, enabling even those with limited access to high-performance computing to harness the power of LLMs in their specific tasks.
+Despite the success of PEFT for pre-trained models, it remains unclear which PEFT module, in combination with which layer and hyperparameter configuration, is most suitable for a given task or dataset when meeting LLMs (e.g., LLaMA~\cite{llama}). Therefore, further investigation is needed to determine the optimal PEFT setup that maximizes performance across different tasks and datasets.
+
+Motivated by this, in this paper, we conduct a comprehensive empirical study of PEFT of three representative open-source LLMs, including BLOOM~\cite{bloom}, GPT-J~\cite{gpt-j}, and LLaMA~\cite{llama}.
+% \sj{I do not agree with this as it sounds like a general statement. You should mention that you only considered three types of foundations.}
+Specifically, we undertake an empirical study to address the following three research questions: ($i$) What is the optimal placement and configuration of different PEFT methods? ($ii$) How's the performance of different adapters across downstream tasks? And ($iii$) What are the differences in performance between in-distribution (ID) and out-of-distribution (OOD) scenarios for PEFT methods? 
+% \sj{The second point is the most interesting one. You could highlight this line by saying some of the key insights of your experiments.}
+The findings of our study are as follows: 
+\begin{enumerate}
+    \item \textbf{The optimal placement for the series adapter, parallel adapter, and LoRA is after the MLP layers, parallel with the MLP layers, and located after both the Attention layers and MLP layers simultaneously, respectively};
+    \vspace{-5pt}
+    \item \textbf{Smaller language models with the PEFT approach can attain competitive or superior performance on specific tasks compared to larger language models.
+    For instance, LLaMA-13B with LoRA can outperform GPT-3.5 (>175B) on MultiArith, AddSub, and SingleEq
+    }; 
+    \vspace{-5pt}
+    % with a smaller number of trainable parameters when compared to larger language models}; 
+    %\sj{Ehm. The natural comparison is smaller and larger models. Maybe rephrase this?}
+    \item \textbf{The ID fine-tuned LLaMA-13B with adapters outperforms ChatGPT on commonsense reasoning tasks indicating that smaller language models have the potential to outperform larger language models on specific tasks with ID fine-tunig data.} 
+    % \sj{I am not convinced about these findings unless you ground them with reasoning, a summary of results, etc. W/o these, to me, these sentences are zero entropy.}
+    %\sj{Also, what do you mean by outperforming? How do you compare? ID fine-tuned smaller LM vs no fine tuned large LM? Is this comparison even a fair one? Do not we want LM to be more zero-shot or few-shot ICL capable?}
+\end{enumerate}
+
+
+%% Contribution
+Our contributions can be summarized as follows:
+\begin{itemize}
+    \item We conduct a comprehensive empirical study of various PEFT methods applied in different open-source LLMs. 
+    \vspace{-5pt}
+    \item To facilitate our empirical study, we construct two high-quality training datasets to enhance PEFT performance in math reasoning and commonsense reasoning tasks. 
+    \vspace{-5pt}
+    % \sj{Until here, I guess there is no prior discussion on the dataset you created.}
+    \item We develop a user-friendly framework, LLM-Adapter, seamlessly integrates diverse adapters into LLMs, empowering researchers to implement adapter-based PEFT methods for a wide range of tasks. %\sj{How challenging it was for you to do that? Can anyone do it?}
+    \vspace{-5pt}
+    \item We conduct extensive experiments to answer the three research questions to serve as inspiration for future research. %\sj{What are those key questions?}
+\end{itemize}

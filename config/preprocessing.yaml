@@ -1,0 +1,70 @@
+# 数据预处理配置
+
+base_cleaning:
+  remove_html: true
+  fix_encoding: true
+  remove_control_chars: true
+  remove_urls: true
+  remove_emails: true
+  normalize_whitespace: true
+  truncate_length: 2000
+
+ml_cleaning:
+  lowercase: true
+  remove_punctuation: true
+  remove_stopwords: true
+  stemming: false
+  min_token_length: 2
+  max_token_length: 20
+  preserve_negation: true
+
+instruction_formatting:
+  system_prompt: "You are a helpful assistant for sentiment analysis."
+  task_description: "Analyze the sentiment of the following product review."
+  output_format: "json"
+
+# 停用词列表
+stopwords:
+  - i
+  - me
+  - my
+  - we
+  - you
+  - he
+  - she
+  - it
+  - they
+  - the
+  - a
+  - an
+  - and
+  - or
+  - but
+  - in
+  - on
+  - at
+  - is
+  - are
+  - was
+  - were
+  - be
+  - been
+  - have
+  - has
+  - this
+  - that
+  - to
+  - of
+  - for
+
+# 否定词（保留）
+negation_words:
+  - not
+  - no
+  - never
+  - neither
+  - nobody
+  - nothing
+  - hardly
+  - barely
+  - "n't"

@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2410.03071",
+  "title": "Enhancing Short-Text Topic Modeling with LLM-Driven Context Expansion and Prefix-Tuned VAEs",
+  "authors": ["Pritom Saha Akash", "Kevin Chen-Chuan Chang"],
+  "abstract": "Topic modeling is a powerful technique for uncovering hidden themes within a collection of documents. However, the effectiveness of traditional topic models often relies on sufficient word co-occurrence, which is lacking in short texts.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2024-10-04",
+  "venue": "EMNLP/ACL顶会级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

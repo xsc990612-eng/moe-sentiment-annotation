@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1912.06806",
+  "title": "SemEval-2013 Task 2: Sentiment Analysis in Twitter",
+  "authors": ["Preslav Nakov", "Zornitsa Kozareva", "Alan Ritter", "Sara Rosenthal", "Veselin Stoyanov", "Theresa Wilson"],
+  "abstract": "In recent years, sentiment analysis in social media has attracted a lot of research interest and has been used for a number of applications. Unfortunately, research has been hindered by the lack of suitable datasets.",
+  "score": 5,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2019-12-14",
+  "venue": "SemEval 2013",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

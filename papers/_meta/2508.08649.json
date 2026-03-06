@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2508.08649",
+  "title": "LLaMA-Based Models for Aspect-Based Sentiment Analysis",
+  "authors": ["Jakub Šmíd", "Pavel Přibáň", "Pavel Král"],
+  "abstract": "While large language models (LLMs) show promise for various tasks, their performance in compound aspect-based sentiment analysis (ABSA) tasks lags behind fine-tuned models. However, the potential of LLMs fine-tuned for ABSA remains unexplored.",
+  "score": 4,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2025-08-12",
+  "venue": "arXiv/ACL会议级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

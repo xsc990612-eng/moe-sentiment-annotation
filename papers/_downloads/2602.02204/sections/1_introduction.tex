@@ -1,0 +1,33 @@
+\section{Introduction}
+
+Traditional large language models (LLMs)~\cite{gpt4, gemini, qwen3} have achieved remarkable performance in language understanding and reasoning tasks, such as question answering~\cite{nqa, longbench}, summarization~\cite{sumbench, qmsum}, and code generation~\cite{code1}. However, LLMs are constrained to text-only modalities, especially for the output. The growing demand for processing multimodal data has motivated the development of multimodal models that extend LLMs with encoders and decoders for diverse modalities~\cite{Qwen-Image, hunyuanimage, GLMImage2026, Ming-Flash-Omni}. A key trend is the emergence of \textit{any-to-any multimodal models}~\cite{Qwen2.5-Omni, Qwen3-Omni, Ming-Flash-Omni, LongCat-Flash-Omni}, unified architectures that seamlessly understand and generate across text, images, video, and audio through end-to-end training (Figure~\ref{fig:omni overview}). This unification enables more flexible cross-modal reasoning and interaction compared to separate understanding and generation pipelines. Recent any-to-any models have achieved SOTA performance across multimodal understanding tasks such as image captioning~\cite{visualgpt, promptcap}, visual question answering~\cite{shao2023prompting, schwenk2022okvqa}, and voice-based assistance~\cite{chen2024internvl, li2024llava}, as well as generation tasks including image editing~\cite{liu2025step1x, kawar2023imagic}, speech translation~\cite{chen2023blaser, chen2024llast}, and text-to-speech synthesis~\cite{voicebench, wang2025spark}.
+
+\begin{figure}[!t]
+	% \setlength{\abovecaptionskip}{0.1cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/omni_model_no_caption.pdf}
+	\caption{Any-to-any multimodal model architecture.}
+	\label{fig:omni overview}
+	\vspace{-3mm}
+\end{figure}
+
+The emergence of these any-to-any patterns leads to more complex model structures than those of traditional LLMs. For example, to support audio generation, modern any-to-any models such as Qwen-Omni~\cite{Qwen2.5-Omni, Qwen3-Omni} adopt a Thinker–Talker architecture that connects two autoregressive (AR) LLMs, one dedicated to generating text tokens and the other to generating audio tokens. To support image generation, models like GLM-Image~\cite{GLMImage2026} typically use an AR LLM to understand the input and then connect it to a diffusion transformer (DiT)~\cite{DiT} for visual synthesis. More advanced any-to-any models further integrate multiple AR and DiT components to simultaneously support both audio and visual outputs within a unified pipeline~\cite{Ming-Flash-Omni, Ming-Omni}.
+
+Such complexity in model structure introduces substantial challenges for efficient model serving. Existing serving frameworks are typically specialized for a single generation paradigm. LLM serving frameworks such as vLLM~\cite{vllm} and SGLang~\cite{sglang} are optimized for autoregressive LLM decoding and designed for text-only generation, while diffusion serving frameworks~\cite{diffusers, fang2024xdit} are optimized for DiT denoising and designed for image and video generation. As a result, these frameworks lack native support for any-to-any pipelines that involve multiple autoregressive LLMs, DiT models, or other specialized neural components that must interact in customized ways to produce multi-modal outputs. Developers are thus unable to leverage these frameworks and instead resort to custom implementations that are tightly coupled with specific models, resulting in poor performance and limited extensibility.
+
+
+To address the challenges, we propose \name{}, a fully disaggregated serving system for any-to-any models, featuring a stage abstraction frontend and stage execution backend. Unlike existing LLM serving frameworks that operate on a single AR decoding or DiT denoising stage, \name{} supports complex any-to-any architectures by introducing the concept of a \emph{stage graph}. Through \name{}'s stage abstraction, users can decompose an any-to-any model into multiple stages and explicitly define the pipeline as a stage graph. The nodes represent model stages (e.g., AR or DiT), and edges correspond to user-defined functions that transform and route intermediate data to subsequent stages. 
+
+Given this stage graph specification, \name{} delivers efficient serving for any-to-any models by leveraging a disaggregated stage-execution backend that optimizes execution and resource utilization across stages. 
+Each stage is independently served by a specialized execution engine, in which vLLM for LLM stages and a dedicated diffusion engine for DiT stages. Each engine performs per-stage request batching to maximize resource utilization. Users can flexibly allocate computing accelerators and memory resources to each stage according to its computational characteristics.
+To support the disaggregated execution across the entire pipeline, \name{} employs a unified connector between stages for flexible and customized intermediate data transfer. 
+Our evaluation shows that \name{} achieves substantial performance improvements across diverse multimodal models. For Qwen3-Omni, \name{} reduces job completion time by up to 91.4\% compared to baseline method.
+
+To summarize, we make the following contributions.
+\squishlist
+\item We introduce \name{}, a fully disaggregated serving system for any-to-any multimodal models. \name{} propose a stage graph abstraction, enabling native support for multi-stage model pipelines.
+
+\item We present a stage execution backend that enables stage-wise optimizations, a unified connector for data transfer, and a diffusion engine for visual generation.
+
+\item Our experiments demonstrate that \name{} consistently outperforms baselines across diverse any-to-any models and tasks.
+\squishend

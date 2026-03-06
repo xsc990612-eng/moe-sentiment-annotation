@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2306.08302",
+  "title": "Unifying Large Language Models and Knowledge Graphs: A Roadmap",
+  "authors": ["Shirui Pan", "Linhao Luo", "Yufei Wang", "Chen Chen", "Jiapu Wang", "Xindong Wu"],
+  "abstract": "Large language models (LLMs), such as ChatGPT and GPT4, are making new waves in the field of natural language processing and artificial intelligence. However, LLMs are black-box models, which often fall short of capturing and accessing factual knowledge.",
+  "score": 5,
+  "source_term": "knowledge distillation LLM agent",
+  "direction": "knowledge-distillation-agent",
+  "published": "2023-06-14",
+  "venue": "TKDE/CSUR顶级综述",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

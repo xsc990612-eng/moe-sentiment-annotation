@@ -1,0 +1,258 @@
+\begin{thebibliography}{51}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{AskariHemmat et~al.(2022)AskariHemmat, Hemmat, Hoffman, Lazarevich, Saboori, Mastropietro, Sah, Savaria, and David}]{askarihemmat2022qreg}
+MohammadHossein AskariHemmat, Reyhane~Askari Hemmat, Alex Hoffman, Ivan Lazarevich, Ehsan Saboori, Olivier Mastropietro, Sudhakar Sah, Yvon Savaria, and Jean-Pierre David. 2022.
+\newblock Qreg: On regularization effects of quantization.
+\newblock \emph{arXiv preprint arXiv:2206.12372}.
+
+\bibitem[{AutoGPTQ(2024)}]{autogptq_2024}
+AutoGPTQ. 2024.
+\newblock Autogptq.
+\newblock \url{https://github.com/AutoGPTQ/AutoGPTQ}.
+
+\bibitem[{Beeching et~al.(2023)Beeching, Fourrier, Habib, Han, Lambert, Rajani, Sanseviero, Tunstall, and Wolf}]{open-llm-leaderboard}
+Edward Beeching, Clémentine Fourrier, Nathan Habib, Sheon Han, Nathan Lambert, Nazneen Rajani, Omar Sanseviero, Lewis Tunstall, and Thomas Wolf. 2023.
+\newblock Open llm leaderboard.
+\newblock \url{https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard}.
+
+\bibitem[{Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, Dhariwal, Neelakantan, Shyam, Sastry, Askell et~al.}]{brown2020language}
+Tom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared~D Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, et~al. 2020.
+\newblock Language models are few-shot learners.
+\newblock \emph{Advances in neural information processing systems}, 33:1877--1901.
+
+\bibitem[{Cheng et~al.(2023)Cheng, Cai, Lv, and Shen}]{cheng2023teq}
+Wenhua Cheng, Yiyang Cai, Kaokao Lv, and Haihao Shen. 2023.
+\newblock Teq: Trainable equivalent transformation for quantization of llms.
+\newblock \emph{arXiv preprint arXiv:2310.10944}.
+
+\bibitem[{Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick, and Tafjord}]{clark2018think}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and Oyvind Tafjord. 2018.
+\newblock Think you have solved question answering? try arc, the ai2 reasoning challenge.
+\newblock \emph{arXiv preprint arXiv:1803.05457}.
+
+\bibitem[{Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano et~al.}]{cobbe2021training}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et~al. 2021.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}.
+
+\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and Zettlemoyer}]{dettmers2023qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. 2023.
+\newblock Qlora: Efficient finetuning of quantized llms.
+\newblock In \emph{Thirty-seventh Conference on Neural Information Processing Systems}.
+
+\bibitem[{Esser et~al.(2019)Esser, McKinstry, Bablani, Appuswamy, and Modha}]{esser2019learned}
+Steven~K Esser, Jeffrey~L McKinstry, Deepika Bablani, Rathinakumar Appuswamy, and Dharmendra~S Modha. 2019.
+\newblock Learned step size quantization.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Frantar and Alistarh(2023)}]{frantar2023sparsegpt}
+Elias Frantar and Dan Alistarh. 2023.
+\newblock Sparsegpt: Massive language models can be accurately pruned in one-shot.
+\newblock In \emph{International Conference on Machine Learning}, pages 10323--10337. PMLR.
+
+\bibitem[{Frantar et~al.(2022)Frantar, Ashkboos, Hoefler, and Alistarh}]{frantar2022optq}
+Elias Frantar, Saleh Ashkboos, Torsten Hoefler, and Dan Alistarh. 2022.
+\newblock Optq: Accurate quantization for generative pre-trained transformers.
+\newblock In \emph{The Eleventh International Conference on Learning Representations}.
+
+\bibitem[{Fu et~al.(2023)Fu, Yang, So, Lam, Bing, and Collier}]{fu2023effectiveness}
+Zihao Fu, Haoran Yang, Anthony Man-Cho So, Wai Lam, Lidong Bing, and Nigel Collier. 2023.
+\newblock On the effectiveness of parameter-efficient fine-tuning.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 37(11):12799--12807.
+
+\bibitem[{Gao et~al.(2023)Gao, Tow, Abbasi, Biderman, Black, DiPofi, Foster, Golding, Hsu, Le~Noac'h, Li, McDonell, Muennighoff, Ociepa, Phang, Reynolds, Schoelkopf, Skowron, Sutawika, Tang, Thite, Wang, Wang, and Zou}]{eval-harness}
+Leo Gao, Jonathan Tow, Baber Abbasi, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster, Laurence Golding, Jeffrey Hsu, Alain Le~Noac'h, Haonan Li, Kyle McDonell, Niklas Muennighoff, Chris Ociepa, Jason Phang, Laria Reynolds, Hailey Schoelkopf, Aviya Skowron, Lintang Sutawika, Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou. 2023.
+\newblock \href {https://doi.org/10.5281/zenodo.10256836} {A framework for few-shot language model evaluation}.
+
+\bibitem[{Hao et~al.(2024)Hao, Liu, Wang, and Hu}]{hao2024toolkengpt}
+Shibo Hao, Tianyang Liu, Zhen Wang, and Zhiting Hu. 2024.
+\newblock Toolkengpt: Augmenting frozen language models with massive tools via tool embeddings.
+\newblock \emph{Advances in neural information processing systems}, 36.
+
+\bibitem[{Hendrycks et~al.(2020)Hendrycks, Burns, Basart, Zou, Mazeika, Song, and Steinhardt}]{hendrycks2020measuring}
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt. 2020.
+\newblock Measuring massive multitask language understanding.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Hooper et~al.(2024)Hooper, Kim, Mohammadzadeh, Mahoney, Shao, Keutzer, and Gholami}]{hooper2024kvquant}
+Coleman Hooper, Sehoon Kim, Hiva Mohammadzadeh, Michael~W Mahoney, Yakun~Sophia Shao, Kurt Keutzer, and Amir Gholami. 2024.
+\newblock Kvquant: Towards 10 million context length llm inference with kv cache quantization.
+\newblock \emph{arXiv preprint arXiv:2401.18079}.
+
+\bibitem[{Houlsby et~al.(2019)Houlsby, Giurgiu, Jastrzebski, Morrone, De~Laroussilhe, Gesmundo, Attariyan, and Gelly}]{houlsby2019parameter}
+Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin De~Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019.
+\newblock Parameter-efficient transfer learning for nlp.
+\newblock In \emph{International Conference on Machine Learning}, pages 2790--2799. PMLR.
+
+\bibitem[{Hu et~al.(2022)Hu, Shen, Wallis, Allen{-}Zhu, Li, Wang, Wang, and Chen}]{lora2022}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen{-}Zhu, Yuanzhi Li, Shean Wang, Lu~Wang, and Weizhu Chen. 2022.
+\newblock \href {https://openreview.net/forum?id=nZeVKeeFYf9} {Lora: Low-rank adaptation of large language models}.
+\newblock In \emph{ICLR}. OpenReview.net.
+
+\bibitem[{Intel(2024)}]{gaudi3_2024}
+Intel. 2024.
+\newblock Intel gaudi 3 ai accelerator white paper.
+\newblock \url{https://www.intel.com/content/www/us/en/content-details/817486/intel-gaudi-3-ai-accelerator-white-paper.html}.
+\newblock Accessed: 2024-04-15.
+
+\bibitem[{Kim et~al.(2023)Kim, Yang, Kim, Hong, and Park}]{hydra}
+Sanghyeon Kim, Hyunmo Yang, Younghyun Kim, Youngjoon Hong, and Eunbyung Park. 2023.
+\newblock \href {https://doi.org/10.48550/ARXIV.2309.06922} {Hydra: Multi-head low-rank adaptation for parameter efficient fine-tuning}.
+\newblock \emph{CoRR}, abs/2309.06922.
+
+\bibitem[{Lee et~al.(2023)Lee, Hunter, and Ruiz}]{lee2023platypus}
+Ariel Lee, Cole Hunter, and Nataniel Ruiz. 2023.
+\newblock Platypus: Quick, cheap, and powerful refinement of llms.
+\newblock In \emph{NeurIPS 2023 Workshop on Instruction Tuning and Instruction Following}.
+
+\bibitem[{Lee et~al.(2024)Lee, Jin, Kim, Kim, and Park}]{lee2024owq}
+Changhun Lee, Jungyu Jin, Taesu Kim, Hyungjun Kim, and Eunhyeok Park. 2024.
+\newblock Owq: Outlier-aware weight quantization for efficient fine-tuning and inference of large language models.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, volume~38, pages 13355--13364.
+
+\bibitem[{Lee et~al.(2021)Lee, Kang, Lee, Kim, Lee, Seo, Yoon, Lee, Lim, Shin et~al.}]{lee2021hardware}
+Sukhan Lee, Shin-haeng Kang, Jaehoon Lee, Hyeonsu Kim, Eojin Lee, Seungwoo Seo, Hosang Yoon, Seungwon Lee, Kyounghwan Lim, Hyunsung Shin, et~al. 2021.
+\newblock Hardware architecture and software stack for pim based on commercial dram technology: Industrial product.
+\newblock In \emph{2021 ACM/IEEE 48th Annual International Symposium on Computer Architecture (ISCA)}, pages 43--56. IEEE.
+
+\bibitem[{Leviathan et~al.(2023)Leviathan, Kalman, and Matias}]{leviathan2023fast}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias. 2023.
+\newblock Fast inference from transformers via speculative decoding.
+\newblock In \emph{International Conference on Machine Learning}, pages 19274--19286. PMLR.
+
+\bibitem[{Li et~al.(2021)Li, Gong, Tan, Yang, Hu, Zhang, Yu, Wang, and Gu}]{librecq}
+Yuhang Li, Ruihao Gong, Xu~Tan, Yang Yang, Peng Hu, Qi~Zhang, Fengwei Yu, Wei Wang, and Shi Gu. 2021.
+\newblock Brecq: Pushing the limit of post-training quantization by block reconstruction.
+\newblock In \emph{ICLR}.
+
+\bibitem[{Lian et~al.(2023)Lian, Goodson, Pentland, Cook, Vong, and "Teknium"}]{OpenOrca}
+Wing Lian, Bleys Goodson, Eugene Pentland, Austin Cook, Chanvichet Vong, and "Teknium". 2023.
+\newblock Openorca: An open dataset of gpt augmented flan reasoning traces.
+\newblock \url{https://https://huggingface.co/Open-Orca/OpenOrca}.
+
+\bibitem[{Lin et~al.(2023)Lin, Tang, Tang, Yang, Dang, and Han}]{lin2023awq}
+Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Xingyu Dang, and Song Han. 2023.
+\newblock Awq: Activation-aware weight quantization for llm compression and acceleration.
+\newblock \emph{arXiv preprint arXiv:2306.00978}.
+
+\bibitem[{Lin et~al.(2022)Lin, Hilton, and Evans}]{lin2022truthfulqa}
+Stephanie Lin, Jacob Hilton, and Owain Evans. 2022.
+\newblock Truthfulqa: Measuring how models mimic human falsehoods.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 3214--3252.
+
+\bibitem[{Liu et~al.(2022)Liu, Tam, Muqeeth, Mohta, Huang, Bansal, and Raffel}]{liu2022few}
+Haokun Liu, Derek Tam, Mohammed Muqeeth, Jay Mohta, Tenghao Huang, Mohit Bansal, and Colin~A Raffel. 2022.
+\newblock Few-shot parameter-efficient fine-tuning is better and cheaper than in-context learning.
+\newblock \emph{Advances in Neural Information Processing Systems}, 35:1950--1965.
+
+\bibitem[{Mahan et~al.(2023)Mahan, Carlow, Castricato, Cooper, and Laforte}]{StableBelugaModels}
+Dakota Mahan, Ryan Carlow, Louis Castricato, Nathan Cooper, and Christian Laforte. 2023.
+\newblock \href {[https://huggingface.co/stabilityai/StableBeluga2](https://huggingface.co/stabilityai/StableBeluga2)} {Stable beluga models}.
+
+\bibitem[{Miao et~al.(2023)Miao, Oliaro, Zhang, Cheng, Wang, Wong, Chen, Arfeen, Abhyankar, and Jia}]{miao2023specinfer}
+Xupeng Miao, Gabriele Oliaro, Zhihao Zhang, Xinhao Cheng, Zeyu Wang, Rae Ying~Yee Wong, Zhuoming Chen, Daiyaan Arfeen, Reyna Abhyankar, and Zhihao Jia. 2023.
+\newblock Specinfer: Accelerating generative llm serving with speculative inference and token tree verification.
+\newblock \emph{arXiv preprint arXiv:2305.09781}, 1(2):4.
+
+\bibitem[{Nahshan et~al.(2021)Nahshan, Chmiel, Baskin, Zheltonozhskii, Banner, Bronstein, and Mendelson}]{nahshan2021loss}
+Yury Nahshan, Brian Chmiel, Chaim Baskin, Evgenii Zheltonozhskii, Ron Banner, Alex~M Bronstein, and Avi Mendelson. 2021.
+\newblock Loss aware post-training quantization.
+\newblock \emph{Machine Learning}, 110(11-12):3245--3262.
+
+\bibitem[{NVIDIA(2023)}]{nvidia_2023}
+NVIDIA. 2023.
+\newblock Fastertransformer.
+\newblock \url{https://github.com/NVIDIA/FasterTransformer}.
+
+\bibitem[{NVIDIA(2024)}]{trtllm_2024}
+NVIDIA. 2024.
+\newblock Trt-llm.
+\newblock \url{https://github.com/NVIDIA/TensorRT-LLM}.
+
+\bibitem[{Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan, Killeen, Lin, Gimelshein, Antiga et~al.}]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, et~al. 2019.
+\newblock Pytorch: An imperative style, high-performance deep learning library.
+\newblock \emph{Advances in neural information processing systems}, 32.
+
+\bibitem[{Qin et~al.(2023)Qin, Liang, Ye, Zhu, Yan, Lu, Lin, Cong, Tang, Qian et~al.}]{qin2023toolllm}
+Yujia Qin, Shihao Liang, Yining Ye, Kunlun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xiangru Tang, Bill Qian, et~al. 2023.
+\newblock Toolllm: Facilitating large language models to master 16000+ real-world apis.
+\newblock \emph{arXiv preprint arXiv:2307.16789}.
+
+\bibitem[{Radford et~al.(2019)Radford, Wu, Child, Luan, Amodei, Sutskever et~al.}]{radford2019language}
+Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, Ilya Sutskever, et~al. 2019.
+\newblock Language models are unsupervised multitask learners.
+\newblock \emph{OpenAI blog}, 1(8):9.
+
+\bibitem[{Sakaguchi et~al.(2021)Sakaguchi, Bras, Bhagavatula, and Choi}]{sakaguchi2021winogrande}
+Keisuke Sakaguchi, Ronan~Le Bras, Chandra Bhagavatula, and Yejin Choi. 2021.
+\newblock Winogrande: An adversarial winograd schema challenge at scale.
+\newblock \emph{Communications of the ACM}, 64(9):99--106.
+
+\bibitem[{Shao et~al.(2023)Shao, Chen, Zhang, Xu, Zhao, Li, Zhang, Gao, Qiao, and Luo}]{shao2023omniquant}
+Wenqi Shao, Mengzhao Chen, Zhaoyang Zhang, Peng Xu, Lirui Zhao, Zhiqian Li, Kaipeng Zhang, Peng Gao, Yu~Qiao, and Ping Luo. 2023.
+\newblock Omniquant: Omnidirectionally calibrated quantization for large language models.
+\newblock In \emph{The Twelfth International Conference on Learning Representations}.
+
+\bibitem[{Srivastava et~al.(2014)Srivastava, Hinton, Krizhevsky, Sutskever, and Salakhutdinov}]{srivastava2014dropout}
+Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever, and Ruslan Salakhutdinov. 2014.
+\newblock Dropout: a simple way to prevent neural networks from overfitting.
+\newblock \emph{The journal of machine learning research}, 15(1):1929--1958.
+
+\bibitem[{Sun et~al.(2023)Sun, Liu, Bair, and Kolter}]{sun2023simple}
+Mingjie Sun, Zhuang Liu, Anna Bair, and J~Zico Kolter. 2023.
+\newblock A simple and effective pruning approach for large language models.
+\newblock In \emph{The Twelfth International Conference on Learning Representations}.
+
+\bibitem[{Touvron et~al.(2023)Touvron, Lavril, Izacard, Martinet, Lachaux, Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar et~al.}]{touvron2023llama}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timoth{\'e}e Lacroix, Baptiste Rozi{\`e}re, Naman Goyal, Eric Hambro, Faisal Azhar, et~al. 2023.
+\newblock Llama: Open and efficient foundation language models.
+\newblock \emph{arXiv preprint arXiv:2302.13971}.
+
+\bibitem[{Wang et~al.(2023)Wang, Lin, Zeng, and Zhang}]{multilora}
+Yiming Wang, Yu~Lin, Xiaodong Zeng, and Guannan Zhang. 2023.
+\newblock \href {https://doi.org/10.48550/ARXIV.2311.11501} {Multilora: Democratizing lora for better multi-task learning}.
+\newblock \emph{CoRR}, abs/2311.11501.
+
+\bibitem[{Wei et~al.(2022)Wei, Gong, Li, Liu, and Yu}]{weiqdrop}
+Xiuying Wei, Ruihao Gong, Yuhang Li, Xianglong Liu, and Fengwei Yu. 2022.
+\newblock Qdrop: Randomly dropping quantization for extremely low-bit post-training quantization.
+\newblock In \emph{ICLR}.
+
+\bibitem[{Wu et~al.(2023)Wu, Xia, Youn, Zheng, Chen, Bakhtiari, Wyatt, He, Ruwase, Song et~al.}]{wu2023zeroquant}
+Xiaoxia Wu, Haojun Xia, Stephen Youn, Zhen Zheng, Shiyang Chen, Arash Bakhtiari, Michael Wyatt, Yuxiong He, Olatunji Ruwase, Leon Song, et~al. 2023.
+\newblock Zeroquant (4+ 2): Redefining llms quantization with a new fp6-centric strategy for diverse generative tasks.
+\newblock \emph{arXiv preprint arXiv:2312.08583}.
+
+\bibitem[{Xu et~al.(2023)Xu, Xie, Gu, Chen, Chang, Zhang, Chen, ZHANG, and Tian}]{xu2023qa}
+Yuhui Xu, Lingxi Xie, Xiaotao Gu, Xin Chen, Heng Chang, Hengheng Zhang, Zhengsu Chen, XIAOPENG ZHANG, and Qi~Tian. 2023.
+\newblock Qa-lora: Quantization-aware low-rank adaptation of large language models.
+\newblock In \emph{The Twelfth International Conference on Learning Representations}.
+
+\bibitem[{Yao et~al.(2022)Yao, Yazdani~Aminabadi, Zhang, Wu, Li, and He}]{yao2022zeroquant}
+Zhewei Yao, Reza Yazdani~Aminabadi, Minjia Zhang, Xiaoxia Wu, Conglong Li, and Yuxiong He. 2022.
+\newblock Zeroquant: Efficient and affordable post-training quantization for large-scale transformers.
+\newblock \emph{Advances in Neural Information Processing Systems}, 35:27168--27183.
+
+\bibitem[{Yuan et~al.(2023)Yuan, Niu, Liu, Liu, Wang, Shang, Sun, Wu, Wu, and Wu}]{yuan2023rptq}
+Zhihang Yuan, Lin Niu, Jiawei Liu, Wenyu Liu, Xinggang Wang, Yuzhang Shang, Guangyu Sun, Qiang Wu, Jiaxiang Wu, and Bingzhe Wu. 2023.
+\newblock Rptq: Reorder-based post-training quantization for large language models.
+\newblock \emph{arXiv preprint arXiv:2304.01089}.
+
+\bibitem[{Zaken et~al.(2022)Zaken, Goldberg, and Ravfogel}]{zaken2022bitfit}
+Elad~Ben Zaken, Yoav Goldberg, and Shauli Ravfogel. 2022.
+\newblock Bitfit: Simple parameter-efficient fine-tuning for transformer-based masked language-models.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)}, pages 1--9.
+
+\bibitem[{Zellers et~al.(2019)Zellers, Holtzman, Bisk, Farhadi, and Choi}]{zellers2019hellaswag}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. 2019.
+\newblock Hellaswag: Can a machine really finish your sentence?
+\newblock In \emph{Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics}, pages 4791--4800.
+
+\bibitem[{Zhang et~al.(2022)Zhang, Roller, Goyal, Artetxe, Chen, Chen, Dewan, Diab, Li, Lin et~al.}]{zhang2022opt}
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al. 2022.
+\newblock Opt: Open pre-trained transformer language models.
+\newblock \emph{arXiv preprint arXiv:2205.01068}.
+
+\end{thebibliography}

@@ -1,0 +1,716 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{ke_retrieval_2025}{article}{}
+      \name{author}{13}{}{%
+        {{hash=6c7802ea622051299b706ae5ea57ec72}{%
+           family={Ke},
+           familyi={K\bibinitperiod},
+           given={Yu\bibnamedelima He},
+           giveni={Y\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=2119c6755c5cdcf80400d4ad122e9609}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Liyuan},
+           giveni={L\bibinitperiod}}}%
+        {{hash=fb671396fcb7a0f33c81f3ca4128e74c}{%
+           family={Elangovan},
+           familyi={E\bibinitperiod},
+           given={Kabilan},
+           giveni={K\bibinitperiod}}}%
+        {{hash=2d0a296a2f807208ccf505d6092ef9b2}{%
+           family={Abdullah},
+           familyi={A\bibinitperiod},
+           given={Hairil\bibnamedelima Rizal},
+           giveni={H\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=ae12d7ceeacb5b7ceff7115af0984cfc}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Nan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=193be7c26daa2aca6d9ba9e1ebc335c0}{%
+           family={Sia},
+           familyi={S\bibinitperiod},
+           given={Alex\bibnamedelimb Tiong\bibnamedelima Heng},
+           giveni={A\bibinitperiod\bibinitdelim T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=114de5ad12bb2892251dc762fa32cd31}{%
+           family={Soh},
+           familyi={S\bibinitperiod},
+           given={Chai\bibnamedelima Rick},
+           giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=47699db5dd6a2b38e525b914a996d258}{%
+           family={Tung},
+           familyi={T\bibinitperiod},
+           given={Joshua\bibnamedelimb Yi\bibnamedelima Min},
+           giveni={J\bibinitperiod\bibinitdelim Y\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=4b8b37f9c4286381f617c69ac4f089d5}{%
+           family={Ong},
+           familyi={O\bibinitperiod},
+           given={Jasmine\bibnamedelimb Chiat\bibnamedelima Ling},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=e7d20ec5b27381f2b87b7651268805d7}{%
+           family={Kuo},
+           familyi={K\bibinitperiod},
+           given={Chang-Fu},
+           giveni={C\bibinithyphendelim F\bibinitperiod}}}%
+        {{hash=19db5a7053d7a4270576ea07134eb689}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Shao-Chun},
+           giveni={S\bibinithyphendelim C\bibinitperiod}}}%
+        {{hash=710730f3c467c5f0c0e6783c407637a2}{%
+           family={Kovacheva},
+           familyi={K\bibinitperiod},
+           given={Vesela\bibnamedelima P.},
+           giveni={V\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=470fe7700f12e73d38724d226ff18adb}{%
+           family={Ting},
+           familyi={T\bibinitperiod},
+           given={Daniel\bibnamedelimb Shu\bibnamedelima Wei},
+           giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{669d779a3e235ed15130b6fcc66f3eeb}
+      \strng{fullhash}{7a6e65b97ad3caaf878484398b619afa}
+      \strng{bibnamehash}{669d779a3e235ed15130b6fcc66f3eeb}
+      \strng{authorbibnamehash}{669d779a3e235ed15130b6fcc66f3eeb}
+      \strng{authornamehash}{669d779a3e235ed15130b6fcc66f3eeb}
+      \strng{authorfullhash}{7a6e65b97ad3caaf878484398b619afa}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2398-6352}
+      \field{journaltitle}{npj Digital Medicine}
+      \field{month}{4}
+      \field{number}{1}
+      \field{title}{Retrieval augmented generation for 10 large language models and its generalizability in assessing medical fitness}
+      \field{volume}{8}
+      \field{year}{2025}
+      \field{pages}{187}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s41746-025-01519-z
+      \endverb
+    \endentry
+    \entry{lewis_retrieval-augmented_2021}{misc}{}
+      \name{author}{12}{}{%
+        {{hash=ecbe786a5668bf643d74bb24fe1c3cfe}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Patrick},
+           giveni={P\bibinitperiod}}}%
+        {{hash=79978685fd7b37606022b06c0f6419a1}{%
+           family={Perez},
+           familyi={P\bibinitperiod},
+           given={Ethan},
+           giveni={E\bibinitperiod}}}%
+        {{hash=d205faec67355b6e0ec49f82a492324c}{%
+           family={Piktus},
+           familyi={P\bibinitperiod},
+           given={Aleksandra},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e1c32989a78998fe3c03c981d0da2dc7}{%
+           family={Petroni},
+           familyi={P\bibinitperiod},
+           given={Fabio},
+           giveni={F\bibinitperiod}}}%
+        {{hash=b24392ebfb2c0a35979fc689c389c649}{%
+           family={Karpukhin},
+           familyi={K\bibinitperiod},
+           given={Vladimir},
+           giveni={V\bibinitperiod}}}%
+        {{hash=78a420900f50a8470ad085fb05231bf6}{%
+           family={Goyal},
+           familyi={G\bibinitperiod},
+           given={Naman},
+           giveni={N\bibinitperiod}}}%
+        {{hash=4eadcf26f55e11fe4be834b52d9b7fdf}{%
+           family={Küttler},
+           familyi={K\bibinitperiod},
+           given={Heinrich},
+           giveni={H\bibinitperiod}}}%
+        {{hash=c97f53fdeeb04c28de19e3324cb4bc0a}{%
+           family={Lewis},
+           familyi={L\bibinitperiod},
+           given={Mike},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d4d56d3d370b3afd4ad2ebf985fbd3f8}{%
+           family={Yih},
+           familyi={Y\bibinitperiod},
+           given={Wen-tau},
+           giveni={W\bibinithyphendelim t\bibinitperiod}}}%
+        {{hash=b3ff4029884ead9928954ea33714192c}{%
+           family={Rocktäschel},
+           familyi={R\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=6cd024b217f3f2f8126e253b8c84d24d}{%
+           family={Riedel},
+           familyi={R\bibinitperiod},
+           given={Sebastian},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ca01c762f4a52dd8a8548508f8d727c9}{%
+           family={Kiela},
+           familyi={K\bibinitperiod},
+           given={Douwe},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{aa6cbfbfada4b209505238d4429dc4a3}
+      \strng{fullhash}{22489b764620b23a8cc8547a492f0763}
+      \strng{bibnamehash}{aa6cbfbfada4b209505238d4429dc4a3}
+      \strng{authorbibnamehash}{aa6cbfbfada4b209505238d4429dc4a3}
+      \strng{authornamehash}{aa6cbfbfada4b209505238d4429dc4a3}
+      \strng{authorfullhash}{22489b764620b23a8cc8547a492f0763}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems. Pre-trained models with a differentiable access mechanism to explicit non-parametric memory can overcome this issue, but have so far been only investigated for extractive downstream tasks. We explore a general-purpose fine-tuning recipe for retrieval-augmented generation (RAG) -- models which combine pre-trained parametric and non-parametric memory for language generation. We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever. We compare two RAG formulations, one which conditions on the same retrieved passages across the whole generated sequence, the other can use different passages per token. We fine-tune and evaluate our models on a wide range of knowledge-intensive NLP tasks and set the state-of-the-art on three open domain QA tasks, outperforming parametric seq2seq models and task-specific retrieve-and-extract architectures. For language generation tasks, we find that RAG models generate more specific, diverse and factual language than a state-of-the-art parametric-only seq2seq baseline.}
+      \field{month}{4}
+      \field{note}{arXiv:2005.11401}
+      \field{title}{Retrieval-{Augmented} {Generation} for {Knowledge}-{Intensive} {NLP} {Tasks}}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.48550/arXiv.2005.11401
+      \endverb
+      \keyw{Computer Science - Computation and Language,Computer Science - Machine Learning}
+    \endentry
+    \entry{wang_text_2024}{misc}{}
+      \name{author}{8}{}{%
+        {{hash=cce05cab2c437e9c128f853684ee3137}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Liang},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a44174a97a52d8b64289ef831cb1ac37}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Nan},
+           giveni={N\bibinitperiod}}}%
+        {{hash=026d1f57876191243f47c0ec47352891}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Xiaolong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=4004dbf348d942ab3cd1859ce702127f}{%
+           family={Jiao},
+           familyi={J\bibinitperiod},
+           given={Binxing},
+           giveni={B\bibinitperiod}}}%
+        {{hash=312f531e29a4681ac2abc9a6ebcde92a}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Linjun},
+           giveni={L\bibinitperiod}}}%
+        {{hash=fffb2e1d40009032d73404c4f8e287ec}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Daxin},
+           giveni={D\bibinitperiod}}}%
+        {{hash=91d8356734700015f7c8f8a7303609f3}{%
+           family={Majumder},
+           familyi={M\bibinitperiod},
+           given={Rangan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=e5bfd490d91c5d1b935092ce3132a083}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={Furu},
+           giveni={F\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{c58efb6489ee6021a1b5333bff4a2079}
+      \strng{fullhash}{b5e540a233ffb4679ee19ed42a818ac4}
+      \strng{bibnamehash}{c58efb6489ee6021a1b5333bff4a2079}
+      \strng{authorbibnamehash}{c58efb6489ee6021a1b5333bff4a2079}
+      \strng{authornamehash}{c58efb6489ee6021a1b5333bff4a2079}
+      \strng{authorfullhash}{b5e540a233ffb4679ee19ed42a818ac4}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{This paper presents E5, a family of state-of-the-art text embeddings that transfer well to a wide range of tasks. The model is trained in a contrastive manner with weak supervision signals from our curated large-scale text pair dataset (called CCPairs). E5 can be readily used as a general-purpose embedding model for any tasks requiring a single-vector representation of texts such as retrieval, clustering, and classification, achieving strong performance in both zero-shot and fine-tuned settings. We conduct extensive evaluations on 56 datasets from the BEIR and MTEB benchmarks. For zero-shot settings, E5 is the first model that outperforms the strong BM25 baseline on the BEIR retrieval benchmark without using any labeled data. When fine-tuned, E5 obtains the best results on the MTEB benchmark, beating existing embedding models with 40x more parameters.}
+      \field{month}{2}
+      \field{note}{arXiv:2212.03533 version: 2}
+      \field{title}{Text {Embeddings} by {Weakly}-{Supervised} {Contrastive} {Pre}-training}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.48550/arXiv.2212.03533
+      \endverb
+      \keyw{Computer Science - Computation and Language,Computer Science - Information Retrieval}
+    \endentry
+    \entry{dettmers_qlora:_2023}{misc}{}
+      \name{author}{4}{}{%
+        {{hash=67a40f4e13f66c2e43ce4d7d64b9d9a4}{%
+           family={Dettmers},
+           familyi={D\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=14917de5b5a7cbc3cd12e6467297e657}{%
+           family={Pagnoni},
+           familyi={P\bibinitperiod},
+           given={Artidoro},
+           giveni={A\bibinitperiod}}}%
+        {{hash=c32ace2a5a2590ef3542c3713e05925d}{%
+           family={Holtzman},
+           familyi={H\bibinitperiod},
+           given={Ari},
+           giveni={A\bibinitperiod}}}%
+        {{hash=1dbd3a5b42828fb2cebd7786488ba425}{%
+           family={Zettlemoyer},
+           familyi={Z\bibinitperiod},
+           given={Luke},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{354714e8f81c72a7ba94adc4f7be4aad}
+      \strng{fullhash}{1bf24d73d3c3884f634a1b420205ff86}
+      \strng{bibnamehash}{1bf24d73d3c3884f634a1b420205ff86}
+      \strng{authorbibnamehash}{1bf24d73d3c3884f634a1b420205ff86}
+      \strng{authornamehash}{354714e8f81c72a7ba94adc4f7be4aad}
+      \strng{authorfullhash}{1bf24d73d3c3884f634a1b420205ff86}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters{\textasciitilde}(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3\% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training.}
+      \field{month}{5}
+      \field{note}{arXiv:2305.14314}
+      \field{shorttitle}{{QLoRA}}
+      \field{title}{{QLoRA}: {Efficient} {Finetuning} of {Quantized} {LLMs}}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.48550/arXiv.2305.14314
+      \endverb
+      \keyw{Computer Science - Machine Learning}
+    \endentry
+    \entry{hu_lora:_2021}{misc}{}
+      \name{author}{8}{}{%
+        {{hash=e6a95d07b8ae7f14e4eb777c6980a059}{%
+           family={Hu},
+           familyi={H\bibinitperiod},
+           given={Edward\bibnamedelima J.},
+           giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1701c0f05662e92cf52cfc8c16437496}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Yelong},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=ab0fdbc1586103dda7ac5e0852e5b2c3}{%
+           family={Wallis},
+           familyi={W\bibinitperiod},
+           given={Phillip},
+           giveni={P\bibinitperiod}}}%
+        {{hash=eaa5cc98b7f19b4ce07c832213a13b9d}{%
+           family={Allen-Zhu},
+           familyi={A\bibinithyphendelim Z\bibinitperiod},
+           given={Zeyuan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=0d2c91b24f885b22d373a892a768abc8}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Yuanzhi},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=b654b88ecd4c3ff1ea29da275bce701c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Shean},
+           giveni={S\bibinitperiod}}}%
+        {{hash=55f210233ac686af68eba11a97bd84e2}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Lu},
+           giveni={L\bibinitperiod}}}%
+        {{hash=05d71a9c5e7ac79222e01a55af0ccb93}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Weizhu},
+           giveni={W\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{6e5ace118d6647e570574aea00d9ee34}
+      \strng{fullhash}{08f4b49735d5d145be00bc9c07f38975}
+      \strng{bibnamehash}{6e5ace118d6647e570574aea00d9ee34}
+      \strng{authorbibnamehash}{6e5ace118d6647e570574aea00d9ee34}
+      \strng{authornamehash}{6e5ace118d6647e570574aea00d9ee34}
+      \strng{authorfullhash}{08f4b49735d5d145be00bc9c07f38975}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.}
+      \field{month}{10}
+      \field{note}{arXiv:2106.09685 version: 2}
+      \field{shorttitle}{{LoRA}}
+      \field{title}{{LoRA}: {Low}-{Rank} {Adaptation} of {Large} {Language} {Models}}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.48550/arXiv.2106.09685
+      \endverb
+      \keyw{Computer Science - Computation and Language,Computer Science - Artificial Intelligence,Computer Science - Machine Learning}
+    \endentry
+    \entry{medalpaca/medical_meadow_wikidoc_2025}{misc}{}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We’re on a journey to advance and democratize artificial intelligence through open source and open science.}
+      \field{month}{4}
+      \field{title}{medalpaca/medical\_meadow\_wikidoc · {Datasets} at {Hugging} {Face}}
+      \field{year}{2025}
+      \verb{urlraw}
+      \verb https://huggingface.co/datasets/medalpaca/medical_meadow_wikidoc
+      \endverb
+      \verb{url}
+      \verb https://huggingface.co/datasets/medalpaca/medical_meadow_wikidoc
+      \endverb
+    \endentry
+    \entry{medquad}{misc}{}
+      \list{language}{1}{%
+        {en}%
+      }
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Models and medical data to promote data science in healthcare}
+      \field{shorttitle}{Healthcare {NLP}}
+      \field{title}{Healthcare {NLP}: {LLMs}, {Transformers}, {Datasets}}
+      \verb{urlraw}
+      \verb https://www.kaggle.com/datasets/jpmiller/layoutlm
+      \endverb
+      \verb{url}
+      \verb https://www.kaggle.com/datasets/jpmiller/layoutlm
+      \endverb
+    \endentry
+    \entry{medmcqa}{misc}{}
+      \name{author}{3}{}{%
+        {{hash=d2259c87f2c78394669011416100bb77}{%
+           family={Pal},
+           familyi={P\bibinitperiod},
+           given={Ankit},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4d5c9dccb107b43ae5e3f6f1f7da2c3a}{%
+           family={Umapathi},
+           familyi={U\bibinitperiod},
+           given={Logesh\bibnamedelima Kumar},
+           giveni={L\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=598738fddbded589fe166ab69e1fdeff}{%
+           family={Sankarasubbu},
+           familyi={S\bibinitperiod},
+           given={Malaikannan},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{47e26707c32d84990574bc55cb99cc1a}
+      \strng{fullhash}{47e26707c32d84990574bc55cb99cc1a}
+      \strng{bibnamehash}{47e26707c32d84990574bc55cb99cc1a}
+      \strng{authorbibnamehash}{47e26707c32d84990574bc55cb99cc1a}
+      \strng{authornamehash}{47e26707c32d84990574bc55cb99cc1a}
+      \strng{authorfullhash}{47e26707c32d84990574bc55cb99cc1a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{This paper introduces MedMCQA, a new large-scale, Multiple-Choice Question Answering (MCQA) dataset designed to address real-world medical entrance exam questions. More than 194k high-quality AIIMS {\textbackslash}\& NEET PG entrance exam MCQs covering 2.4k healthcare topics and 21 medical subjects are collected with an average token length of 12.77 and high topical diversity. Each sample contains a question, correct answer(s), and other options which requires a deeper language understanding as it tests the 10+ reasoning abilities of a model across a wide range of medical subjects {\textbackslash}\& topics. A detailed explanation of the solution, along with the above information, is provided in this study.}
+      \field{month}{3}
+      \field{note}{arXiv:2203.14371}
+      \field{shorttitle}{{MedMCQA}}
+      \field{title}{{MedMCQA} : {A} {Large}-scale {Multi}-{Subject} {Multi}-{Choice} {Dataset} for {Medical} domain {Question} {Answering}}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.48550/arXiv.2203.14371
+      \endverb
+      \keyw{Computer Science - Computation and Language,Computer Science - Artificial Intelligence,Computer Science - Machine Learning}
+    \endentry
+    \entry{mmlu}{misc}{}
+      \name{author}{7}{}{%
+        {{hash=86d0b4ecd6b6066d49e7aecde6e5e630}{%
+           family={Hendrycks},
+           familyi={H\bibinitperiod},
+           given={Dan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=624605ebd8b6b403b251522e3d1029ff}{%
+           family={Burns},
+           familyi={B\bibinitperiod},
+           given={Collin},
+           giveni={C\bibinitperiod}}}%
+        {{hash=35f72302a7aebfd095414ce218b8fb5d}{%
+           family={Basart},
+           familyi={B\bibinitperiod},
+           given={Steven},
+           giveni={S\bibinitperiod}}}%
+        {{hash=4817500e279ce97b8c8f18b92a2a6ead}{%
+           family={Zou},
+           familyi={Z\bibinitperiod},
+           given={Andy},
+           giveni={A\bibinitperiod}}}%
+        {{hash=cf291551acefa6a31206eb6853b65648}{%
+           family={Mazeika},
+           familyi={M\bibinitperiod},
+           given={Mantas},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d458d5f9b64652055bd81d57e4777b22}{%
+           family={Song},
+           familyi={S\bibinitperiod},
+           given={Dawn},
+           giveni={D\bibinitperiod}}}%
+        {{hash=fe7a7e80c1857d185d3ab01f15fe584d}{%
+           family={Steinhardt},
+           familyi={S\bibinitperiod},
+           given={Jacob},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{d3389995a057fdd2894bdcc8e16f7292}
+      \strng{fullhash}{37926f74925a7ec5129b3f44dd0fd2f0}
+      \strng{bibnamehash}{d3389995a057fdd2894bdcc8e16f7292}
+      \strng{authorbibnamehash}{d3389995a057fdd2894bdcc8e16f7292}
+      \strng{authornamehash}{d3389995a057fdd2894bdcc8e16f7292}
+      \strng{authorfullhash}{37926f74925a7ec5129b3f44dd0fd2f0}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We propose a new test to measure a text model's multitask accuracy. The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more. To attain high accuracy on this test, models must possess extensive world knowledge and problem solving ability. We find that while most recent models have near random-chance accuracy, the very largest GPT-3 model improves over random chance by almost 20 percentage points on average. However, on every one of the 57 tasks, the best models still need substantial improvements before they can reach expert-level accuracy. Models also have lopsided performance and frequently do not know when they are wrong. Worse, they still have near-random accuracy on some socially important subjects such as morality and law. By comprehensively evaluating the breadth and depth of a model's academic and professional understanding, our test can be used to analyze models across many tasks and to identify important shortcomings.}
+      \field{month}{1}
+      \field{note}{arXiv:2009.03300 version: 3}
+      \field{title}{Measuring {Massive} {Multitask} {Language} {Understanding}}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.48550/arXiv.2009.03300
+      \endverb
+      \keyw{Computer Science - Computers and Society,Computer Science - Artificial Intelligence,Computer Science - Computation and Language,Computer Science - Machine Learning}
+    \endentry
+    \entry{croxford_current_2025}{article}{}
+      \name{author}{10}{}{%
+        {{hash=e7b70aa2e84c39b77f997b186e7f1bab}{%
+           family={Croxford},
+           familyi={C\bibinitperiod},
+           given={Emma},
+           giveni={E\bibinitperiod}}}%
+        {{hash=775c923f455181f805298fa2dda69db7}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Yanjun},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=c1fed634265c1813be62ecbee07a2569}{%
+           family={Pellegrino},
+           familyi={P\bibinitperiod},
+           given={Nicholas},
+           giveni={N\bibinitperiod}}}%
+        {{hash=fcd7fbab2161a2bd97c18b6b13af417b}{%
+           family={Wong},
+           familyi={W\bibinitperiod},
+           given={Karen},
+           giveni={K\bibinitperiod}}}%
+        {{hash=e1686bf28590eb056af0a454314d1493}{%
+           family={Wills},
+           familyi={W\bibinitperiod},
+           given={Graham},
+           giveni={G\bibinitperiod}}}%
+        {{hash=6c5685e46eb94734d26a79bbf49c2467}{%
+           family={First},
+           familyi={F\bibinitperiod},
+           given={Elliot},
+           giveni={E\bibinitperiod}}}%
+        {{hash=65542d27ffdb801132d765cbb7aed785}{%
+           family={Liao},
+           familyi={L\bibinitperiod},
+           given={Frank},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a519719e80eebea534bae465bb668296}{%
+           family={Goswami},
+           familyi={G\bibinitperiod},
+           given={Cherodeep},
+           giveni={C\bibinitperiod}}}%
+        {{hash=91a7209b68e3f6bc4972d6c862413395}{%
+           family={Patterson},
+           familyi={P\bibinitperiod},
+           given={Brian},
+           giveni={B\bibinitperiod}}}%
+        {{hash=1410f5676e92975ee9145906d2d181d1}{%
+           family={Afshar},
+           familyi={A\bibinitperiod},
+           given={Majid},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{a74b913c95d521b805de12a39f77fb88}
+      \strng{fullhash}{17e3505a3d1cc9781d39d50b92f8d970}
+      \strng{bibnamehash}{a74b913c95d521b805de12a39f77fb88}
+      \strng{authorbibnamehash}{a74b913c95d521b805de12a39f77fb88}
+      \strng{authornamehash}{a74b913c95d521b805de12a39f77fb88}
+      \strng{authorfullhash}{17e3505a3d1cc9781d39d50b92f8d970}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Abstract Large Language Models have expanded the potential for clinical Natural Language Generation (NLG), presenting new opportunities to manage the vast amounts of medical text. However, their use in such high-stakes environments necessitate robust evaluation workflows. In this review, we investigated the current landscape of evaluation metrics for NLG in healthcare and proposed a future direction to address the resource constraints of expert human evaluation while balancing alignment with human judgments.}
+      \field{issn}{3005-1959}
+      \field{journaltitle}{npj Health Systems}
+      \field{month}{2}
+      \field{number}{1}
+      \field{title}{Current and future state of evaluation of large language models for medical summarization tasks}
+      \field{volume}{2}
+      \field{year}{2025}
+      \field{pages}{6}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1038/s44401-024-00011-2
+      \endverb
+    \endentry
+    \entry{vrdoljak_review_2025}{article}{}
+      \name{author}{5}{}{%
+        {{hash=39847bc94e96b4aa5a2a99d712641c57}{%
+           family={Vrdoljak},
+           familyi={V\bibinitperiod},
+           given={Josip},
+           giveni={J\bibinitperiod}}}%
+        {{hash=33aeca69bba6409330b7767cabba974f}{%
+           family={Boban},
+           familyi={B\bibinitperiod},
+           given={Zvonimir},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=c5287fdd10607aebb0d6eb32cc4a3754}{%
+           family={Vilović},
+           familyi={V\bibinitperiod},
+           given={Marino},
+           giveni={M\bibinitperiod}}}%
+        {{hash=81c0c829571f45d4648905064a31738c}{%
+           family={Kumrić},
+           familyi={K\bibinitperiod},
+           given={Marko},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fdd4c39ae6de263cf951b6196bb1efe8}{%
+           family={Božić},
+           familyi={B\bibinitperiod},
+           given={Joško},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{dfcc442d11f52350c45602dcc618ca95}
+      \strng{fullhash}{048c5748190c14a61394376afeb7327b}
+      \strng{bibnamehash}{048c5748190c14a61394376afeb7327b}
+      \strng{authorbibnamehash}{048c5748190c14a61394376afeb7327b}
+      \strng{authornamehash}{dfcc442d11f52350c45602dcc618ca95}
+      \strng{authorfullhash}{048c5748190c14a61394376afeb7327b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{Background/Objectives: Large language models (LLMs) have shown significant potential to transform various aspects of healthcare. This review aims to explore the current applications, challenges, and future prospects of LLMs in medical education, clinical decision support, and healthcare administration. Methods: A comprehensive literature review was conducted, examining the applications of LLMs across the three key domains. The analysis included their performance, challenges, and advancements, with a focus on techniques like retrieval-augmented generation (RAG). Results: In medical education, LLMs show promise as virtual patients, personalized tutors, and tools for generating study materials. Some models have outperformed junior trainees in specific medical knowledge assessments. Concerning clinical decision support, LLMs exhibit potential in diagnostic assistance, treatment recommendations, and medical knowledge retrieval, though performance varies across specialties and tasks. In healthcare administration, LLMs effectively automate tasks like clinical note summarization, data extraction, and report generation, potentially reducing administrative burdens on healthcare professionals. Despite their promise, challenges persist, including hallucination mitigation, addressing biases, and ensuring patient privacy and data security. Conclusions: LLMs have transformative potential in medicine but require careful integration into healthcare settings. Ethical considerations, regulatory challenges, and interdisciplinary collaboration between AI developers and healthcare professionals are essential. Future advancements in LLM performance and reliability through techniques such as RAG, fine-tuning, and reinforcement learning will be critical to ensuring patient safety and improving healthcare delivery.}
+      \field{issn}{2227-9032}
+      \field{journaltitle}{Healthcare}
+      \field{month}{3}
+      \field{number}{6}
+      \field{title}{A {Review} of {Large} {Language} {Models} in {Medical} {Education}, {Clinical} {Decision} {Support}, and {Healthcare} {Administration}}
+      \field{volume}{13}
+      \field{year}{2025}
+      \field{pages}{603}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/healthcare13060603
+      \endverb
+    \endentry
+    \entry{harishbhai_tilala_ethical_2024}{article}{}
+      \name{author}{7}{}{%
+        {{hash=f91e14e51c82e3231ce3f443f71bf9d7}{%
+           family={Harishbhai\bibnamedelima Tilala},
+           familyi={H\bibinitperiod\bibinitdelim T\bibinitperiod},
+           given={Mitul},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6d152ecaf2bc95793b895ddccf5ef941}{%
+           family={Kumar\bibnamedelima Chenchala},
+           familyi={K\bibinitperiod\bibinitdelim C\bibinitperiod},
+           given={Pradeep},
+           giveni={P\bibinitperiod}}}%
+        {{hash=c2c3f6607a5c543c15556a96ac611bb5}{%
+           family={Choppadandi},
+           familyi={C\bibinitperiod},
+           given={Ashok},
+           giveni={A\bibinitperiod}}}%
+        {{hash=98d8754a5f6d232ab94699eb735f2c84}{%
+           family={Kaur},
+           familyi={K\bibinitperiod},
+           given={Jagbir},
+           giveni={J\bibinitperiod}}}%
+        {{hash=cc0390ab1497db5de5affc8198165996}{%
+           family={Naguri},
+           familyi={N\bibinitperiod},
+           given={Savitha},
+           giveni={S\bibinitperiod}}}%
+        {{hash=163d7c4603ef6cdc2be07c15f23d853d}{%
+           family={Saoji},
+           familyi={S\bibinitperiod},
+           given={Rahul},
+           giveni={R\bibinitperiod}}}%
+        {{hash=c9b9588aa21287d1e7403ae660e7fc48}{%
+           family={Devaguptapu},
+           familyi={D\bibinitperiod},
+           given={Bhanu},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {en}%
+      }
+      \strng{namehash}{761e8be48a769968a6309529e104f38e}
+      \strng{fullhash}{c892efd70c22439a150cdae9599cd8a3}
+      \strng{bibnamehash}{761e8be48a769968a6309529e104f38e}
+      \strng{authorbibnamehash}{761e8be48a769968a6309529e104f38e}
+      \strng{authornamehash}{761e8be48a769968a6309529e104f38e}
+      \strng{authorfullhash}{c892efd70c22439a150cdae9599cd8a3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2168-8184}
+      \field{journaltitle}{Cureus}
+      \field{month}{6}
+      \field{shorttitle}{Ethical {Considerations} in the {Use} of {Artificial} {Intelligence} and {Machine} {Learning} in {Health} {Care}}
+      \field{title}{Ethical {Considerations} in the {Use} of {Artificial} {Intelligence} and {Machine} {Learning} in {Health} {Care}: {A} {Comprehensive} {Review}}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.7759/cureus.62443
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

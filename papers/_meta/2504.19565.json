@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2504.19565",
+  "title": "Knowledge-Driven Agentic Scientific Corpus Distillation Framework for Biomedical Large Language Models Training",
+  "authors": ["Meng Xiao", "Xunxin Cai", "Qingqing Long", "Chengrui Wang", "Yuanchun Zhou", "Hengshu Zhu"],
+  "abstract": "Corpus distillation for biomedical large language models (LLMs) seeks to address the pressing challenge of insufficient quantity and quality in open-source annotated scientific corpora.",
+  "score": 5,
+  "source_term": "knowledge distillation LLM agent",
+  "direction": "knowledge-distillation-agent",
+  "published": "2025-04-28",
+  "venue": "arXiv/生物信息学顶刊",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

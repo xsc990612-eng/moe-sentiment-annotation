@@ -1,0 +1,31 @@
+\appendix
+\section{Appendix}
+\input{tables/ablation}
+
+
+\subsection{Implementation Details}
+\label{sec:imp_details}
+% {\flushleft \textbf{Implementation Details.}}
+
+There are some parameters for both the proposed architecture and baselines we need to set. For text generation from LLMs. we use the maximum new tokens length as 500. We find that using beam-search decoding with a beam size of 5 generates more coherent text. The number of iterations for all the topic models is set to 100. For the smaller pretrained language model, we use SBERT\footnote{\href{https://huggingface.co/sentence-transformers
+/paraphrase-distilroberta-base-v2}{https://huggingface.co/sentence-transformers/paraphrase-distilroberta-base-v2}} with a maximum sequence length of 512.
+We use the huggingface library \footnote{\href{https://huggingface.co/docs/peft/en/package_reference/prefix_tuning}{https://huggingface.co/docs/peft/en/package\_reference/ prefix\_tuning}}  for prefix tuning with task type as FEATURE\_EXTRACTION and num\_virtual\_tokens as 20.
+All parameters during calculating evaluation metrics are set to the same value across all the models. E.g., the number of top words for each topic for calculating $C_V$ and IRBO is set to 10. In text classification experiments, we use the default parameters for MNB from scikit-learn\footnote{\href{https://scikit-learn.org}{https://scikit-learn.org}}. For SVM, we use the hinge loss with the maximum iteration of 5. For logistic regression, the maximum iteration is set to 1000, and the tree depth for RF is set to 3 with the number of trees as 200.
+
+
+\subsection{Input-Output Variants Analysis}
+\label{sec:ablation}
+
+In this section, we analyzed the effect of different input-output lengths on the performance of PVTM based on topic quality, as shown in \ref{sec:ablation}. The following variants of PVTM were considered: 
+(1) \textbf{PVTM (S2S)}, which utilizes short texts for both input and output, (2) \textbf{PVTM (L2S)}, where long texts are used as input and short texts as output, (3) \textbf{PVTM (L2L)}, which operates on long texts for both input and output, and (4) \textbf{PVTM (S2L)}, our final model, which uses short texts as input and long texts as output.
+
+The results demonstrate a clear improvement in topic quality ($C_V$, $IRBO$) across different versions, with the final variant showing the most significant gains. Replacing short texts entirely with generated long texts yields improvements over using only short texts. This enhancement is also evident when comparing the long-text-to-short-text variant. However, as previously noted, we selected short texts as input in our PVTM model for two main reasons: Semantic Consistency and Efficiency. Training with short texts helps mitigate the risk of introducing irrelevant information into the topic-modeling process. Although longer texts as the reconstruction objective may pose a risk of semantic drift, starting with short texts reduces this risk. Additionally, short texts enable faster processing, crucial for real-time topic detection. Using long texts as input would significantly increase inference time due to the LLM-processing overhead. 
+
+
+% \section{Effect of extended text lengths}
+% \label{sec:text_length}
+
+% In this section, we analyzed the effect of generated text length on the topic quality (shown in \ref{tab:length}). Here, we use GPT2 on CTM (as it purely uses extended texts, the effects will be easily analyzed). We use different generated text sizes of 10, 20, 50, and 100.
+% Here, for almost all the cases, we can see improvement in topic quality in coherence (NPMI, CWE) when we increase the minimum generated sequence length with stable diversity scores (IRBO). This shows that when we have more context in the generated text, the learned topics are more coherent (interpretable) without hampering diversity. 
+
+% \input{tables/length_effect.tex}

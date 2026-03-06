@@ -1,0 +1,42 @@
+\section{Future Directions and Milestones}\label{sec:challenge}
+% In the previous sections, we have reviewed the recent advances in unifying KGs and LLMs, but there are still many challenges and open problems that need to be addressed.
+In this section, we discuss the future directions and several milestones in the research area of unifying KGs and LLMs.
+
+\subsection{KGs for Hallucination Detection in LLMs}
+The hallucination problem in LLMs, which generates factually incorrect content, significantly hinders the reliability of LLMs. As discussed in Section \ref{sec:KG_for_LLM}, existing studies try to utilize KGs to obtain more reliable LLMs through pre-training or KG-enhanced inference. Despite the efforts, the issue of hallucination may continue to persist in the realm of LLMs for the foreseeable future. Consequently, in order to gain the public's trust and border applications, it is imperative to detect and assess instances of hallucination within LLMs and other forms of AI-generated content (AIGC). Existing methods strive to detect hallucination by training a neural classifier on a small set of documents \cite{kryscinski2019evaluating}, which are neither robust nor powerful to handle ever-growing LLMs. Recently, researchers try to use KGs as an external source to validate LLMs \cite{ji2022rho}. Further studies combine LLMs and KGs to achieve a generalized fact-checking model that can detect hallucinations across domains \cite{feng2023factkb}. Therefore, it opens a new door to utilizing KGs for hallucination detection.
+
+\subsection{KGs for Editing Knowledge in LLMs}
+%As mentioned in Sec.~\ref{kg4LLMinference}, 
+Although LLMs are capable of storing massive real-world knowledge, they cannot quickly update their internal knowledge updated as real-world situations change. There are some research efforts proposed for editing knowledge in LLMs \cite{yao2023editing} without re-training the whole LLMs. Yet, such solutions still suffer from poor performance or computational overhead \cite{li2023unveiling}. Existing studies \cite{cohen2023evaluating} also reveal that edit a single fact would cause a ripple effect for other related knowledge. Therefore, it is necessary to develop a more efficient and effective method to edit knowledge in LLMs. Recently, researchers try to leverage KGs to edit knowledge in LLMs efficiently.
+
+\subsection{KGs for Black-box LLMs Knowledge Injection}
+Although pre-training and knowledge editing could update LLMs to catch up with the latest knowledge, they still need to access the internal structures and parameters of LLMs. However, many state-of-the-art large LLMs (e.g., ChatGPT) only provide APIs for users and developers to access, making themselves black-box to the public. Consequently, it is impossible to follow conventional KG injection approaches described \cite{DBLP:conf/aaai/WangKMYTACFMMW19,lin-etal-2019-kagnet} that change LLM structure by adding additional knowledge fusion modules. Converting various types of knowledge into different text prompts seems to be a feasible solution. However, it is unclear whether these prompts can generalize well to new LLMs. Moreover, the prompt-based approach is limited to the length of input tokens of LLMs. Therefore, how to enable effective knowledge injection for black-box LLMs is still an open question for us to explore \cite{diao2022black,sun2022black}.
+
+\subsection{Multi-Modal LLMs for KGs}
+Current knowledge graphs typically rely on textual and graph structure to handle KG-related applications. However, real-world knowledge graphs are often constructed by data from diverse modalities \cite{challenge-mm-1, challenge-mm-2, challenge-mm-3}. Therefore, effectively leveraging representations from multiple modalities would be a significant challenge for future research in KGs \cite{chen2022lako}. One potential solution is to develop methods that can accurately encode and align entities across different modalities. Recently, with the development of multi-modal LLMs \cite{girdhar2023imagebind,zhu2023minigpt}, leveraging LLMs for modality alignment holds promise in this regard. But, bridging the gap between multi-modal LLMs and KG structure remains a crucial challenge in this field, demanding further investigation and advancements.
+
+\subsection{LLMs for Understanding KG Structure}
+Conventional LLMs trained on plain text data are not designed to understand structured data like knowledge graphs. Thus, LLMs might not fully grasp or understand the information conveyed by the KG structure. A straightforward way is to linearize the structured data into a sentence that LLMs can understand. However, the scale of the KGs makes it impossible to linearize the whole KGs as input. Moreover, the linearization process may lose some underlying information in KGs. Therefore, it is necessary to develop LLMs that can directly understand the KG structure and reason over it \cite{jiang2023structgpt}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\columnwidth]{figs/milestone.pdf}
+    \caption{The milestones of unifying KGs and LLMs.}
+    \label{fig:milestone}
+\end{figure}
+
+
+\subsection{Synergized LLMs and KGs for Birectional Reasoning}
+KGs and LLMs are two complementary technologies that can synergize each other. However, the synergy of LLMs and KGs is less explored by existing researchers. A desired synergy of LLMs and KGs would involve leveraging the strengths of both technologies to overcome their individual limitations. LLMs, such as ChatGPT, excel in generating human-like text and understanding natural language, while KGs are structured databases that capture and represent knowledge in a structured manner. By combining their capabilities, we can create a powerful system that benefits from the contextual understanding of LLMs and the structured knowledge representation of KGs. To better unify LLMs and KGs, many advanced techniques need to be incorporated, such as multi-modal learning \cite{zhang2020emotion}, graph neural network \cite{zhang2022trustworthy}, and continuous learning \cite{wu2022pretrained}. Last, the synergy of LLMs and KGs can be applied to many real-world applications, such as search engines \cite{thoppilan2022lamda}, recommender systems \cite{liu2023chatgpt,sun2020multi}, and drug discovery. 
+
+With a given application problem, we can apply a KG to perform a knowledge-driven search for potential goals and unseen data, and simultaneously start with LLMs to perform a data/text-driven inference to see what new data/goal items can be derived. When the knowledge-based search is combined with data/text-driven inference, they can mutually validate each other, resulting in efficient and effective solutions powered by dual-driving wheels.
+Therefore, we can anticipate increasing attention to unlock the potential of integrating KGs and LLMs for diverse downstream applications with both generative and reasoning capabilities in the near future.
+
+%\subsection{Milestones}
+% \RE{
+% \textbf{Milestones}. Based on the previous challenges and future directions, we present the following milestones for the research area of unifying KGs and LLMs in Fig. \ref{fig:milestone}, which contain three stages: \emph{Stage 1}:  KG-enhanced LLMs, LLM-augmented KGs, \emph{Stage 2:} Synergized LLMs + KGs, and \emph{Stage 3:} Graph Structure Understanding, Multi-modality, Knowledge Updating.
+% }
+
+
+
+%For example, KGs and LLMs can be integrated to improve the performance of search engines \cite{thoppilan2022lamda}, where KGs can provide structured information about facts, and LLMs can generate more accurate search results based on the KGs. Similarly, in a recommender system \cite{liu2023chatgpt,sun2020multi}, KGs can provide abundant information about items and users, meanwhile, LLMs can generate personalized recommendations based on the KGs. In drug discovery, the KGs can provide the chemical structure of drugs, and LLMs could reason the drug-target interaction based on domain-specific knowledge.  Therefore, we can anticipate increasing attention to unlock the potential of integrating KGs and LLMs for diverse downstream applications in the near future.

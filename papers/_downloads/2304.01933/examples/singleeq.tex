@@ -1,0 +1,74 @@
+\begin{table*}[t]\centering
+%\footnotesize
+\small
+\begin{tabular}{lp{13cm}}\hline
+Question &   Oceanside Bike Rental Shop charges 17 dollars plus 7 dollars an hour for renting a bike. Tom paid 80 dollars to rent a bike. How many hours did he pay to have the bike checked out? \\
+\hline
+ChatGPT & To calculate the number of hours Tom paid to have the bike checked out, follow these steps:
+
+1. Subtract the base charge from the total amount Tom paid: 80 - 17 = 63 dollars.
+
+2. Divide the remaining amount by the hourly rate to find the number of hours: 63 / 7 = 9 hours.
+
+Therefore, Tom paid to have the bike checked out for 9 hours.
+
+Note: It's important to note that the result represents the whole number of hours. If there were any partial hours, they would not be reflected in the calculation.
+\\ \hline
+
+LLaMA$_\text{13B}$-Prefix & 1. Let x be the number of hours Tom paid to rent the bike.
+
+2. The cost of renting the bike for x hours is 17 + 7x dollars.
+
+3. We know that Tom paid 80 dollars, so we can set up an equation:
+
+17 + 7x = 80
+
+4. Solving for x, we divide both sides by 7:
+
+x = 10
+
+5. Therefore, Tom paid 10 hours to rent the bike. 
+
+\\ \hline
+
+LLaMA$_\text{13B}$-Series & 1. Find the total cost of renting the bike: 
+
+\$17 + \$7/hour = \$24/hour 
+
+2. Divide the total cost by the cost per hour to find the number of hours: 
+
+\$80 ÷ \$24/hour = 3.33 hours 
+
+3. Round up to the nearest whole number since you can't rent a bike for a fraction of an hour: 
+
+3 hours 
+
+Therefore, Tom paid to have the bike checked out for 3 hours.
+\\ \hline
+
+LLaMA$_\text{13B}$-Parallel & 1. Subtract the initial charge of \$17 from the total amount paid: \$80 - \$17 = \$63
+
+2. Divide the remaining amount by the hourly rate: \$63 ÷ \$7 = 9
+
+3. The answer is 9 hours.
+
+Therefore, Tom paid to have the bike checked out for 9 hours.
+\\\hline
+LLaMA$_\text{13B}$-LoRA &  1. Let x be the number of hours Tom paid to have the bike checked out.
+
+2. The cost of renting the bike for x hours is 7x dollars.
+
+3. The total cost of renting the bike for x hours is 17 + 7x dollars.
+
+4. We know that Tom paid 80 dollars to rent the bike, so we can set up an equation: 17 + 7x = 80
+
+5. Solving for x, we can subtract 17 from both sides: 7x = 63
+
+6. Dividing both sides by 7, we get x = 9
+
+Therefore, Tom paid to have the bike checked out for 9 hours.  \\\hline
+
+\hline
+\end{tabular}
+\caption{An example randomly sampled from SingleEq. The outputs of ChatGPT and LLaMA-13B with different PEFT methods.}
+\end{table*}

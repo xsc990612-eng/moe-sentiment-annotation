@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2310.15420",
+  "title": "Let the Pretrained Language Models 'Imagine' for Short Texts Topic Modeling",
+  "authors": ["Pritom Saha Akash", "Jie Huang", "Kevin Chen-Chuan Chang"],
+  "abstract": "Topic models are one of the compelling methods for discovering latent semantics in a document collection. However, it assumes that a document has sufficient co-occurrence information to be effective. However, in short texts, co-occurrence information is minimal.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2023-10-24",
+  "venue": "ACL/EMNLP顶会级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

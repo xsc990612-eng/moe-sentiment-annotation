@@ -1,0 +1,95 @@
+\begin{table*}[t]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lllll}
+    \toprule
+    \textbf{Name} & \textbf{Category} & \textbf{Source} & \textbf{Modality} & \textbf{Quantity} \\
+    \midrule
+    \rowcolor{gray!8}\multicolumn{5}{c}{\textit{Manual Annotated}}\\
+    \midrule
+    R1-OneVision~\citep{team2025r1onevision} & Mathematics, Science & Rule & Vision + Lang & 119K \\
+    M3CoT~\citep{chen-etal-2024-m3cot} & Mathematics, Science, General & Human & Vision + Lang & 11K \\
+    Big-Math-RL-Verified~\citep{albalak2025bigmath} & Mathematics & Human & Lang & 251K \\
+    GSM8K~\citep{cobbe2021training} & Mathematics & Human & Lang & 8K \\
+    LiveCodeBench (History)~\citep{jain2025livecodebench} & Code & Human & Lang & 0.9K \\
+    LeetCode~\citep{xia2025leetcodedataset} & Code & Human & Lang & 2K \\
+    ARC-AGI~\citep{chollet2024arc} & Logic Puzzle & Human Synthesis & Lang & 0.4K \\
+    ARC-AGI-2~\citep{chollet2025arc} & Logic Puzzle & Human Synthesis & Lang & 1K \\
+    BARC~\citep{li2024combining} & Logic Puzzle & Human Synthesis & Lang & 3.4K \\
+    Code I/O (PyEdu)~\citep{li2025codei} & Code Execution Simulation & Human Synthesis & Lang & 227K \\
+    HiTab~\citep{cheng2021hitab} & Tabular & Human & Lang & 7.5K \\
+    MultiHierTT~\citep{li2025codei} & Code Execution Simulation & Human Synthesis & Lang & 7.8K \\
+    
+    \midrule
+    \rowcolor{gray!8}\multicolumn{5}{c}{\textit{Direct Distillation}}\\
+    \midrule
+    NaturalReasoning~\citep{yuan2025naturalreasoning} & Science, General & Llama3.3-70B & Lang & 1M \\
+    NuminaMath-CoT~\citep{li2024numina} & Mathematics & GPT-4o & Lang & 860K \\
+    NuminaMath-TIR~\citep{li2024numina} & Mathematics & GPT-4o & Lang & 73K \\
+    DART-Math-uniform~\citep{tong2024dart} & Mathematics & DeepSeekMath-7B-RL & Lang & 591K \\
+    DART-Math-hard~\citep{tong2024dart} & Mathematics & DeepSeekMath-7B-RL & Lang & 585K \\
+    DART-Math-pool-math~\citep{tong2024dart} & Mathematics & DeepSeekMath-7B-RL & Lang & 1.6M \\
+    DART-Math-pool-gsm8k~\citep{tong2024dart} & Mathematics & DeepSeekMath-7B-RL & Lang & 2.7M \\
+    OpenO1-SFT~\citep{team2025openo1} & Mathematics, Science, General & - & Lang & 78K \\
+    OpenO1-SFT-Pro~\citep{team2025openo1} & Mathematics, Science, General & - & Lang & 126K \\
+    OpenO1-SFT-Ultra~\citep{team2025openo1} & Mathematics, Science, General & - & Lang & 28M \\
+    
+    Medical-o1~\citep{chen2024huatuogpt} & Medicine & DeepSeek R1 & Lang & 50K \\
+    AoPS-Instruct~\citep{mahdavi2025leveraging} & Mathematics & Qwen2.5-72B & Lang & 647K \\
+    Orca-Math~\citep{mitra2024orca} & Mathematics & GPT4 & Lang & 200K \\
+    MATH-plus~\citep{yue2025mammoth2} & Mathematics & GPT4 & Lang & 894K \\
+    UltraInteract-SFT~\citep{yuan2025advancing} & Mathematics, Code, Logic & GPT4 CoT + PoT & Lang & 289K \\
+    MathCodeInstruct~\citep{wang2024mathcoder,zhou2024solving} & Mathematics & GPT4 + Codellama PoT & Lang & 79K \\
+    MathCodeInstruct-Plus~\citep{wang2024mathcoder,zhou2024solving} & Mathematics & - & Lang & 88K \\
+    OpenMathInstruct-1~\citep{toshniwal2024openmath} & Mathematics & Mixtral-8x7B PoT & Lang & 5M \\
+    OpenMathInstruct-2~\citep{toshniwal2024openmath2} & Mathematics & Llama3.1-405B & Lang & 14M \\
+    AceMath-Instruct~\citep{liu2024acemath} & Mathematics, General & Qwen2.5-Math-72B + GPT-4o-mini & Lang & 5M \\
+    QwQ-LongCoT~\citep{team2025qwqlongcot} & General & QwQ & Lang & 286K \\
+    SCP-116K~\citep{lu2025scp116} & Science & QwQ + O1-mini & Lang & 117K \\
+    R1-Distill-SFT~\citep{slam-distillation-from-r1} & Mathematics & DeepSeek-R1-32B & Lang & 172K \\
+    Sky-T1-Data~\citep{team2025novasky} & Mathematics, Code, Science, Puzzle & QwQ & Lang & 17K \\
+    Bespoke-Stratos-17k~\citep{bespokestratos} & Mathematics, Code, Science, Puzzle & DeepSeek R1 & Lang & 17K \\
+    s1K~\citep{muennighoff2025s1} & Mathematics & DeepSeek R1 & Lang & 1K \\
+    MedThoughts-8K~\citep{wei2025medthoughts} & Medicine & DeepSeek R1 & Lang & 8K \\
+    PrimeIntellect~\citep{2025synthetic1} & Code & DeepSeek R1 & Lang & 16.3K \\
+    Medical-R1-Distill-Data~\citep{chen2024huatuogpt} & Medicine & DeepSeek R1 & Lang & 22K \\
+    Medical-R1-Distill-Data-Chinese~\citep{chen2024huatuogpt} & - & - & Lang & 17K \\
+    RLVR-GSM-MATH~\citep{lambert2024tulu3} & Mathematics & - & Lang & 30K \\
+    LIMO~\citep{ye2025limo} & Mathematics & Human + DeepSeek R1 + Qwen2.5-32B & Lang & 817 \\
+    OpenThoughts-114k~\citep{team2025openthoughts} & Mathematics, Code, Science, Puzzle & - & Lang & 114K \\
+    Magpie-Reasoning-V2~\citep{xu2024magpie} & Mathematics, Code & DeepSeek-R1 + Llama-70B & Lang & 250K \\
+    Dolphin-R1~\citep{team2025dolphinr1} & Mathematics, Science & DeepSeek R1 + Gemini2 + Dolphin & Lang & 814K \\
+    \midrule
+    \rowcolor{gray!8}\multicolumn{5}{c}{\textit{Search-based Distillation}}\\
+    \midrule
+    STILL-1~\citep{jiang2024technical} & Mathematics, Code, Science, Puzzle & LLaMA-3.1-8B-Instruct + MCTS & Lang & 5K \\
+    \midrule
+    \rowcolor{gray!8}\multicolumn{5}{c}{\textit{Validated Distillation}}\\
+    \midrule
+    KodCode-V1~\citep{xu2024kodcode} & Code & GPT4 + Test case validation & Lang & 447K \\
+    KodCode-V1-SFT-R1~\citep{xu2024kodcode} & - & DeepSeek R1 + Test case validation & Lang & 443K \\
+    OpenR1-Math~\citep{team2025openr1math} & Mathematics & DeepSeek R1 + Rule \& LLM Validation & Lang & 225K \\
+    Chinese-DeepSeek-R1-Distill-Data~\citep{liu2025chinese} & Mathematics, Science, General & DeepSeek R1 + Rule \& LLM Validation & Lang & 110K \\
+    AM-DeepSeek-R1-Distilled~\citep{zhao20251} & Mathematics, Code, General & Reward Model + Rule \& LLM Validation & Lang & 1.4M \\
+    OR1~\citep{skywork-or1-2025} & Mathematics, Code, General & Human Question + Rule Validation & Lang & 105K \\
+    DeepScaler~\citep{deepscaler2025} & Mathematics & Human Question + Rule Validation & Lang & 40.3 \\
+    DAPO~\citep{yu2025dapo} & Mathematics & Human Question + Rule Validation & Lang & 17K \\
+    TACO-Verified~\citep{likaixin2024taco} & Code & Human + Rule Validation & Lang & 0.9K \\
+    WebInstruct-Verifed~\citep{ma2025general} & Science, General & Web Crawling + Rule \& LLM Validation & Lang & 232K \\
+    Guru92K~\citep{cheng2025revisiting} & Mathematics, Code, Puzzle, General & Unified + Rule Validation & Lang & 92K \\
+    \bottomrule
+    \end{tabular}
+    }
+    \caption{The statistics of training data for Long CoT.}
+    \label{tab:train-data}
+\end{table*}
+\section{Training Resources}
+\subsection{Open-Sourced Training Framework}
+A range of open-source training frameworks has equipped researchers and developers with tools to optimize training and enhance inference. Each framework is built on distinct design principles and features. Early frameworks like SimpleRL~\citep{zeng2025simplerl} and DeepScaler~\citep{deepscaler2025} quickly replicated R1’s technology stack. Others, such as X-R1~\citep{team2025xr1} and TinyZero~\citep{tinyzero}, emphasize delivering an intuitive ``Aha moment'' experience for under \$50. Open-Reasoner-Zero~\citep{OpenReasonerZero2025} replicated the DeepSeek-R1-zero training scheme with a 32B model and achieved a similar performance.
+Additionally, LLM Reasoner~\citep{hao2024llm} provides tools to help researchers adapt strategies for External Exploration. Frameworks such as OpenR~\citep{wang2024openr}, OpenRLHF~\citep{hu2024openrlhf}, OpenR1~\citep{team2025openr1}, and Logic-RL~\citep{xie2025logic} have enhanced the replication of Long CoT in deep reinforcement learning for text modalities. Further, DAPO~\citep{yu2025dapo} and VAPO~\citep{yuyue2025vapo} enhance the efficiency of Long CoT RL training by incorporating more detailed and fine-grained training strategies.
+R1-V~\citep{chen2025r1v}, R1-Multimodal-Journey~\citep{shao2025r1mm}, VL-Thinking~\citep{vl-thinking2025}, VLM-R1~\citep{shen2025vlmr1}, Open-R1-Multimodal~\citep{lab2025openr1mm}, and Video-R1~\citep{team2025videor1} have extended the R1 framework to multimodal settings, enabling cross-modal R1-like reinforcement learning-based training.
+These frameworks, through open-source sharing, have expedited academic research progress and enhanced the industry's ability to apply large-scale language models and inference algorithms efficiently. They provide valuable resources and technical support for both deep learning-based inference and multimodal processing, aiding in the training and application of large-scale Long CoT-based RLLMs.
+
+\subsection{Open-Sourced Training Data}
+To facilitate better Long CoT implementation in the community, we have gathered a comprehensive collection of commonly available open-source training datasets. As illustrated in Table~\ref{tab:train-data}, these datasets primarily fall into four categories: manual annotation, direct distillation, search-based distillation, and validated distillation. They cover various fields, such as Mathematics, Science, Medicine, Code, and General domains. Manual annotation datasets like R1-OneVision and Big-Math-RL-Verified contain between 8K and 250K examples, blending human rules and annotations. Direct distillation datasets, such as NaturalReasoning and NuminaMath-CoT, utilize large pre-trained models like Llama3.3-70B and GPT-4o, providing millions of examples, mainly in language. Search-based and validated distillation datasets, including STILL-1 and KodCode-V1, combine structured data with validation techniques, ensuring the use of high-quality, validated resources. This varied and comprehensive dataset helps improve model performance across different domains.
+

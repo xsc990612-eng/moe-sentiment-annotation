@@ -1,0 +1,240 @@
+\section{Experiments}
+\label{sec:exp}
+In this section, we demonstrate the effectiveness of \ours by a set of comprehensive experiments with different algorithms and tasks. 
+We want to answer the following research questions: 
+(1) How effective and efficient is it to federated fine-tuning LLMs with PEFT algorithms (Section~\ref{subsec:main_exp} and \ref{subsec:gpu})? 
+(2) How effective is it to federated fine-tune LLMs without accessing the full model (Section~\ref{subsec:offsite_exp})?
+(3) What insights can we obtain from the interdisciplinary capabilities of \ours in resolving pFL and FedHPO problems when federated fine-tuning LLMs (Section~\ref{subsec:pfl} and \ref{subsec:fedhpo})? 
+We go through our experimental results and provide answers to the above questions.
+
+\subsection{Effectiveness of PEFT algorithms in \ours}
+\label{subsec:main_exp}
+Firstly, we benchmark the performance of different PEFT algorithms in different application domains and scenarios.
+As described in Section~\ref{sec:bench}, we use three federated fine-tuning datasets to fine-tune LLMs and evaluate them with corresponding tasks: \rmnum{1} federated fine-tuning with \textit{Fed\databar CodeAlpaca} for code generation and evaluating with \textit{HumanEval}, \rmnum{2} federated fine-tuning with \textit{Fed\databar Dolly} for generic language capability and evaluating with \textit{HELM}, and \rmnum{3} federated fine-tuning with \textit{Fed\databar GSM8K-3} for mathematical reasoning and evaluating with \textit{GSM8K-test}.
+We conduct experiments in three scenarios: global (centralized fine-tuning), fed (federated fine-tuning), and local (separated fine-tuning). 
+To be more specific, the global scenario can be regarded as fine-tuning LLMs with one client who holds the whole fine-tuning dataset. Fed scenario means that clients federated fine-tune LLMs where each client holds a different fine-tuning dataset. 
+Local scenario means that each client independently fine-tunes LLMs with its own fine-tuning dataset. 
+
+All the experiments are conducted on the machines with the same hardware configuration: Nvidia A100 GPU (80GB) with Intel Xeon Platinum 8369B CPU and 512GB of RAM.
+For all scenarios, we repeat the experiments three times with different random seeds.
+We report the average evaluation score with its standard deviation. 
+
+\noindent\underline{\textbf{Benchmark federated fine-tuned LLaMA-7B.}}
+We use a widely adopted LLM, LLaMA-7B, with three PEFT algorithms~\footnote{
+We exclude prefix-tuning from our experiments, because its implementation in ~\cite{peft} contains unresolved issues when we were preparing this package.
+}, including LoRA~\citep{lora}, P-tuning~\citep{ptuning}, and prompt tuning~\citep{prompttuning}. 
+We employ FedAvg~\citep{fl2} as the federated aggregation strategy.
+To conduct the experiments uniformly and fairly, we fix the FL-specific hyperparameters and the hyperparameters that have a large impact on the computation cost for all experiments. 
+For example, we set the communication round to \num{500}, the local update step to \num{30}, and the batch size to \num{1}.
+We perform a grid search for algorithm-specific and learning-related hyperparameters to obtain the optimal configuration. 
+For example, the search space of the learning rate is $\{\num{1e-4}, \num{3e-4}, \num{5e-4}, \num{1e-3}, \num{3e-3}, \num{5e-3}\}$.
+Please refer to Appendix~\ref{app:details} for more algorithm-specific hyperparameters corresponding to each PEFT algorithm.
+Moreover, to further reduce the GPU memory consumption for efficiency, we employ the half-precision operator during fine-tuning.
+
+\begin{table*}[htbp]
+\centering
+\caption{Performance comparisons among different PEFT algorithms when fine-tuning LLaMA-7B in FL: Evaluation Scores(\%) $\pm$ standard deviation(\%).}
+\label{tab:main_exp}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+Algorithm & Scenario  & \textit{Fed\databar CodeAlpaca} & \textit{Fed\databar Dolly} & \textit{Fed\databar GSM8K-3} \\ \hline
+ \multirow{3}{*}{LoRA}
+ & Global  & 13.54$\pm$0.24 &  46.25$\pm$0.44 & 14.81$\pm$1.04\\
+ & Fed  & 13.29$\pm$0.10 & 46.57$\pm$0.24 & 14.25$\pm$1.37  \\ 
+ & Local  & 10.99$\pm$0.77 & 43.98$\pm$1.38 & 11.88$\pm$1.35 \\ \hline
+ \multirow{3}{*}{P-tuning}
+ & Global & 10.24$\pm$0.30 & 41.29$\pm$0.01 & 12.13$\pm$0.41  \\ 
+ & Fed & 9.71$\pm$0.66 & 41.50$\pm$0.32 & 11.75$\pm$0.39  \\ 
+ & Local  & 7.78$\pm$2.27 & 38.76$\pm$2.39 & 11.42$\pm$0.96  \\ \hline 
+ \multirow{3}{*}{Prompt tuning}
+ & Global & 9.80$\pm$1.79 & 41.24$\pm$0.54 & 9.75$\pm$1.49 \\ 
+ & Fed  & 9.63$\pm$0.36 & 40.72$\pm$0.64 & 9.86$\pm$0.59 \\ 
+ & Local & 7.18$\pm$2.17 & 37.65$\pm$6.12 & 9.65$\pm$0.77   \\
+\toprule
+\end{tabularx}
+\end{table*}
+
+\noindent\textbf{Results and Analysis.}
+Table~\ref{tab:main_exp} shows the comparisons among different PEFT algorithms for federated fine-tuned LLaMA-7B under different scenarios.
+In summary, we can draw the following conclusions. 
+(1) All algorithms with federated fine-tuning can significantly outperform those under the local scenario, and they all show very competitive results against those under the global scenario. 
+This suggests that it is feasible and effective to federated fine-tuning LLMs with PEFT algorithms, which allows multiple entities to benefit from the collaborative training without directly sharing their private data.
+(2) Among these PEFT algorithms, LoRA shows the most promising performance and beats the other two algorithms by a large margin in all three scenarios. 
+P-tuning and prompt tuning are two parameterized prompt algorithms that insert some learnable tokens into the model input to improve the performance of downstream tasks.
+However, they are outperformed by LoRA, a low-rank adaptation algorithm that augments each layer of LLMs with two low-rank matrices to capture new domain-specific knowledge.
+We conjecture that these parameterized prompt algorithms are limited by the knowledge encoded in the original LLM during the pre-training stage.
+This indicates that LoRA is a suitable PEFT algorithm for federate fine-tuning LLMs in future research or realistic scenarios.
+
+\noindent\underline{\textbf{How about federated fine-tuning previous-generation language models?}}
+As a comparison, we select the superior PEFT algorithm in Table~\ref{tab:main_exp}, LoRA~\citep{lora}, to federated fine-tune a previous-generation language model, OPT-2.7B~\citep{opt}, which has fewer parameters than LLaMA-7B. 
+Table~\ref{tab:opt_exp} shows the evaluation results of OPT-2.7B on the \textit{HumanEval}, \textit{HELM} evaluations, and \textit{GSM8K-test}.
+
+Though the model performance of OPT-2.7B is improved with federated fine-tuning compared to those under the local scenario, it is not significant.
+Moreover, OPT-2.7B fails in the evaluation of some subtasks in HELM due to the exceeded input length, which limits the scope of the application of the previous-generation language models with fewer parameters. 
+Comparing the performance of federated fine-tuned LLaMA-7B and OPT-2.7B in Figure~\ref{fig:radar}, we observe that the current-generation LLM with a larger scale has an obvious advantage over the previous-generation language model with a smaller scale on various evaluation tasks. 
+Thus, if the communication and computation costs are affordable, one should consider the larger scale of current-generation LLMs for more significant FL improvement and better absolute performance on downstream tasks.
+
+\begin{table*}[ht]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\caption{Performance of federated fine-tuned previous-generation language model, OPT-2.7B, with LoRA: Evaluation Scores(\%) $\pm$ standard deviation(\%). ($^*$OPT-2.7B fails on some subtasks in HELM due to the exceeded input length, and failed subtasks are excluded when calculating the final results.)}
+\label{tab:opt_exp}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+Algorithm & Scenario & \textit{Fed\databar CodeAlpaca} & \textit{Fed\databar Dolly} & \textit{Fed\databar GSM8K-3} \\ \hline
+  \multirow{3}{*}{LoRA}
+ & Global  & 0.61$\pm$0.61 & 25.90$\pm$0.40$^*$ & 2.92$\pm$0.11\\
+ & Fed  & 0.43$\pm$0.07 & 25.90$\pm$0.33$^*$  & 2.88$\pm$0.17 \\
+ & Local  & 0.25$\pm$0.25 & 25.06$\pm$1.02$^*$ & 2.25$\pm$0.22 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{materials/radar.pdf}
+    \vspace{-0.4in}
+    \caption{Visualization of the performance comparison of fine-tuned LLaMA-7B and OPT-2.7B under federated and local scenarios. (The axes are scaled to highlight the differences.)}
+    \label{fig:radar}
+\end{figure}
+
+\subsection{Efficiency of PEFT algorithms in \ours}
+\label{subsec:gpu}
+In this section, we evaluate the efficiency of various PEFT algorithms in FL. 
+Among all the metrics, we focus on their GPU memory consumption, message size, and computation time in the federated fine-tuning process. 
+We note that the GPU memory consumption refers to the model only, excluding the input tokens and the optimizer state, because the input length varies greatly across data and affects the GPU memory consumption during fine-tuning LLMs. 
+For message size, we report the number of bytes of the serialized adapter parameters during one communication between the server and one client.
+The computation time is defined as the time duration of one training step with a batch size of $1$, from the start of forward propagation to the end of backward propagation. 
+We report the computation time on two types of hardware, both with 512GB of RAM: Nvidia A100 GPU (80GB) with Intel Xeon Platinum 8369B CPU and Nvidia V100 GPU (32GB) with Intel Xeon Platinum 8163 CPU.
+For a fair comparison, we follow the same experimental settings as Section~\ref{subsec:main_exp} for all PEFT algorithms.
+
+\noindent\textbf{Results and Analysis.}
+As shown in Table~\ref{tab:efficiency}, we can first notice that (1) fine-tuning with different PEFT algorithms has negligible impact on the GPU memory consumption.
+(2) However, there are large differences in the message sizes, which in turn lead to large variations in the transmission time.
+For example, for a client with 100Mbps bandwidth, the transmission time (upload and download) per round ranges from about 0.01 seconds (with prompt tuning) to 40 seconds (with P-tuning) when using different PEFT algorithms. 
+(3) Moreover, from the table, we can observe that the computation time varies due to different GPUs, with almost a twofold difference.
+Therefore, a more critical issue deserves attention: federated fine-tuning LLMs may suffer from more idle time due to the heterogeneity of computing resources among different clients.
+Because this computation efficiency difference can be significant, the benefit of mitigating communication latency by sending messages asynchronously in multiple computational stages may diminish. 
+
+Therefore, there are two research directions for federated fine-tuning LLMs in efficiency: (1) how to leverage the idle time of computation-resource-rich clients while they wait for computation-resource-limited clients to complete local updates, and (2) how to optimize the utilization of the available bandwidth resources in computation-resource-limited clients during computation.
+
+\begin{table*}[ht]
+\centering
+\caption{Efficiency comparisons among different PEFT algorithms when fine-tuning LLaMA-7B in FL. 
+($^*$The GPU usage is subject to minor variations due to the differences in Cuda versions.)}
+\label{tab:efficiency}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+  & LoRA & P-tuning & Prompt tuning \\ \hline
+ GPU Usage$^*$ (MB)  & 13,450 & 13,538 & 13,442 \\ \hline
+ Message Size (MB)  & 21.40 & 256.48 & 0.17 \\ \hline 
+ Comp. Time on A100 (Sec.)  & 0.16$\pm$0.02 & 0.15$\pm$0.03 & 0.15$\pm$0.04 \\ \hline 
+ Comp. Time on V100 (Sec.) & 0.33$\pm$0.07 & 0.33$\pm$0.08 & 0.33$\pm$0.10 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Fine-tuning LLMs without accessing the full model in FL}
+\label{subsec:offsite_exp}
+In this section, we investigate the performance of federated fine-tuning LLMs without accessing the full model. As mentioned in Section~\ref{subsec:offsite-tuning}, we adapt a privacy-preserving fine-tuning algorithm, offsite-tuning~\citep{offsite}, to federated scenarios. 
+Specifically, we use the first and last two layers of LLaMA-7B as the adapter and compress the model as the emulator by dropping $20\%$ and $50\%$ of the remaining layers uniformly. 
+Then the server broadcasts both the adapter and emulator to all clients, and the clients only fine-tune the adapter with FedAvg.
+We compare the performance of LLMs with fine-tuned adapters via federated offsite-tuning (denoted as FedOT) and corresponding local offsite-tuning (denoted as LocalOT).
+Following Section~\ref{subsec:main_exp}, we benchmark FedOT on \benchmark.
+
+\noindent\textbf{Results and Analysis.}
+We present the evaluation scores of FedOT and LocalOT in Table~\ref{tab:fedot}.
+We can have the following observations:
+(1) Comparing FedOT and LocalOT, FL offers significant benefits for this privacy-preserving fine-tuning algorithm for federated fine-tuning LLMs without accessing the full model.
+This demonstrates that FedOT can still enable multiple entities to benefit from collaborative training without sharing their private data directly when they cannot access the full model.
+(2) When the dropping rate is $20\%$, FedOT still achieves competitive performance compared to some of those PEFT algorithms, even though the clients cannot access the full model. 
+However, it should be noted that this is because the number of parameters of the adapter in FedOT is significantly larger than those in the PEFT algorithms. 
+FedOT sacrifices communication efficiency for model performance, making it effective in scenarios where clients cannot access the full model.
+(3) On the other hand, the results show that when the dropping rate increases to $50\%$ from $20\%$, the model loses a large amount of knowledge from the pre-training stage, almost fails to retain the capacity of the CoT and code generation, and hardly acquire new knowledge from the fine-tuning.
+There is a trade-off between the compression rate and the performance of LLMs: increasing the compression rate enhances the privacy of LLMs but degrades their performance.
+This indicates that how to compress LLMs while maintaining their generalization ability and model privacy is a promising research direction to explore.
+
+\begin{table*}[ht]
+\centering
+\caption{Performance comparisons between different compression rates (dropping layers uniformly) when fine-tuning LLaMA-7B without accessing the full model under federated and local scenarios: Evaluation Scores(\%) $\pm$ standard deviation(\%).}
+\label{tab:fedot}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+Dropping Rate & Scenario & \textit{Fed\databar CodeAlpaca} & \textit{Fed\databar Dolly} & \textit{Fed\databar GSM8K-3}  \\ \hline
+ \multirow{2}{*}{$20\%$}
+ & Fed & 7.14$\pm$2.75 & 44.88$\pm$0.75 & 9.02$\pm$0.71   \\
+ & Local  & 0.18$\pm$0.50 & 38.45$\pm$9.57 & 4.72$\pm$2.91 \\ \hline
+ \multirow{2}{*}{$50\%$} 
+ & Fed& 0.16$\pm$0.15 & 37.01$\pm$2.34 & 2.98$\pm$0.98 \\
+ & Local & 0.00$\pm$0.00 & 35.44$\pm$5.99 & 1.82$\pm$1.29  \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Personalized federated learning for LLMs}
+\label{subsec:pfl}
+To explore the potential of personalized federated learning algorithms~\citep{pFL} for fine-tuning LLMs in FL, we compare pFedMe~\citep{pFedME} and FedAvg~\citep{fl2} with LoRA in this subsection under different data heterogeneity. 
+To simulate different levels of data heterogeneity, we create variants of \textit{Fed\databar CodeAlpaca}.
+
+We use the programming language of the code samples as the label and split the fine-tuning dataset into nine clients by Latent Dirichlet Allocation (i.e., Dirichlet splitter).
+We use four different values for $\alpha$ of the Dirichlet splitter from $0.05$ to $50.0$. 
+Along with the original \textit{Fed\databar CodeAlpaca} dataset, we obtain five federated fine-tuning datasets with different heterogeneity.
+Following Section~\ref{subsec:main_exp}, we repeat each experiment three times with different random seeds. 
+The averaged evaluation scores (Pass@1 scores) with their standard deviation are reported. 
+We note that evaluation scores with pFedMe are obtained by benchmarking each personalized client individually and then computing their average scores.
+
+\noindent\textbf{Results and Analysis.}
+We present the performance of fine-tuning with LoRA using FedAvg and pFedMe in different data heterogeneities in Figure~\ref{fig:pfl}, which shows the performance of fine-tuning with FedAvg gradually approaches that under the global scenario as data heterogeneity decreases.
+However, pFedMe surprisingly does not outperform FedAvg under any data distribution, which shows different results with previous language models in pFL-bench~\citep{pFL-bench}.
+We analyze this phenomenon and find that:
+(1) To improve efficiency, we use the half-precision operator to fine-tune LLMs in the experiment. However, this leads to a more pronounced precision loss for pFedMe than FedAvg, since pFedMe multiplies the update of the local model with respect to the global model by a small learning rate. This adversely impacts the performance of pFedMe.
+(2) The use of acceleration operators for efficient LLM fine-tuning restricts the range of hyperparameter space in these pFL algorithms, affecting the upper bound of algorithm performance in the valid parameter space. For example, assuming the LLM performs better when the learning rate is $0.00001$, but at this point, using half-precision or mixed-precision training for efficiency, the model can barely be updated due to the precision loss.
+
+Based on these observations, we believe how to ensure the compatibility of various efficient training operators and different pFL algorithms is still unclear and deserves more attention from the community.
+Besides, sharing a common base LLM and only maintaining multiple versions of adapters may not be compatible with some existing pFL algorithms because pFL algorithms may introduce access conflicts. 
+For instance, when a penalty term is used to constrain the large updates of the local model, the computation to compute updates requires using both the global adapter with the base LLM and the local adapter with the base LLM in the same step.
+Significantly, more memory cost is required to avoid the conflict by maintaining multiple copies of LLMs and their adapters.
+Resolving this challenge may require new algorithm development or a new pFL computation pattern for future work.
+
+\begin{figure*}[ht]
+	\centering
+	\begin{subfigure}{0.48\linewidth}
+		\centering
+		\includegraphics[width=1.0\linewidth]{materials/Rosetta_pFL.pdf}
+		\caption{The comparison of performance with pFedMe and FedAvg over different data heterogeneity: the higher $\alpha$, the lower the data heterogeneity among clients. Global stands for fine-tuning LLMs under the global scenario, and Base stands for the original model, which is not fine-tuned.}
+		\label{fig:pfl}
+	\end{subfigure} \hspace{0.1in}
+	\begin{subfigure}{0.49\linewidth}
+		\centering
+		\includegraphics[width=1.0\linewidth]{materials/fs_llm_hpo_landscape.pdf}
+		\caption{The landscape of the rank of the validation loss and the Pass@1 scores over all the hyperparameter combinations. The grey surface shows the distribution of the rank based on the Pass@1 scores, and the blue-red surface indicates the distribution of the rank based on the validation loss.}
+		\label{fig:hpo}
+	\end{subfigure}
+	\caption{Fine-tuning LLMs in pFL (\textbf{Left}) and FedHPO (\textbf{Right}).}
+	\label{fig:cross}
+\end{figure*}
+
+\subsection{Study of the FedHPO for LLMs}
+\label{subsec:fedhpo}
+Since fine-tuning LLMs in FL is very costly, it is usually infeasible to perform full-fidelity hyperparameter optimization. 
+However, we observe that the performance of fine-tuned LLMs in FL is highly dependent on the choice of hyperparameters (see Appendix~\ref{app:details}). 
+Therefore, we investigate whether we can use low-fidelity FedHPO~\citep{FedHPOBench} methods in this scenario. 
+We follow the experiment settings in Section~\ref{subsec:main_exp} and use LoRA to fine-tune LLaMA-7B on \textit{Fed\databar CodeAlpaca} yet with lower fidelity (i.e., fewer communication rounds). 
+We rank all the hyperparameter combinations searched by their validation loss in ascending order and evaluation scores in descending order separately. 
+We plot the two landscapes of the rank to explore the feasibility of using low-fidelity FedHPO methods when federated fine-tuning LLMs.
+
+\noindent\textbf{Results and Analysis.}
+Based on the results shown in Figure~\ref{fig:hpo}, we distill the following observations.
+(1) We observe that the rank of the evaluation scores of the fine-tuned LLMs varies drastically and non-smoothly with respect to the hyperparameter changes. 
+This poses a great challenge for finding the optimal hyperparameters, as it requires a fine-grained and exhaustive search over the hyperparameter space.
+(2) Moreover, we reveal a significant discrepancy between the ranks of validation loss and the ranks of final generalization performance in evaluation tasks during fine-tuning. 
+This implies that the validation loss may not reflect the generalization ability of the fine-tuned LLMs. 
+
+In summary, we uncover two major challenges for fine-tuning LLMs in FedHPO: (1) the evaluation scores are highly sensitive and non-smooth to the hyperparameter changes, and (2) the validation loss may not be a reliable indicator of the generalization performance.
+These challenges identify two promising yet unexplored research directions for future work on fine-tuning LLMs in FedHPO. 
+The first direction is to develop fine-grained but efficient FedHPO methods for finding the optimal hyperparameters on federated fine-tuning LLMs, which can avoid exhaustive searches over the hyperparameter space. 
+The second direction is to exploit concurrent exploration in FedHPO to evaluate the generalization ability of the client-side hyperparameters with low fidelity for each client during the FL process.

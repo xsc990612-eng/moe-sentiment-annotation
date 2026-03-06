@@ -1,0 +1,60 @@
+\section{\model: A Collection of Fine-tuning Algorithms}
+\label{sec:model}
+In addition to the benchmarking module, \benchmark, we implement a set of popular fine-tuning algorithms in \ours and introduce them as \model in this section.
+Aiming to fulfill the gaps \textbf{\rmnum{1}} and \textbf{\rmnum{2}}, \model first includes a collection of PEFT algorithms to satisfy the constraints on the communication and computation costs in federated fine-tuning when all clients have access to the full model.
+However, we also realize that there are cases where the LLM owner may not be willing to share the full model in the federated fine-tuning stage.
+Thus, to fulfill gap \textbf{\rmnum{3}}, we further adopt a fine-tuning algorithm that does not require full model access in the FL setting.
+Notice that all these fine-tuning algorithms are implemented on a set of unified but flexible interfaces, which hides the underlying standard functionalities from algorithm implementors, such as coordinating communication in FL.
+The same interfaces can support more diverse fine-tuning algorithms in future development if users follow the same programming paradigm as our implemented algorithms.
+
+\subsection{Reducing communication and computation costs with PEFT algorithms}
+\label{subsec:adapter}
+Achieving communication and computation efficiencies are two major challenges for fine-tuning LLMs in FL.
+The communication bottleneck arises from the limited bandwidth of the internet connection between the server and the clients. 
+This challenge becomes exacerbated when full-parameter fine-tuning LLMs in FL, as they require transmitting more parameters than previous pre-trained language models.
+For example, full-parameter fine-tuning LLaMA-7B in FL requires 28GB of message transfer for one communication round from the client to the server. Assuming the network bandwidth is 100MBps, only model uploading and downloading will take about 75 minutes, which is intolerant, especially for clients with limited network bandwidth.
+The computation efficiency is the other critical issue for federated fine-tuning LLMs.
+For example, full-parameter fine-tuning LLaMA-7B requires about 28GB of GPU memory for the model. 
+In addition, the SGD optimizer and the gradients need another 92GB of GPU memory, leading to at least 112GB of GPU memory in total - this is unaffordable for most resource-limited entities. 
+
+We provide a set of implemented PEFT algorithms in \ours as solutions for our users to encounter these challenges, including LoRA~\citep{lora}, prefix-tuning~\citep{PrefixTuning}, P-tuning~\citep{ptuning}, and prompt tuning~\citep{prompttuning}.
+These algorithms perform fine-tuning by only training (additional) modules with limited parameters, known as \emph{adapters}, but keep other parameters frozen.
+Compared to full-parameter fine-tuning in FL, clients only need to transmit the adapters in each communication round, which reduces the transmission time to tens of seconds or even seconds.
+Meanwhile, PEFT algorithms reduce the computation cost and make local training more viable for resource-limited clients. 
+For example, if we only fine-tune the adapter of LLaMA-7B, the total GPU memory consumption will be a little more than 28GB, and the computation time will be less than that of full-parameter fine-tuning as well.
+Thus, based on considerations of communication and computation costs, \model adopts PEFT algorithms and makes them considerably more viable for resource-limited entities when federated fine-tuning LLMs.
+
+\subsection{Federated fine-tuning without accessing full model}
+\label{subsec:offsite-tuning}
+Many existing LLMs~\citep{gpt35,gpt4,claude} are closed-source for some reasons such as high training costs, preventing training data leakage, and maintaining commercial secrets. 
+However, in some commercial scenarios, downstream customers may not be satisfied with simply using APIs to perform inference on these all-around LLMs but also want to customize them more to their domain-specific data.
+These domain-specific data are often private, limited, and incomplete, which leads to insufficient adaptation and generalization of LLMs to the customers’ needs.
+
+To satisfy such practical demand, we adapt a privacy-preserving fine-tuning algorithm, offsite-tuning~\citep{offsite}, to a federated version, and name it FedOT for short.
+It sends a lossy compressed model with untrainable parameters to the clients as an emulator of the complete LLM at the beginning of FL.
+During the FL, the clients fine-tune adapters with the frozen emulator and their domain-specific data.
+FedOT safeguards both the intelligent property of the model providers and the data privacy of the clients, while leveraging the distributed data for adapting LLMs to specific domains.
+This algorithm can be further integrated with the PEFT algorithms mentioned in Section~\ref{subsec:adapter}.
+
+\subsection{Extendability by unified interfaces for federated fine-tuning}
+Notice that the aforementioned federated fine-tuning algorithms, regardless of whether the clients have access to the full model, are all implemented via a set of unified interfaces in \ours. 
+The interfaces compose a skeleton structure that can be customized to various FL applications.
+The interfaces can be invoked with customized functions in different stages, handling the underlying communication and synchronization between the server and clients in FL.
+Figure~\ref{fig:offsite-tuning} illustrates some unified interfaces used by fine-tuning algorithms in Section~\ref{subsec:adapter} and \ref{subsec:offsite-tuning}.
+The unified interfaces include but are not limited to the model pre-processing interface (arrow \ding{172}), initial model broadcast interface (arrow \ding{173}), shared parameter aggregation interface (arrow \ding{174}), and parameter re-distribution interface (arrow \ding{175}).
+For closed-source LLMs, which are inaccessible to clients, the model providers can compress the LLM into an emulator by implementing a distillation function with the model pre-processing interface; for open-source LLMs, which are accessible, the pre-processing interface just returns the original LLM. 
+
+These unified but flexible interfaces are based on the event-driven architecture in FL~\citep{federatedscope}. 
+In the context of federated LLM fine-tuning, events are the exchanged information (e.g., local updated weights).
+Each event has a corresponding handler, which is the actions triggered by it. 
+The event-driven architecture allows the entities of FL to program their behaviors and react to the events.
+Thus, by designing message-handler pairs, users can extend and customize the federated fine-tuning algorithms easily because of the extensibility of \ours.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=1.0\textwidth]{materials/offsite.drawio.pdf}
+    \caption{The unified interfaces for federated fine-tuning LLMs with or without accessing the full model. 
+    When the LLM is not accessible to clients, different algorithms can be used to generate an emulator, including distillation, pruning, and quantization via \ding{172} LLM model pre-processing interface; if the LLM is accessible, \ding{172} just output the input by default. 
+    The other three interfaces in the figure are \ding{173} initial model broadcast, \ding{174} shared parameter aggregation, and \ding{175} parameter re-distribution.}
+    \label{fig:offsite-tuning}
+\end{figure}

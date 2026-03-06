@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1912.00741",
+  "title": "SemEval-2017 Task 4: Sentiment Analysis in Twitter",
+  "authors": ["Sara Rosenthal", "Noura Farra", "Preslav Nakov"],
+  "abstract": "This paper describes the fifth year of the Sentiment Analysis in Twitter task. SemEval-2017 Task 4 continues with a rerun of the subtasks of SemEval-2016 Task 4, which include identifying the overall sentiment of the tweet.",
+  "score": 5,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2019-12-02",
+  "venue": "SemEval 2017",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

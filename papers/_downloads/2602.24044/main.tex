@@ -1,0 +1,772 @@
+\documentclass[preprint,5p,twocolumn]{elsarticle}
+
+% packages
+\usepackage[numbers]{natbib}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+\usepackage{subcaption}  % for subfigures
+\usepackage[utf8]{inputenc}  % for line breaks
+\usepackage{tabularx}  % tables
+\usepackage{makecell} % for line breaks in rotated cells
+\usepackage{multirow}  % tables
+\usepackage{booktabs}  % tables
+\usepackage[acronym]{glossaries}  % glossary
+\usepackage{url}  % urls
+\usepackage{algorithm}  % algorithm
+\usepackage{algpseudocode}  % algorithm
+\usepackage{siunitx}
+\usepackage{adjustbox}
+
+\sisetup{
+    detect-weight = true,
+    scientific-notation = true,
+    round-mode = figures,
+    round-precision = 3
+}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\newcommand{\ForAllDo}[2]{\algorithmicforall\ #1\ \algorithmicdo\ #2}
+
+% glossary
+%\makeglossaries
+\newacronym{AI}{AI}{Artificial Intelligence}
+\newacronym{NLP}{NLP}{Natural Language Processing}
+\newacronym{LLM}{LLM}{Large Language Model}
+\newacronym{ICL}{ICL}{in-context learning}
+\newacronym{SLO}{SLO}{Service Level Objective}
+\newacronym{LoRA}{LoRA}{Low-Rank Adaptation}
+\newacronym{QoS}{QoS}{Quality of Service}
+\newacronym{TPOT}{TPOT}{Time Per Output Token}
+\newacronym{ITL}{ITL}{Inter-Token Latency}
+\newacronym{TTFT}{TTFT}{Time To First Token}
+\newacronym{FCFS}{FCFS}{First Come First Served}
+\newacronym{LRU}{LRU}{Least Recently Used}
+\newacronym{SMAPE}{SMAPE}{Symmetric Mean Absolute Percentage Error}
+\newacronym{ILP}{ILP}{Integer Linear Programming}
+\newacronym{ML}{ML}{machine learning}
+
+\journal{Future Generation Computer Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Data-Driven Optimization of GPU efficiency for Distributed LLM–Adapter Serving}
+
+\author[1,2]{Ferran Agulló\corref{cor1}\fnref{fn1}}
+\ead{ferran.agullo@bsc.es}
+\author[1,2]{Joan Oliveras}
+\ead{joan.oliveras@bsc.es}
+\author[3]{Chen Wang}
+\ead{chen.wang1@ibm.com}
+\author[1]{Alberto Gutierrez-Torre}
+\ead{alberto.gutierrez@bsc.es}
+\author[3]{Olivier Tardieu}
+\ead{tardieu@ibm.com}
+\author[3]{Alaa Youssef}
+\ead{asyousse@ibm.com}
+\author[1,2]{Jordi Torres}
+\ead{jordi.torres@bsc.es}
+\author[1,2]{Josep Ll. Berral}
+\ead{josep.ll.berral@upc.edu}
+\cortext[cor1]{Corresponding author}
+\affiliation[1]{organization={Barcelona Supercomputing Center (BSC)}, city={Barcelona}, country={Spain}}
+\affiliation[2]{organization={Universitat Politècnica de Catalunya - BarcelonaTech (UPC)}, city={Barcelona}, country={Spain}}
+\affiliation[3]{organization={IBM Research}, city={New York}, country={USA}}
+\fntext[fn1]{Code will be available at: \url{https://github.com/FerranAgulloLopez/DistributedEfficientAdapterLLMServing}}
+
+\begin{abstract}
+Large Language Model (LLM) adapters enable low-cost model specialization, but introduce complex caching and scheduling challenges in distributed serving systems where hundreds of adapters must be hosted concurrently. While prior work has largely focused on latency minimization, resource efficiency through throughput maximization remains underexplored. This paper presents a data-driven pipeline that, for a given workload, computes an adapter placement that serves the workload with the minimum number of GPUs while avoiding request starvation and GPU memory errors. To that end, the approach identifies the maximum feasible throughput attainable on each GPU by leveraging accurate performance predictions learned from real serving behavior. The proposed pipeline integrates three components: (i) a Digital Twin (DT) tailored to LLM-adapter serving, (ii) a distilled machine learning (ML) model trained on DT-generated data, and (iii) a greedy placement algorithm that exploits ML-based performance estimates to maximize GPU efficiency. The DT emulates real system dynamics with high fidelity, achieving below 5\% throughput estimation error while executing up to 90× faster than full LLM benchmarking across both predictable and unpredictable workloads. The learned ML models further accelerate performance estimation with marginal accuracy degradation, enabling scalable optimization. Experimental results demonstrate that the pipeline substantially improves GPU efficiency by reducing the number of GPUs required to sustain target workloads. Beyond GPU efficiency, the pipeline can be adapted to alternative objectives, such as latency minimization, highlighting its versatility for future large-scale LLM serving infrastructures.
+
+% Large Language Model (LLM) adapters enable low-cost model specialization, but introduce complex caching and scheduling challenges in distributed serving systems where hundreds of adapters must be hosted concurrently. While prior work has largely focused on latency minimization, resource efficiency through throughput maximization remains underexplored. This paper presents a data-driven pipeline that, for a given workload, computes an adapter placement that serves the workload with the minimum number of GPUs while avoiding request starvation and GPU memory errors. The pipeline combines a Digital Twin (DT) for LLM-adapter serving, a machine learning phase, and a greedy allocation algorithm. To the best of our knowledge, the DT is specifically tailored to LLM-adapter serving and closely matches real-system performance, achieving less than 5\% throughput error while running up to 90× faster under both predictable and unpredictable workloads. The learned ML models further distill the DT for predictable workloads, enabling faster placement decisions with only marginal accuracy loss. Integrated into the pipeline, these components identify optimal packing points in single-GPU settings and improve GPU efficiency in distributed deployments by packing adapters up to feasibility limits. Finally, we show that the framework can be adapted to alternative optimization objectives, such as latency minimization, highlighting its versatility for future large-scale LLM serving infrastructures. 
+\end{abstract}
+
+\begin{keyword}
+Large language models (LLMs) \sep Distributed system \sep LLM adapters \sep LoRA adapters \sep Digital twin \sep GPU optimization \sep Machine learning (ML) \sep Performance modeling
+
+\end{keyword}
+
+
+\end{frontmatter}
+
+\section{Introduction}
+\errorcontextlines=999
+With the rapid advancement and widespread adoption of \Glspl{LLM}, the demand for \Gls{LLM}-adapters has grown significantly. While \Glspl{LLM} are large-scale models trained to achieve strong performance across diverse language tasks, adapters specialize this general knowledge to concrete applications through lightweight parameter additions~\cite{hu2022lora, houlsby2019parameter, liu2022few, guo2020parameter}. The use of adapters is far quicker than training-from-scratch or fine-tuning a new model, which is a tedious and long process that requires meticulous data curation and high computation capabilities. Moreover, adapters achieve comparable performance to other equivalent methods such as in-context learning~\cite{brown2020language} or prompt tuning~\cite{li2021prefix, qin2021learning}.
+
+As adapters are increasingly used to specialize and deploy \Glspl{LLM} across diverse tasks~\cite{Wang2025}, efficiently managing their inference execution has become a key systems concern~\cite{wu2024dlora, li2024caraserve, iliakopoulou2024chameleon}. Although adapters were originally designed to be merged into the backbone model to avoid additional computation and preserve latency~\cite{hu2022lora}, contemporary serving systems typically keep them unmerged. This design enables the serving of multiple task-specific adapters on top of a shared backbone without replicating its large parameter footprint in GPU memory. Such an approach is particularly well suited for multi-tenant environments, where a system must serve multiple users, each requiring a distinct model specialization~\cite{10.1145/3711875.3729141}. Since adapters are compact, a single GPU can serve hundreds or even thousands of different specializations of the same \Gls{LLM}~\cite{sheng2024slora, bruel2024compress}. This consolidation increases per-GPU throughput by aggregating requests from the hosted adapters whose individual arrival rates are often too low to saturate a GPU.
+
+However, excessive adapter packing can cross a critical threshold where \emph{request starvation} emerges. In this regime, the GPU lacks sufficient memory for intermediate request states (i.e. KV cache), so requests accumulate faster than they are processed and latency increases steadily. Determining an allocation that maximizes per-GPU throughput, and thus GPU utilization, without triggering starvation is non-trivial. This optimal point, denoted as \(Max_{pack}\), depends on the interplay between the sizes and request arrival rates of the adapters, which vary across deployments and over time. Adapter size constrains the GPU memory available for intermediate states and increase computation time, while arrival rate governs the load induced by each adapter.
+
+To mitigate the GPU footprint of adapter weights, serving systems often employ dynamic mechanisms that swap adapters between CPU and GPU memory based on utilization. Adapters resident in GPU memory can execute requests in parallel with other resident adapters~\cite{chen2024punica}, while swapping enables interleaved execution among adapters that do not simultaneously coexist on the GPU. Some frameworks, such as vLLM~\cite{kwon2023efficient}, additionally enforce a static upper bound on the number of loaded adapters, \(A_{max}\), and preallocate the corresponding GPU memory at initialization. This choice directly shapes \(Max_{pack}\): increasing \(A_{max}\) reduces memory available for request processing, while decreasing it limits achievable parallelism. Improper tuning of \(A_{max}\) can therefore induce starvation and, in extreme cases, GPU memory errors.
+
+Building on these observations, this work addresses the following problem: \textbf{given an expected future workload composed of adapters with heterogeneous sizes and request arrival rates, determine a GPU allocation strategy that maximizes per-GPU throughput by achieving \(Max_{pack}\), so that the workload is served using the minimum number of GPUs without incurring starvation or memory errors}. The solution must also derive the corresponding \(A_{max}\) configuration for each GPU. By \textit{expected future workload}, we focus on \emph{predictable} workloads that can be estimated in advance, such as long-term patterns present in production traces that exhibit periodicity~\cite{wu2024dlora}. This formulation enables distributed systems to provision the minimal GPU capacity required for a workload in advance, improving hardware efficiency. We refer to this optimization challenge as the \textbf{adapter caching problem}, whose output specifies adapter placement across GPUs together with per-GPU \(A_{max}\) values.
+
+% ; highly unpredictable workloads are outside the scope of this work
+
+While prior work has explored the optimization of \Gls{LLM}-adapter serving via kernel-level enhancements~\cite{chen2024punica}, memory management techniques~\cite{sheng2024slora}, and scheduling strategies~\cite{iliakopoulou2024chameleon}, the adapter caching problem remains largely underexplored. The closest related work is dLoRA~\cite{wu2024dlora}, which, among its contributions, proposes a greedy, heuristic-based algorithm that proactively determines a GPU allocation strategy based on long-term workload patterns. Whereas dLoRA targets latency reduction by exploiting all available resources, our objective is to maximize GPU efficiency by optimizing per-GPU throughput. To this end, we propose a data-driven pipeline comprising three phases: (i) a \emph{Digital Twin} (DT) that emulates an online \Gls{LLM}-adapter serving system; (ii) a machine learning (ML) phase that employs data generated by the DT; and (iii) a greedy algorithm that computes the final adapter placement to solve the caching problem.
+
+Unlike purely heuristic approaches, our method bases allocation decisions on learned system behavior obtained under diverse workload and system conditions. The greedy algorithm exploits this performance knowledge captured by the ML models to approach the optimal packing point, \(Max_{pack}\), for each GPU, while determining an appropriate \(A_{max}\) configuration. To train the ML models without incurring the prohibitive cost of profiling a real \Gls{LLM}-adapter serving system, we introduce a Digital Twin that reproduces the system’s behavior with orders-of-magnitude faster execution and substantially lower resource consumption. Building this Digital Twin required an in-depth profiling and analysis of the dominant overheads in \Gls{LLM}-adapter serving, which we also report.
+
+% Unlike purely heuristic approaches, our method bases allocation decisions on learned system behavior obtained under diverse workloads and system conditions. The DT estimates key performance metrics of the real system while running orders of magnitude faster and with substantially lower resource consumption. Constructing it required profiling and analyzing the dominant overheads in \Gls{LLM}-adapter serving, which we also report. The ML phase trains predictive models exclusively on DT-generated data, avoiding costly profiling of a real serving deployment. Finally, the greedy allocator uses these learned models to approach \(Max_{pack}\) with an appropriate \(A_{max}\) configuration, improving utilization while preventing starvation and memory errors.
+
+We evaluate our approach using the widely adopted vLLM framework~\cite{kwon2023efficient} with LoRA adapters~\cite{hu2022lora}. To illustrate the generality of the adapter caching problem beyond a single framework, we additionally provide a brief analysis using S-LoRA~\cite{sheng2024slora} in~\ref{appendix: SLoRA}.
+
+In summary, this work makes the following contributions:
+\begin{itemize}
+    \item A \textbf{data-driven pipeline to solve the \textit{adapter caching problem}, minimizing the number of GPUs required to serve an anticipated workload} by maximizing per-GPU utilization while avoiding request starvation and memory errors. The pipeline integrates a Digital Twin, an ML learning phase, and a greedy allocation algorithm.
+    \item To our knowledge, \textbf{the first Digital Twin that emulates \Gls{LLM}-adapter serving}. It runs orders of magnitude faster than the real system while accurately reproducing key performance metrics and efficiently generating synthetic training data for the ML learning phase.
+    \item A \textbf{detailed analysis of the dominant overheads in \Gls{LLM}-adapter serving}, quantifying their interactions under diverse workloads and providing actionable configuration guidelines.
+\end{itemize}
+
+\textit{Paper structure}: The remainder of this work is organized as follows. Sections~\ref{sec: Background} and~\ref{sec: Related work} present the necessary background and review prior work, with the former also showing the adapter caching problem in practice. Sections~\ref{sec - Overview},~\ref{sec: Digital twin},~\ref{sec: ML modeling}, and~\ref{sec: Caching greedy algorithm} detail the components of the proposed pipeline. Section~\ref{sec: Evaluation} reports the main experimental results, while Sections~\ref{sec: Discussion} and~\ref{sec: Conclusions} provide discussion and concluding remarks.
+
+\section{Background}\label{sec: Background}
+
+\subsection{LLM serving}
+An \Gls{LLM} serving system processes each request through two sequential phases: \emph{prefill} and \emph{decode}. During prefill, all input tokens are processed in parallel, producing intermediate attention states, commonly referred to as the KV cache, which are stored in GPU memory to avoid redundant computation during generation. In the decode phase, output tokens are generated autoregressively, one token at a time, while newly computed KV values are appended to memory. Generation terminates upon emission of an end-of-sequence token or when the maximum output length is reached.
+
+Because decoding is inherently sequential and therefore not compute-intensive, serving systems improve hardware utilization by processing multiple requests in parallel through batching~\cite{recasens2025mind}. As static batching is inefficient under variable output lengths, modern systems instead adopt \emph{continuous batching}~\cite{yu2022orca, kwon2023efficient, tensorrt-llm, deepspeed-mii}. It allows requests to dynamically enter and exit the batch between decoding iterations, significantly improving throughput and latency.
+
+At runtime, the number of active requests in the batch is primarily constrained by GPU memory, as each request maintains a growing KV cache throughout decoding. Early frameworks conservatively preallocated memory for the maximum possible output length, resulting in substantial overprovisioning. In contrast, systems such as vLLM~\cite{kwon2023efficient} and S-LoRA~\cite{sheng2024slora} employ greedy KV-cache allocation strategies that reserve memory only for a limited window of upcoming tokens. While this design improves memory efficiency, it may lead to request preemption under high volumes of request arrivals.
+
+\subsection{(vLLM) Adapter serving}
+Multiple types of \Gls{LLM}-adapters have been proposed~\cite{houlsby2019parameter, liu2022few, guo2020parameter, sung2022lst}. In this work, we focus on LoRA adapters~\cite{hu2022lora}, which remain the most widely adopted approach. LoRA introduces trainable weights into specific layers of the backbone \Gls{LLM} through two low-rank matrices. Their resulting activations are added to the corresponding backbone layer outputs, allowing the adapter to learn only the residual difference between the pretrained and target tasks. The size of a LoRA adapter is defined by the dimensionality of its low-rank latent space, known as \emph{rank}.
+
+Modern serving systems support parallel execution of multiple adapters within the same batch through kernel-level optimizations~\cite{chen2024punica}. Nevertheless, a request can be processed only if both the backbone model and adapter weights reside in GPU memory. Adapter weights therefore reduce the memory available for requests KV cache. To alleviate this limitation, adapters are dynamically swap between CPU and GPU depending on their current usage.
+
+In vLLM, GPU memory is statically partitioned at initialization by reserving a fixed region for adapter weights. This design limits the maximum number of simultaneously loaded adapters, denoted as \(A_{max}\). Although tunable, there is no principled methodology to choose its optimal value. Furthermore, vLLM assigns a uniform maximum memory footprint per adapter, \(S_{max}\), causing all adapters to occupy identical GPU memory space regardless of their actual size. S-LoRA~\cite{sheng2024slora} mitigates these limitations by jointly managing KV-cache and adapter-weight memory within a unified cache. However, given the archival status of its codebase and its limited adoption in practice, it is not used as the primary framework in this study. An exploratory analysis is provided in~\ref{appendix: SLoRA}.
+
+\subsection{Illustrating the adapter caching problem}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{all_maximum_variations_small_with_slots_3.pdf}
+    \caption{Throughput as a function of the number of served adapters under varying adapter sizes (left), arrival rates (center) and configured \(A_{max}\) (right). Each line corresponds to experiments in which all parameters are held constant except for the number of adapters. Results were obtained using vLLM with Llama-2-7B~\cite{touvron2023llama2openfoundation} and a public LoRA adapter~\cite{llama27bsqlloratest}.Unless otherwise specified, the default configuration is: adapter size 8 (rank), per-adapter arrival rate 0.05 req/s, 250 input tokens per request, and 231 output tokens per request. In the two leftmost plots, \(A_{max}\) is set equal to the number of served adapters. \(S_{max}\) is configured to match the adapter size used in each experiment.}
+    \label{fig:performance_analysis-without_offloading_variation}
+\end{figure}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{pipeline_overview.pdf}
+    \caption{Proposed data-driven pipeline to address the adapter caching problem (right), shown alongside its expected usage within a production system (left). The numbered red markers indicate the recommended reading order of the workflow.}
+    \label{fig:finding_maximum-diagram}
+\end{figure*}
+
+Fig.~\ref{fig:performance_analysis-without_offloading_variation} illustrates the adapter caching problem under homogeneous workloads on a single GPU. Each curve shows the throughput as a function of the number of concurrently served adapters. Two distinct regimes are consistently observed in each line. Initially, throughput increases approximately linearly as additional adapters introduce more request load that can be efficiently batched together. Beyond a certain point, throughput saturates or degrades due to insufficient GPU memory for KV-cache allocation, resulting in request starvation. The transition between these two regimes marks the optimal packing point \(Max_{pack}\) targeted in this work, which maximizes throughput while avoiding starvation. In practice, we identify this point as the highest measured throughput that remains above 90\% of the total incoming token rate.
+
+The location of \(Max_{pack}\) is highly sensitive to adapter size, arrival rate, and the configured value of \(A_{max}\), as a consequence of the adapter-serving overheads analyzed in Section~\ref{sec: Performance Analysis}. Larger adapters reduce the available memory for request processing and increase computation cost, yielding lower \(Max_{pack}\) points. Lower arrival rates similarly obtain lower peak points, as more adapters are required to saturate GPU memory, increasing adapter overheads. The choice of \(A_{max}\) introduces a trade-off between reserving excessive memory for adapters (e.g., \(A_{max}=320\)) and restricting achievable parallelism (e.g., \(A_{max}=96\)). While the results shown correspond to homogeneous workloads, substantially higher variance arises under heterogeneous adapter sizes and arrival rates. Lastly, memory errors (marked as crosses) occur for large adapter sizes and low arrival rates as \(A_{max}\) is trivially set equal to the number of served adapters, resulting in the reservation of more GPU memory for adapter weights than is available.
+
+%\section{Problem Definition}
+
+%We consider an online \Gls{LLM}-adapter serving system deployed on a GPU cluster, where multiple adapters are concurrently hosted on each GPU. Each adapter generates an independent stream of inference requests characterized by an arrival rate and variable input and output sequence lengths. Requests are processed using continuous batching, sharing the backbone \Gls{LLM} while maintaining per-request KV caches and per-adapter weight parameters in GPU memory.
+
+%For a given GPU, memory resources are jointly consumed by three components: backbone model weights, adapter weights, and request KV caches. While backbone weights remain fixed, adapter and KV-cache memory usage varies dynamically according to the number of concurrently loaded adapters, their sizes, and the runtime request workload. GPU memory exhaustion results in request preemption, starvation, or allocation failures, directly degrading system throughput.
+
+%Let \(A_{max}\) denote the maximum number of adapters that can be simultaneously loaded on a GPU, and let each adapter \(a_i\) be characterized by its memory footprint \(S_i\) and arrival rate \(\lambda_i\). Given a workload consisting of heterogeneous adapters with time-varying request patterns, the system must determine how many adapters can be concurrently hosted on each GPU without exceeding memory constraints.
+
+%We define the \emph{adapter caching problem} as the problem of selecting, for each GPU, the maximum number of concurrently served adapters such that system throughput is maximized while avoiding request starvation and memory errors. Formally, the objective is to identify the saturation point \(Max_{pack}\), corresponding to the highest sustainable throughput under the given workload and memory configuration.
+
+%This problem is challenging for three reasons. First, KV-cache memory grows dynamically with output sequence length and depends on runtime scheduling decisions. Second, adapter memory consumption varies across adapters, yet current serving systems allocate uniform memory budgets. Third, the interaction between adapter count, arrival rates, and GPU memory utilization produces highly non-linear performance behavior that is difficult to model analytically.
+
+%As a result, static heuristics or fixed configuration policies for selecting \(A_{max}\) are insufficient across diverse workloads. Addressing this challenge requires accurately capturing the runtime behavior of adapter serving systems and predicting the optimal packing configuration under heterogeneous and dynamic conditions.
+
+\section{Related work}\label{sec: Related work}
+
+\subsection{LLM adapter optimization}
+A growing body of work has focused on improving the efficiency of \Gls{LLM}-adapter serving systems. Existing approaches can be broadly categorized into three levels: kernel-level optimizations, such as Punica~\cite{chen2024punica}, which enables batching requests across multiple adapters; memory-level optimizations, exemplified by S-LoRA~\cite{sheng2024slora}, which extends vLLM by dynamically partitioning GPU memory across both requests and adapters; and scheduler-level techniques, including CaraServe~\cite{li2024caraserve}, Chameleon~\cite{iliakopoulou2024chameleon}, and dLoRA~\cite{wu2024dlora}. 
+
+CaraServe reduces cold-start overheads and optimizes request scheduling for heterogeneous adapter sizes, while Chameleon improves adapter cache management and introduces an express-lane mechanism for short requests. Both systems present detailed performance analyses, with CaraServe focusing mainly on the computational overhead of mixing adapters and Chameleon emphasizing \Gls{TTFT} and adapter loading time.
+
+The work most closely related to ours is dLoRA~\cite{wu2024dlora}, which proposes a distributed adapter-serving system that incorporates placement decisions based on both short-term and long-term workload patterns observed in production traces. For short-term dynamics\textemdash largely driven by unpredictable output lengths\textemdash dLoRA employs a reactive \Gls{ILP}-based optimization to update placement decisions at runtime. For longer-term and more predictable workload patterns, it adopts a heuristic-based algorithm that operates in a proactive manner. Both strategies aim to minimize request latency while utilizing all available resources.
+
+In contrast, our work focuses on long-term behavior and targets GPU resource efficiency, a largely unexplored dimension in prior studies. We adopt a data-driven approach grounded in real system behavior and complement it with a detailed performance analysis of adapter-serving overheads. In particular, we emphasize throughput and \Gls{ITL}, which form the foundation for the development of our proposed Digital Twin.
+
+%\subsection{Theoretical analysis}
+%In classical scheduling theory, related models have been extensively studied~\cite{conway2003theory}, with polling systems representing the closest match to the adapter caching problem~\cite{borst2018polling, takagi1988queuing}. This model consists of multiple queues, each grouping similar requests, that are served alternately by a single server. In our setting, queues correspond to requests grouped by adapter. The server can process multiple queues simultaneously, up to the configured number of parallel adapters, while polling governs the concurrent execution of requests from adapters that are not currently loaded. Nevertheless, our real-world problem introduces complexities that make purely theoretical analysis challenging and often intractable. These include continuous batching, asymmetric arrival patterns, and loading times between others. While some studies address subsets of these characteristics~\cite{dorsman2012polling, boxma2008polling, reiman1998dynamic, boxma1986waiting}, none comprehensively account for all of them simultaneously.
+
+\subsection{LLM simulators or digital twins} 
+Several simulators have been proposed to model default \Gls{LLM} serving behavior. Vidur~\cite{agrawal2024vidur} aims to simplify server configuration selection by training random forest models on benchmarking data to predict performance metrics. LLMServingSim~\cite{cho2024llmservingsim} emulates the continuous batching loop of LLM serving systems and is primarily intended for architecture exploration. Beyond simulators, more specific analytical performance models have also been proposed. Latency is commonly approximated as a linear function of batch size, following earlier studies on generic AI models~\cite{zhang2023shepherd, 10.1145/3341301.3359658}. In the context of adapter serving, CaraServe~\cite{li2024caraserve} models adapter computation latency as a linear function of batch size and either the sum or the maximum adapter size within the current batch.
+
+To the best of our knowledge, no existing simulator or digital twin explicitly models the combined dynamics of adapter caching, KV-cache allocation, and continuous batching in multi-adapter \Gls{LLM} serving. Our Digital Twin combines code-based simulation with predictive behavior modeling. The latter relies on performance models that reuse existing analytical formulations where applicable, while incorporating additional components and refinements to accurately capture adapter-serving behavior under heterogeneous workloads.
+
+\subsection{Extension of prior workshop version}
+A preliminary version of this work was presented at the NeurIPS ML for Systems Workshop (2025)~\cite{agullo2025data_driven_ml}, where throughput maximization was addressed in single-GPU settings via \(Max_{pack}\) estimation. This manuscript substantially extends that work by generalizing the problem to distributed multi-GPU environments and introducing a greedy placement algorithm for adapter allocation. Moreover, the ML component is reformulated as a distilled surrogate of the Digital Twin (DT), enabling efficient performance prediction to guide placement under heterogeneous workloads. Finally, the experimental evaluation is significantly expanded, including validation under unpredictable arrival patterns and distributed scenarios not considered in the workshop version.
+
+% A preliminary version of this work was presented at the NeurIPS ML for Systems Workshop (2025)~\cite{agullo2025data_driven_ml}. That contribution addressed throughput maximization in single-GPU environments by estimating the optimal \(Max_{pack}\) configuration. The present manuscript substantially extends and generalizes that work along several dimensions. First, the problem formulation is expanded to distributed multi-GPU environments, and a novel greedy placement algorithm is introduced to compute adapter allocations; this algorithm constitutes a new core component of the proposed pipeline. Second, the role of the ML modeling phase is reformulated: instead of directly predicting \(Max_{pack}\), the learned model now serves as a distilled surrogate of the Digital Twin (DT), enabling fast performance estimation to guide placement decisions under heterogeneous and diverse workload conditions, rather than the more monolithic scenarios considered previously. Third, the experimental evaluation is significantly broadened. The DT is validated under unpredictable workload patterns, and both the ML models and the placement algorithm are assessed in distributed settings not explored in the workshop version. ALSO PROPOSEDLAT STUFF
+
+%Overall, while the workshop paper introduced the initial data-driven perspective for throughput estimation, the present work redefines the optimization objective, extends the methodology to distributed settings, and provides a substantially expanded empirical validation.
+% Finally, the manuscript has been fully rewritten; no text has been reused from the workshop version except for parts of the performance analysis section. All figures and tables are new, except those directly related to the DT description and performance analysis, which remain conceptually closest to the prior work.
+
+\section{Pipeline overview}\label{sec - Overview}
+Fig.~\ref{fig:finding_maximum-diagram} illustrates the proposed data-driven pipeline and its expected integration within a production system. Inspired by the long-term predictive strategy of dLoRA, the pipeline is designed to be periodically reinvoked based on an anticipated workload. A workload is characterized by the required adapters, their sizes, and their request arrival rates. Given this workload, the pipeline computes an adapter-to-GPU placement together with the optimal \(A_{max}\) configuration per device. The resulting allocation maximizes per-GPU utilization by driving a subset of devices to their maximum feasible packing throughput (\(Max_{pack}\)), thereby minimizing the number of GPUs required to serve the workload. The remaining devices can be reassigned to other workloads to improve overall system efficiency or powered down to reduce energy consumption.
+
+The pipeline consists of three components: (i) a Digital Twin (DT), (ii) an ML learning phase, and (iii) a greedy adapter caching algorithm. The greedy algorithm produces the final placement decision, relying on performance predictions generated by the ML models. Trained offline, these models estimate the achievable throughput of a GPU under a given adapter placement and \(A_{max}\) configuration, and predict whether starvation may arise. An optional refinement phase can simplify the models into faster and more interpretable surrogates, at the cost of limited accuracy degradation. 
+
+Training such models requires a large and diverse dataset capturing LLM-adapter serving behavior across heterogeneous workloads. Exhaustively constructing this dataset via real-system benchmarking is computationally prohibitive due to its execution time and resource cost. To overcome this limitation, we introduce a Digital Twin that emulates the internal dynamics of an LLM-adapter serving system through a combination of code-based and predictive behavior simulation. The DT operates orders of magnitude faster and with substantially lower resource consumption than full-system benchmarking, enabling large-scale synthetic data generation to train the ML models. While the DT provides high-fidelity performance estimates, it is not directly invoked by the greedy caching algorithm, as the ML surrogate enables significantly faster inference and improved interpretability, making the pipeline suitable for production deployment. Prior to use, the DT requires a lightweight parameterization phase based on a small set of benchmarking experiments executed on the target hardware and model configuration.
+
+%Fig.~\ref{fig:finding_maximum-diagram} illustrates the proposed data-driven pipeline, along its expected usage in a production system. Inspired by the long-term predictive mechanism of dLoRA, the pipeline is designed to be periodically reinvoked based on the anticipated workload by the system, which informs about the expected demand of adapters, their sizes, and request arrival rates. The pipeline will produce an adapter-to-GPU placement together with the optimal \(A_{max}\) configuration for each device of the system that will maximize per-GPU utilization through reaching the \(Max_{pack}\) in the utilized devices, allowing to spare the rest of GPUs. The spared GPUs can be be utilize for other workloads in the sytem, icnreasing GPU efficiency, or shut down for reducing the energy footprint.
+
+%The proposed data-driven pipeline is organized into three components: (i) a Digital Twin, (ii) a \Gls{ML} model, and (iii) a greedy adapter caching algorithm. The greedy algorithm is the one that provides the final palcement decision, and it relies on performance predictions provided by an ML model. This model is trained offline and captures real execution behavior of the serving system while prioritizing fast inference and interpretability, it can determine the throughput obtained in a GPU based on the adapter placement and whehther it will cause starvation or not. However, for training a ML with enough good accuracy, we need a a sufficiently large and diverse performance dataset. Nevertheless, creating this dataset from benchmarking a real \Gls{LLM}-adapter serving system is impractical due to the high computational cost and execution time required for exhaustive benchmarking.
+
+%To address this limitation, we introduce a Digital Twin (DT) that emulates the internal behavior of an \Gls{LLM}-adapter-serving system, through both code-based and predictive behaviour simulation. While slower than ML inference, the DT operates orders of magnitude faster and with significantly lower resource consumption than a real system. It is designed for offline execution at high speed, enabling the generation of large-scale synthetic datasets for arbitrary workload distributions. Prior to use, the DT requires a lightweight parameterization phase based on a small set of benchmarking experiments executed on the target hardware and model configuration. 
+
+%Given a forecasted workload describing the expected demand of adapters, their sizes, and request arrival rates, the caching greedy algorithm produces the final adapter-to-GPU placement together with the optimal \(A_{max}\) configuration for each device. Inspired by the long-term adaptation mechanism of dLoRA, this algorithm is designed to be periodically reinvoked, allowing resource allocations to be updated in response to predictable workload evolution.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth, trim=0 5 0 5, clip]{architecture_diagram.pdf}
+    \caption{Digital Twin behavior and architecture.}
+    \label{fig:digital_twin-architecture_diagram}
+\end{figure}
+
+\section{Digital twin}\label{sec: Digital twin}
+The proposed Digital Twin (DT) reproduces the behavior of an online \Gls{LLM}–adapter serving system. Rather than acting as a simple performance metric estimator, the DT emulates system state transitions and execution dynamics within the continuous batching loop that characterizes modern serving frameworks. This design enables accurate performance estimation under heterogeneous and diverse workload distributions. The DT operates offline and exclusively on CPU to facilitate cost-efficient generation of training data for the ML models. Offline execution refers to advancing a simulated clock while accounting for real execution time, thereby avoiding idle waiting and preserving the possibility of easily extending the approach to an online simulation if required.
+
+The DT is built on a set of modular components, each modeling a specific part of the real system. These components reproduce system behavior through simplified yet structurally analogous logic (code-based simulation) and integrate lightweight predictive performance models to estimate the latency of the most computationally intensive operations without executing them.
+
+As depicted in Fig.~\ref{fig:digital_twin-architecture_diagram}, each simulation step begins by injecting new request arrivals according to the real execution time and the workload arrival distribution. Requests are then passed to the scheduler, which updates the active batch by removing completed requests and admitting new ones. Following the design of vLLM, a greedy KV-cache allocation strategy is applied. The updated batch is subsequently processed by the adapter cache and model components, which emulate adapter loading/unloading as well as the model forward pass, respectively.
+
+As a standard Digital Twin, the DT requires the same inputs as the real system to perform the simulation. These include the execution duration and detailed workload characteristics, namely the arrival time of each request, the target adapter, adapter size, request input length, and the configured GPU \(A_{max}\) value. Unlike the real system, however, the DT does not internally derive the amount of output tokens per request. Instead, the expected output length must also be provided as an input parameter. Nevertheless, our evaluation shows that using the average output length across requests yields sufficiently accurate performance estimates while remaining practical to approximate in production environments. By reproducing all major execution stages of a real serving system, the DT can generate a wide range of performance metrics, including throughput, \Gls{ITL}, and \Gls{TTFT}.
+
+%Executing the DT requires specifying the simulation duration and the characteristics of the workload being served by the real system. Arbitrary workload distributions can be modeled by defining the arrival time of each request, the target adapter, the adapter size, the request input length, an estimated output length, and the configured \(A_{max}\) value. The output length must be determined in advance, either through external estimation or from prior observations. Our experiments indicate that using the average output length across requests is sufficient to achieve accurate performance estimates, while remaining easy to approximate in practice. By simulating all major execution stages of a real serving system, the DT is capable of producing a wide range of performance metrics, including throughput, \Gls{ITL} and \Gls{TTFT}.
+
+%The proposed Digital Twin replicates the behavior of an online \Gls{LLM}–adapter serving system. Unlike a traditional simulator, the DT emulates the system’s state and execution dynamics across the main steps of a modern serving system. It is employed offline to enable rapid generation of performance data by advancing a simulated clock while tracking real execution time, thereby avoiding idle waiting. Similar to LLMServingSim~\cite{cho2024llmservingsim}, the DT reproduces the continuous batching loop entirely on CPU. It is built on modular components, each responsible for simulating a specific aspect of the system. Rather than executing actual model computation, the DT relies on predictive performance models to estimate execution latency.
+
+%Sections~\ref{sec: Performance Analysis} and~\ref{subsection: DT - Estimators} follow. The former examines the four principal overheads arising when working with adapters, which represents the foundation for the design and implementation of the DT and its predictive performance models. The latter presents a detailed description of these models.
+
+\subsection{Performance analysis}\label{sec: Performance Analysis}
+%The experimental setup for the results presented here is detailed in Section~\ref{subsection: Methodology - Setup}.
+
+We describe the four main overheads that we encountered when working with adapters. This exploration represents the foundation for the design and implementation of the DT and its predictive performance models. Experiments setup is described in Section~\ref{subsection: Methodology - Setup}.
+
+\subsubsection{Increased memory usage}\label{subsubsection: Performance analysis - Overheads - Memory}
+As introduced, storing adapter weights in GPU memory reduces the capacity available for the requests KV-cache, which limits the batch size and thus the throughput. Fig.~\ref{fig:performance_analysis-memory_overhead_full} shows this decrease in both batch size and throughput, which appears earlier and more sharply for larger models and adapters due to their higher memory footprint. Unexpectedly, throughput decays exponentially rather than linearly as batch size. This discrepancy arises from a broader trait of \Gls{LLM} serving unrelated to adapter processing. As reported in several works, increasing the batch size beyond a certain point leads to diminishing returns in throughput\textemdash a phenomenon known as the throughput plateau~\cite{recasens2025mind, recasens2024towards, agrawal2024taming}. This implies that, for example, with Llama-2-7B although the first 100 loaded adapters reduce the batch size, their impact on throughput is negligible, a characteristic that, to the best of our knowledge, we are the first to report. Lastly, the rightmost plot of Fig.~\ref{fig:performance_analysis-memory_overhead_full} presents the relationship between \Gls{ITL} and batch size, which, consistent with prior reports for generic AI models~\cite{zhang2023shepherd,10.1145/3341301.3359658}, exhibits a linear scaling trend.
+
+\textbf{Insight.} Each loaded adapter affects throughput, depending on model and adapter size\textemdash but this impact may fade due to the throughput plateau.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{memory_overhead_new_.pdf}
+    \caption{Evolution of batch size and throughput with increasing numbers of loaded adapters (left, center) and ITL versus batch size (right), across models and adapter sizes. Crosses denote the point where GPU memory is exhausted. Measurements were obtained by oversaturating a single-GPU system and issuing backbone-only requests to isolate the memory overhead of adapter weights. Minor variations in \gls{ITL} across adapter sizes are nevertheless observed, likely due to additional operations triggered in vLLM when adapters are activated, even if unused.}
+    \label{fig:performance_analysis-memory_overhead_full}
+\end{figure}
+
+\subsubsection{Increased computational workload}\label{subsubsection: Performance analysis - Overheads - Computation}
+Fig.~\ref{fig:performance_analysis-compute_overhead_full} shows the throughput slowdown and ITL overhead caused by the additional computation and GPU internal transfers required to process adapters instead of only the backbone \gls{LLM}. Both metrics increase approximately linearly with the number of adapters, except for the sharp drop from zero to one adapter. This drop corresponds to the shift from a backbone-only setup to one that must compute both backbone and adapter activations, including the additional GPU data transfers involved. Beyond this point, computation and transfer overheads from multiple adapters is partially parallelized. Adapter size has a limited impact, with size 32 occasionally yielding lower overhead than size 16.
+
+%diverging from the Caraserve performance model~\cite{li2024caraserve}.
+
+%It is important to note that the number of parallel adapters cannot exceed the batch size.
+
+\textbf{Insight.} Serving adapters introduces computational overhead in both throughput and \gls{ITL} compared to backbone-only execution, increasing linearly with the number of adapters.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{computation_overhead_throughput__small_new.pdf}
+    \caption{Throughput slowdown and \Gls{ITL} overhead for increasing adapters across three adapter sizes. Results are shown for Llama-2-7B and relative to backbone-only execution. To avoid the impact of adapter weights, we fix the batch size and number of loaded adapters within each line. Lines are shorter for larger adapter sizes due to their reduced achievable batch size, which limits the maximum number of runnable adapters.}
+    \label{fig:performance_analysis-compute_overhead_full}
+\end{figure}
+
+\subsubsection{Loading time}\label{subsubsection: Performance analysis - Overheads - Loading}
+Fig.~\ref{fig:performance_analysis-loading_overhead_full} presents the loading time to GPU memory relative to request latency, distinguishing between loading from disk and from CPU memory. Larger adapters introduce greater overhead due to their increased size, and disk loading is on average 70\% slower than CPU loading. Request length also strongly affects the relative impact: for small requests, CPU loading adds 7–16\% latency depending on adapter size, whereas for longer requests the overhead falls below 2\%. This reduction occurs because the fixed cost of loading becomes negligible compared to the computation time of longer requests.
+
+% Building on the analysis of Chameleon~\cite{iliakopoulou2024chameleon}, 
+
+\textbf{Insight.} Loading overhead is significant only for short requests and can be largely mitigated by preloading adapters into CPU memory.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{loading_overhead_latency_.pdf}
+    \caption{Loading times for varying adapter sizes, shown relative to request latency across three input/output lengths for Llama-2-7B and storage type. Request latency is computed as $TPOT * (output\_tokens - 1)$, where TPOT is the time per output token.}
+    \label{fig:performance_analysis-loading_overhead_full}
+\end{figure}
+
+\subsubsection{Scheduler}\label{subsubsection: Performance analysis - Overheads - Scheduler}
+Fig.~\ref{fig:performance_analysis-scheduler} shows the relative impact of the scheduler component across varying numbers of adapters and configured \(A_{max}\). When the number of adapters is high but \(A_{max}\) is small, scheduling accounts for nearly 6\% of execution time; in all other cases, its impact is negligible. This behavior is specific to the vLLM implementation rather than to \gls{LLM} adapter serving in general. It occurs because vLLM iterates over all pending requests to select those admissible to the active batch; with small \(A_{max}\), the scheduler must scan a larger fraction of requests to find those corresponding to loaded adapters, as requests from unloaded adapters cannot be processed because \(A_{max}\) has already been reached.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{scheduling_proportion_by_gpu_cpu_loras.pdf}
+    \caption{Scheduler time relative to the average per-step execution time, as a function of the number of adapters and configured \(A_{max}\).}
+    \label{fig:performance_analysis-scheduler}
+\end{figure}
+
+\textbf{Insight.} The scheduler component of vLLM may introduce an overhead when \(A_{max}\) is small relative to the number of adapters.
+
+\subsection{Predictive performance models}\label{subsection: DT - Estimators}
+As illustrated on the right side of Fig.~\ref{fig:digital_twin-architecture_diagram}, the Digital Twin relies on four predictive performance models, summarized in Equation \eqref{eq:digital_twin-latency}. Three of these models estimate task-specific latency\textemdash \(Lat_{sched}\), \(Lat_{load}\) and \(Lat_{model}\)\textemdash while the fourth, \(Mem_{max}\), serves as an auxiliary estimator used by the scheduler to determine the maximum number of requests that can be batched together under the memory pressure introduced by adapter weights (see Section~\ref{subsubsection: Performance analysis - Overheads - Memory}). Specifically, \(Mem_{max}\) takes \(A_{max}\) and \(S_{max}\) as inputs and outputs the maximum number of request tokens that can fit within GPU memory (\(T_{max}\)). This estimator is derived directly from profiled data, analogous to the leftmost plot in Fig.~\ref{fig:performance_analysis-memory_overhead_full}, but estimates the achievable token count rather than batch size. Although an analytical formulation could be derived from backbone and adapter sizes, using empirical profiling results proved more straightforward and equally accurate. 
+
+% Equation~\ref{eq:digital_twin-latency}
+
+The latency model \(Lat_{sched}\) is used by the scheduler to estimate the time spent in the original vLLM scheduling component. It takes as input the batch size (\(B\)), the number of pending requests (\(R_{P}\)), the number of unique adapters currently in the batch (\(A_{B}\)), and the total number of adapters being served (\(A\)). Its formulation follows a parameterized analytical expression with constants calibrated through profiling. The first two terms represent the baseline scheduling behavior: an iteration over the active batch to detect completed requests and manage KV allocation, followed by a partial iteration over pending requests to assess their eligibility for inclusion. The final term models the overhead described in Section~\ref{subsubsection: Performance analysis - Overheads - Scheduler}, which accounts for the additional execution time caused by scheduler-specific inefficiencies. 
+
+The model \(Lat_{load}\) estimates the time required to load adapters during swapping (\(L\)) as a function of their size \(S\) (see Section~\ref{subsubsection: Performance analysis - Overheads - Loading}), assuming unloading is negligible. Similar to \(Mem_{max}\), this model is derived directly from profiled data, specifically the measurements used to generate Fig.~\ref{fig:performance_analysis-loading_overhead_full}. Loading is modeled from CPU memory, since disk loading is treated as a one-time initialization cost.
+
+Finally, \(Lat_{model}\) estimates the latency arising from GPU transfers and model forward pass. It is decomposed into two components: the backbone \gls{LLM} latency (\(Lat_{backbone}\)) and the additional computational overhead from serving adapters (\(Overhead_{A}\)). The backbone latency is modeled as a linear function of batch size, consistent with prior work~\cite{zhang2023shepherd, 10.1145/3341301.3359658} and supported by the profiling results in the rightmost plot of Fig.~\ref{fig:performance_analysis-memory_overhead_full}. The adapter-related overhead is modeled as a linear function of the number of adapters, following the findings in Fig.~\ref{fig:performance_analysis-compute_overhead_full}, which differs from previous modeling~\cite{li2024caraserve}. The constants for both components are parametrized from the profiling data shown in the referenced figures.
+
+% Adapter size is omitted from the formulation, since its impact is minor and unclear, and the simplified version provides sufficiently accurate predictions.
+
+%  This formulation emphasizes the decoding phase, where each step generates a number of output tokens equal to the batch size. Given that the input length in our setup is relatively small, its contribution is negligible, in line with observations by Pol et al.~\cite{recasens2025mind}. However, in scenarios with substantially larger and more variable input lengths, this formulation may not remain valid.
+
+\begin{equation}\label{eq:digital_twin-latency}
+\begin{aligned}
+    Mem_{max} (A_{max}, S_{max}) &= T_{max} \\
+    Lat_{sched} (B, R_{P}, A_{B}, A) &= K_1B + K_2R_{P} + K_3R_{P}\frac{A_{B}}{A} \\
+    Lat_{load} (S_{A}) &= L_A \\
+    Lat_{model} (B, A) &= Lat_{backbone} * Overhead_{A} \\
+                              &= (K_4B + K_5) * (K_6A + K_7)
+\end{aligned}
+\end{equation}
+
+where all constants $K_x$ are parametrized with benchmarking data on the chosen backbone LLM, adapter types, and hardware configuration.
+
+\section{ML modeling}\label{sec: ML modeling}
+The ML phase produces two predictive models that estimate, for a single-GPU setting, (i) achievable throughput and (ii) starvation risk for a given workload, adapter placement and \(A_{max}\) configuration. These estimators are repeatedly invoked by the greedy caching algorithm to guide distributed placement decisions. We adopt classical machine learning techniques, including Random Forests and Support Vector Machines, which provide strong predictive accuracy with moderate computational overhead. An optional refinement phase further reduces inference latency and improves interpretability, both critical for scalable and accountable production deployment.
+
+The models are trained on a performance dataset generated by executing the Digital Twin across a wide range of workload and device configurations. Each simulated scenario contributes one sample consisting of: (i) a feature vector encoding workload and device characteristics, (ii) the DT-estimated throughput, and (iii) a binary starvation indicator. Starvation is defined as the condition where DT-estimated throughput falls below 90\% of the total incoming token rate. Although the DT supports arbitrary workload distributions, training data is restricted to long-term workload patterns that can be anticipated in advance. In practice, request arrivals are modeled as a Poisson process with different arrival rates, and simulations use the average input and output token lengths of requests, which are assumed to be predictable in production environments.
+
+The feature vector characterizes both the expected workload and the GPU configuration, comprising: the number of served adapters \(A\); the sum and standard deviation of adapter arrival rates; the maximum, mean, and standard deviation of adapter sizes; and the configured \(A_{max}\) value. Two independent models are trained: a regression model for throughput prediction and a binary classifier for starvation detection.
+
+% In addition, the models capture the effect of device-level configuration through the parameter \(A_{max}\).
+
+\subsection{Refinement phase}
+Among all evaluated model families, tree–based models achieve the best trade-off between predictive accuracy and interpretability. We therefore further refine these models along two complementary dimensions: inference efficiency and interpretability. Starting from the best-performing trained model, we progressively reduce model complexity until obtaining a single shallow decision tree. To this end, the hyperparameter optimization process is modified to strongly penalize complex structures. Model complexity is quantified as the number of logical decision rules of the form "\(\text{condition}_1 \land \text{condition}_2 \land \cdots \rightarrow \text{output}\)" into which a decision tree can be decomposed. After complexity reduction, inference performance is further optimized by extracting the learned decision logic and re-implementing it in plain Python, accelerated using Numba~\cite{lam2015numba}. This approach removes framework overhead and leverages code compilation to generate efficient machine code. Overall, this refinement phase substantially reduces inference latency and improves model interpretability, at the cost of a moderate degradation in predictive accuracy.
+
+\section{Caching greedy algorithm}\label{sec: Caching greedy algorithm}
+The greedy caching algorithm constitutes the final stage of the proposed pipeline. Its objective is to solve the adapter caching problem by minimizing the number of GPUs required to serve a given workload through appropriate adapter placement and \(A_{max}\) configuration, while avoiding starvation and memory errors. The algorithm leverages the ML models to estimate the expected throughput and starvation risk associated with candidate GPU allocations and device configurations.
+
+This problem can be viewed as a sophisticated variant of the bin packing problem~\cite{garey1979computers}, and is therefore NP-hard. To address it efficiently, we adopt a tailored variation of the First-Fit Decreasing (FFD) algorithm~\cite{JOHNSON1974272}, adapted to the specific constraints and objectives of the adapter caching problem.
+
+The pseudocode is shown in Algorithm~\ref{alg:allocate-adapters}. The algorithm takes as input the expected future workload, defined by the set of adapters to serve (\(A\)), and for each adapter \(a\in A\), its expected size \(s[a]\) and arrival rate \(\lambda[a]\). It also receives the total number of GPUs in the system (\(G\)). The outputs are the GPU assignment of each adapter (\(g[a]\)) and the configuration of \(A_{max}\) per GPU (\(A_{max}[g]\)). If no starvation-free allocation is feasible, the algorithm raises an exception to enforce the non-starvation constraint. 
+
+The algorithm follows a greedy strategy, allocating adapters sequentially to maximize GPU packing up to the optimal point \(Max_{pack}\). Allocation order is determined by the \textsc{PrioritySorting} step: adapters are first sorted by size (largest first) and then by arrival rate in a zigzag order (alternating between high and low) while preserving size-based ordering. Sorting by size groups adapters with similar sizes and prioritizes larger ones first, thereby preventing newly allocated adapters from increasing \(S_{max}\) device configuration. The zigzag ordering was selected empirically, as it consistently improved throughput in our experiments. Exhaustive per-adapter testing is infeasible, so the algorithm performs provisional allocations via \textsc{ProvisionalInclude} until a predefined testing point is reached (\textsc{ReachTestingPoint}). At that point, feasibility is evaluated: successful allocations are committed (\textsc{CommitAllocation}), while failed ones are rolled back (\textsc{RollbackAllocation}), merged back into the pending queue (\textsc{Merge}), and retried on another GPU. In this work, testing points correspond to cumulative adapter counts [8, 16, 32, 64, 96, 128, 160, 192, 256, 320, 384]. After the main loop terminates, any remaining provisional allocations are validated and committed.
+
+\begin{algorithm}
+\caption{Caching greedy algorithm}
+\label{alg:allocate-adapters}
+\begin{algorithmic}[1]
+\Require GPUs $G=\{g_1,\dots,g_M\}$; adapters $A=\{a_1,\dots,a_N\}$; sizes $s[a]$; rates $\lambda[a]$
+\Ensure Assignment $g[a]$; configuration $A_{max}[g]$
+\State $g[a]\gets \emptyset$ \textbf{for all} $a\in A$;\quad $A_{max}[g]\gets 0$ \textbf{for all} $g\in G$
+\State $A \gets \textsc{PrioritySorting}(A,\text{key}=(\lambda[a], s[a]))$
+\State $A_q \gets \textsc{Queue}(A)$;\quad $G_q \gets \textsc{Queue}(G)$
+\While{$A_q\neq \emptyset$}
+  \State $a \gets \textsc{PopLeft}(A_q)$
+  \State \algorithmicif\ $G_q=\emptyset$ \algorithmicthen\ \textsc{Error} \textsc{Starvation}
+  \State $g \gets \textsc{PopLeft}(G_q)$
+  \State \textsc{ProvisionalInclude}$(g,a,s[a],\lambda[a])$
+  \If{\textsc{ReachTestingPoint}$(g)$}
+    \State $(ok,\;alloc\_set,\;p_{\text{new}}) \gets \textsc{TestAllocation}(g)$
+    \If{$ok$}
+      \State \textsc{CommitAllocation}$(g)$
+      \State \ForAllDo{$a' \in alloc\_set$}{$g[a'] \gets g$}
+      \State $A_{max}[g] \gets p_{\text{new}}$
+      \State \textsc{PushLeft}$(G_q, g)$
+    \Else
+      \State $un\_alloc\_set \gets \textsc{RollbackAllocation}(g)$
+      \State $A_q \gets \textsc{Merge}(A_q,\,un\_alloc\_set)$
+    \EndIf
+  \Else 
+      \State \textsc{PushLeft}$(G_q, g)$
+  \EndIf
+%  \State \textsc{PushLeft}$(G_q, g)$
+\EndWhile
+\ForAll{$g\in G$ \textbf{with} non-tested allocation}
+  \State $(ok,\;alloc\_set,\;p_{\text{new}}) \gets \textsc{TestAllocation}(g)$
+  \State \algorithmicif\ $not \ ok$ \algorithmicthen\ \textsc{Error} \textsc{Starvation}
+  \State repeat lines 12-14
+\EndFor
+\State \Return $(\text{Assignment }g[a], \text{configuration }A_{max}[g])$
+\end{algorithmic}
+\end{algorithm}
+
+Feasibility is evaluated by the \textsc{TestAllocation} method, which also determines the optimal \(A_{max}\) configuration. Its pseudocode is shown in Algorithm~\ref{alg:test-allocation}. The method receives as input the GPU under evaluation and its internal state, including the number of firmly allocated adapters, the set of provisionally included adapters, and their respective sizes and arrival rates. For brevity, internal state management is omitted from the pseudocodes. The method first queries the ML model for throughput predictions using \textsc{MLPredictThroughput}, evaluating the GPU state under two configurations: the current \(A_{max}\) and the next candidate. As with adapter allocation, exhaustive exploration of all configurations is intractable. Instead, candidate \(A_{max}\) values are restricted to a predefined set returned by \textsc{NextGPUConfig}, which reuses the same array of adapter counts defined earlier. The configuration yielding the highest predicted throughput is selected. Subsequently, the method invokes \textsc{MLPredictStarvation} to check whether the selected configuration, given the current GPU internal state, would lead to starvation. If starvation is predicted, the allocation is rejected as infeasible; otherwise, the method returns the set of new allocatable adapters along with the chosen \(A_{max}\) configuration.
+
+\begin{algorithm}
+\caption{\textsc{TestAllocation}$(g)$}
+\label{alg:test-allocation}
+\begin{algorithmic}[1]
+\Require GPU $g$; internal state $=(\mathcal{A}_{\text{alloc}},\mathcal{A}_{\text{prov}}, s[\cdot], \lambda[\cdot], p)$
+\Ensure $(ok,\;alloc\_set,\;p_{\text{new}})$
+\State $p_{\text{next}} \gets \textsc{NextGPUConfig}(g)$
+\State $\mathcal{A}_{\text{all}} \gets \mathcal{A}_{\text{alloc}} \cup \mathcal{A}_{\text{prov}}$
+\State $T \gets \textsc{MLPredictThroughput}(\mathcal{A}_{\text{all}}, s[\cdot], \lambda[\cdot], p)$
+\State $T_{\text{next}} \gets \textsc{MLPredictThroughput}(\mathcal{A}_{\text{all}}, s[\cdot], \lambda[\cdot], p_{\text{next}})$
+\State \algorithmicif\ $T > T_{\text{next}}$ \algorithmicthen\ $p_{\text{best}} \gets p$ \algorithmicelse\ $p_{\text{best}} \gets p_{\text{next}}$
+\State $starve \gets \textsc{MLPredictStarvation}(\mathcal{A}_{\text{all}}, s[\cdot], \lambda[\cdot], p_{\text{best}})$
+\State \algorithmicif\ $starve$ \algorithmicthen\ \Return $(\textsc{False}, \emptyset, \emptyset)$
+\State \Return $(\textsc{True},\,\mathcal{A}_{\text{prov}},\,p_{\text{best}})$
+\end{algorithmic}
+\end{algorithm}
+
+
+\section{Evaluation}\label{sec: Evaluation}
+This section evaluates the Digital Twin and ML learning phase in approximating real \Gls{LLM}-adapter serving behavior, and the effectiveness of the caching greedy algorithm in addressing the adapter caching problem.
+
+\subsection{Setup}\label{subsection: Methodology - Setup}
+Follows detailed information about the experimental setup:
+
+%\textit{Setting.} We assume that adapters are preloaded into CPU memory before being employed, an assumption justified by the substantial overhead when loading from disk, as detailed in Subsection~\ref{subsubsection: Performance analysis - Overheads - Loading}.
+
+\textbf{\textit{Data.}} We sample requests from a cleaned version of the ShareGPT dataset~\cite{ShareGPT_Vicuna_unfiltered}, preserving their original heterogeneous input and output lengths. Nevertheless, for the data used to parametrize the DT performance models, we generate synthetic requests composed of random words from the \textit{/usr/share/dict/words} file of Unix systems to avoid bias in request content. %As of Section~\ref{sec: Performance Analysis}, for understanding the impact of the request length in the different overheads, we create three synthetic datasets by repeating a single request sampled with different input/output lenghts: \textit{SmallRequest} (23/27 tokens), \textit{MediumRequest} (250/231), and \textit{LargeRequest} (423/358).
+
+\textbf{\textit{Metrics.}} In all textual references, figures, and tables, \textit{throughput} denotes the total processing rate, computed as the sum of input throughput (tokens processed as input) and output throughput (tokens generated as output).
+
+\textbf{\textit{LLM models.}} We use Llama-3.1-8B-Instruct~\cite{grattafiori2024llama3herdmodels} and Qwen2.5-7B-Instruct~\cite{qwen2025qwen25technicalreport} with LoRA adapters of different sizes derived from two HuggingFace adapters~\cite{llama_3.1_8B_Instruct_Finance_lora_adapter, flowertune-medical-lora-qwen2.5-7b-instruct}. As of Section~\ref{sec: Performance Analysis}, developed early in this work, we test Llama-2-7B and Llama-2-13B models~\cite{touvron2023llama2openfoundation} with LoRA adapters also based on a HuggingFace adapter~\cite{llama27bsqlloratest}. In all experiments, we set \(S_{max}\) as the maximum adapter size found in every tested scenario, which is the default behaviour expected in vLLM.
+
+\textbf{\textit{ML learning phase.}} We evaluate three model types: K-Nearest Neighbors (KNN), Random Forest (RF), and Support Vector Machine (SVM), all coming from the Python scikit-learn library~\cite{scikitlearn}. Training is performed with 5-fold cross-validation, and hyperparameter tuning is conducted using the HalvingGridSearchCV method from scikit-learn. The details of the hyperparameter search space are reported in~\ref{appendix:ML hyperparameter search}.
+
+% using KNeighborsRegressor, RandomForestRegressor, and SVR to estimate total throughput, along with their binary counterparts—KNeighborsClassifier, RandomForestClassifier, and SVC—to predict the occurrence of starvation
+
+\textbf{\textit{Framework.}} All experiments are conducted with vLLM version \textit{v0.8.5}, except for the analyses in Section~\ref{sec: Performance Analysis}, which was performed earlier using version \textit{v0.5.0.post1}. In terms of implementation, we introduce minor modifications to the server components to collect auxiliary metrics and support additional arguments, and substantially update the benchmarking script to better emulate realistic online environments with adapters. When using multiple GPUs, a separate vLLM instance runs on each GPU, and requests are routed according to the output of the greedy algorithm.
+
+%, where each adapter has its own request rate and request set, and the simulation terminates after a predefined duration without waiting for all input requests to finish.
+
+\textbf{\textit{Hardware.}} All experiments are conducted on a node equipped with four NVIDIA Hopper H100 (64GB HBM2), 512GB RAM memory, and 80 CPU cores. When running the Digital Twin, the GPU is not utilized.
+
+\subsection{Digital Twin}
+We evaluate the accuracy of the proposed Digital Twin (DT) by comparing its predicted performance metrics against those measured on a real \Gls{LLM}-adapter serving system, assessing its ability to reproduce system behavior across a wide range of different workloads. These are generated through a Cartesian combination of two adapter-size sets\textemdash high-to-low \(\{8,16,32\}\) and medium-to-low \(\{8,16\}\)\textemdash and two arrival-rate regimes\textemdash high \(\{1.6, 0.8, 0.4\}\) and low \(\{0.1, 0.05, 0.025\}\) requests per second. For each workload, adapters randomly select a size and a Poisson arrival rate from the chosen sets, producing heterogeneous configurations. The number of served adapters is varied from 8 to 384, and the corresponding values of \(A_{max}\) are explored within the same range. Real-system experiments are executed for one hour per configuration. DT accuracy is quantified using the \Gls{SMAPE} across all scenarios. Results are summarized in Table~\ref{table:evaluation_table_dt_smape} under the \textit{Predictable arrivals} setting. Two variants of DT input information regarding request lengths are evaluated. In the \textit{Original} variant, the DT receives the exact input and output token lengths observed in the real system. In the \textit{Mean} variant, all requests use identical token lengths equal to the workload average. This latter configuration reflects the information typically available in practice and corresponds to the setup used during the ML learning phase.
+
+Overall, the DT accurately reproduces real-system behavior under predictable workloads for both models. Throughput and \Gls{ITL} achieve maximum SMAPE values of 5.08\% and 9.63\%, respectively, while \Gls{TTFT} exhibits higher deviation, with a maximum SMAPE of 18.95\%. Although the \textit{Original} variant consistently yields lower error, the \textit{Mean} configuration remains comparably accurate, supporting its use in practical scenarios. 
+
+Table~\ref{table:evaluation_table_dt_resource} shows DT time and resource consumption. It achieves up to a \(90\times\) speedup compared to one-hour real-system executions, while requiring minimal resources: a single CPU core, no GPU, and approximately 200~MB of memory. Fig.~\ref{fig:evaluation-dt} illustrates a comparison between DT predictions and real-system measurements for a subset of the tested scenarios. Consistent with the aggregated results, throughput and ITL are closely matched, whereas TTFT shows larger deviations, particularly under higher arrival rates.
+
+\begin{table*}[!htb]
+    \renewcommand{\arraystretch}{1.2}
+    \centering
+    \begin{tabularx}{\textwidth}{@{\extracolsep{\fill}} cc *{6}{>{\centering\arraybackslash}X}}
+        \toprule
+        \textbf{Model} & \textbf{Req. lengths} & \multicolumn{3}{c}{\textbf{Predictable arrivals}} & \multicolumn{3}{c}{\textbf{Unpredictable arrivals}} \\
+        & & \multicolumn{3}{c}{\textbf{SMAPE comparison (\%)}} & \multicolumn{3}{c}{\textbf{SMAPE comparison (\%)}} \\        
+        \cmidrule(lr){3-5}
+        \cmidrule(lr){6-8}
+        & & Through. & ITL & TTFT & Through. & ITL & TTFT \\
+        \midrule
+        \multirow{2}{*}{Llama} & Original & \textbf{2.25} & \textbf{7.09} & 18.83 & \textbf{1.00} & \textbf{3.55} & \textbf{13.92} \\
+        & Mean & 4.18 & 9.63 & \textbf{17.44} & 2.06 & 9.87 & 21.28 \\
+        \midrule
+        \multirow{2}{*}{Qwen} & Original & \textbf{2.59} & \textbf{7.18} & 18.95 & \textbf{1.71} & \textbf{3.54} & \textbf{12.26} \\
+        & Mean & 5.08 & 9.07 & \textbf{17.92} & 4.29 & 5.60 & 21.49 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Final evaluation of the proposed Digital Twin across all predictable (left) and unpredictable (rigth) test scenarios. Reported values correspond to \Gls{SMAPE} between Digital Twin predictions and real-system measurements, where lower values denote higher fidelity.}
+    \label{table:evaluation_table_dt_smape}
+\end{table*}
+
+\begin{table}[!htb]
+    \renewcommand{\arraystretch}{1.2}
+    \centering
+    \begin{tabularx}{\columnwidth}{
+        c
+        *{3}{>{\centering\arraybackslash}X}
+    }
+        \toprule
+        & \multicolumn{3}{c}{\textbf{Resource consumption}} \\
+        \cmidrule(lr){2-4}
+        \textbf{Model}& \mbox{Time (s)} & \mbox{CPU (\%)} & \mbox{Mem (MB)} \\
+        \midrule
+        Llama & $38.94\pm5.58$ & $89.51\pm1.69$ & $202.58\pm10.85$ \\
+        \midrule
+        Qwen & $39.61\pm5.55$ & $90.33\pm1.30$ & $204.32\pm9.29$ \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Execution time and resource consumption results of the Digital Twin across all tested scenarios.}
+    \label{table:evaluation_table_dt_resource}
+\end{table}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{results_small_with_offloading_small_qwen-25-7b-instruct_5.pdf}
+    \caption{Comparison between Digital Twin predictions and real-system measurements for throughput, \Gls{ITL}, and \Gls{TTFT} under varying numbers of adapters and arrival rates. Experiments are conducted using adapter sizes 8 and 16 on the Qwen-2.5-7B model with \(A_{max} = 8\), in the predictable setting and \textit{Mean} version. For throughput, predictions produced by the ML model are also reported.}
+    \label{fig:evaluation-dt}
+\end{figure}
+
+\textbf{\textit{Unpredictable arrivals}}\label{subsubsec: unpredictable}: We further evaluate the robustness of the Digital Twin under unpredictable arrivals. To that end, each adapter independently updates its arrival process every five minutes. At each update, the arrival distribution is randomly selected between Poisson and log-normal, and the corresponding arrival rate is randomly multiplied or divided by a factor of two. To prevent unrealistic behaviors, arrival rates are clipped within predefined bounds. This configuration generates strongly non-stationary traffic patterns, providing a challenging setting for assessing the DT’s ability to reproduce system behavior under rapidly changing workloads. An example of the resulting arrival traces is shown in the left plot of Fig.~\ref{fig:dt_unpredictable}.
+
+We follow the same evaluation methodology as in the predictable-arrival experiments; however, for efficiency reasons, the number of evaluated scenarios is reduced. Adapter sizes are fixed to 8, \(A_{max}\) is set to 32, and the number of served adapters is varied among 32, 64, and 128. Arrival rates follow the same ranges as in the previous experiments. The resulting SMAPE values are reported in the right part of Table~\ref{table:evaluation_table_dt_smape}.
+
+Overall, the DT accurately reproduces system behavior under unpredictable arrival patterns, achieving error levels comparable to those observed for predictable workloads, albeit slightly lower due to the reduced evaluation space. The right plot of Fig.~\ref{fig:dt_unpredictable} illustrates the evolution of running and waiting requests over time for both the DT and the real system in a specific scenario. The close alignment between the two traces highlights the DT’s ability to replicate scheduler dynamics, greedy KV-cache allocation, adapter loading behavior, and computation latency under highly dynamic traffic conditions.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{arrivals_and_queues_high_rates.pdf}
+    \caption{Execution with Llama-3.1-8B under initial high arrival rates (1.6, 0.8, 0.4) for 32 adapters in the unpredictable regime. (Left) Non-stationary arrival traces for randomly sampled adapters. (Right) Comparison of running and waiting requests over time between the Digital Twin and the real system.}
+    \label{fig:dt_unpredictable}
+\end{figure}
+
+\subsection{ML modeling}\label{subsubsec: ML model}
+Leveraging the Digital Twin for rapid data generation, we train the proposed ML models over an extended and diverse set of workload scenarios. Workloads are generated through a Cartesian product of adapter sizes and arrival rates. Instead of evaluating only a small number of predefined sets, we construct all combinations of three values drawn from the adapter-size set \(\{8, 16, 32\}\) and the arrival-rate set \(\{3.2, 1.6, 0.8, 0.4, 0.1, 0.05, 0.025, 0.0125, 0.00625, 0.003125\}\). For each workload configuration, we further vary both the number of served adapters and the device configuration parameter \(A_{max}\) within the range 8 to 384. This process results in a large and heterogeneous training dataset that captures a wide range of workload conditions. Table~\ref{table:evaluation_table_interpretable_model} summarizes the prediction accuracy of the three evaluated ML model types (KNN, RF, and SVM), evaluated against the same real-system executions employed for the validation of the Digital Twin.. Throughput prediction accuracy is quantified using \Gls{SMAPE}, while starvation detection performance is evaluated using macro-averaged F1 score across all scenarios.
+
+Overall, the ML models achieve high predictive fidelity, particularly for starvation detection. Throughput prediction errors remain below 8\%, slightly higher than those obtained using the Digital Twin, as expected given the additional abstraction introduced by the learning process. Fig.~\ref{fig:evaluation-dt} additionally reports throughput predictions produced by the best-performing RF model, showing close agreement with real-system measurements. Prediction latency, also reported in Table~\ref{table:evaluation_table_interpretable_model}, remains below 0.3~ms for all models except SVM, representing a substantial improvement over DT execution time.
+
+\begin{table}[!htb]
+    \renewcommand{\arraystretch}{1.2}
+    \centering
+    \begin{tabularx}{\columnwidth}{l l *{4}{>{\centering\arraybackslash}X}}
+        \toprule
+        \multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{Estimator}} 
+        & \multicolumn{2}{c}{\textbf{Throughput}} 
+        & \multicolumn{2}{c}{\textbf{Starvation}} \\
+        \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+        & & SMAPE (\%) & Time (ms) & F1 (macro) & Time (ms) \\
+        \midrule
+        \multirow{3}{*}{Llama}
+            & KNN & 4.52 & \textbf{0.21} & 0.95 & 0.19 \\
+            & RF  & \textbf{4.39} & 0.25 & 0.95 & 0.16 \\
+            & SVM  & 6.84 & 1.70 & \textbf{0.98} & \textbf{0.02} \\
+        \midrule
+        \multirow{3}{*}{Qwen}
+            & KNN & \textbf{5.28} & \textbf{0.15} & \textbf{0.99} & 0.19 \\
+            & RF  & \textbf{5.28} & 0.21 & \textbf{0.99} & 0.22 \\
+            & SVM  & 7.46 & 2.24 & 0.93 & \textbf{0.05} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Final evaluation results of the proposed ML model across the three model types and both LLMs. It evaluates throughput estimation (with \Gls{SMAPE}) and starvation detection (with macro-F1), and reports the average prediction time in milliseconds.}
+    \label{table:evaluation_table_interpretable_model}
+\end{table}
+
+\textbf{\textit{Refinement phase}}\label{subsubsec: Explainability}: We further extend the ML learning phase with the refinement procedure described in Section~\ref{sec: ML modeling}. Table~\ref{table:evaluation_table_explainability} reports results for the original RF model, the simplified shallow decision tree (\textit{Small Tree}), and its Numba-optimized implementation (\textit{Small Tree**}).
+
+The refinement process yields substantial improvements in both inference efficiency and interpretability. The simplified models require at most 32 decision rules, compared to a minimum of 3.79e3 rules in the baseline RF. Inference latency is reduced by over \(69\times\) for the shallow tree and up to \(2120\times\) for the Numba-optimized implementation, achieving inference times below 100\,ns per prediction in some occasions. These gains are obtained at the cost of reduced predictive accuracy. On average, throughput estimation exhibits a 6.74\% increase in SMAPE, while starvation detection experiences a decrease of 0.025 in macro-F1 score. This trade-off remains acceptable in scenarios where inference speed and model interpretability are primary requirements.
+
+Beyond performance improvements, the simplified models enable direct interpretability and extraction of actionable insights.~\ref{appendix: Simplified trees} presents the learned decision trees for both starvation and throughput prediction. For instance, we can extract that starvation is unlikely when the aggregate incoming rate remains below 23.52~tokens/s, and that excessively large \(A_{max}\) values, above 144, can negatively impact overall system throughput.
+
+
+\begin{table*}[!htb]
+    \renewcommand{\arraystretch}{1.2}
+    \centering
+    \begin{tabularx}{\textwidth}{@{\extracolsep{\fill}} l *{7}{>{\centering\arraybackslash}X}}
+        \toprule
+        \multirow{2}{*}{\textbf{Model}} & \multirow{2}{*}{\textbf{}} & \multirow{2}{*}{\textbf{No.}} 
+        & \multicolumn{2}{c}{\textbf{Throughput}} & \multirow{2}{*}{\textbf{No.}} 
+        & \multicolumn{2}{c}{\textbf{Starvation}} \\
+        \cmidrule(lr){4-5} \cmidrule(lr){7-8}
+        & & \textbf{rules} & SMAPE (\%) & Time (ms) & \textbf{rules} & F1 (macro) & Time (ms) \\
+        \midrule
+        \multirow{3}{*}{Llama}
+            & RF & 7.13e6 & \textbf{4.39} & 0.25 & 4.44e4 & \textbf{0.95} & 0.16 \\
+            & Small Tree & \textbf{32} & 10.25 & 3.24e-3 & \textbf{16} & 0.92 & 3.25e-3 \\
+            & Small Tree** & \textbf{32} & 10.25 & \textbf{1.13e-4} & \textbf{16} & 0.92 & \textbf{8.30e-5} \\
+        \midrule
+        \multirow{3}{*}{Qwen}
+            & RF & 6.33e6 & \textbf{5.28} & 0.21 & 3.79e3 & \textbf{0.99} & 0.22 \\
+            & Small Tree & \textbf{16} & 12.89 & 2.52e-3 & \textbf{15} & 0.97 & 3.21e-3 \\
+            & Small Tree** & \textbf{16} & 12.89 & \textbf{9.36e-5} & \textbf{15} & 0.97 & \textbf{10.5e-4} \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Evaluation results of the ML models obtained by progressively simplifying the best-performing RF model into a shallow, interpretable decision tree (Small Tree), and its Numba-optimized implementation (Small Tree**).}
+    \label{table:evaluation_table_explainability}
+\end{table*}
+
+\subsection{Caching decisions}
+We evaluate the proposed pipeline as a solution to the adapter caching problem, with the greedy algorithm acting as the final decision stage. We first analyze single-GPU scenarios to demonstrate throughput maximization and identification of the per-GPU optimal packing point (\(Max_{pack}\)). We then extend the analysis to distributed settings with four GPUs, showing how consistently reaching \(Max_{pack}\) improves overall GPU efficiency, and comparing our approach against dLoRA. Finally, we evaluate an alternative configuration of the pipeline in which the optimization objective is shifted from resource efficiency to latency minimization. 
+
+The evaluation covers a diverse set of workload scenarios. Arrival rates are grouped into high-rate (2.4, 1.2, 0.6, 0.3, 0.15), low-rate (0.075, 0.0375, 0.01875, 0.009375, 0.0046875), and mixed-rate (0.6, 0.3, 0.15, 0.075, 0.0375) configurations, where adapter rates are randomly distributed from the considered configuration. Adapter sizes are also evaluated under varying settings, high-size (32), low-size (8), and mixed-size (8, 16, 32). For each workload configuration, the pipeline output is validated by executing the real \Gls{LLM}-adapter serving system, from which all reported figures and tables are obtained.
+
+\subsubsection{\textbf{Single-GPU system}}\label{sec:Single-GPU system}
+To the best of our knowledge, there are no established baselines specifically addressing the adapter caching problem, i.e., identifying the optimal packing point \(Max_{pack}\) jointly with an appropriate \(A_{max}\) configuration. We therefore introduce two simple yet reasonable reference strategies: \textit{MaxBase} and \textit{MaxBase*}. Both rely exclusively on the benchmarked maximum throughput of the backbone model, without accounting for adapter-specific dynamics or overheads, and differ only in how GPU parallelism is configured. In both cases, adapters are allocated to a GPU until the aggregate input rate reaches the backbone’s maximum throughput. \textit{MaxBase} sets \(A_{max}=A\), whereas \textit{MaxBase*} constrains parallelism to \(A_{max}=A/2\), where \(A\) is the number of adapters being served by the system.
+
+Fig.~\ref{fig:single-results} reports the throughput achieved by the real system and the configured \(A_{max}\) under the allocations generated by our pipeline and the two baselines, across two representative scenarios. In both scenarios, our approach identifies the optimal packing point \(Max_{pack}\), achieving maximum feasible throughput while stopping before starvation or memory errors, which are treated as infeasible configurations. By contrast, the baselines\textemdash guided solely by backbone throughput\textemdash continue allocating beyond \(Max_{pack}\), as they are unaware of adapter-induced overheads and serving dynamics. In the left scenario, both baselines incur starvation due to insufficient GPU memory to hold the requests KV cache. In the right scenario, they trigger memory errors by exceeding GPU capacity with overly large \(A_{max}\) values, first in \textit{MaxBase} and subsequently in \textit{MaxBase*}. These results highlight that our method adaptively adjusts \(A_{max}\) to workload conditions: while initially allowing high parallelism, it avoids excessive values to avoid memory errors, obtaining higher achievable throughput compared to both baselines.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{single_GPU_results__final.pdf}
+    \caption{(Top) Achieved throughput and (Bottom) configured \(A_{max}\) on a single-GPU system for the allocations produced by the proposed pipeline and the two baselines under two settings. The left column shows results for Qwen and the right column for Llama. Each line extends until the corresponding strategy deems the allocation of the indicated number of adapters on the x-axis as infeasible, incurs in starvation or trigger memory errors.}
+    \label{fig:single-results}
+\end{figure}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=\linewidth]{multi_GPU_results_new_axis.pdf}
+    \caption{Number of GPUs required by each baseline and by the proposed pipeline on a 4-GPU system, across heterogeneous workloads with varying numbers of adapters, adapter sizes, and input rates. The two left plots correspond to Qwen and the two right plots to Llama. Each curve terminates when the corresponding method reaches an infeasible allocation, whereas \textit{Random} is extended until starvation is clearly observed. Starvation or memory errors are extracted from running each method allocation in a real \Gls{LLM}-adapter serving system.}
+    \label{fig:multi-results}
+\end{figure*}
+
+\subsubsection{\textbf{Distributed system}}
+We now evaluate how accurate identification of \(Max_{pack}\) translates into improved GPU efficiency in distributed scenarios with four GPUs. We continue using the \textit{MaxBase} and \textit{MaxBase*} baselines and additionally include a \textit{Random} baseline, representing a trivial strategy that randomly assigns adapters to GPUs and samples \(A_{max}\) uniformly between 1 and the number of adapters allocated per GPU. Fig.~\ref{fig:multi-results} reports the number of GPUs that are used from the 4 available by each method to served adapters across heterogeneous workloads. The \textit{Proposed} approach uses the best-performing ML model from Section~\ref{subsubsec: ML model}, without the refinement phase, which is discussed later in this section.
+
+As shown in the figure, the proposed pipeline dynamically adjusts the number of GPUs used for each workload. For example, in the leftmost scenario, when fewer than 50 adapters need to be served, all adapters are packed into a single GPU, while all four GPUs are only used once the number of adapters exceeds 80. The \textit{MaxBase} and \textit{MaxBase*} baselines exhibit a similar trend but propose allocations that lead to starvation or memory errors, as already observed in Section~\ref{sec:Single-GPU system}. In contrast, the \textit{Random} baseline almost always utilizes all available GPUs, as expected. Overall, these results show that the proposed pipeline improves GPU efficiency by assigning the minimum number of GPUs required to serve a workload without incurring starvation or memory errors, effectively addressing the adapter caching problem. This is achieved by packing as many adapters as possible per utilized GPU while selecting an appropriate \(A_{max}\), as discussed in Section~\ref{sec:Single-GPU system}.
+
+In addition, the proposed pipeline can sometimes serve more adapters without starvation within the four available GPUs than the baselines, as observed in the two middle scenarios (e.g., 1280 adapters in the second plot and 128 in the third). However, the opposite can also occur: in the rightmost scenario, \textit{Random} reaches 160 adapters without starvation, while the proposed approach stops at 128. This behavior is expected given the stochastic nature of \textit{Random}, which can occasionally find a feasible configuration by chance but is not reliable. Notably, while \textit{Random}, \textit{MaxBase}, and \textit{MaxBase*} are highly unstable\textemdash frequently triggering memory errors or starvation\textemdash the proposed method consistently produces valid allocations.
+
+Finally, Table~\ref{table:time_proposed_table} reports the execution time of the placement algorithms. The proposed approach is slower than the baselines for both single- and multi-GPU placements, taking approximately 2 seconds in the four-GPU case. This overhead is acceptable for the target use case of periodic reconfiguration under predictable workload patterns. Nevertheless, we further evaluate the faster variant, \textit{ProposedFast}, which uses the \textit{Small Tree**} model obtained in the refinement phase of Section~\ref{subsubsec: Explainability}. This variant reduces execution time to below 3~ms for four GPUs. However, this speedup comes at the cost of less stable predictions, as illustrated by the second scenario in Fig.~\ref{fig:multi-results}, due to the increased simplification of the learned model, which may be an acceptable tradeoff depending on the use case.
+
+\begin{table}[!htb]
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{10pt}
+    \centering
+    \begin{tabularx}{\columnwidth}{l l *{3}{>{\centering\arraybackslash}X}}
+        \toprule
+        \textbf{No.} & \textbf{Method} & \multicolumn{2}{c}{\textbf{time(s)}} \\ 
+        \cmidrule(lr){3-4}
+        \textbf{GPUs} & & Llama & Qwen \\
+        \midrule
+        \multirow{3}{*}{1}
+            & Proposed & 1.54 & 0.43 \\
+            & MaxBase & 4.79e-4 & 5.38e-4 \\
+            & MaxBase* & 5.06e-4 & 5.54e-4 \\
+        \midrule
+        \multirow{6}{*}{4}
+            & Proposed & 2.16 & 2.18 \\
+            & ProposedFast & 2.17e-3 & 9.61e-4 \\
+            & MaxBase & 6.22e-4 & 5.28e-4 \\
+            & MaxBase* & 6.50e-4 & 5.40e-4 \\
+            & Random & 6.52e-4 & 6.37e-4 \\
+            & dLoRAProactive & 1.52e-1 & 2.34e-2 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Execution time of each baseline and of the two variants of the proposed pipeline, \textit{Proposed} and \textit{ProposedFast}, which respectively omit and include the refinement phase of the ML modeling stage.}
+    \label{table:time_proposed_table}
+\end{table}
+
+\begin{figure*}[htbp]
+    \centering
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{multi_GPU_results_dLoRA_with_lat_low_rates-mixed_sizes.pdf}
+        \caption{Low rates (mixed sizes)}
+        \label{fig:sub2_dlora_comparison}
+    \end{subfigure}
+
+    \vspace{0.5cm}
+
+    \begin{subfigure}{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{multi_GPU_results_dLoRA_with_lat_high_rates-mixed_sizes.pdf}
+        \caption{High rates (mixed sizes)}
+        \label{fig:sub1_dlora_comparison}
+    \end{subfigure}
+
+    \caption{Number of GPUs required, throughput, and \Gls{ITL} achieved by each method on a 4-GPU system, across two heterogeneous workloads using Qwen. Each curve terminates when the corresponding method reaches an infeasible allocation. Starvation and memory errors are identified by executing the allocations on a real \Gls{LLM}-adapter serving system. The time-limit failure observed for dLoRA occurs when its placement algorithm does not complete within one hour for large numbers of adapters.}
+    \label{fig:dlora_comparison}
+\end{figure*}
+
+\subsubsection{\textbf{Comparison with dLoRA}}
+To compare against a recent placement algorithm, we include an evaluation against dLoRA. Although dLoRA is primarily designed to minimize latency rather than to maximize GPU efficiency, it remains one of the few systems that proactively compute adapter placements for \Gls{LLM}-adapter serving. Given the limited prior work targeting utilization-oriented objectives, this comparison serves as a useful reference to highlight the practical differences between latency- and resource-driven optimization goals. We implement dLoRA variant with their original proactive placement code, which is originally periodically invoked to compute allocations for long-term workload patterns; other components of dLoRA are not included, as they are orthogonal to the adapter placement problem studied here.
+
+Fig.~\ref{fig:dlora_comparison} reports the required GPUs, throughput, and \Gls{ITL} for our pipeline (\textit{Proposed}) and dLoRA across a set of heterogeneous scenarios, reflecting their contrasting objectives. Our approach aims to minimize the number of GPUs required to serve a workload while maintaining feasibility (i.e., avoiding starvation and memory errors), whereas dLoRA favors utilizing all available GPUs to reduce latency. As a result, our method consistently requires fewer GPUs, while dLoRA achieves lower latency at the cost of reduced GPU efficiency.
+
+Besides, in the top scenario, dLoRA fails at large adapter counts due to a time-limit error, indicating that allocation computation does not scale to higher adapter number under our evaluation settings. This behavior is consistent with dLoRA’s original scope, which targets smaller adapter sets. In contrast, our approach continues to scale and successfully serves significantly larger numbers of adapters. In the bottom scenario, dLoRA initially supports slightly more adapters and achieves higher peak throughput; however, as the workload increases further, it fails to detect starvation conditions, resulting in infeasible allocations. Our approach is more conservative in this case, stopping earlier and yielding lower peak throughput, but consistently avoiding starvation and memory errors.
+
+Finally, Table~\ref{table:time_proposed_table} reports execution times for all placement algorithms. dLoRA is approximately one order of magnitude faster than our default pipeline. However, our refined variant, \textit{ProposedFast}, achieves more than two orders of magnitude speedup over dLoRA, at the cost of less stable predictions, as discussed in the previous section.
+
+\subsubsection{\textbf{Latency oriented}}\label{subsubsection: Latency oriented}
+To assess whether the proposed pipeline can be adapted to alternative objectives beyond GPU efficiency, we implement a proof-of-concept variant targeting latency minimization. This prototype, denoted \textit{ProposedLat}, reuses the learned ML models but replaces the throughput-oriented greedy algorithm with a latency-oriented heuristic. Specifically, it assigns adapters sequentially to the GPU with the lowest aggregated arrival rate and configures \(A_{max}\) as the number of adapters served on each GPU. After all adapters are assigned, the resulting allocation is validated using the learned ML models; allocations predicted to trigger starvation or memory errors are deemed infeasible. Results for \textit{ProposedLat} are included in Fig.~\ref{fig:dlora_comparison} alongside the comparison with dLoRA.
+
+Overall, \textit{ProposedLat} tends to utilize all available GPUs, achieving latency comparable to dLoRA while consistently proposing allocations that do not incur in starvation or trigger memory errors. As expected, \textit{ProposedLat} scales to fewer adapters than the default \textit{Proposed} approach in the top scenario, primarily due to its trivial \(A_{max}\) configuration, which can over-reserve GPU memory. In the bottom scenario, \textit{ProposedLat}, as discussed for default \textit{Proposed} in previous section, remains more conservative than dLoRA, prioritizing feasible allocations over slight throughput improvements.
+
+\section{Discussion}\label{sec: Discussion}
+Our evaluation shows that accurately identifying the single-GPU packing limit \(Max_{pack}\) is a key enabler for efficient adapter placement. As illustrated in Fig.~\ref{fig:single-results}, the proposed pipeline maximizes throughput while preventing infeasible configurations, stopping before starvation or memory errors and selecting an appropriate \(A_{max}\). This highlights that, in \Gls{LLM}-adapter serving, adapter-induced overheads and the interaction between \(A_{max}\) and KV cache growth are essential for proposing feasible allocations. When extending the same decision logic to distributed settings (Fig.~\ref{fig:multi-results}), the accurate identification of \(Max_{pack}\) translates directly into improved GPU efficiency. By packing adapters up to the feasibility boundary on each GPU, the pipeline dynamically determines the minimum number of GPUs required for a workload, reducing hardware usage whenever additional GPUs are not needed.
+
+As shown in Table~\ref{table:time_proposed_table}, the execution time required to compute allocations is compatible with the target use case of periodic reconfiguration under predictable workloads. Moreover, the optimized variant \textit{ProposedFast}, obtained through refinement of the learned ML models, reduces execution time by orders of magnitude and is therefore better suited for scenarios where fast placement estimation is prioritized over prediction accuracy.
+
+The comparison with dLoRA further emphasizes the impact of the optimization objective. dLoRA’s proactive mechanism is designed to minimize latency and therefore tends to use all available GPUs (Fig.~\ref{fig:dlora_comparison}). Our pipeline instead targets resource efficiency, using only the minimum number of GPUs needed to serve a given workload. Fig.~\ref{fig:dlora_comparison} also includes a proof-of-concept latency-oriented variant of our method, \textit{ProposedLat}, which achieves latency comparable to dLoRA while avoiding starvation and memory errors. This suggests that the proposed pipeline can be adapted to alternative optimization objectives, such as latency minimization, confirming its versatility beyond resource utilization.
+
+Beyond its role in the proposed pipeline, the Digital Twin constitutes an additional contribution. To the best of our knowledge, it is the first Digital Twin specifically tailored to \Gls{LLM}-adapter serving. As shown in Table~\ref{table:evaluation_table_dt_smape} and Figs.~\ref{fig:evaluation-dt} and~\ref{fig:dt_unpredictable}, it closely reproduces real-system performance\textemdash particularly throughput\textemdash across both predictable and unpredictable workloads, while operating significantly faster and at substantially lower computational cost (Table~\ref{table:evaluation_table_dt_resource}). This enables not only rapid synthetic dataset generation, but also broader applications such as scheduling optimization and server configuration.
+
+Finally, Section~\ref{sec: Performance Analysis} provided an in-depth characterization of \Gls{LLM}-adapter serving behavior, detailing the impact of the four principal overheads introduced by adapters. Beyond being the basis for the design and implementation of the proposed Digital Twin, this analysis offers independent value to the research community by exposing key system-level relationships, such as the connection between the adapter memory footprint overhead and the throughput plateau.
+
+\subsection{Limitations and future work}
+Although the Digital Twin supports dynamic input and output length distributions, the ML models are trained on simulations generated from a single dataset with a fixed request-length distribution. This limits generalization to workloads with substantially different sequence-length characteristics. Future work will extend dataset generation to cover diverse length distributions, enabling both the ML models and the placement algorithm to generalize to more heterogeneous serving conditions. In addition, our workload model assumes predictable Poisson arrivals parameterized by a per-adapter rate. While this assumption is widely adopted in prior work and scheduling theory, real production traces may exhibit different predictable long-term arrival patterns, which should be incorporated in future evaluations. % Finally, since feasibility (starvation and memory errors) is determined through learned models, future work should also explore more conservative validation strategies and uncertainty-aware prediction to further reduce the risk of misclassification near the feasibility boundary around \(Max_{pack}\).
+
+\section{Conclusions}\label{sec: Conclusions}
+We presented a data-driven pipeline to improve GPU efficiency in distributed \gls{LLM}-adapter serving through workload-aware adapter placement. We evaluated the approach under heterogeneous workloads against multiple baselines, including a comparison with dLoRA’s proactive mechanism. The results show that the pipeline accurately identifies the feasible packing limit \(Max_{pack}\) and selects an appropriate \(A_{max}\) to maximize throughput and minimize the number of required GPUs to serve a given workload. The pipeline can be integrated into production systems to periodically update placements for predictable workload patterns, reducing the amount of needed hardware. The freed GPUs can be reassigned to other workloads to improve overall system efficiency or powered down to reduce energy consumption. Central to this approach is a high-fidelity Digital Twin for \gls{LLM}-adapter serving, which closely reproduces real-system performance at low cost, enabling efficient ML training and supporting additional optimization tasks beyond this work.
+
+\section*{Acknowledgment}
+This work has been partially financed by the EU-HORIZON MSCA programme under grant agreement EU-HORIZON MSCA GA.101086248. Also, it has been partially financed by Generalitat de Catalunya (AGAUR) under grant agreement 2021-SGR-00478, by Severo Ochoa Center of Excellence CEX-2021-001148-S-20-3, and by the Spanish Ministry of Science (MICINN), the Research State Agency (AEI) and European Regional Development Funds (ERDF/FEDER) under grant agreement PID2021-126248OB-I00, MCIN/AEI/10.13039/ 501100011033/ FEDER, UE.
+
+The authors used OpenAI’s GPT model to assist with text rephrasing and stylistic refinement. All content was originally written and subsequently reviewed and validated by the authors.
+
+\appendix
+\section{S-LoRA}\label{appendix: SLoRA}
+We include a brief analysis using the S-LoRA framework~\cite{sheng2024slora} to show that the adapter caching problem is not specific to vLLM and also arises in other serving systems. Fig.~\ref{fig:performance_analysis-slora} reports the \(Max_{pack}\) point in S-LoRA across different arrival rates, for a fixed adapter size and a fixed request-length distribution, following the same methodology as the middle plot of Fig.~\ref{fig:performance_analysis-without_offloading_variation} for vLLM. Notably, throughput degradation plateaus as the number of adapters increases, whereas vLLM exhibits a more pronounced decline, highlighting the impact of S-LoRA's design choices. Nevertheless, identifying \(Max_{pack}\) remains necessary to determine how many adapters can be allocated per GPU without triggering starvation, and the throughput level at which \(Max_{pack}\) occurs still varies across workloads, with additional variability expected when changing adapter sizes and request-length distributions.
+
+
+\begin{figure}[!htb]
+    \centering
+    \includegraphics[width=0.8\linewidth]{gpu_capacity_medium_requests_total_throughput_rank_32.pdf}
+    \caption{Throughput obtained when running S-LoRA with varying adapter arrival rates on Llama-2-7B, using adapters of size 32 and requests with fixed lengths of 250 input tokens and 231 output tokens.}
+    \label{fig:performance_analysis-slora}
+\end{figure}
+%\clearpage
+
+\section{ML hyperparameter search space}\label{appendix:ML hyperparameter search}
+Hyperparameter optimization in the ML learning phase is performed using \texttt{HalvingGridSearchCV} with 5-fold cross-validation. Distinct search spaces are defined for the two tasks, throughput regression and starvation classification, using the corresponding scikit-learn model classes. The evaluated values for each hyperparameter are listed below.
+
+\textbf{Throughput (Regression).} 
+a) Random Forest (\texttt{RandomForestRegressor}): 
+\texttt{n\_estimators} \{32,128,256\}, 
+\texttt{max\_depth} \{None,5,10,20\}, 
+\texttt{min\_samples\_split} \{2,5,10,20\}, 
+\texttt{criterion} \{squared\_error, absolute\_error, friedman\_mse, poisson\}, 
+\texttt{min\_samples\_leaf} \{1,2,5,10,32,128\}, 
+\texttt{max\_features} \{auto,sqrt,log2\}.  
+b) SVM (\texttt{SVR}): 
+\texttt{C} \{0.1,1,10,100,1000,10000\}, 
+\texttt{kernel} \{linear,poly,rbf,sigmoid\}, 
+\texttt{epsilon} \{0.1,0.5,1,5\}, 
+\texttt{degree} \{2,3,4,5\}, 
+\texttt{gamma} \{scale,auto,0.01,0.1,1,10\}, 
+\texttt{coef0} \{0,0.1,0.5,1\}.  
+c) KNN (\texttt{KNeighborsRegressor}): 
+\texttt{p} \{1,2\}, with fixed \texttt{n\_neighbors}=1, \texttt{leaf\_size}=8, \texttt{weights}=uniform, \texttt{algorithm}=kd\_tree.
+
+\textbf{Starvation (Classification).} 
+a) Random Forest (\texttt{RandomForestClassifier}): 
+\texttt{n\_estimators} \{32,128,256\}, 
+\texttt{max\_depth} \{None,5,10,20\}, 
+\texttt{min\_samples\_split} \{2,5,10,20\}, 
+\texttt{criterion} \{gini,entropy,log\_loss\}, 
+\texttt{min\_samples\_leaf} \{1,2,5,10,32,128\}, 
+\texttt{max\_features} \{None,sqrt,log2\}.  
+b) SVM (\texttt{SVC}): 
+\texttt{C} \{0.1,1,10,100,1000,10000\}, 
+\texttt{kernel} \{linear,poly,rbf,sigmoid\}, 
+\texttt{degree} \{2,3,4,5\}, 
+\texttt{gamma} \{scale,auto,0.01,0.1,1,10\}, 
+\texttt{coef0} \{0,0.1,0.5,1\}.  
+c) KNN (\texttt{KNeighborsClassifier}): 
+\texttt{p} \{1,2\}, with fixed \texttt{n\_neighbors}=1, \texttt{leaf\_size}=8, \texttt{weights}=uniform, \texttt{algorithm}=kd\_tree.
+
+
+\section{Derived lightweight tree estimators}\label{appendix: Simplified trees}
+Fig.~\ref{fig:interpretable_trees} depicts two of the shallow trees resulting from the refinement phase described in Section~\ref{sec: ML modeling}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.95\linewidth, trim=0 0 0 0, clip]{trees.pdf}
+    \caption{Shallow decision trees derived from the best performing RF model to improve inference performance and enhance model interpretability. (Left) To estimate starvation for Llama-3.1-8B-Instruct. Final value represents the probability of starvation arising. (Right) To estimate throughput for Qwen2.5-7B-Instruct. Final value represents the expected throughput in toks/s.}
+    \label{fig:interpretable_trees}
+\end{figure*}
+
+%\begin{figure*}[htbp]
+%    \centering
+%
+%    \begin{subfigure}{0.6\linewidth}
+%        \centering
+%        \includegraphics[width=\linewidth, trim=0 1cm 0 1cm, clip]{tree_starvation_llama.pdf}
+%        \caption{To estimate starvation for Llama-3.1-8B-Instruct. Final value represents the probability of starvation arising.}
+%        \label{fig:sub1_interpretable_trees}
+%    \end{subfigure}
+
+%    \vspace{0.5cm}
+
+%    \begin{subfigure}{0.6\linewidth}
+%        \centering
+%        \includegraphics[width=\linewidth, trim=0 1cm 0 1cm, clip]{tree_total_throughput_qwen.pdf}
+%        \caption{To estimate throughput for Qwen2.5-7B-Instruct. Final value represents the expected throughput in toks/s.}
+%        \label{fig:sub2_interpretable_trees}
+%    \end{subfigure}
+
+%    \caption{Shallow decision trees derived from the best performing RF model to improve inference performance and enhance model interpretability.}
+%    \label{fig:interpretable_trees}
+%\end{figure*}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

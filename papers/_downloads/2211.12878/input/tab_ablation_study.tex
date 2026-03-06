@@ -1,0 +1,27 @@
+\begin{table*}[!t]
+    \centering
+    \small
+    \setlength{\tabcolsep}{1.5mm}
+    \renewcommand{\arraystretch}{1.2}
+    \resizebox{0.9\linewidth}{!}{
+        \begin{tabular}{lrrrrrrrrrrrrrr}
+        \toprule
+        \multicolumn{1}{c}{\multirow{3}[4]{*}{Model}} & \multicolumn{4}{c}{TagMyNews title} &       & \multicolumn{4}{c}{AG News}   &       & \multicolumn{4}{c}{Google News} \\
+        \cmidrule{2-15}      & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} &       & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} &       & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} \\
+              & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} &       & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} &       & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} \\
+        \midrule
+        w/ traditional contrastive & 0.441 & 0.849 & 0.423 & 0.693 &       & 0.483 & 0.957 & 0.448 & 0.816 &       & 0.452 & 0.943 & 0.439 & 0.689 \\
+        w/o negative pairs & 0.409 & 0.929 & 0.400 & 0.850 &       & 0.422 & 0.758 & 0.397 & 0.503 &       & 0.436 & 0.757 & 0.414 & 0.654 \\
+        w/o positive pairs & 0.479 & 0.993 & 0.477 & 0.931 &       & 0.472 & 0.991 & 0.454 & 0.960 &       & 0.459 & 0.999 & 0.438 & 0.956 \\
+        \midrule
+        \textbf{TSCTM} & \textbf{0.514} & \textbf{0.997} & \textbf{0.509} & \textbf{0.968} &       & \textbf{0.493} & \textbf{0.996} & \textbf{0.479} & \textbf{0.969} &       & \textbf{0.467} & \textbf{1.000} & \textbf{0.446} & \textbf{0.968} \\
+        \bottomrule
+        \end{tabular}%
+
+    }
+    \caption{
+        Ablation study of removing positive and negative pairs in the TSCTM (w/o negative pairs and w/o positive pairs), and using the traditional contrastive loss (w/ traditional contrastive).
+        The best scores are in \textbf{bold}.
+    }
+    \label{tab_ablation_study}
+\end{table*}

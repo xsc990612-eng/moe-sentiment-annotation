@@ -1,0 +1,76 @@
+\begin{table}[]
+    \centering
+    \caption{Summary of representative LLM-augmented KG methods.}
+    \label{tab:summary_of_LLMs_for_kgs}
+    \resizebox{\columnwidth}{!}{%
+    \begin{threeparttable}[b]
+        \begin{tabular}{@{}l|llll@{}}
+            \toprule
+            Task                                           & Method                                               & Year & LLM &Technique                            \\ \midrule
+            \multirow{8}{*}{LLM-augmented KG embedding}          & Pretrain-KGE \cite{zhang2020pretrain}                & 2020 & \textbf{E} & LLMs as Text Encoders                \\
+                                                            & KEPLER \cite{wang-etal-2021-kepler}                         & 2020 & \textbf{E} & LLMs as Text Encoders                \\
+                                                            & Nayyeri et al. \cite{nayyeri2022integrating}         & 2022 & \textbf{E} & LLMs as Text Encoders                \\
+                                                            & Huang et al. \cite{huang2022endowing}                & 2022 & \textbf{E} & LLMs as Text Encoders                \\
+                                                            & CoDEx \cite{alam2022language}                        & 2022 & \textbf{E} & LLMs as Text Encoders                \\ \cmidrule(l){2-5}
+                                                            & LMKE \cite{wang2022language}                         & 2022 & \textbf{E} & LLMs for Joint Text and KG Embedding \\
+                                                            & kNN-KGE \cite{zhang2022reasoning}                    & 2022 & \textbf{E} & LLMs for Joint Text and KG Embedding \\
+                                                            & LambdaKG \cite{lambdakg}                             & 2023 & \textbf{E} + \textbf{D} + \textbf{ED} & LLMs for Joint Text and KG Embedding \\ \midrule
+            \multirow{12}{*}{LLM-augmented KG completion}        & KG-BERT~\cite{yao2019kg}                               & 2019 & \textbf{E} & Joint Encoding                       \\
+                                                            & MTL-KGC~\cite{MTL-KGC}                               & 2020 & \textbf{E} & Joint Encoding                       \\
+                                                            & PKGC~\cite{PKGC}                                     & 2022 & \textbf{E} & Joint Encoding                       \\
+                                                            & LASS~\cite{LASS}                                     & 2022 & \textbf{E} & Joint Encoding                       \\ \cmidrule(l){2-5}
+                                                            & MEM-KGC~\cite{MEM-KGC}                               & 2021 & \textbf{E} & MLM Encoding                         \\
+                                                            & OpenWorld KGC \cite{open-world-KGC}                  & 2023 & \textbf{E} & MLM Encoding                         \\ \cmidrule(l){2-5}
+                                                            & StAR~\cite{StAR}                                     & 2021 & \textbf{E} & Separated Encoding                   \\
+                                                            & SimKGC~\cite{SimKGC}                                 & 2022 & \textbf{E} & Separated Encoding                   \\
+                                                            & LP-BERT \cite{LP-BERT}                               & 2022 & \textbf{E} & Separated Encoding                   \\ \cmidrule(l){2-5}
+                                                            & GenKGC~\cite{GenKGC}                                 & 2022 & \textbf{ED} & LLM as decoders                      \\
+                                                            & KGT5~\cite{KGT5}                                     & 2022 & \textbf{ED} & LLM as decoders                      \\
+                                                            & KG-S2S~\cite{KG-S2S}                                 & 2022 & \textbf{ED} & LLM as decoders                      \\
+                                                            & AutoKG~\cite{zhu2023llms} & 2023 & \textbf{D} & LLM as decoders \\
+                                                            \midrule
+            \multirow{18}{*}{LLM-augmented KG construction}      & ELMO \cite{Elmo} & 2018 & \textbf{E} & Named Entity Recognition \\
+            & GenerativeNER \cite{generativeNER} & 2021 & \textbf{ED} & Named Entity Recognition \\
+                                                            & LDET \cite{LDET}                                     & 2019 & \textbf{E} & Entity Typing                        \\
+                                                            & BOX4Types \cite{BOX4Types}                           & 2021 & \textbf{E} & Entity Typing                        \\
+                                                            & ELQ~\cite{ELQ}                                       & 2020 & \textbf{E} & Entity Linking                       \\
+                                                            & ReFinED \cite{ReFinED}                                 & 2022 & \textbf{E} & Entity Linking                       \\ \cmidrule(l){2-5}
+                                                            & BertCR \cite{CR1}                                    & 2019 & \textbf{E} & CR (Within-document)                 \\
+                                                            & Spanbert \cite{SpanBERT}                             & 2020 & \textbf{E} & CR (Within-document)                 \\
+                                                            & CDLM \cite{CDLM}                                     & 2021 & \textbf{E} & CR (Cross-document)                  \\
+                                                            & CrossCR \cite{crossCR}                               & 2021 & \textbf{E} & CR (Cross-document)                  \\
+                                                            & CR-RL \cite{CR-RL}                                   & 2021 & \textbf{E} & CR (Cross-document)                  \\ \cmidrule(l){2-5}
+                                                            & SentRE \cite{sent-re1}                               & 2019 & \textbf{E} & RE (Sentence-level)                  \\
+                                                            & Curriculum-RE \cite{Curriculum-RE}                   & 2021 & \textbf{E} & RE (Sentence-level)                  \\
+                                                            & DREEAM \cite{DREEAM}                                 & 2023 & \textbf{E} & RE (Document-level)                  \\ \cmidrule(l){2-5}
+                                                            & Kumar et al. \cite{kumar2020building}                & 2020 & \textbf{E} & End-to-End Construction              \\
+                                                            & Guo et al. \cite{guo2021constructing}                & 2021 & \textbf{E} & End-to-End Construction              \\
+                                                            & Grapher \cite{melnyk2021grapher}                     & 2021 & \textbf{ED} & End-to-End Construction              \\
+                                                            & PiVE \cite{han2023pive}                              & 2023 & \textbf{D} +  \textbf{ED} & End-to-End Construction              \\
+            \cmidrule(l){2-5}
+                                                            & COMET \cite{bosselut2019comet}                       & 2019 & \textbf{D}  & Distilling KGs from LLMs             \\
+                                                            & BertNet \cite{hao2022bertnet}                        & 2022 & \textbf{E} & Distilling KGs from LLMs             \\
+                                                            & West et al. \cite{west2022symbolic}                  & 2022 & \textbf{D} & Distilling KGs from LLMs             \\ \midrule
+            \multirow{6}{*}{LLM-augmented KG-to-text Generation} & Ribeiro et al \cite{ribeiro-etal-2021-investigating} & 2021 & \textbf{ED} & Leveraging Knowledge from LLMs       \\                                      
+            & JointGT \cite{ke-etal-2021-jointgt}                  & 2021 & \textbf{ED} & Leveraging Knowledge from LLMs       \\
+                                                            & FSKG2Text \cite{li-etal-2021-shot-knowledge}         & 2021 & \textbf{D} + \textbf{ED}& Leveraging Knowledge from LLMs       \\
+                                                            & GAP \cite{colas-etal-2022-gap}                       & 2022 & \textbf{ED} & Leveraging Knowledge from LLMs       \\ \cmidrule(l){2-5}
+                                                            & GenWiki \cite{jin-etal-2020-genwiki}                 & 2020 & - & Constructing KG-text aligned Corpus  \\
+                                                            & KGPT \cite{chen-etal-2020-kgpt}                      & 2020 & \textbf{ED} & Constructing KG-text aligned Corpus  \\ \midrule
+            \multirow{10}{*}{LLM-augmented KGQA}                                                                             & Lukovnikov et al. \cite{lukovnikov2019pretrained}    & 2019 & \textbf{E}  & Entity/Relation Extractor            \\
+            & Luo et al. \cite{luo2020bert}                        & 2020 & \textbf{E} & Entity/Relation Extractor            \\
+                                                            & QA-GNN \cite{yasunaga-etal-2021-qa}                  & 2021 & \textbf{E} & Entity/Relation Extractor            \\
+                                                            & Nan et al. \cite{hu2023empirical}                    & 2023 & \textbf{E} + \textbf{D} + \textbf{ED} & Entity/Relation Extractor            \\ \cmidrule(l){2-5}
+                                                            & DEKCOR \cite{xu2021fusing}                           & 2021 & \textbf{E} & Answer Reasoner                      \\
+                                                            & DRLK \cite{zhang2022drlk}                            & 2022 & \textbf{E} & Answer Reasoner                      \\
+                                                            & OreoLM \cite{hu2022empowering}                       & 2022 & \textbf{E} & Answer Reasoner                      \\
+                                                            & GreaseLM \cite{zhang2022greaselm}                    & 2022 & \textbf{E} & Answer Reasoner                      \\
+                                                            & ReLMKG \cite{cao2022relmkg}                          & 2022 & \textbf{E} & Answer Reasoner                      \\
+                                                            & UniKGQA \cite{jiang2023unikgqa}                      & 2023 & \textbf{E} & Answer Reasoner                      \\ \bottomrule
+        \end{tabular}%
+        \begin{tablenotes}
+            \item \textbf{E}: Encoder-only LLMs, \textbf{D}: Decoder-only LLMs, \textbf{ED}: Encoder-decoder LLMs.
+          \end{tablenotes}
+         \end{threeparttable}
+    }
+\end{table}

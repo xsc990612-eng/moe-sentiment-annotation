@@ -1,0 +1,393 @@
+\begin{thebibliography}{10}
+
+\bibitem{alvarez2016tree}
+D.~Alvarez-Melis and T.~S. Jaakkola.
+\newblock Tree-structured decoding with doubly-recurrent neural networks.
+\newblock In {\em ICLR}, 2017.
+
+\bibitem{bai2018neural}
+H.~Bai, Z.~Chen, M.~R. Lyu, I.~King, and Z.~Xu.
+\newblock Neural relational topic models for scientific article analysis.
+\newblock In {\em CIKM}, 2018.
+
+\bibitem{Bianchi_Terragni_Hovy_2020}
+F.~Bianchi, S.~Terragni, and D.~Hovy.
+\newblock Pre-training is a hot topic: Contextualized document embeddings
+  improve topic coherence.
+\newblock {\em arXiv}, 2020.
+
+\bibitem{Burkhardt_Kramer}
+S.~Burkhardt and S.~Kramer.
+\newblock Decoupling sparsity and smoothness in the {D}irichlet variational
+  autoencoder topic model.
+\newblock {\em JMLR}, 2019.
+
+\bibitem{cao2015novel}
+Z.~Cao, S.~Li, Y.~Liu, W.~Li, and H.~Ji.
+\newblock A novel neural topic model and its supervised extension.
+\newblock In {\em AAAI}, 2015.
+
+\bibitem{Card_Tan_Smith_2018}
+D.~Card, C.~Tan, and N.~A. Smith.
+\newblock Neural models for documents with metadata.
+\newblock In {\em ACL}, 2018.
+
+\bibitem{chang2009reading}
+J.~Chang, J.~Boyd-Graber, C.~Wang, S.~Gerrish, and D.~M. Blei.
+\newblock Reading tea leaves: How humans interpret topic models.
+\newblock In {\em NeurIPS}, 2009.
+
+\bibitem{chaudhary2020topicbert}
+Y.~Chaudhary, P.~Gupta, K.~Saxena, V.~Kulkarni, T.~Runkler, and H.~Sch{\"u}tze.
+\newblock {TopicBERT} for energy efficient document classification.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{Chen_Zaki_2017}
+Y.~Chen and M.~J. Zaki.
+\newblock {KATE}: K-competitive autoencoder for text.
+\newblock In {\em SIGKDD}, 2017.
+
+\bibitem{Cui_Hu_Liu_2020}
+P.~Cui, L.~Hu, and Y.~Liu.
+\newblock Enhancing extractive text summarization with topic-aware graph neural
+  networks.
+\newblock In {\em COLING}, 2020.
+
+\bibitem{dieng2020topic}
+A.~B. Dieng, F.~J. Ruiz, and D.~M. Blei.
+\newblock Topic modeling in embedding spaces.
+\newblock {\em TACL}, 2020.
+
+\bibitem{Dieng_Wang_Gao_Paisley_2017}
+A.~B. Dieng, C.~Wang, J.~Gao, and J.~Paisley.
+\newblock {TopicRNN}: A recurrent neural network with long-range semantic
+  dependency.
+\newblock In {\em ICLR}, 2017.
+
+\bibitem{Ding_Nallapati_Xiang_2018}
+R.~Ding, R.~Nallapati, and B.~Xiang.
+\newblock Coherence-aware neural topic modeling.
+\newblock In {\em EMNLP}, 2018.
+
+\bibitem{esmaeili2019structured}
+B.~Esmaeili, H.~Huang, B.~Wallace, and J.-W. van~de Meent.
+\newblock Structured neural topic models for reviews.
+\newblock In {\em AISTATS}, 2019.
+
+\bibitem{Feng_Zhang_Ding_Rao_Xie_2020}
+J.~Feng, Z.~Zhang, C.~Ding, Y.~Rao, and H.~Xie.
+\newblock Context reinforced neural topic modeling over short texts.
+\newblock {\em arXiv}, 2020.
+
+\bibitem{Gui_Leng_Pergola_Zhou_Xu_He_2019}
+L.~Gui, J.~Leng, G.~Pergola, R.~Xu, and Y.~He.
+\newblock Neural topic model with reinforcement learning.
+\newblock In {\em EMNLP-IJCNLP}, 2019.
+
+\bibitem{guo2020recurrent}
+D.~Guo, B.~Chen, R.~Lu, and M.~Zhou.
+\newblock Recurrent hierarchical topic-guided {RNN} for language generation.
+\newblock In {\em ICML}, 2020.
+
+\bibitem{gupta2019document}
+P.~Gupta, Y.~Chaudhary, F.~Buettner, and H.~Sch{\"u}tze.
+\newblock Document informed neural autoregressive topic models with
+  distributional prior.
+\newblock In {\em AAAI}, 2019.
+
+\bibitem{gupta2018texttovec}
+P.~Gupta, Y.~Chaudhary, F.~Buettner, and H.~Sch{\"u}tze.
+\newblock Texttovec: Deep contextualized neural autoregressive topic models of
+  language with distributed compositional prior.
+\newblock In {\em ICLR}, 2019.
+
+\bibitem{gupta2020neural}
+P.~Gupta, Y.~Chaudhary, T.~Runkler, and H.~Schuetze.
+\newblock Neural topic modeling with continual lifelong learning.
+\newblock In {\em ICML}, 2020.
+
+\bibitem{He_Zhang_Jin_Wang_Dang_Li_2018}
+R.~He, X.~Zhang, D.~Jin, L.~Wang, J.~Dang, and X.~Li.
+\newblock Interaction-aware topic model for microblog conversations through
+  network embedding and user attention.
+\newblock In {\em COLING}, 2018.
+
+\bibitem{Hoyle_Goel_Resnik_2020}
+A.~M. Hoyle, P.~Goel, and P.~Resnik.
+\newblock Improving neural topic models using knowledge distillation.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{Hu_Wang_Zhou_Xiong_2020}
+X.~Hu, R.~Wang, D.~Zhou, and Y.~Xiong.
+\newblock Neural topic modeling with cycle-consistent adversarial training.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{isonuma2020tree}
+M.~Isonuma, J.~Mori, D.~Bollegala, and I.~Sakata.
+\newblock Tree-structured neural topic model.
+\newblock In {\em ACL}, 2020.
+
+\bibitem{joo2020dirichlet}
+W.~Joo, W.~Lee, S.~Park, and I.-C. Moon.
+\newblock Dirichlet variational autoencoder.
+\newblock {\em Pattern Recognition}, 2020.
+
+\bibitem{Jung_Choi_2017}
+N.~Jung and H.~I. Choi.
+\newblock Continuous semantic topic embedding model using variational
+  autoencoder.
+\newblock {\em arXiv}, 2017.
+
+\bibitem{Kawamae_2019}
+N.~Kawamae.
+\newblock Topic structure-aware neural language model: Unified language model
+  that maintains word and topic ordering by their embedded representations.
+\newblock In {\em WWW}, 2019.
+
+\bibitem{kingma2013auto}
+D.~P. Kingma and M.~Welling.
+\newblock Auto-encoding variational {B}ayes.
+\newblock In {\em ICLR}, 2014.
+
+\bibitem{Korshunova_Xiong_Fedoryszak_Theis_2020}
+I.~Korshunova, H.~Xiong, M.~Fedoryszak, and L.~Theis.
+\newblock Discriminative topic modeling with logistic {LDA}.
+\newblock In {\em NeurIPS}, 2019.
+
+\bibitem{Larochelle_Lauly_2012}
+H.~Larochelle and S.~Lauly.
+\newblock A neural autoregressive topic model.
+\newblock {\em NeurIPS}, 2012.
+
+\bibitem{Lau_Baldwin_Cohn_2017}
+J.~H. Lau, T.~Baldwin, and T.~Cohn.
+\newblock Topically driven neural language model.
+\newblock In {\em ACL}, 2017.
+
+\bibitem{lau2014machine}
+J.~H. Lau, D.~Newman, and T.~Baldwin.
+\newblock Machine reading tea leaves: Automatically evaluating topic coherence
+  and topic model quality.
+\newblock In {\em ACL}, 2014.
+
+\bibitem{Lin_Jiang_Rao_2020}
+L.~Lin, H.~Jiang, and Y.~Rao.
+\newblock Copula guided neural topic modelling for short texts.
+\newblock In {\em SIGIR}, 2020.
+
+\bibitem{Lin_Hu_Guo_2019}
+T.~Lin, Z.~Hu, and X.~Guo.
+\newblock Sparsemax and relaxed {W}asserstein for topic sparsity.
+\newblock In {\em WSDM}, 2019.
+
+\bibitem{Liu_Huang_Gao_Zhang_Wei_2019}
+L.~Liu, H.~Huang, Y.~Gao, Y.~Zhang, and X.~Wei.
+\newblock Neural variational correlated topic modeling.
+\newblock In {\em WWW}, 2019.
+
+\bibitem{Miao_Grefenstette_Blunsom_2018}
+Y.~Miao, E.~Grefenstette, and P.~Blunsom.
+\newblock Discovering discrete latent topics with neural variational inference.
+\newblock In {\em ICML}, 2017.
+
+\bibitem{Miao_Yu_Blunsom_2016}
+Y.~Miao, L.~Yu, and P.~Blunsom.
+\newblock Neural variational inference for text processing.
+\newblock In {\em ICML}, 2016.
+
+\bibitem{naesseth2017reparameterization}
+C.~Naesseth, F.~Ruiz, S.~Linderman, and D.~Blei.
+\newblock Reparameterization gradients through acceptance-rejection sampling
+  algorithms.
+\newblock In {\em AISTATS}, 2017.
+
+\bibitem{nalisnick2016stick}
+E.~Nalisnick and P.~Smyth.
+\newblock Stick-breaking variational autoencoders.
+\newblock In {\em ICLR}, 2017.
+
+\bibitem{Nallapati_Melnyk_Kumar_Zhou_2017}
+R.~Nallapati, I.~Melnyk, A.~Kumar, and B.~Zhou.
+\newblock Sengen: Sentence generating neural variational topic model.
+\newblock {\em arXiv}, 2017.
+
+\bibitem{Nan_Ding_Nallapati_Xiang_2019}
+F.~Nan, R.~Ding, R.~Nallapati, and B.~Xiang.
+\newblock Topic modeling with {W}asserstein autoencoders.
+\newblock In {\em ACL}, 2019.
+
+\bibitem{nguyen2015improving}
+D.~Q. Nguyen, R.~Billingsley, L.~Du, and M.~Johnson.
+\newblock Improving topic models with latent feature word representations.
+\newblock {\em TACL}, 2015.
+
+\bibitem{ning2020nonparametric}
+X.~Ning, Y.~Zheng, Z.~Jiang, Y.~Wang, H.~Yang, J.~Huang, and P.~Zhao.
+\newblock Nonparametric topic modeling with neural inference.
+\newblock {\em Neurocomputing}, 2020.
+
+\bibitem{Panwar_Shailabh_Aggarwal_Krishnamurthy_2020}
+M.~Panwar, S.~Shailabh, M.~Aggarwal, and B.~Krishnamurthy.
+\newblock {TAN-NTM}: Topic attention networks for neural topic modeling.
+\newblock {\em arXiv}, 2020.
+
+\bibitem{peng2018neural}
+M.~Peng, Q.~Xie, Y.~Zhang, H.~Wang, X.~J. Zhang, J.~Huang, and G.~Tian.
+\newblock Neural sparse topical coding.
+\newblock In {\em ACL}, 2018.
+
+\bibitem{reimers2019sentence}
+N.~Reimers and I.~Gurevych.
+\newblock Sentence-{BERT}: Sentence embeddings using siamese {BERT}-networks.
+\newblock In {\em EMNLP-IJCNLP}, 2019.
+
+\bibitem{Rezaee_Ferraro_2020}
+M.~Rezaee and F.~Ferraro.
+\newblock A discrete variational recurrent topic model without the
+  reparametrization trick.
+\newblock {\em NeurIPS}, 2020.
+
+\bibitem{rezende2014stochastic}
+D.~J. Rezende, S.~Mohamed, and D.~Wierstra.
+\newblock Stochastic backpropagation and approximate inference in deep
+  generative models.
+\newblock In {\em ICML}, 2014.
+
+\bibitem{roder2015exploring}
+M.~R{\"o}der, A.~Both, and A.~Hinneburg.
+\newblock Exploring the space of topic coherence measures.
+\newblock In {\em WSDM}, 2015.
+
+\bibitem{ruiz2016generalized}
+F.~Ruiz, M.~Titsias, and D.~Blei.
+\newblock The generalized reparameterization gradient.
+\newblock {\em NeurIPS}, 2016.
+
+\bibitem{Silveira_Carvalho_Cristo_Moens_2018}
+D.~Silveira, A.~Carvalho, M.~Cristo, and M.-F. Moens.
+\newblock Topic modeling using variational auto-encoders with {G}umbel-softmax
+  and logistic-normal mixture distributions.
+\newblock In {\em IJCNN}, 2018.
+
+\bibitem{Srivastava_Sutton_2017}
+A.~Srivastava and C.~Sutton.
+\newblock Autoencoding variational inference for topic models.
+\newblock In {\em ICLR}, 2017.
+
+\bibitem{Tang_Li_Jin_2019}
+H.~Tang, M.~Li, and B.~Jin.
+\newblock A topic augmented text generation model: Joint learning of semantics
+  and structural features.
+\newblock In {\em EMNLP-IJCNLP}, 2019.
+
+\bibitem{Thompson_Mimno_2020}
+L.~Thompson and D.~Mimno.
+\newblock Topic modeling with contextualized word representation clusters.
+\newblock {\em arXiv}, 2020.
+
+\bibitem{Tian_Mao_Zhang_2020}
+R.~Tian, Y.~Mao, and R.~Zhang.
+\newblock Learning {VAE-LDA} models with rounded reparameterization trick.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{Wang_Hu_Zhou_He_Xiong_Ye_Xu_2020}
+R.~Wang, X.~Hu, D.~Zhou, Y.~He, Y.~Xiong, C.~Ye, and H.~Xu.
+\newblock Neural topic modeling with bidirectional adversarial training.
+\newblock In {\em ACL}, 2020.
+
+\bibitem{Wang_Zhou_He_2019}
+R.~Wang, D.~Zhou, and Y.~He.
+\newblock {ATM}: {A}dversarial-neural topic model.
+\newblock {\em Information Processing \& Management}, 2019.
+
+\bibitem{Wang_Gan_Wang_Shen_Huang_Ping_Satheesh_Carin_2018}
+W.~Wang, Z.~Gan, W.~Wang, D.~Shen, J.~Huang, W.~Ping, S.~Satheesh, and
+  L.~Carin.
+\newblock Topic compositional neural language model.
+\newblock In {\em AISTATS}, 2018.
+
+\bibitem{Wang_Gan_Xu_Zhang_Wang_Shen_Chen_Carin_2019}
+W.~Wang, Z.~Gan, H.~Xu, R.~Zhang, G.~Wang, D.~Shen, C.~Chen, and L.~Carin.
+\newblock Topic-guided variational auto-encoder for text generation.
+\newblock In {\em NAACL}, pages 166--177, 2019.
+
+\bibitem{Wang_Yang}
+X.~Wang and Y.~Yang.
+\newblock Neural topic model with attention for supervised learning.
+\newblock In {\em AISTATS}, 2020.
+
+\bibitem{wang2020friendly}
+Z.~Wang, Z.~Duan, H.~Zhang, C.~Wang, L.~Tian, B.~Chen, and M.~Zhou.
+\newblock Friendly topic assistant for transformer based abstractive
+  summarization.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{Wu_Rao_Zhang_Xie_Li_Wang_Chen_2020}
+J.~Wu, Y.~Rao, Z.~Zhang, H.~Xie, Q.~Li, F.~L. Wang, and Z.~Chen.
+\newblock Neural mixed counting models for dispersed topic discovery.
+\newblock In {\em ACL}, 2020.
+
+\bibitem{Wu_Li_Zhu_Miao_2020}
+X.~Wu, C.~Li, Y.~Zhu, and Y.~Miao.
+\newblock Short text topic modeling with topic distribution quantization and
+  negative sampling decoder.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{Xiao_Zhao_Wang_2018}
+Y.~Xiao, T.~Zhao, and W.~Y. Wang.
+\newblock Dirichlet variational autoencoder for text modeling.
+\newblock {\em arXiv}, 2018.
+
+\bibitem{Yang_Wu_Gu_Wang_Cao_Jin_Guo_2020}
+L.~Yang, F.~Wu, J.~Gu, C.~Wang, X.~Cao, D.~Jin, and Y.~Guo.
+\newblock Graph attention topic modeling network.
+\newblock In {\em WWW}, 2020.
+
+\bibitem{Zaheer_Ahmed_Smola}
+M.~Zaheer, A.~Ahmed, and A.~J. Smola.
+\newblock Latent {LSTM} allocation: Joint clustering and non-linear dynamic
+  modeling of sequence data.
+\newblock In {\em ICML}, 2017.
+
+\bibitem{Zeng_Li_Song_Gao_Lyu_King_2018}
+J.~Zeng, J.~Li, Y.~Song, C.~Gao, M.~R. Lyu, and I.~King.
+\newblock Topic memory networks for short text classification.
+\newblock In {\em EMNLP}, 2018.
+
+\bibitem{zhang2018whai}
+H.~Zhang, B.~Chen, D.~Guo, and M.~Zhou.
+\newblock Whai: Weibull hybrid autoencoding inference for deep topic modeling.
+\newblock In {\em ICLR}, 2018.
+
+\bibitem{zhao2018dirichlet}
+H.~Zhao, L.~Du, W.~Buntine, and M.~Zhou.
+\newblock Dirichlet belief networks for topic structure learning.
+\newblock In {\em NeurIPS}, 2018.
+
+\bibitem{zhao2020neural}
+H.~Zhao, D.~Phung, V.~Huynh, T.~Le, and W.~Buntine.
+\newblock Neural topic model via optimal transport.
+\newblock In {\em ICLR}, 2020.
+
+\bibitem{Zhao_Rai_Du_Buntine_Phung_Zhou_2020}
+H.~Zhao, P.~Rai, L.~Du, W.~Buntine, D.~Phung, and M.~Zhou.
+\newblock Variational autoencoders for sparse and overdispersed discrete data.
+\newblock In {\em AISTATS}, 2020.
+
+\bibitem{Zheng_Zhang_Wang_Fan_2020}
+C.~Zheng, K.~Zhang, H.~J. Wang, and L.~Fan.
+\newblock Topic-aware abstractive text summarization.
+\newblock {\em arXiv}, 2020.
+
+\bibitem{Zhou_Hu_Wang_2020}
+D.~Zhou, X.~Hu, and R.~Wang.
+\newblock Neural topic modeling by incorporating document relationship graph.
+\newblock In {\em EMNLP}, 2020.
+
+\bibitem{zhu2018graphbtm}
+Q.~Zhu, Z.~Feng, and X.~Li.
+\newblock Graphbtm: Graph enhanced autoencoded variational inference for biterm
+  topic model.
+\newblock In {\em EMNLP}, 2018.
+
+\end{thebibliography}

@@ -1,0 +1,200 @@
+\begin{thebibliography}{10}
+
+\bibitem{blei2003latent}
+D.~M. Blei, A.~Y. Ng, and M.~I. Jordan.
+\newblock Latent dirichlet allocation.
+\newblock {\em the Journal of machine Learning research}, 3:993--1022, 2003.
+
+\bibitem{chen2014mining}
+Z.~Chen and B.~Liu.
+\newblock Mining topics in documents: standing on the shoulders of big data.
+\newblock In {\em SIGKDD}, pages 1116--1125. ACM, 2014.
+
+\bibitem{cheng2014btm}
+X.~Cheng, X.~Yan, Y.~Lan, and J.~Guo.
+\newblock Btm: Topic modeling over short texts.
+\newblock {\em Knowledge and Data Engineering, IEEE Transactions on},
+  26(12):2928--2941, 2014.
+
+\bibitem{griffiths2004finding}
+T.~L. Griffiths and M.~Steyvers.
+\newblock Finding scientific topics.
+\newblock {\em Proceedings of the National Academy of Sciences}, 101(suppl
+  1):5228--5235, 2004.
+
+\bibitem{hofmann1999probabilistic}
+T.~Hofmann.
+\newblock Probabilistic latent semantic indexing.
+\newblock In {\em In SIGIR}, pages 50--57. ACM, 1999.
+
+\bibitem{huang2013dirichlet}
+R.~Huang, G.~Yu, Z.~Wang, J.~Zhang, and L.~Shi.
+\newblock Dirichlet process mixture model for document clustering with feature
+  partition.
+\newblock {\em Knowledge and Data Engineering, IEEE Transactions on},
+  25(8):1748--1759, 2013.
+
+\bibitem{jin2011transferring}
+O.~Jin, N.~N. Liu, K.~Zhao, Y.~Yu, and Q.~Yang.
+\newblock Transferring topical knowledge from auxiliary long texts for short
+  text clustering.
+\newblock In {\em Proceedings of the 20th ACM international conference on
+  Information and knowledge management}, pages 775--784. ACM, 2011.
+
+\bibitem{krause2012taxicab}
+E.~F. Krause.
+\newblock {\em Taxicab geometry: An adventure in non-Euclidean geometry}.
+\newblock Courier Corporation, 2012.
+
+\bibitem{kusnerword}
+M.~J. Kusner, Y.~Sun, N.~I. Kolkin, and K.~Q. Weinberger.
+\newblock From word embeddings to document distances.
+\newblock In {\em ICML}, pages 957--966, 2015.
+
+\bibitem{lau2012line}
+J.~H. Lau, N.~Collier, and T.~Baldwin.
+\newblock On-line trend analysis with topic models:$\backslash$\# twitter
+  trends detection topic model online.
+\newblock In {\em COLING}, pages 1519--1534, 2012.
+
+\bibitem{lin2010pet}
+C.~X. Lin, B.~Zhao, Q.~Mei, and J.~Han.
+\newblock Pet: a statistical model for popular events tracking in social
+  communities.
+\newblock In {\em SIGKDD}, pages 929--938. ACM, 2010.
+
+\bibitem{ling2007efficient}
+H.~Ling and K.~Okada.
+\newblock An efficient earth mover's distance algorithm for robust histogram
+  comparison.
+\newblock {\em Pattern Analysis and Machine Intelligence, IEEE Transactions
+  on}, 29(5):840--853, 2007.
+
+\bibitem{mehrotra2013improving}
+R.~Mehrotra, S.~Sanner, W.~Buntine, and L.~Xie.
+\newblock Improving lda topic models for microblogs via tweet pooling and
+  automatic labeling.
+\newblock In {\em SIGIR}, pages 889--892, 2013.
+
+\bibitem{mikolov2013efficient}
+T.~Mikolov, K.~Chen, G.~Corrado, and J.~Dean.
+\newblock Efficient estimation of word representations in vector space.
+\newblock {\em arXiv preprint arXiv:1301.3781}, 2013.
+
+\bibitem{mikolov2013distributed}
+T.~Mikolov, I.~Sutskever, K.~Chen, G.~S. Corrado, and J.~Dean.
+\newblock Distributed representations of words and phrases and their
+  compositionality.
+\newblock In {\em NIPS}, pages 3111--3119, 2013.
+
+\bibitem{newman2011improving}
+D.~Newman, E.~V. Bonilla, and W.~Buntine.
+\newblock Improving topic coherence with regularized topic models.
+\newblock In {\em NIPS}, pages 496--504, 2011.
+
+\bibitem{nigam2000text}
+K.~Nigam, A.~K. McCallum, S.~Thrun, and T.~Mitchell.
+\newblock Text classification from labeled and unlabeled documents using em.
+\newblock {\em Machine learning}, 39(2-3):103--134, 2000.
+
+\bibitem{pele2009fast}
+O.~Pele and M.~Werman.
+\newblock Fast and robust earth mover's distances.
+\newblock In {\em ICCV}, pages 460--467, 2009.
+
+\bibitem{pennington2014glove}
+J.~Pennington, R.~Socher, and C.~D. Manning.
+\newblock Glove: Global vectors for word representation.
+\newblock In {\em EMNLP}, volume~14, pages 1532--1543, 2014.
+
+\bibitem{phan2008learning}
+X.-H. Phan, L.-M. Nguyen, and S.~Horiguchi.
+\newblock Learning to classify short and sparse text \& web with hidden topics
+  from large-scale data collections.
+\newblock In {\em WWW}, pages 91--100. ACM, 2008.
+
+\bibitem{phelan2009using}
+O.~Phelan, K.~McCarthy, and B.~Smyth.
+\newblock Using twitter to recommend real-time topical news.
+\newblock In {\em Proceedings of the third ACM conference on Recommender
+  systems}, pages 385--388. ACM, 2009.
+
+\bibitem{quan2015short}
+X.~Quan, C.~Kit, Y.~Ge, and S.~J. Pan.
+\newblock Short and sparse text topic modeling via self-aggregation.
+\newblock In {\em Proceedings of the 24th International Conference on
+  Artificial Intelligence}, pages 2270--2276, 2015.
+
+\bibitem{ramage2010characterizing}
+D.~Ramage, S.~T. Dumais, and D.~J. Liebling.
+\newblock Characterizing microblogs with topic models.
+\newblock {\em International AAAI Conference on Weblogs and Social Media},
+  5(4):130--137, 2010.
+
+\bibitem{rubner1998metric}
+Y.~Rubner, C.~Tomasi, and L.~J. Guibas.
+\newblock A metric for distributions with applications to image databases.
+\newblock In {\em Computer Vision, 1998. Sixth International Conference on},
+  pages 59--66, 1998.
+
+\bibitem{steyvers2004probabilistic}
+M.~Steyvers, P.~Smyth, M.~Rosen-Zvi, and T.~Griffiths.
+\newblock Probabilistic author-topic models for information discovery.
+\newblock In {\em SIGKDD}, pages 306--315, 2004.
+
+\bibitem{wang2015extended}
+T.~Wang, V.~Viswanath, and P.~Chen.
+\newblock Extended topic model for word dependency.
+\newblock In {\em ACL: short paper}, pages 506--510, 2015.
+
+\bibitem{wang2015exploring}
+X.~Wang, Y.~Wang, W.~Zuo, and G.~Cai.
+\newblock Exploring social context for topic identification in short and noisy
+  texts.
+\newblock In {\em AAAI}, 2015.
+
+\bibitem{wang2012tm}
+Y.~Wang, E.~Agichtein, and M.~Benzi.
+\newblock Tm-lda: efficient online modeling of latent topic transitions in
+  social media.
+\newblock In {\em SIGKDD}, pages 123--131. ACM, 2012.
+
+\bibitem{weng2010twitterrank}
+J.~Weng, E.-P. Lim, J.~Jiang, and Q.~He.
+\newblock Twitterrank: finding topic-sensitive influential twitterers.
+\newblock In {\em WSDM}, pages 261--270, 2010.
+
+\bibitem{wolsey2014integer}
+L.~A. Wolsey and G.~L. Nemhauser.
+\newblock {\em Integer and combinatorial optimization}.
+\newblock John Wiley \& Sons, 2014.
+
+\bibitem{xie2013integrating}
+P.~Xie and E.~P. Xing.
+\newblock Integrating document clustering and topic modeling.
+\newblock {\em Proceedings of the 30th Conference on Uncertainty in Artificial
+  Intelligence}, 2013.
+
+\bibitem{xie2015incorporating}
+P.~Xie, D.~Yang, and E.~P. Xing.
+\newblock Incorporating word correlation knowledge into topic modeling.
+\newblock In {\em Conference of the North American Chapter of the Association
+  for Computational Linguistics}, 2015.
+
+\bibitem{yan2015probabilistic}
+X.~Yan, J.~Guo, Y.~Lan, J.~Xu, and X.~Cheng.
+\newblock A probabilistic model for bursty topic discovery in microblogs.
+\newblock In {\em AAAI}, pages 353--359, 2015.
+
+\bibitem{yin2014dirichlet}
+J.~Yin and J.~Wang.
+\newblock A dirichlet multinomial mixture model-based approach for short text
+  clustering.
+\newblock In {\em SIGKDD}, pages 233--242, 2014.
+
+\bibitem{zhao2011comparing}
+W.~X. Zhao, J.~Jiang, J.~Weng, J.~He, E.-P. Lim, H.~Yan, and X.~Li.
+\newblock Comparing twitter and traditional media using topic models.
+\newblock In {\em Advances in Information Retrieval}, pages 338--349. 2011.
+
+\end{thebibliography}

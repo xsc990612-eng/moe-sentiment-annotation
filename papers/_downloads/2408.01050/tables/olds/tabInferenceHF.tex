@@ -1,0 +1,29 @@
+\begin{table*}[t]
+    \centering
+
+    \caption{RQ1: Online inference (Batch size = 1)}
+    \label{tab:rqinferenceHF}
+
+\begin{tabular}{l|rr|rr|rr}
+\toprule
+ & \multicolumn{2}{r}{e/t} & \multicolumn{2}{r}{throughput} & \multicolumn{2}{r}{totalEnergyJ} \\
+engine & \multicolumn{2}{r}{autohf} & \multicolumn{2}{r}{autohf} & \multicolumn{2}{r}{autohf} \\
+hardware & a100 & tesla & a100 & tesla & a100 & tesla \\
+model &  &  &  &  &  &  \\
+\midrule
+CodeLlama-13b & 171.5 & 502.2 & 0.7 & 0.3 & 886,002 & 2,593,770 \\
+CodeLlama-34b & 1,204 & 2,491 & 0.1 & 0.1 & 6,218,862 & 12,866,023 \\
+CodeLlama-7b & 16.9 & 25.2 & 15.7 & 12.3 & 87,302 & 130,318 \\
+Mistral-7B-v0.1 & 18.4 & 26.8 & 14.3 & 11.5 & 94,502 & 137,500 \\
+Mixtral-8x7B-v0.1 & 1,315.6 & 1,666.7 & 0 & 0.1 & 6,794,859 & 8,178,238 \\
+gemma-2b & 8.2 & 12.9 & 28.8 & 22 & 41,661 & 66,024 \\
+gemma-7b & 75.3 & 151.3 & 2.1 & 1.2 & 372,834 & 774,527 \\
+phi-1 & 5.8 & 9.1 & 37 & 28.6 & 29,531 & 46,490 \\
+starcoder & 333.8 & 1,034.4 & 0.3 & 0.2 & 1,264,198 & 4,579,650 \\
+starcoder2-3b & 9.7 & 14 & 26.6 & 21.8 & 49,633 & 72,241 \\
+starcoder2-7b & 17.3 & 26 & 15.7 & 12.4 & 88,246 & 132,285 \\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+

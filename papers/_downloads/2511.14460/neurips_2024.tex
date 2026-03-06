@@ -1,0 +1,421 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2024
+
+
+% ready for submission
+\usepackage[preprint]{neurips_2024}
+
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2024}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%     \usepackage[final]{neurips_2024}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2024}
+
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+% Graphics
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+% Math
+\usepackage{amssymb}
+\usepackage{amsmath} % Required for some math elements 
+
+% Other
+\usepackage{algorithmic}
+\usepackage{array}
+\usepackage{lipsum}
+\usepackage{hyperref}
+\usepackage{indentfirst}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{courier}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\title{Agent-R1: Training Powerful LLM Agents with End-to-End Reinforcement Learning} % Title
+
+\author{Mingyue Cheng, Jie Ouyang, Shuo Yu,  Ruiran Yan,  Yucong Luo, \\ \textbf{Zirui Liu, Daoyu Wang,  Qi Liu, Enhong Chen}\\ 
+State Key Laboratory of Cognitive Intelligence,\\ University of Science and Technology of China, Hefei, China 
+}
+
+% \author{%
+%   Weiwei Ye$^{1}$ \quad
+%   Songgaojun Deng$^{2}$ \quad
+%   Qiaosha Zou$^{3}$ \quad
+%   Ning Gui$^{1}$\thanks{Corresponding author} \\
+%   $^{1}$Central South University \quad
+%   $^{2}$University of Amsterdam \quad
+%   $^{3}$Zhejiang Lab \\
+
+% }
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+Large Language Models (LLMs) are increasingly being explored for building Agents capable of active environmental interaction (e.g., via tool use) to solve complex problems. Reinforcement Learning (RL) is considered a key technology with significant potential for training such Agents; however, the effective application of RL to LLM Agents is still in its nascent stages and faces considerable challenges. Currently, this emerging field lacks in-depth exploration into RL approaches specifically tailored for the LLM Agent context, alongside a scarcity of flexible and easily extensible training frameworks designed for this purpose. To help advance this area, this paper first revisits and clarifies Reinforcement Learning methodologies for LLM Agents by systematically extending the Markov Decision Process (MDP) framework to comprehensively define the key components of an LLM Agent. Secondly, we introduce Agent-R1, a modular, flexible, and user-friendly training framework for RL-based LLM Agents, designed for straightforward adaptation across diverse task scenarios and interactive environments. We conducted experiments on Multihop QA benchmark tasks, providing initial validation for the effectiveness of our proposed methods and framework.
+
+\vspace{0.1cm}
+\centering{\textbf{
+\faGithub~ \url{https://github.com/0russwest0/Agent-R1}.
+\footnote{This paper serves as the technical report of the Agent-R1 project.}
+}}
+
+\end{abstract}
+
+
+\section{Introduction}
+In recent years, large language models (LLMs) have demonstrated remarkable capabilities in natural language understanding and generation \cite{brown2020gpt3,chowdhery2022palm}, and are increasingly being applied to more complex intelligent tasks\cite{raffel2020t5}. When LLMs are assigned an ``agent'' role, they are expected not only to perform cognitive tasks such as reasoning and decision-making, but also to act autonomously, learn continuously, and adapt to changes within interactive environments \cite{yao2022react,schick2023toolformer,li2023agentbench}. Unlike traditional static reasoning tasks\cite{wang2023voyager}, LLMs functioning as agents must maintain memory across multiple dialogue rounds\cite{yu2025memweaver}, exhibit sequential decision-making capabilities, and respond effectively to environmental feedback—bringing them closer to real-world autonomous intelligent systems \cite{shinn2023reflexion,liu2023llmplanner}. This direction opens new possibilities for building general artificial intelligence with self-evolving and problem-solving capabilities\cite{wang2023autogpt,hong2024metagpt}.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.97\linewidth]{figures/agent-workflow.drawio.pdf}
+    \caption{Comparison of workflows, agentic workflows, and autonomous agents.
+Workflows rely on human-designed routing or planning, while agentic workflows (e.g., ReAct) introduce iterative reasoning–acting loops. Fully autonomous agents remove predefined workflows and interact with the environment proactively through an end-to-end action–feedback cycle.}
+    \label{fig:placeholder}
+\end{figure}
+While Reinforcement Learning (RL)\cite{christiano2017rlhf,jiang2024grpo, deepseekr1} has demonstrated notable success in enhancing LLM capabilities for relatively well-defined tasks such as mathematical problem solving and code generation \cite{lightman2023mathstep,ouyang2022instructgpt,bai2022constitutional}, its application to developing LLMs as autonomous, interactive agents is comparatively nascent. Agent settings inherently require models to make sequential decisions, maintain memory across turns, and adapt to stochastic environmental feedback \cite{yao2022react,shinn2023reflexion}, presenting unique challenges distinct from more static tasks\cite{li2023agentbench,wang2023voyager}. This leads to specific difficulties when applying RL; particularly in multi-turn interaction scenarios, agent training can encounter instability, complex reward signal design, and limited generalization \cite{igl2023rewarddesign,huang2023innerloop,park2023generativeagents}. Thus, there remains a need for a more detailed exploration of how RL methodologies can be systematically applied and adapted to LLM agents, alongside a need for flexible and scalable training frameworks \cite{li2023camel,zhang2023llmagent}. 
+
+
+To systematically address these aspects, this paper presents contributions from both a conceptual and practical standpoint. Conceptually, we focus on clarifying the application of Reinforcement Learning to LLM Agents. We achieve this by extending the standard Markov Decision Process (MDP) framework\cite{xi2024unifiedmdp}, providing a detailed account of how its core components—State Space, Action Space, State Transition Probability, and Reward Function—can be adapted to comprehensively model the multi-turn, interactive nature of LLM Agents \cite{llmpsurvey2024,li2024llmplusp}. Building upon this adapted MDP formulation, we further elaborate on mechanisms for optimizing agent policy from multi-turn trajectories\cite{r1zero2025}, emphasizing the importance of distinguishing agent-generated actions from environmental feedback and incorporating intermediate (process) rewards \cite{openai2024o1,shinn2023reflexion} to guide learning effectively.
+In addition, to facilitate the practical application of these concepts, we develop \textbf{Agent-R1}, a flexible and user-friendly training platform for RL-based LLM Agents. Thanks to its modular architecture, Agent-R1 supports rapid integration of various environment interfaces and task scenarios, and can dynamically adapt to different computational resource requirements, enabling easy scalability to complex and diverse applications \cite{wu2023autogen,yang2024voyager2}. 
+
+
+Through systematic experiments on the challenging task of multi-hop question answering (Multi-hop QA), we validate the effectiveness of our approach and framework\cite{li2023agentbench,agentgym2024}. This task focuses on complex reasoning involving cross-document logical chaining and information retrieval, imposing high demands on the agent’s multi-step decision-making ability, adaptability to environmental feedback, and knowledge construction processes. Experimental results demonstrate that our methods and framework can enhance the model's performance in such dynamic interactive environments\cite{wang2025paperarena}.
+
+\section{From Large Language Models to Agents: An MDP Perspective}
+
+\begin{table*}[ht]
+\centering
+\caption{Comparison of Markov Decision Process (MDP) components for a Static LLM versus an LLM Agent, highlighting the necessary extensions for interactive, multi-turn scenarios.}
+\label{tab:mdp_comparison}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{MDP Component} & \textbf{Static LLM} & \textbf{LLM Agent} \\
+\midrule
+\textbf{State Space ($\mathcal{S}$)} & 
+The state $s_t$ primarily encapsulates the current textual context, including the initial prompt and the sequence of tokens generated so far. Its focus is on predicting the next coherent token.
+$s_{t}=(w_{p},w_{1},...,w_{t})$.
+& 
+The state $s_t$ is significantly more comprehensive, retaining the history of multi-turn interactions and environmental feedback. This enables decisions informed by a full dialogue history. Each $\mathcal{T}_i$ represents a full turn of agent action and environment feedback.
+$s_{t}=(w_{p},\mathcal{T}_{1},...,\mathcal{T}_{k},\mathcal{T}_{k+1}^{\text{partial}})$.
+\\ \addlinespace % Adds a bit of vertical space between rows
+
+\textbf{Action Space ($\mathcal{A}$)} & 
+The action $a_t$ corresponds to selecting the next token $w_{t+1}$ from the LLM's vocabulary V.
+& 
+The fundamental action is also token generation from V. However, specific token sequences can be interpreted as commands to invoke external tools, enabling active environmental intervention.
+\\ \addlinespace
+
+\textbf{State Transition ($\mathcal{P}$)} & 
+State transitions are deterministic. The next state is uniquely determined by appending the selected token to the current sequence.
+$P(s_{t+1}|s_{t},a_{t})=1$ if $s_{t+1}=s_{t}\oplus a_{t}$.
+& 
+The state transition mechanism incorporates environmental interaction, which can be stochastic. It distinguishes between deterministic generative transitions ($P_G$) and potentially stochastic environmental transitions ($P_E$) triggered by tool use.
+\\ \addlinespace
+
+\textbf{Reward Function ($\mathcal{R}$)} & 
+Rewards are typically sparse and provided at the end of a complete generation, evaluating the overall quality of the final output.
+& 
+The reward structure is richer and more dense. In addition to a final outcome reward ($r_f$), agents can receive intermediate \textbf{process rewards} ($r_p$) for successfully executing steps like tool invocation, providing more frequent feedback.
+\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[ht]
+\centering
+\caption{Core differences in the MDP formulation for Static LLMs vs. LLM Agents.}
+\label{tab:mdp_comparison_concise}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Component} & \textbf{Static LLM} & \textbf{LLM Agent} \\
+\midrule
+\textbf{State ($\mathcal{S}$)} & 
+Captures only the current text sequence.
+& 
+Captures the full history of multi-turn interactions and environmental feedback.
+\\ \addlinespace
+
+\textbf{Action ($\mathcal{A}$)} & 
+Generating the next token.
+& 
+Generating tokens that can also function as commands to invoke external tools.
+\\ \addlinespace
+
+\textbf{State Transition ($\mathcal{P}$)} & 
+Deterministic: appending a token determines the next state.
+& 
+Stochastic: the next state depends on non-deterministic feedback from envrionment.
+\\ \addlinespace
+
+\textbf{Reward ($\mathcal{R}$)} & 
+Receives a single, sparse reward at the end of the generation.
+& 
+Receives dense process rewards for intermediate steps in addition to a final reward.
+\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The sequential decision-making processes inherent in Large Language Model (LLM) applications can be effectively formulated within the Markov Decision Process (MDP) framework, whether for simple text generation or for the complex interactions of LLM Agents. However, evolving the MDP formulation from its application to LLMs in the context of \textbf{static}, \textbf{single-turn} text generation tasks (such as in mathematics or code generation), to one suitable for LLM Agents that engage in inherently \textbf{dynamic}, \textbf{multi-turn}, and richly interactive environmental dialogues, necessitates substantial extensions. This section delineates these critical differences by contrasting the core MDP components for a \textbf{Static LLM} versus a \textbf{LLM Agent}.
+
+\subsection{State Space ($\mathcal{S}$)}
+\textbf{Static LLM:} In single-turn text generation, the state $s_t$ primarily encapsulates the current textual context. This includes the initial prompt $\mathbf{w}_p$ and the sequence of tokens generated thus far $w_1, w_2, \ldots, w_t$:
+\begin{equation}
+s_t = (\mathbf{w}_p, w_1, w_2, \ldots, w_t).
+\end{equation}
+
+The state space is focused on capturing the information necessary to predict the next token in a coherent sequence.
+
+\textbf{LLM Agent:} For an Agent engaging in multi-turn interactions, the state $s_t$ must be significantly more comprehensive. It needs to retain not only the textual context but also the history of interactions and environmental feedback. The state is thus extended to:
+\begin{equation}
+s_t = (\mathbf{w}_p, \mathcal{T}_1, \mathcal{T}_2, \ldots, \mathcal{T}_k, \mathcal{T}_{k+1}^{\text{partial}}).
+\end{equation}
+Here, each $\mathcal{T}_i$ represents a complete interaction turn, comprising the Agent's generated tokens $(w_{i1}, \ldots, w_{i{T_i}})$ and the subsequent environmental feedback $\mathbf{w}_{ei}$, i.e., $\mathcal{T}_i = (w_{i1}, \ldots, w_{i{T_i}}, \mathbf{w}_{ei})$. The term $\mathcal{T}_{k+1}^{\text{partial}}$ denotes the partially generated sequence in the current, ongoing turn. This enriched state representation enables the Agent to make decisions informed by a comprehensive history of dialogue and environmental outcomes (e.g., results from tool utilization).
+
+
+\subsection{Action Space ($\mathcal{A}$)}
+\textbf{Static LLM:} The action $a_t$ corresponds to the selection of the next token $w_{t+1}$ from the LLM's vocabulary $\mathcal{V}$. The action space $A(s_t)$ is typically the set $\mathcal{V}$.
+
+\textbf{LLM Agent:} Similarly, an Agent's action $a_t$ is the selection of the next token from $\mathcal{V}$. However, the \textit{implication} of an action sequence can be broader. Specific sequences of tokens generated by the Agent might be interpreted as commands to invoke external tools or APIs. Thus, while the fundamental action remains token generation, its functional outcome can extend beyond mere text production to active environmental intervention.
+
+\subsection{State Transition Probability ($\mathcal{P}$)}
+\textbf{Static LLM:} State transitions in LLM text generation are \textbf{deterministic}. Given the current state $s_t$ and an action $a_t$ (selecting token $w_{t+1}$), the next state $s_{t+1}$ is uniquely determined by appending $w_{t+1}$ to the current sequence:
+\begin{equation}
+P(s_{t+1} | s_t, a_t) = \begin{cases} 1, & \text{if } s_{t+1} = s_t \oplus a_t \\ 0, & \text{otherwise} \end{cases},
+\end{equation}
+where $\oplus$ denotes sequence concatenation.
+
+\textbf{LLM Agent:} The state transition mechanism for Agents introduces a crucial distinction by incorporating \textbf{environmental interaction}, which can be stochastic. Transitions can be categorized based on whether an action instigates such interaction:
+\begin{equation}
+P(s_{t+1}|s_{t},a_t)=\begin{cases} P_E(s_{t+1}|s_t,a_t), & \text{if } a_t \text{ triggers tool/environment interaction} \\ P_G(s_{t+1}|s_t,a_t), & \text{otherwise (standard token generation)} \end{cases},
+\end{equation}
+While $P_G$ (generative transition) mirrors the deterministic nature of Static LLM token generation ($P_G(s_{t+1}|s_t,a_t)=1$ if $s_{t+1}=s_t \oplus a_t$, and $0$ otherwise), $P_E$ (environmental transition) reflects the uncertainty inherent in tool execution and environmental responses. The next state $s_{t+1}$ then depends not only on the Agent's action but also on the outcome from the external environment (e.g., an API response, result of a computation), which forms part of the environmental feedback $\mathbf{w}_{ei}$.
+
+\subsection{Reward Function ($\mathcal{R}$)}
+\textbf{Static LLM:} Rewards are typically \textbf{sparse} and provided at the end of a complete generation sequence, i.e., upon reaching a terminal state $s_T$. This is often a result-based reward, $R(s_T)$, evaluating the overall quality (e.g., coherence, relevance) of the generated text.
+
+\textbf{LLM Agent:} The reward structure for Agents is often richer and more \textbf{dense}, accommodating the multi-turn nature of their tasks. The reward $R(s_t, a_t, s_{t+1})$ can be defined as:
+\begin{equation}
+R(s_t,a_t,s_{t+1}) = \begin{cases} r_f(s_{t+1}), & \text{if } s_{t+1} \text{ is a terminal state} \\ r_p(s_t,a_t,s_{t+1}), & \text{if } a_t \text{ triggers a significant intermediate event} \\ 0, & \text{otherwise (e.g., during routine token generation)} \end{cases}.
+\end{equation}
+Here, $r_f(s_{t+1})$ is the final \textbf{outcome reward} for task completion. Crucially, Agents can also receive \textbf{process rewards}, $r_p(s_t,a_t,s_{t+1})$, for successfully executing intermediate steps, such as effective tool invocation or making tangible progress towards a goal. These intermediate signals provide more frequent feedback, guiding the learning process more effectively.
+
+In summary, adapting the MDP framework from Static LLMs to LLM Agents involves significant enhancements across the core components discussed. The state space expands to incorporate interaction history and environmental feedback; actions, while fundamentally token generation, can trigger external effects; state transitions integrate environmental stochasticity; and the reward system becomes more granular with the inclusion of process rewards. These extensions are crucial for enabling reinforcement learning algorithms to train sophisticated Agents capable of complex, multi-step reasoning and interaction within dynamic environments.
+
+\section{Agent-R1 Framework}
+
+To better accommodate the reinforcement learning requirements of LLM Agents, we introduce \textbf{Agent-R1}, a flexible and highly extensible agent reinforcement learning training framework as shown in Figure~\ref{fig:framework}. Drawing from existing efficient reinforcement learning infrastructures, we extend traditional single-turn reinforcement learning training frameworks to fully adapt to the multi-turn interactive characteristics of agents, enabling seamless integration with diverse task environments and scalable training across increasingly complex agent settings.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.97\linewidth]{figures/agent-r1-framework.pdf}
+    \caption{Illustration of the Agent-R1 training trajectory.
+The agent performs multi-turn reasoning and tool-based actions during rollout, receives environment feedback, and appends tool responses to form the next state. This trajectory—containing thinking steps, actions, and feedback—serves as the basis for reinforcement learning updates in Agent-R1.}
+    \label{fig:framework}
+\end{figure}
+Figure~\ref{fig:generation} and Figure~\ref{fig:learning} illustrate the workflow comparison between traditional single-turn reinforcement learning training frameworks and Agent-R1's multi-turn reinforcement learning training, where Figure~\ref{fig:generation} shows the generation stage and Figure~\ref{fig:learning} shows the learning stage. The most significant difference between single-turn and multi-turn reinforcement learning lies in the rollout phase: single-turn rollout processes only require the Actor Model to generate responses once, while multi-turn rollout involves multiple complex interactions. To achieve flexible and easily extensible multi-turn rollout, we have carefully designed two core modules: \textbf{Tool} and \textbf{ToolEnv}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/AgentFlow_Generation.pdf}
+\caption{Flow diagram of Single-Turn RL and Multi-Turn RL(Agent-R1) in generation stage.}
+\label{fig:generation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/AgentFlow_Learning.pdf}
+\caption{Flow diagram of Single-Turn RL and Multi-Turn RL(Agent-R1) in learning stage.}
+\label{fig:learning}
+\end{figure}
+
+\subsection{Tool and ToolEnv: Core Modules for Interactive Rollout}
+
+The interactive rollout process, central to training LLM Agents, relies heavily on two key components: \textbf{Tool} and \textbf{ToolEnv}. A clear division of responsibilities between these modules is fundamental to the \textbf{Agent-R1} design philosophy.
+
+The \textbf{Tool} is conceived as an executor of specific, atomic actions. Its primary role is to encapsulate a distinct capability—such as calling an external API, executing a piece of code, or accessing a database. When invoked, a \textbf{Tool} performs its action and returns the direct, raw outcome of that action. It essentially reports ``what happened" factually.
+
+Conversely, the \textbf{ToolEnv} acts as the orchestrator and interpreter within the reinforcement learning (RL) environment. It takes the raw output from a \textbf{Tool} and determines how that output affects the Agent's perceived state and the overall task progression. \textbf{ToolEnv} is responsible for managing the state transitions within the RL loop, calculating appropriate reward signals based on these transitions and tool outcomes, and packaging the new state information for the agent. It dictates ``what this outcome means for the agent and the task."
+
+\subsubsection{Tool Design}
+
+Tools serve as the critical interface connecting agents to external environments or functionalities. In the Agent-R1 framework, we utilize Tools as the unified interface for agent-environment interaction, where all external functionalities are encapsulated into standardized, directly callable "tools" by the agent. Drawing inspiration from OpenAI's Function Calling paradigm, the Agent-R1 framework provides high-level abstraction and standardization of Tools through the BaseTool abstract base class. Its design focuses on two core modules:
+
+\paragraph*{Core Execution Logic:}
+As the most critical abstract method within the BaseTool class, all concrete tool subclasses must implement the execution method. This method encapsulates the core logic of the tool, defining how it processes input parameters, performs its specific operation (such as interacting with an external API, executing code, or accessing a database), and returns a structured result.
+
+\paragraph*{Tool Metadata Specification:}
+To ensure the standardization and parsability of tool invocation, the following metadata attributes are defined:
+\begin{itemize}
+\item \textbf{Identification and Description:}
+The name attribute (a unique string identifier) and the description attribute (providing detailed information about the tool's functionality, use cases, and expected effects) work synergistically. Agents understand these to identify and select appropriate tools based on the current context.
+\item \textbf{Parameter Structure Definition:}
+The parameters attribute follows JSON Schema specifications to define the input parameter structure required for tool invocation. This includes parameter names, data types, detailed descriptions, and whether they are required. The standardization of parameters ensures agents can generate tool invocation parameters that conform to expected formats.
+\end{itemize}
+
+This design, centered on the execute method's pivotal role in performing actions and the clear metadata specifications that enable agent understanding, allows LLM agents to effectively interact with external environments via structured interfaces. The outcomes of tool execution are then processed by the ToolEnv module, which is responsible for managing the corresponding environmental state transitions. This interplay is fundamental for agents to solve complex problems in multi-turn interactions and forms a cohesive link with ToolEnv's state management design.
+
+\subsubsection{ToolEnv Design}
+
+The \textbf{ToolEnv} module acts as the dynamic environment within the Agent-R1 reinforcement learning framework. It is responsible for managing the agent's interaction with the world, particularly when tools are involved. This module implements the two core functionalities required of an RL environment: state transition and reward calculation, especially in the context of multi-turn interactions and non-deterministic outcomes from tool use. The design is formalized through the BaseToolEnv abstract base class.
+
+\paragraph*{Core State Transition and Reward Logic:}
+The \textbf{most critical} abstract method is step. This method is the primary engine for environmental interaction: it receives the agent's raw output (e.g., generated text potentially containing tool calls) and processes this output to identify and orchestrate tool invocations in coordination with the Tool module. Based on the agent's actions and any feedback from tool execution, step then updates the environment's internal state. It also calculates an appropriate reward signal reflecting the outcome of the action and the new state. Finally, it returns the new state, the reward, and other relevant information (such as success status and activity flags) to the agent. This method encapsulates the logic for both standard generative state transitions and the more complex, potentially stochastic transitions resulting from tool interactions.
+
+\paragraph*{Supporting Mechanisms for Interaction Management:}
+To facilitate the step method's comprehensive role and manage the nuances of tool-based interactions, several key auxiliary methods are defined within BaseToolEnv. The process\_responses\_ids method provides customizable logic for identifying tool call triggers within the raw token ID sequences generated by the LLM, determining the precise point of invocation. Subsequently, extract\_tool\_calls is responsible for parsing these raw LLM responses to identify and structure intended tool invocation requests, including the tool's name and its parameters. Following a tool's execution, format\_tool\_response converts the raw results (obtained from Tool.execute) into a string format suitable for presentation to the LLM as part of the new environmental state. Complementing these, the stop method implements the logic for determining trajectory termination conditions, assessing whether the current interaction should end based on LLM output, task completion, error states, or predefined limits.
+
+This design, centered on the step method's pivotal role in driving environmental dynamics and supported by clear mechanisms for managing tool calls and trajectory lifecycle, enables the Agent-R1 framework to effectively simulate complex interactive scenarios. It carefully distinguishes between deterministic text generation and the non-deterministic, environment-altering state changes introduced by tool use, which are crucial for agent learning.
+
+\subsection{Optimizing Agent Policy from Multi-Turn Trajectories}
+
+After the rollout phase, we have obtained comprehensive multi-turn interaction trajectories. Each trajectory contains the sequence of states, the agent's actions (generated text portions), and the reward signals. As noted, the environment provides reward signals for each interaction turn, which are termed \textbf{process rewards} ($r_p$), in addition to a potential final \textbf{outcome reward} ($r_f$). To clearly delineate the tokens generated by the LLM agent (its actions) from the environmental feedback or the initial prompt within the trajectory, we introduce an \textbf{Action Mask}. This mask identifies precisely which parts of the sequence correspond to the agent's learnable actions.
+
+Reinforcement learning optimizes the policy model's actions to maximize expected cumulative rewards. The Agent-R1 framework leverages the detailed information from these multi-turn trajectories, including the action masks and process rewards, to achieve this during its learning stage (as illustrated in Figure~\ref{fig:learning}). Key aspects of how this information is utilized include:
+
+\paragraph{Refined and Aligned Advantage Calculation}
+As seen in the generation stage (Figure~\ref{fig:generation}), the ``Advantages'' are no longer solely based on the final outcome reward and value estimates from the Critic Model. The ``Process Rewards'' gathered from ToolEnv during the rollout are explicitly incorporated. This means the advantage $\hat{A}_t$ at each relevant step $t$ within a trajectory reflects not only future discounted rewards (derived from outcome rewards and value function estimates) but also the immediate success of intermediate steps, such as effective tool invocation (captured by process rewards). The ``Advantages'' block in Figure~\ref{fig:generation} shows it taking input from ``Values'' (Critic Model), ``Outcome Reward'' (Reward Model), and ``Process Rewards''.
+Crucially, the calculation of these advantages $\hat{A}_t$ (e.g., using Generalized Advantage Estimation - GAE) is performed such that they are \textbf{aligned with the agent's actions} as identified by the Action Mask. While rewards accrue based on state transitions and value functions estimate state goodness, the final advantages used for updating the policy are pertinent to the specific timesteps where the agent generated an action. This ensures that credit (positive or negative advantage) is assigned to the actual decisions made by the agent, rather than to parts of the sequence it did not control, such as prompt tokens or fixed environmental responses. These action-aligned advantages are then passed to the learning stage (Figure~\ref{fig:learning}).
+
+\paragraph{Masked Policy Optimization (Actor Loss)}
+In the learning stage (Figure~\ref{fig:learning}), the \textbf{Actor Model} (policy) is updated to increase the probability of actions that lead to higher advantages. The ``Trajectory'' data is fed into the Actor Model to produce ``New Action Logits''. The \textbf{Action Mask} plays a crucial role here. When calculating the \textbf{Actor Loss} (often a policy gradient loss like PPO's clipped surrogate objective), the mask ensures that the loss is computed \textit{only} over the tokens generated by the agent. The ``Ratio'' between the new policy's action probabilities and the old policy's action probabilities (derived from ``New Action Logits'' and ``Action Logits'' from the generation phase, respectively) is modulated by these aligned advantages, and this calculation is guided by the \textbf{Action Mask}.
+
+\paragraph{Value Function Update (Critic Loss)}
+The \textbf{Critic Model} is trained to more accurately estimate the expected cumulative reward (value) from different states. Using the ``Trajectory'' data, it generates ``New Values''. The \textbf{Critic Loss} is typically a mean squared error between these ``New Values'' and the observed returns (which include both process and outcome rewards) from the trajectory, or the target values derived from these returns and existing value estimates (e.g., in TD learning). This helps the critic provide better baseline estimates for advantage calculation in subsequent iterations.
+
+By ensuring that the ``Advantages'' are calculated in alignment with the agent's actual actions (and subsequently used with the ``Action Mask'' during policy optimization), Agent-R1 provides a more precise and effective learning signal. This detailed feedback mechanism allows the Actor and Critic models to learn more efficiently from complex, extended dialogues and tool-use scenarios, driving the agent towards mastering sophisticated tasks.
+
+
+
+\section{Empirical Study}
+
+We empirically evaluate Agent-R1's efficacy and design contributions in a challenging multi-hop question answering scenario where LLMs use external search. This study first validates the framework's effectiveness in training LLM agents with various Reinforcement Learning (RL) algorithms for multi-turn interactive tasks. Second, an ablation analysis investigates the impact of key policy optimization refinements: the action mask for loss computation (``loss mask'') and for aligning advantages (``advantage mask''). The overarching goal is to assess the LLM's learned ability for tool invocation and information retrieval, highlighting Agent-R1's utility.
+
+\subsection{Experimental Setup}
+
+\paragraph{Tasks and Datasets}
+Our study uses Multi-hop Question Answering (MultihopQA) datasets. The training set comprises 51,200 samples, equally and randomly drawn from the HotpotQA\cite{HotpotQA} and 2WikiMultihopQA\cite{ho2020constructing} training splits. We evaluate on the full development sets of HotpotQA and 2WikiMultihopQA (in-domain) and Musique\cite{MuSiQue} (out-of-domain), which require multi-step retrieval and reasoning.
+
+\paragraph{Models and Tools}
+Experiments use \textit{Qwen2.5-3B-Instruct} \cite{qwen2025qwen25technicalreport} within the NousToolEnv  using its native function calling. The agent employs a single wikisearch tool  querying a KILT Wikipedia corpus (~36M passages \cite{petroni2021kilt}, embeddings by bge-large-en-v1.5), returning top 5 documents.
+
+\paragraph{RL Algorithms and Baselines}
+We evaluate PPO, GRPO, REINFORCE++, REINFORCE++Baseline, and RLOO to assess Agent-R1's adaptability. These are compared against two baselines: Naive RAG (single-pass retrieval) and Base Tool Call (native function calling with wikisearch tool).
+
+\paragraph{Reward Formulation}
+A sparse final outcome reward $r_f$ is used, defined as:
+\begin{equation}
+r_f = \begin{cases}
+r_{\text{answer}}, & \text{if } r_{\text{format}} = 1 \\
+r_{\text{format}} - 1, & \text{if } r_{\text{format}} < 1
+\end{cases}~,
+\end{equation}
+Here, $r_{\text{answer}} = \text{EM}(a_{\text{pred}}, a_{\text{gold}})$ is the Exact Match score. The formatting score, $r_{\text{format}} = (r_{\text{format}_a} + r_{\text{format}_t})/2$, averages binary indicators for correct final answer presentation ($r_{\text{format}_a}$) and valid tool call syntax ($r_{\text{format}_t}$). This structure strictly rewards perfectly formatted, correct answers and penalizes any formatting errors.
+
+\subsection{Main Results}
+
+The primary results of our framework validation, evaluating the performance of various Reinforcement Learning (RL) algorithms supported by Agent-R1 against baseline methods, are presented in Table~\ref{tab:main_results}. The experiments were conducted on three multi-hop question answering datasets. HotpotQA and 2WikiMultihopQA (2Wiki) served as in-domain datasets, while Musique was used as an out-of-domain dataset. The reported scores are Exact Match (EM) values, representing the primary metric for task success.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Match (EM) Performance Comparison of RL Algorithms and Baselines on MultihopQA Datasets. \textsuperscript{\textdagger}Denotes in-domain datasets; \textsuperscript{*}denotes out-of-domain dataset. Among RL algorithms, best performance per column is in \textbf{bold}, second best is \underline{underlined}.}
+\label{tab:main_results}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method}                 & \textbf{HotpotQA}\textsuperscript{\textdagger} & \textbf{2Wiki}\textsuperscript{\textdagger}  & \textbf{Musique}\textsuperscript{*} & \textbf{Average} \\ \midrule
+Base Tool Call         & 0.1372   & 0.0891 & 0.0277  & 0.0847  \\
+Naive RAG              & 0.1916   & 0.1792 & 0.0277  & 0.1328  \\ \midrule
+PPO                    & \underline{0.4136}   & 0.5468 & \textbf{0.1552}  & \underline{0.3719}  \\
+GRPO                   & \textbf{0.4405}   & \textbf{0.5741} & \underline{0.1485}  & \textbf{0.3877}  \\
+REINFORCE++            & 0.3768   & 0.4796 & 0.1336  & 0.3300  \\
+REINFORCE++Baseline    & 0.3966   & 0.5406 & \underline{0.1485}  & 0.3619  \\
+RLOO                   & 0.4089   & \underline{0.5641} & 0.1419  & 0.3716  \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:main_results} clearly demonstrates that all RL-trained agents substantially outperform both the Base Tool Call (0.0847) and Naive RAG (0.1328) baselines. For instance, the weakest RL agent (REINFORCE++, average EM 0.3300) still surpassed RAG by a factor of approximately 2.5. This significant margin highlights the crucial role of RL in training proficient LLM agents capable of complex multi-turn decision-making and effective tool use, moving beyond simpler heuristic or single-pass methods.
+
+Among the RL methods, GRPO (average EM 0.3877) exhibited the best overall performance, closely followed by PPO (0.3719) and RLOO (0.3716). PPO notably excelled on the challenging out-of-domain Musique dataset. While REINFORCE++ (0.3300) was the weakest RL performer, incorporating a baseline in REINFORCE++Baseline (0.3619) provided a clear benefit, though it did not match the top-tier algorithms. These results robustly validate Agent-R1's efficacy in training powerful LLM agents via end-to-end RL, showing consistent, substantial gains over baselines across diverse datasets and RL algorithms. This affirms the value of our framework for optimizing agent policies in interactive settings.
+
+\subsection{Ablation Study on Policy Optimization Refinements}
+
+To investigate the significance of specific policy optimization refinements within the Agent-R1 framework—namely, the use of an action mask for loss computation (termed ``loss mask'') and for the alignment of advantages (termed ``advantage mask'')—we conducted an ablation study. This study utilized the PPO and GRPO algorithms. The results, in terms of Exact Match (EM) scores, are presented in Table~\ref{tab:ablation_results}, where each ablation step is shown relative to the configuration in the preceding row for that algorithm.
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation Study on Policy Optimization Components. Scores are Exact Match (EM). \(\hookrightarrow\) indicates a configuration derived from the \textit{immediately preceding row} within its algorithm group by disabling the specified component. Baseline configurations (first row of each group) use \checkmark to denote enabled components. The 'advantage mask' is not separately ablated for GRPO in this setup.}
+\label{tab:ablation_results}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{HotpotQA} & \textbf{2Wiki} & \textbf{Musique} & \textbf{Average} \\ \midrule
+\textbf{PPO} (loss mask \checkmark, adv. mask \checkmark) & \textbf{0.4136} & \textbf{0.5468} & \textbf{0.1552} & \textbf{0.3719} \\
+\quad \(\hookrightarrow\) \textit{Advantage mask disabled} & 0.3630 & 0.4641 & 0.1138 & 0.3136 \\
+\qquad \(\hookrightarrow\) \textit{Loss mask disabled} & 0.3429 & 0.4631 & 0.1005 & 0.3022 \\ \midrule
+\textbf{GRPO} (loss mask \checkmark) & \textbf{0.4405} & \textbf{0.5741} & \textbf{0.1485} & \textbf{0.3877} \\
+\quad \(\hookrightarrow\) \textit{Loss mask disabled} & 0.4260 & 0.5485 & 0.1422 & 0.3722 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The ablation experiments (Table~\ref{tab:ablation_results}) underscore the critical roles of both the loss mask and the advantage mask. Disabling the \textbf{loss mask} consistently degrades performance for both PPO (e.g., average EM dropping from 0.3136 to 0.3022 when removed from a PPO variant with the advantage mask already disabled) and GRPO (average EM dropping from 0.3877 to 0.3722). This highlights its necessity in focusing gradients on agent-generated tokens. Similarly, for PPO, disabling the \textbf{advantage mask} (while the loss mask is active, comparing the first two PPO rows) causes a substantial performance drop from an average EM of 0.3719 to 0.3136, affirming the importance of accurate credit assignment. These findings validate that these masking strategies are crucial design choices within Agent-R1 for effective policy optimization in interactive LLM agents.
+
+\section{Conclusion}
+
+This work clarifies how Reinforcement Learning can be effectively applied to LLM Agents by extending 
+the classical MDP framework to capture multi-turn interaction, environmental feedback, and process 
+rewards. Based on these insights, we introduced \textbf{Agent-R1}, a modular and extensible framework 
+that supports multi-turn rollouts, precise credit assignment, and flexible integration of tools and 
+environments. Experiments on multi-hop question answering demonstrate that Agent-R1 enables 
+LLM agents to achieve substantial improvements over baseline methods, and ablation results confirm 
+the importance of its key policy optimization components. We hope Agent-R1 provides a foundation 
+for future work on scalable and unified RL training for agentic LLMs.
+
+% \lipsum[10]
+
+%----------------------------------------------------------------------------------------
+%	Bibliography
+%----------------------------------------------------------------------------------------
+\bibliography{bibliography/sample}{}
+\bibliographystyle{plain}
+
+\end{document}
+

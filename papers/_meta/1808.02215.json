@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1808.02215",
+  "title": "STTM: A Tool for Short Text Topic Modeling",
+  "authors": ["Jipeng Qiang", "Yun Li", "Yunhao Yuan", "Wei Liu", "Xindong Wu"],
+  "abstract": "Along with the emergence and popularity of social communications on the Internet, topic discovery from short texts becomes fundamental to many applications that require semantic understanding of textual content.",
+  "score": 5,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2018-08-07",
+  "venue": "IEEE TKDE/TSMC",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

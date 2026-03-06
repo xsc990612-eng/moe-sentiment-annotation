@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2511.14460",
+  "title": "Agent-R1: Training Powerful LLM Agents with End-to-End Reinforcement Learning",
+  "authors": ["Mingyue Cheng", "Jie Ouyang", "Shuo Yu", "Ruiran Yan", "Yucong Luo", "Zirui Liu", "Daoyu Wang", "Qi Liu", "Enhong Chen"],
+  "abstract": "Large Language Models (LLMs) are increasingly being explored for building Agents capable of active environmental interaction (e.g., via tool use) to solve complex problems. Reinforcement Learning (RL) is considered a key technology for training such Agents.",
+  "score": 5,
+  "source_term": "knowledge distillation LLM agent",
+  "direction": "knowledge-distillation-agent",
+  "published": "2025-11-18",
+  "venue": "arXiv/NeurIPS级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

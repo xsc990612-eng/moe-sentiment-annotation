@@ -1,0 +1,310 @@
+\begin{thebibliography}{44}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Aghajanyan et~al.(2020)Aghajanyan, Zettlemoyer, and
+  Gupta}]{intrinsic_said}
+Armen Aghajanyan, Luke Zettlemoyer, and Sonal Gupta. 2020.
+\newblock Intrinsic dimensionality explains the effectiveness of language model
+  fine-tuning.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics}.
+
+\bibitem[{Bisk et~al.(2020)Bisk, Zellers, Bras, Gao, and Choi}]{piqa}
+Yonatan Bisk, Rowan Zellers, Ronan~Le Bras, Jianfeng Gao, and Yejin Choi. 2020.
+\newblock Piqa: Reasoning about physical commonsense in natural language.
+\newblock In \emph{Thirty-Fourth AAAI Conference on Artificial Intelligence}.
+
+\bibitem[{Chen et~al.(2023)Chen, Zhang, Shi, Li, Smola, and Yang}]{s4_model}
+Jiaao Chen, Aston Zhang, Xingjian Shi, Mu~Li, Alex Smola, and Diyi Yang. 2023.
+\newblock Parameter-efficient fine-tuning design spaces.
+\newblock \emph{arXiv preprint arXiv:2301.01821}.
+
+\bibitem[{Clark et~al.(2019)Clark, Lee, Chang, Kwiatkowski, Collins, and
+  Toutanova}]{boolq}
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael
+  Collins, and Kristina Toutanova. 2019.
+\newblock \href {https://doi.org/10.18653/v1/N19-1300} {{B}ool{Q}: Exploring
+  the surprising difficulty of natural yes/no questions}.
+\newblock In \emph{Proceedings of the 2019 Conference of the North {A}merican
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies, Volume 1 (Long and Short Papers)}, pages 2924--2936,
+  Minneapolis, Minnesota. Association for Computational Linguistics.
+
+\bibitem[{Clark et~al.(2018)Clark, Cowhey, Etzioni, Khot, Sabharwal, Schoenick,
+  and Tafjord}]{arc}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa
+  Schoenick, and Oyvind Tafjord. 2018.
+\newblock Think you have solved question answering? try arc, the ai2 reasoning
+  challenge.
+\newblock \emph{arXiv:1803.05457v1}.
+
+\bibitem[{Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Hilton, Nakano, Hesse,
+  and Schulman}]{gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Jacob Hilton, Reiichiro Nakano,
+  Christopher Hesse, and John Schulman. 2021.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}.
+
+\bibitem[{Devlin et~al.(2018)Devlin, Chang, Lee, and
+  Toutanova}]{devlin2018bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018.
+\newblock Bert: Pre-training of deep bidirectional transformers for language
+  understanding.
+\newblock \emph{arXiv preprint arXiv:1810.04805}.
+
+\bibitem[{Edalati et~al.(2022)Edalati, Tahaei, Kobyzev, Nia, Clark, and
+  Rezagholizadeh}]{krona}
+Ali Edalati, Marzieh~S. Tahaei, Ivan Kobyzev, V.~Nia, James~J. Clark, and Mehdi
+  Rezagholizadeh. 2022.
+\newblock Krona: Parameter efficient tuning with kronecker adapter.
+\newblock \emph{ArXiv}, abs/2212.10650.
+
+\bibitem[{Fu et~al.(2021)Fu, Huang, Chen, Tian, and Zhao}]{lets}
+Cheng Fu, Hanxian Huang, Xinyun Chen, Yuandong Tian, and Jishen Zhao. 2021.
+\newblock \href {https://proceedings.mlr.press/v139/fu21a.html}
+  {Learn-to-share: A hardware-friendly transfer learning framework exploiting
+  computation and parameter sharing}.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pages 3469--3479. PMLR.
+
+\bibitem[{He et~al.(2021)He, Zhou, Ma, Berg-Kirkpatrick, and Neubig}]{mam}
+Junxian He, Chunting Zhou, Xuezhe Ma, Taylor Berg-Kirkpatrick, and Graham
+  Neubig. 2021.
+\newblock Towards a unified view of parameter-efficient transfer learning.
+\newblock \emph{arXiv preprint arXiv:2110.04366}.
+
+\bibitem[{He et~al.(2022{\natexlab{a}})He, Zhou, Ma, Berg-Kirkpatrick, and
+  Neubig}]{parallel_adapter}
+Junxian He, Chunting Zhou, Xuezhe Ma, Taylor Berg-Kirkpatrick, and Graham
+  Neubig. 2022{\natexlab{a}}.
+\newblock \href {https://openreview.net/forum?id=0RDcd5Axok} {Towards a unified
+  view of parameter-efficient transfer learning}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{He et~al.(2022{\natexlab{b}})He, Ding, Dong, Zhang, and
+  Tao}]{sparseadapter}
+Shwai He, Liang Ding, Daize Dong, Jeremy Zhang, and Dacheng Tao.
+  2022{\natexlab{b}}.
+\newblock \href {https://aclanthology.org/2022.findings-emnlp.160}
+  {{S}parse{A}dapter: An easy approach for improving the parameter-efficiency
+  of adapters}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2022}, pages 2184--2190, Abu Dhabi, United Arab Emirates. Association
+  for Computational Linguistics.
+
+\bibitem[{Henderson et~al.(2021)Henderson, Ruder et~al.}]{compacter}
+James Henderson, Sebastian Ruder, et~al. 2021.
+\newblock Compacter: Efficient low-rank hypercomplex adapter layers.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Hosseini et~al.(2014)Hosseini, Hajishirzi, Etzioni, and
+  Kushman}]{addsub}
+Mohammad~Javad Hosseini, Hannaneh Hajishirzi, Oren Etzioni, and Nate Kushman.
+  2014.
+\newblock Learning to solve arithmetic word problems with verb categorization.
+\newblock In \emph{EMNLP}, pages 523--533.
+
+\bibitem[{Houlsby et~al.(2019)Houlsby, Giurgiu, Jastrzebski, Morrone,
+  de~Laroussilhe, Gesmundo, Attariyan, and Gelly}]{adapters}
+Neil Houlsby, Andrei Giurgiu, Stanislaw Jastrzebski, Bruna Morrone, Quentin
+  de~Laroussilhe, Andrea Gesmundo, Mona Attariyan, and Sylvain Gelly. 2019.
+\newblock Parameter-efficient transfer learning for nlp.
+\newblock In \emph{International Conference on Machine Learning}.
+
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, and
+  Chen}]{lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, and Weizhu Chen. 2021.
+\newblock Lora: Low-rank adaptation of large language models.
+\newblock \emph{ArXiv}, abs/2106.09685.
+
+\bibitem[{Kojima et~al.(2022)Kojima, Gu, Reid, Matsuo, and
+  Iwasawa}]{kojima2022large}
+Takeshi Kojima, Shixiang~Shane Gu, Machel Reid, Yutaka Matsuo, and Yusuke
+  Iwasawa. 2022.
+\newblock Large language models are zero-shot reasoners.
+\newblock \emph{arXiv preprint arXiv:2205.11916}.
+
+\bibitem[{Koncel-Kedziorski et~al.(2015)Koncel-Kedziorski, Hajishirzi,
+  Sabharwal, Etzioni, and Ang}]{singleeq}
+Rik Koncel-Kedziorski, Hannaneh Hajishirzi, Ashish Sabharwal, Oren Etzioni, and
+  Siena~Dumas Ang. 2015.
+\newblock Parsing algebraic word problems into equations.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  3:585--597.
+
+\bibitem[{Koncel-Kedziorski et~al.(2016)Koncel-Kedziorski, Roy, Amini, Kushman,
+  and Hajishirzi}]{mawps}
+Rik Koncel-Kedziorski, Subhro Roy, Aida Amini, Nate Kushman, and Hannaneh
+  Hajishirzi. 2016.
+\newblock \href {https://aclanthology.org/N16-1136} {{MAWPS}: A math word
+  problem repository}.
+\newblock In \emph{Proceedings of NAACL}, pages 1152--1157.
+
+\bibitem[{Lester et~al.(2021)Lester, Al-Rfou, and Constant}]{prompt_tuning}
+Brian Lester, Rami Al-Rfou, and Noah Constant. 2021.
+\newblock The power of scale for parameter-efficient prompt tuning.
+\newblock \emph{ArXiv}, abs/2104.08691.
+
+\bibitem[{Li and Liang(2021)}]{prefix}
+Xiang~Lisa Li and Percy Liang. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.acl-long.353} {Prefix-tuning:
+  Optimizing continuous prompts for generation}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association
+  for Computational Linguistics and the 11th International Joint Conference on
+  Natural Language Processing (Volume 1: Long Papers)}, pages 4582--4597,
+  Online. Association for Computational Linguistics.
+
+\bibitem[{Ling et~al.(2017)Ling, Yogatama, Dyer, and Blunsom}]{aqua}
+Wang Ling, Dani Yogatama, Chris Dyer, and Phil Blunsom. 2017.
+\newblock Program induction by rationale generation: Learning to solve and
+  explain algebraic word problems.
+\newblock In \emph{Proceedings of the 55th Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 158--167.
+
+\bibitem[{Mangrulkar et~al.(2022)Mangrulkar, Gugger, Debut, Belkada, and
+  Paul}]{peft}
+Sourab Mangrulkar, Sylvain Gugger, Lysandre Debut, Younes Belkada, and Sayak
+  Paul. 2022.
+\newblock Peft: State-of-the-art parameter-efficient fine-tuning methods.
+\newblock \url{https://github.com/huggingface/peft}.
+
+\bibitem[{Mao et~al.(2021)Mao, Mathias, Hou, Almahairi, Ma, Han, tau Yih, and
+  Khabsa}]{unipelt}
+Yuning Mao, Lambert Mathias, Rui Hou, Amjad Almahairi, Hao Ma, Jiawei Han, Wen
+  tau Yih, and Madian Khabsa. 2021.
+\newblock Unipelt: A unified framework for parameter-efficient language model
+  tuning.
+\newblock \emph{ArXiv}, abs/2110.07577.
+
+\bibitem[{Muennighoff et~al.(2022)Muennighoff, Wang, Sutawika, Roberts,
+  Biderman, Scao, Bari, Shen, Yong, Schoelkopf et~al.}]{bloom}
+Niklas Muennighoff, Thomas Wang, Lintang Sutawika, Adam Roberts, Stella
+  Biderman, Teven~Le Scao, M~Saiful Bari, Sheng Shen, Zheng-Xin Yong, Hailey
+  Schoelkopf, et~al. 2022.
+\newblock Crosslingual generalization through multitask finetuning.
+\newblock \emph{arXiv preprint arXiv:2211.01786}.
+
+\bibitem[{OpenAI(2022)}]{openai-chatgpt-2022}
+OpenAI. 2022.
+\newblock Introducing chatgpt.
+\newblock \url{https://openai.com/blog/chatgpt}.
+
+\bibitem[{OpenAI(2023)}]{openai-gpt4-2023}
+OpenAI. 2023.
+\newblock {GPT-4} technical report.
+\newblock \emph{CoRR}, abs/2303.08774.
+
+\bibitem[{Patel et~al.(2021)Patel, Bhattamishra, and Goyal}]{svamp}
+Arkil Patel, Satwik Bhattamishra, and Navin Goyal. 2021.
+\newblock \href {https://aclanthology.org/2021.naacl-main.168} {Are {NLP}
+  models really able to solve simple math word problems?}
+\newblock In \emph{Proceedings of NAACL}, pages 2080--2094.
+
+\bibitem[{Pfeiffer et~al.(2020)Pfeiffer, Vulic, Gurevych, and Ruder}]{madx}
+Jonas Pfeiffer, Ivan Vulic, Iryna Gurevych, and Sebastian Ruder. 2020.
+\newblock Mad-x: An adapter-based framework for multi-task cross-lingual
+  transfer.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing}.
+
+\bibitem[{Qin et~al.(2023)Qin, Zhang, Zhang, Chen, Yasunaga, and
+  Yang}]{qin-chatgpt-2023}
+Chengwei Qin, Aston Zhang, Zhuosheng Zhang, Jiaao Chen, Michihiro Yasunaga, and
+  Diyi Yang. 2023.
+\newblock Is chatgpt a general-purpose natural language processing task solver?
+\newblock \emph{arXiv preprint arXiv:2302.06476}.
+
+\bibitem[{Qin et~al.(2021)Qin, Wang, Su, Lin, Ding, Yi, Chen, Liu, Li, Hou
+  et~al.}]{ipt}
+Yujia Qin, Xiaozhi Wang, Yusheng Su, Yankai Lin, Ning Ding, Jing Yi, Weize
+  Chen, Zhiyuan Liu, Juanzi Li, Lei Hou, et~al. 2021.
+\newblock Exploring universal intrinsic task subspace via prompt tuning.
+\newblock \emph{arXiv e-prints}, pages arXiv--2110.
+
+\bibitem[{Roy and Roth(2016)}]{mutli_arith}
+Subhro Roy and Dan Roth. 2016.
+\newblock Solving general arithmetic word problems.
+\newblock \emph{arXiv preprint arXiv:1608.01413}.
+
+\bibitem[{Sakaguchi et~al.(2021)Sakaguchi, Bras, Bhagavatula, and
+  Choi}]{winogrande}
+Keisuke Sakaguchi, Ronan~Le Bras, Chandra Bhagavatula, and Yejin Choi. 2021.
+\newblock Winogrande: An adversarial winograd schema challenge at scale.
+\newblock \emph{Communications of the ACM}, 64(9):99--106.
+
+\bibitem[{Sap et~al.(2019)Sap, Rashkin, Chen, LeBras, and Choi}]{siqa}
+Maarten Sap, Hannah Rashkin, Derek Chen, Ronan LeBras, and Yejin Choi. 2019.
+\newblock Socialiqa: Commonsense reasoning about social interactions.
+\newblock \emph{arXiv preprint arXiv:1904.09728}.
+
+\bibitem[{Shen et~al.(2023)Shen, Song, Tan, Li, Lu, and Zhuang}]{hugginggpt}
+Yongliang Shen, Kaitao Song, Xu~Tan, Dongsheng Li, Weiming Lu, and Yueting
+  Zhuang. 2023.
+\newblock Hugginggpt: Solving {AI} tasks with chatgpt and its friends in
+  huggingface.
+\newblock \emph{CoRR}, abs/2303.17580.
+
+\bibitem[{Sung et~al.(2022)Sung, Cho, and Bansal}]{ladder_side_tuning}
+Yi-Lin Sung, Jaemin Cho, and Mohit Bansal. 2022.
+\newblock Lst: Ladder side-tuning for parameter and memory efficient transfer
+  learning.
+\newblock \emph{ArXiv}, abs/2206.06522.
+
+\bibitem[{Taori et~al.(2023)Taori, Gulrajani, Zhang, Dubois, Li, Guestrin,
+  Liang, and Hashimoto}]{alpaca}
+Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos
+  Guestrin, Percy Liang, and Tatsunori~B. Hashimoto. 2023.
+\newblock Stanford alpaca: An instruction-following llama model.
+\newblock \url{https://github.com/tatsu-lab/stanford_alpaca}.
+
+\bibitem[{Touvron et~al.(2023)Touvron, Lavril, Izacard, Martinet, Lachaux,
+  Lacroix, Rozi{\`e}re, Goyal, Hambro, Azhar et~al.}]{llama}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne
+  Lachaux, Timoth{\'e}e Lacroix, Baptiste Rozi{\`e}re, Naman Goyal, Eric
+  Hambro, Faisal Azhar, et~al. 2023.
+\newblock Llama: Open and efficient foundation language models.
+\newblock \emph{arXiv preprint arXiv:2302.13971}.
+
+\bibitem[{Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones,
+  Gomez, Kaiser, and Polosukhin}]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N Gomez, {\L}ukasz Kaiser, and Illia Polosukhin. 2017.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in neural information processing systems}, pages
+  5998--6008.
+
+\bibitem[{Vu et~al.(2021)Vu, Lester, Constant, Al-Rfou, and Cer}]{spot}
+Tu~Vu, Brian Lester, Noah Constant, Rami Al-Rfou, and Daniel Cer. 2021.
+\newblock Spot: Better frozen model adaptation through soft prompt transfer.
+\newblock \emph{arXiv preprint arXiv:2110.07904}.
+
+\bibitem[{Wang and Komatsuzaki(2021)}]{gpt-j}
+Ben Wang and Aran Komatsuzaki. 2021.
+\newblock {GPT-J-6B: A 6 Billion Parameter Autoregressive Language Model}.
+\newblock \url{https://github.com/kingoflolz/mesh-transformer-jax}.
+
+\bibitem[{Wang et~al.(2023)Wang, Xu, Lan, Hu, Lan, Lee, and Lim}]{wang2023plan}
+Lei Wang, Wanyu Xu, Yihuai Lan, Zhiqiang Hu, Yunshi Lan, Roy Ka-Wei Lee, and
+  Ee-Peng Lim. 2023.
+\newblock Plan-and-solve prompting: Improving zero-shot chain-of-thought
+  reasoning by large language models.
+\newblock \emph{arXiv preprint arXiv:2305.04091}.
+
+\bibitem[{Wang et~al.(2022)Wang, Mukherjee, Liu, Gao, Awadallah, and
+  Gao}]{adamix}
+Yaqing Wang, Subhabrata Mukherjee, Xiaodong Liu, Jing Gao, Ahmed~Hassan
+  Awadallah, and Jianfeng Gao. 2022.
+\newblock Adamix: Mixture-of-adapter for parameter-efficient tuning of large
+  language models.
+\newblock \emph{ArXiv}, abs/2205.12410.
+
+\bibitem[{Yunxiang et~al.(2023)Yunxiang, Zihan, Kai, Ruilong, and
+  You}]{yunxiang2023chatdoctor}
+Li~Yunxiang, Li~Zihan, Zhang Kai, Dan Ruilong, and Zhang You. 2023.
+\newblock Chatdoctor: A medical chat model fine-tuned on llama model using
+  medical domain knowledge.
+\newblock \emph{arXiv preprint arXiv:2303.14070}.
+
+\end{thebibliography}

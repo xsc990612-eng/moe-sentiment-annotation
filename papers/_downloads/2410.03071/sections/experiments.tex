@@ -1,0 +1,120 @@
+\section{Experiments}
+\label{sec:experiment}
+In this section, we employ empirical evaluations, which are designed mainly to fulfill the following objectives:
+
+\begin{itemize}[nolistsep,leftmargin=*]
+
+\item Does the LLMs grounded text extension improve the performance of existing topic models?
+ 
+\item How effectively does the proposed PVTM improve the performance of topic modeling for short texts?
+
+\item How qualitatively different are the topics discovered by the proposed architecture from existing baselines?
+
+\end{itemize} 
+
+\subsection{Experiment Setup}
+
+{\flushleft \textbf{Datasets.}} We use the following datasets to evaluate our proposed architecture. The detailed statistics of these datasets are shown in Table \ref{tab:dataset_stat}.
+\begin{itemize}[nolistsep,leftmargin=*]
+
+    \item \textbf{TagMyNews:} Titles and contents of English news articles published by \citet{vitale2012classification} are included in this dataset . In our experiment, we use the headlines from the news as brief paragraphs. Every news item is given a ground-truth name, such as ``sci-tech'', ``business'', etc.
+
+    \item \textbf{Google News:} The web content from Google search snippets makes up the dataset provided by \citet{yin2014dirichlet}. It is a snapshot of Google News on November 27, 2013.  It includes the titles and brief descriptions of 11,108 news articles, which are organized into 152 distinct categories or clusters.
+    
+    \item \textbf{StackOverflow:} 
+     This dataset was created using the challenge information that was provided in Kaggle\footnote{\url{https://www.kaggle.com/datasets/stackoverflow/stackoverflow}}. 
+     We make use of the dataset which contains 20,000 randomly chosen question titles. Information technology terms like ``matlab'', ``osx'', and ``visual studio'' are labeled next to each question title.
+    
+    
+\end{itemize}
+
+\input{tables/dataset_stat}
+
+{\flushleft \textbf{Baselines.}}
+We compare our models with the following baselines.
+\begin{itemize}[nolistsep,leftmargin=*]
+    \item \textbf{LDA:} We used one of the widely used probabilistic topic models, Latent Dirichlet Allocation (LDA) \cite{blei2003latent} as a baseline for this work.
+
+    \item \textbf{ProdLDA:} This is the very first paper that adapted variation auto-encoders for topic modeling \cite{srivastava2017autoencoding}.
+
+    \item \textbf{NMF:} Negative Matrix Factorization \cite{wang2012nonnegative} based topic modeling.
+    \item \textbf{BERTopic:} BERTopic \cite{grootendorst2022bertopic} uses transformers and c-TF-IDF to create interpretable topics by forming dense clusters that preserve important words in descriptions.
+
+    
+
+% \item \textbf{BTM:} Biterm Topic Model \cite{yan2013biterm} uses extra structural information by directly constructing the topic distributions over unordered word pairs (biterms). This model is specialized for short text topic modeling.
+
+\item \textbf{NQTM:} A state-of-the-art neural short text topic
+model with vector quantization. \cite{wu2020short}
+
+\item \textbf{CTM:} Contextualized Topic Model combines contextualized representations of documents with neural topic models \cite{bianchi2020pre}. 
+    
+\item \textbf{CLNTM}: Contrastive Learning for Neural Topic Model combines contrastive learning paradigm with neural topic models by considering both effects of positive and negative pairs \cite{nguyen2021contrastive}.
+
+\item \textbf{TSCTM}: It is another constrastive learning-based approach that uses quantization for better positive and negative sampling. \cite{wu2022mitigating}.
+
+\item \textbf{vONTSS}: This method \cite{xu-etal-2023-vontss}  introduces a semi-supervised neural topic modeling method that leverages von Mises-Fisher (vMF) variational autoencoders and optimal transport to optimize topic-keyword quality and classification using a small set of keywords per topic.
+
+\item \textbf{DeTime}: DeTime \cite{xu-etal-2023-detime} leverages encoder-decoder-based large language models (LLMs) to produce highly clusterable embeddings that generate topics with superior clusterability and enhanced semantic coherence.
+
+\end{itemize}
+For extending short texts into longer ones, we use LLAMA2 \cite{touvron2023llama}. 
+
+The implementation details are discussed in Appendix~\ref{sec:imp_details}.
+% \begin{itemize}[nolistsep,leftmargin=*]
+
+%  \item \textbf{BART\footnote{\href{https://huggingface.co/facebook/bart-large-cnn}{https://huggingface.co/facebook/bart-large-cnn}}:} We use the BART-Large-CNN, the large sized model pre-trained on English language and fine-tuned on CNN Daily Mail\footnote{\href{https://huggingface.co/datasets/cnn\_dailymail}{https://huggingface.co/datasets/cnn\_dailymail}}.
+
+%  \item \textbf{T5\footnote{\href{https://huggingface.co/t5-large}{https://huggingface.co/t5-large}}:} We use T5-Large model with the checkpoint of 770 million parameters. This model is pre-trained on the Colossal Clean Crawled Corpus (C4) \cite{raffel2020exploring}.
+ 
+%  \item \textbf{GPT-2\footnote{\href{https://huggingface.co/gpt2-large}{https://huggingface.co/gpt2-large}}:} We use GPT-2 Large model (774M parameter version of GPT-2), a transformer-based language model pretrained on English language using a causal language modeling (CLM) objective.
+% \end{itemize}
+
+
+% {\flushleft \textbf{Implementation Details.}}
+% There are some parameters for both the proposed architecture and baselines we need to set. For text generation from all three PLMs, we use the maximum new tokens length as 200 and the minimum length as 100. We find that using beam-search decoding with a beam size of 2 generates more coherent text for BART, while multinomial sampling works better in GPT-2 and T5 for all three datasets. The number of iterations for all the topic models is set to 100, except LDA uses 200 as the maximum number of iterations. For the contextualized representation of input documents in CTM and LCSNTM, we use pre-trained SBERT\footnote{\href{https://huggingface.co/sentence-transformers
+% /paraphrase-distilroberta-base-v2}{https://huggingface.co/sentence-transformers/paraphrase-distilroberta-base-v2}} with a maximum sequence length of 512.
+% All parameters during calculating evaluation metrics are set to the same value across all the models. E.g., the number of top words for each topic for calculating NPMI and IRBO is set to 10. In text classification experiments, we use the default parameters for MNB from scikit-learn\footnote{\href{https://scikit-learn.org}{https://scikit-learn.org}}. For SVM, we use the hinge loss with the maximum iteration of 5. For logistic regression, the maximum iteration is set to 1000, and the tree depth for RF is set to 3 with the number of trees as 200.
+
+\input{tables/topic_quality}
+
+
+\subsection{Topic Quality Evaluation} 
+
+{\flushleft \textbf{Evaluation Metrics.}}
+For evaluating the quality of topics returned by each model, we use the following two different metrics:
+\begin{itemize}[nolistsep,leftmargin=*]
+
+ \item \textbf{$C_V$}: We use the widely used coherence score for topic modeling named $C_V$. It is a standard measure of the interpretability of topics \cite{wu2020short}.
+
+ \item \textbf{$IRBO$}: Inverted Rank-Biased Overlap (IRBO) evaluates the topic diversity by calculating rank-biased overlap over the generated topics \cite{webber2010similarity}. 
+\end{itemize}
+
+
+
+{\flushleft \textbf{Results and Discussions.}}
+We first analyze the result of existing topic models on the generated text from an LLM (described in Section \ref{sec:method}). The topic quality scores ($C_V$, and IRBO) in Table~\ref{tab:topic_quality_new} show the apparent dominance of topic models on extended text compared to short texts. The best NPMI and IRBO scores for all three datasets are from extended texts with significant improvement in topic coherency and comparable diversity. This clearly shows that the extension of short text using LLMs helps discover higher-quality topics that are more coherent and diverse. For example, in LDA, while using extended texts, the coherence score $C_V$ improves from 0.399 to 0.523 compared to short texts.
+
+However, these topic quality results do not always show that the mined topics correctly represent the target dataset. As specified in Section \ref{sec:LCSNTM}, the topics may shift because of the LLM-generated texts. We further discuss this through classification results in the next section. Now, considering the topic quality performance of the proposed PVTM, we identify some interesting findings. In almost all cases, we get an improvement in topic quality scores compared to both the short-texts and extendeded texts counterparts . More specifically, we obtained a significant performance boost in terms of coherence and diversity scores compared to all other baselines. E.g., in the TagMyNews dataset, compared to the most similar model CTM,  the $C_V$ score for PVTM increases from 0.618 to 0.632 (for K=20 topics). 
+
+In Appendix \ref{sec:ablation}, we also report and discuss the topic quality results of different variants of PVTM based on the types of inputs and outputs. 
+
+
+
+
+\subsection{Text Classification Evaluation}
+Although text classification is not the main purpose of topic models, the generated document topic distribution can be used as the document feature for learning text classifiers. Therefore, we evaluate how learned document topic distribution is distinctive and informative enough to represent a document to be used for classifying a document correctly. We employ two different classification models on top of document topic distribution learned by different models. The classification models are Support Vector Machine (SVM) \cite{cortes1995support} and Logistic Regression (LR) \cite{wright1995logistic}. We use classification accuracy over 5-fold cross-validation to compare the performance of multiple classifiers. 
+
+\input{tables/classification}
+\input{tables/qualitative_result}
+
+{\flushleft \textbf{Results and Discussions.}}
+The classification result is presented in Table \ref{tab:classification}. Overall, the proposed PVTM is the best-performing model regarding classification accuracy, leveraging both the generated text and considering the topics shift (or incomplete coverage of topics) problem. As specified before, when using LLMs without finetuning on the target corpus, the generated text may not cover the original topics of the document or shift from them. Even if the StackOverflow dataset is about a particular technical domain, the LLMs are more likely to generate tokens from general domains. That is why the learned topics from the extended texts may not represent the original documents, resulting in poor classification performance.
+This effect is comparatively less in the other two datasets, as those are about more general topics like ``politics'', ``sports'', etc. On the other hand, the PVTM reduces this effect by using the original short texts as input during training, which is also visible in the classification result.  
+
+% We have also shown the effect of the different generated text sizes on the topic quality in Appendix \ref{sec:text_length}.
+\vspace{-2mm}
+\subsection{Topic Examples Evaluation}
+
+To evaluate the proposed models qualitatively, we show the top 10 words for each of the three topics generated by different models in Table \ref{tab:qualitative}. We observe that some models on short texts generate topics with repetitive words (e.g., CLNTM). Although the CTM on short texts generates diverse topics, they are less informative and coherent (i.e., confluencing multiple topics like iOS and general applications, etc.). On the other hand, topics in generated long texts are less repetitive with much more coherency, although some also tend to generate topics with general words like ``number'' and ``size''. Finally, the PVTM generates both non-repetitive and informative topics. E.g., it is easy to detect that the three discovered topics are database, shell, and web programming.
+

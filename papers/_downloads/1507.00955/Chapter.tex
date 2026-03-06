@@ -1,0 +1,175 @@
+%%%%%%%%%%%%%%
+%% Run LaTeX on this file several times to get Table of Contents,
+%% cross-references, and citations.
+
+%% If you have font problems, you may edit the w-bookps.sty file
+%% to customize the font names to match those on your system.
+
+%% w-bksamp.tex. Current Version: Feb 16, 2012
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\usepackage{float}
+
+%  Sample file for
+%  Wiley Book Style, Design No.: SD 001B, 7x10
+%  Wiley Book Style, Design No.: SD 004B, 6x9
+%
+%
+%  Prepared by Amy Hendrickson, TeXnology Inc.
+%  http://www.texnology.com
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%
+% 7x10
+\documentclass{llncs}
+
+% 6x9
+%\documentclass{wileySix}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{tikz}
+\usepackage{caption}
+\usetikzlibrary{arrows}
+\usepackage{wrapfig}
+\usepackage{subfig}
+%%%%%%%
+%% for times math: However, this package disables bold math (!)
+%% \mathbf{x} will still work, but you will not have bold math
+%% in section heads or chapter titles. If you don't use math
+%% in those environments, mathptmx might be a good choice.
+
+% \usepackage{mathptmx}
+\usepackage{pbox}
+\usepackage{rotating}
+\usepackage{pdflscape}
+% For PostScript text
+\usepackage{w-bookps}
+\usepackage{adjustbox}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Other packages you might want to use:
+
+\usepackage{natbib}
+% for chapter bibliography made with BibTeX
+\usepackage{chapterbib}
+\usepackage{amsmath}
+% for multiple indices
+% \usepackage{multind}
+
+% for answers to problems
+% \usepackage{answers}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Change options here if you want:
+%%
+%% How many levels of section head would you like numbered?
+%% 0= no section numbers, 1= section, 2= subsection, 3= subsubsection
+%%==>>
+\setcounter{secnumdepth}{2}
+
+%% How many levels of section head would you like to appear in the
+%% Table of Contents?
+%% 0= chapter titles, 1= section titles, 2= subsection titles, 
+%% 3= subsubsection titles.
+%%==>>
+\setcounter{tocdepth}{2}
+
+%% Cropmarks? good for final page makeup
+%% \docropmarks
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% DRAFT
+%
+% Uncomment to get double spacing between lines, current date and time
+% printed at bottom of page.
+% \draft
+% (If you want to keep tables from becoming double spaced also uncomment
+% this):
+% \renewcommand{\arraystretch}{0.6}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%% Demo of section head containing sample macro:
+%% To get a macro to expand correctly in a section head, with upper and
+%% lower case math, put the definition and set the box 
+%% before \begin{document}, so that when it appears in the 
+%% table of contents it will also work:
+
+%%%%%%%%%%%%%%%%% End Demo
+\newcommand{\ssection}[1]{\section[#1]{\centering #1}}
+	
+
+\usepackage{caption} 
+
+
+\makeatletter
+\renewcommand\tagform@[1]{\maketag@@@ {[\ignorespaces #1\unskip \@@italiccorr ]}}
+\makeatother
+
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+
+
+\begin{document}
+
+\title{Twitter Sentiment Analysis: Lexicon Method, Machine Learning Method and Their Combination}
+
+\author{Olga Kolchyna\inst{1}, Th\'{a}rsis T. P. Souza\inst{1}, Philip C. Treleaven\inst{1}\inst{2} \and Tomaso Aste\inst{1}\inst{2}}
+
+%
+\authorrunning{Kolchyna et al.} % abbreviated author list (for running head)
+%
+%%%% list of authors for the TOC (use if author list has to be modified)
+\tocauthor{Kolchyna et al.}
+%
+\institute{Department of Computer Science, UCL, Gower Street, London, UK,\and
+Systemic Risk Centre, London School of Economics and Political Sciences, London, UK}
+
+
+\maketitle
+
+\begin{abstract} 
+This paper covers the two approaches for sentiment analysis: i) lexicon based method; ii) machine learning method. We describe several techniques to implement these approaches and discuss how they can be adopted for sentiment classification of Twitter messages. We present a comparative study of different lexicon combinations and show that enhancing sentiment lexicons with emoticons, abbreviations and social-media slang expressions increases the accuracy of lexicon-based classification for Twitter. We discuss the importance of feature generation and feature selection processes for machine learning sentiment classification. To quantify the  performance of the main sentiment analysis methods over Twitter we run these algorithms on a benchmark Twitter dataset from the SemEval-2013 competition, task 2-B. The results show that machine learning method based on SVM and Naive Bayes classifiers outperforms the lexicon method. We present a new ensemble method that uses a lexicon based sentiment score as input feature for the machine learning approach. The combined method proved to produce more precise classifications. We also show that employing a cost-sensitive classifier for highly unbalanced datasets yields an improvement of sentiment classification performance up to 7\%. 
+\end{abstract}
+
+\smallskip
+
+\noindent \textbf{Keywords:} sentiment analysis, social media, Twitter, natural language processing, lexicon, emoticons
+
+\newpage
+%\setcounter{section}{0}
+
+\section{Introduction}
+
+Sentiment analysis is an area of research that investigates people's opinions towards different matters: products, events, organisations \citep{Bing:2012}. The role of sentiment analysis has been growing significantly with the rapid spread of social networks, microblogging applications and forums. Today, almost every web page has a section for the users to leave their comments about products or services, and share them with friends on Facebook, Twitter or Pinterest - something that was not possible just a few years ago. Mining this volume of opinions provides information for understanding collective human behaviour and it is of valuable commercial interest. For instance, an increasing amount of evidence points out that by analysing sentiment of social-media content it might be possible to predict the size of the markets \citep{TwitterPredicts} or unemployment rates over time \citep{Unemployment-2014}. 
+
+One of the most popular microblogging platforms is Twitter. It has been growing steadily for the last several years and has become a meeting point for a diverse range of people: students, professionals, celebrities, companies and politicians. This popularity of Twitter results in the enormous amount of information being passed through the service, covering a wide range of topics from people well-being to the opinions about the brands, products, politicians and social events. In this contexts Twitter becomes a powerful tool for predictions. For example, \citep{Asur:2010} was able to predict from Twitter analytics the amount of ticket sales at the opening weekend for movies with 97.3\% accuracy, higher than the one achieved by the  Hollywood Stock Exchange, a known prediction tool for the movies. 
+
+In this paper, we present a step-by-step approach for two main methods of sentiment analysis: lexicon based approach \citep{Taboada:2011:LMS:2000517.2000518}, \citep{Ding:2008:HLA:1341531.1341561} and machine learning approach \citep{PAK10.385}. We show that accuracy of the sentiment analysis for Twitter can be improved by combining the two approaches: during the first stage a lexicon score is calculated based on the polarity of the words which compose the text, during the second stage a machine learning model is learnt that uses the lexicon score as one of the features. The results showed that the combined approach outperforms the two approaches. We demonstrate the use of our algorithm on a dataset from a  popular Twitter sentiment competition SemEval-2013, task 2-B \citep{SemEval-2013}. In \citep{Souza:2015} our algorithm for sentiment analysis is also successfully applied to 42,803,225 Twitter messages related to companies from the retail sector to predict the stock price movements.
+
+\input sec-sentiment
+%%
+%\input sec-financial-analysis
+
+\section{Conclusion}
+
+In this  paper  we have presented  the  review  of  two main approaches for sentiment analysis, a lexicon based method and a machine learning method. 
+
+In the lexicon based approach we compared the performance of three lexicons: i) an Opinion lexicon (OL); ii) an Opinion lexicon enhanced with manually created corpus of emoticons, abbreviations and social-media slang expressions (OL + EMO); iii) OL + EMO further enhanced with automatically generated lexicon (OL + EMO + AUTO). We showed that on a benchmark Twitter dataset, OL + EMO lexicon outperforms both, the traditional OL and a larger OL + EMO + AUTO lexicon. These results demonstrate the importance of incorporating expressive signals such as emoticons, abbreviations and social-media slang phrases into lexicons for Twitter analysis. The results also show that larger lexicons may yield a decrease in performance due to ambiguity of words polarity and increased model complexity (agreeing with \citep{Ghiassi:2013:TBS:2506578.2506879}).
+
+In the machine learning approach we propose to use a lexicon sentiment obtained during the lexicon based classification as an input feature for training classifiers. The ranking of all features based on the information gain scores during the feature selection process revealed that the lexicon feature appeared on the top of the list, confirming its relevance in sentiment classification. We also demonstrated that in case of highly unbalanced datasets the utilisation of cost-sensitive classifiers improves accuracy of class prediction: on the benchmark Twitter dataset a cost-sensitive SVM yielded 7\% increase in performance over a standard SVM.
+
+
+
+\section*{Acknowledgments}
+
+We thank the valuable feedback from the two anonymous reviewers. T.A. acknowledges support of the UK Economic and Social Research Council (ESRC) in funding the Systemic Risk Centre (ES/K002309/1). O.K. acknowledges support from the company Certona Corporation. T.T.P.S. acknowledges financial support from CNPq - The Brazilian National Council for Scientific and Technological Development. 
+
+\bibliographystyle{apalike}
+\bibliography{chapter}
+
+
+\end{document}
+

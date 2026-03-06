@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2602.24044",
+  "title": "Data Driven Optimization of GPU efficiency for Distributed LLM Adapter Serving",
+  "authors": ["Ferran Agullo", "Joan Oliveras", "Chen Wang", "Alberto Gutierrez-Torre", "Olivier Tardieu", "Alaa Youssef", "Jordi Torres", "Josep Ll. Berral"],
+  "abstract": "Large Language Model (LLM) adapters enable low-cost model specialization, but introduce complex caching and scheduling challenges in distributed serving systems where hundreds of adapters must be hosted concurrently.",
+  "score": 4,
+  "source_term": "vLLM inference optimization serving",
+  "direction": "vllm-inference-optimization",
+  "published": "2026-02-27",
+  "venue": "arXiv/系统会议",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

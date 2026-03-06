@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "1912.01973",
+  "title": "SemEval-2016 Task 4: Sentiment Analysis in Twitter",
+  "authors": ["Preslav Nakov", "Alan Ritter", "Sara Rosenthal", "Fabrizio Sebastiani", "Veselin Stoyanov"],
+  "abstract": "This paper discusses the fourth year of the 'Sentiment Analysis in Twitter Task'. SemEval-2016 Task 4 comprises five subtasks, three of which represent a significant departure from previous editions.",
+  "score": 5,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2019-12-03",
+  "venue": "SemEval 2016",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

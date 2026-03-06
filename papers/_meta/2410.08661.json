@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2410.08661",
+  "title": "QEFT: Quantization for Efficient Fine-Tuning of LLMs",
+  "authors": ["Changhun Lee", "Jun-gyu Jin", "Younghyun Cho", "Eunhyeok Park"],
+  "abstract": "With the rapid growth in the use of fine-tuning for large language models (LLMs), optimizing fine-tuning while keeping inference efficient has become highly important. This requires improvements in all aspects, including inference speed, fine-tuning speed, memory.",
+  "score": 4,
+  "source_term": "QLoRA efficient LLM fine-tuning",
+  "direction": "llm-efficient-finetuning",
+  "published": "2024-10-11",
+  "venue": "arXiv/EMNLP级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

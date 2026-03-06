@@ -1,0 +1,219 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aljundi(2019)]{continual_learning}
+Rahaf Aljundi.
+\newblock Continual learning in neural networks, 2019.
+\newblock \textit{arXiv:1910.02718}.
+
+\bibitem[Anil et~al.(2023)Anil, Dai, Firat, Johnson, et~al.]{palm2}
+Rohan Anil, Andrew~M. Dai, Orhan Firat, Melvin Johnson, et~al.
+\newblock Palm 2 technical report, 2023.
+\newblock \textit{arXiv:2305.10403}.
+
+\bibitem[Awasthi et~al.(2013)Awasthi, Tiwari, and Pathak]{density_based_clustering}
+R.~Awasthi, A.~Tiwari, and Seema Pathak.
+\newblock Analysis of mass based and density based clustering techniques on numerical datasets.
+\newblock \emph{Journal of Information Engineering and Applications}, 3:\penalty0 29--34, 2013.
+
+\bibitem[Bean et~al.(2024)Bean, Korgul, Krones, McCraith, and Mahdi]{our_lek}
+Andrew~M. Bean, Karolina Korgul, Felix Krones, Robert McCraith, and Adam Mahdi.
+\newblock Exploring the landscape of large language models in medical question answering, 2024.
+\newblock \textit{arXiv:2310.07225}.
+
+\bibitem[Brown et~al.(2020)Brown, Mann, Ryder, Subbiah, Kaplan, et~al.]{gpt3.5}
+Tom~B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, et~al.
+\newblock Language models are few-shot learners, 2020.
+\newblock \textit{arXiv:2005.14165}.
+
+\bibitem[Carvalho and Goldstone(2014)]{interleaved_1}
+Paulo~F. Carvalho and Robert~L. Goldstone.
+\newblock Effects of interleaved and blocked study on delayed test of category learning generalization.
+\newblock \emph{Frontiers in Psychology}, 5:\penalty0 936, 2014.
+\newblock \doi{10.3389/fpsyg.2014.00936}.
+
+\bibitem[Chen et~al.(2023)Chen, Cano, Romanou, Bonnet, Matoba, et~al.]{meditron}
+Zeming Chen, Alejandro~Hernández Cano, Angelika Romanou, Antoine Bonnet, Kyle Matoba, et~al.
+\newblock Meditron-70b: Scaling medical pretraining for large language models, 2023.
+\newblock \textit{arXiv:2311.16079}.
+
+\bibitem[Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and Zettlemoyer]{qlora}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer.
+\newblock Qlora: Efficient finetuning of quantized llms, 2023.
+\newblock \textit{arXiv:2305.14314}.
+
+\bibitem[Fazeli et~al.(2017)Fazeli, Hamidreza, and Saberi~Kakhki]{blocked_2}
+David Fazeli, Taheri Hamidreza, and Alireza Saberi~Kakhki.
+\newblock Random versus blocked practice to enhance mental representation in golf putting.
+\newblock \emph{Perceptual and Motor Skills}, 124:\penalty0 003151251770410, 04 2017.
+\newblock \doi{10.1177/0031512517704106}.
+
+\bibitem[Firth et~al.(2019)Firth, Rivers, and Boyle]{interleaved_2}
+Jonathan Firth, Ian Rivers, and James Boyle.
+\newblock A systematic review of interleaving as a concept learning strategy.
+\newblock \emph{Social Science Protocols}, 2:\penalty0 1--7, 2019.
+\newblock \doi{10.7565/ssp.2019.2650}.
+
+\bibitem[Gu et~al.(2021)Gu, Tinn, Cheng, Lucas, Usuyama, et~al.]{pubmedbert}
+Yu~Gu, Robert Tinn, Hao Cheng, Michael Lucas, Naoto Usuyama, et~al.
+\newblock Domain-specific language model pretraining for biomedical natural language processing.
+\newblock \emph{ACM Transactions on Computing for Healthcare}, 3\penalty0 (1):\penalty0 1–23, October 2021.
+\newblock ISSN 2637-8051.
+\newblock \doi{10.1145/3458754}.
+
+\bibitem[Gururangan et~al.(2020)Gururangan, Marasović, Swayamdipta, Lo, Beltagy, et~al.]{dapt}
+Suchin Gururangan, Ana Marasović, Swabha Swayamdipta, Kyle Lo, Iz~Beltagy, et~al.
+\newblock Don't stop pretraining: Adapt language models to domains and tasks, 2020.
+\newblock \textit{arXiv:2004.10964}.
+
+\bibitem[Hase et~al.(2024)Hase, Bansal, Clark, and Wiegreffe]{curri_easy_good}
+Peter Hase, Mohit Bansal, Peter Clark, and Sarah Wiegreffe.
+\newblock The unreasonable effectiveness of easy training data for hard tasks, 2024.
+\newblock \textit{arXiv:2401.06751}.
+
+\bibitem[He et~al.(2021)He, Liu, Ye, Tan, Ding, et~al.]{adapter_fine_tuning}
+Ruidan He, Linlin Liu, Hai Ye, Qingyu Tan, Boshen Ding, et~al.
+\newblock On the effectiveness of adapter-based tuning for pretrained language model adaptation, 2021.
+\newblock \textit{arXiv:2106.03164}.
+
+\bibitem[Hoffmann et~al.(2022)Hoffmann, Borgeaud, Mensch, Buchatskaya, Cai, et~al.]{llm_data_expensive}
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, et~al.
+\newblock Training compute-optimal large language models, 2022.
+\newblock \textit{arXiv:2203.15556}.
+
+\bibitem[Jeon and Roy(2023)]{llm_data_expensive_2}
+Hong~Jun Jeon and Benjamin~Van Roy.
+\newblock An information-theoretic analysis of compute-optimal neural scaling laws, 2023.
+\newblock \textit{arXiv:2212.01365}.
+
+\bibitem[Jiang et~al.(2023)Jiang, Sablayrolles, Mensch, Bamford, Chaplot, et~al.]{mistral}
+Albert~Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra~Singh Chaplot, et~al.
+\newblock Mistral 7b, 2023.
+\newblock \textit{arXiv:2310.06825}.
+
+\bibitem[Jiang et~al.(2024)Jiang, Sablayrolles, Roux, Mensch, Savary, et~al.]{mixtral}
+Albert~Q. Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, et~al.
+\newblock Mixtral of experts, 2024.
+\newblock \textit{arXiv:2401.04088}.
+
+\bibitem[Jin et~al.(2020)Jin, Pan, Oufattole, Weng, Fang, et~al.]{medqa}
+Di~Jin, Eileen Pan, Nassim Oufattole, Wei-Hung Weng, Hanyi Fang, et~al.
+\newblock What disease does this patient have? a large-scale open domain question answering dataset from medical exams, 2020.
+\newblock \textit{arXiv:2009.13081}.
+
+\bibitem[Johnston(2012)]{spiral_curri}
+Howard Johnston.
+\newblock The spiral curriculum, 2012.
+\newblock URL \url{https://files.eric.ed.gov/fulltext/ED538282.pdf}.
+\newblock Accessed: 2-Nov-2024.
+
+\bibitem[Lee et~al.(2024)Lee, Cho, and Yoo]{llm_curriculum_learning}
+Bruce~W. Lee, Hyunsoo Cho, and Kang~Min Yoo.
+\newblock Instruction tuning with human curriculum, 2024.
+\newblock \textit{arXiv:2310.09518}.
+
+\bibitem[Lehman et~al.(2023)Lehman, Hernandez, Mahajan, Wulff, Smith, et~al.]{lehman2023needclinicallanguagemodels}
+Eric Lehman, Evan Hernandez, Diwakar Mahajan, Jonas Wulff, Micah~J. Smith, et~al.
+\newblock Do we still need clinical language models?, 2023.
+\newblock \textit{arXiv:2302.08091}.
+
+\bibitem[Lieber et~al.(2024)Lieber, Lenz, Bata, Cohen, Osin, et~al.]{jamba}
+Opher Lieber, Barak Lenz, Hofit Bata, Gal Cohen, Jhonathan Osin, et~al.
+\newblock Jamba: A hybrid transformer-mamba language model, 2024.
+\newblock \textit{arXiv:2403.19887}.
+
+\bibitem[Maharana and Bansal(2022)]{curri_reasoning}
+Adyasha Maharana and Mohit Bansal.
+\newblock On curriculum learning for commonsense reasoning.
+\newblock In \emph{Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies}, pages 983--992, Seattle, United States, July 2022. Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2022.naacl-main.72}.
+
+\bibitem[Manathunga and Hettigoda(2023)]{manathunga2023aligninglargelanguagemodels}
+Supun Manathunga and Isuru Hettigoda.
+\newblock Aligning large language models for clinical tasks, 2023.
+\newblock \textit{arXiv:2309.02884}.
+
+\bibitem[McInnes and Healy(2017)]{hdbscan}
+Leland McInnes and John Healy.
+\newblock Accelerated hierarchical density based clustering.
+\newblock In \emph{2017 IEEE International Conference on Data Mining Workshops (ICDMW)}, pages 33--42. IEEE, 2017.
+\newblock \doi{10.1109/ICDMW.2017.12}.
+
+\bibitem[McInnes et~al.(2020)McInnes, Healy, and Melville]{umap}
+Leland McInnes, John Healy, and James Melville.
+\newblock Umap: Uniform manifold approximation and projection for dimension reduction, 2020.
+\newblock \textit{arXiv:1802.03426}.
+
+\bibitem[Muennighoff et~al.(2023)Muennighoff, Rush, Barak, Scao, Piktus, et~al.]{llm_data_repetition}
+Niklas Muennighoff, Alexander~M. Rush, Boaz Barak, Teven~Le Scao, Aleksandra Piktus, et~al.
+\newblock Scaling data-constrained language models, 2023.
+\newblock \textit{arXiv:2305.16264}.
+
+\bibitem[North et~al.(2018)North, Bezodis, Murphy, Runswick, Pocock, et~al.]{blocked_1}
+J.S. North, N.E. Bezodis, C.P. Murphy, O.R. Runswick, C.~Pocock, et~al.
+\newblock The effect of consistent and varied follow-through practice schedules on learning a table tennis backhand.
+\newblock \emph{Journal of Sports Sciences}, 37\penalty0 (6):\penalty0 613--620, 2018.
+\newblock \doi{10.1080/02640414.2018.1522683}.
+
+\bibitem[OpenAI et~al.(2023)OpenAI, Achiam, Adler, Agarwal, Ahmad, et~al.]{gpt4}
+OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, et~al.
+\newblock Gpt-4 technical report, 2023.
+\newblock \textit{arXiv:2303.08774}.
+
+\bibitem[Pal et~al.(2022)Pal, Umapathi, and Sankarasubbu]{medmcqa}
+Ankit Pal, Logesh~Kumar Umapathi, and Malaikannan Sankarasubbu.
+\newblock Medmcqa : A large-scale multi-subject multi-choice dataset for medical domain question answering, 2022.
+\newblock \textit{arXiv:2203.14371}.
+
+\bibitem[Penha and Hauff(2019)]{curri_ir}
+Gustavo Penha and Claudia Hauff.
+\newblock Curriculum learning strategies for ir: An empirical study on conversation response ranking, 2019.
+\newblock \textit{arXiv:1912.08555}.
+
+\bibitem[Sachdeva et~al.(2024)Sachdeva, Coleman, Kang, Ni, Hong, et~al.]{llm_data_efficient_pretrain}
+Noveen Sachdeva, Benjamin Coleman, Wang-Cheng Kang, Jianmo Ni, Lichan Hong, et~al.
+\newblock How to train data-efficient llms, 2024.
+\newblock \textit{arXiv:2402.09668}.
+
+\bibitem[Touvron et~al.(2023)Touvron, Martin, Stone, Albert, Almahairi, et~al.]{llama2}
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, et~al.
+\newblock Llama 2: Open foundation and fine-tuned chat models, 2023.
+\newblock \textit{arXiv:2307.09288}.
+
+\bibitem[Wang et~al.(2021)Wang, Chen, and Zhu]{curriculum_learning}
+Xin Wang, Yudong Chen, and Wenwu Zhu.
+\newblock A survey on curriculum learning.
+\newblock \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence}, 44:\penalty0 4555--4576, 2021.
+\newblock \doi{10.1109/TPAMI.2021.3069908}.
+
+\bibitem[Wu et~al.(2023)Wu, Lin, Zhang, Zhang, Wang, et~al.]{pmcllama}
+Chaoyi Wu, Weixiong Lin, Xiaoman Zhang, Ya~Zhang, Yanfeng Wang, et~al.
+\newblock Pmc-llama: Towards building open-source language models for medicine, 2023.
+\newblock \textit{arXiv:2304.14454}.
+
+\bibitem[Xu et~al.(2020)Xu, Zhang, Mao, Wang, Xie, et~al.]{curri_nlu}
+Benfeng Xu, Licheng Zhang, Zhendong Mao, Quan Wang, Hongtao Xie, et~al.
+\newblock Curriculum learning for natural language understanding.
+\newblock In Dan Jurafsky, Joyce Chai, Natalie Schluter, and Joel Tetreault, editors, \emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, pages 6095--6104, Online, July 2020. Association for Computational Linguistics.
+\newblock \doi{10.18653/v1/2020.acl-main.542}.
+
+\bibitem[Xue et~al.(2023)Xue, Fu, Zhou, Zheng, and You]{llm_data_repetition_2}
+Fuzhao Xue, Yao Fu, Wangchunshu Zhou, Zangwei Zheng, and Yang You.
+\newblock To repeat or not to repeat: Insights from scaling llm under token-crisis, 2023.
+\newblock \textit{arXiv:2305.13230}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Zeng, Wang, and Lu]{tinyllama}
+Peiyuan Zhang, Guangtao Zeng, Tianduo Wang, and Wei Lu.
+\newblock Tinyllama: An open-source small language model, 2024.
+\newblock \textit{arXiv:2401.02385}.
+
+\bibitem[Zhang et~al.(2023)Zhang, Bollegala, and Peng]{zhang2023learningpredictconceptordering}
+Tianhui Zhang, Danushka Bollegala, and Bei Peng.
+\newblock Learning to predict concept ordering for common sense generation, 2023.
+\newblock \textit{arXiv:2309.06363}.
+
+\end{thebibliography}

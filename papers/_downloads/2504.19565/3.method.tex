@@ -1,0 +1,211 @@
+In this section, we detail the m-KAILIN framework, which leverages an agentic framework design to distill biomedical corpora from large-scale literature systematically. 
+
+\subsection{Question Generation Agent}
+The Question Generation Agent is responsible for transforming biomedical documents into high-quality, domain-specific questions. This agent operates in two stages: (1) fine-tuning large language models for biomedical question generation, and (2) utilizing the trained models to generate candidate questions from unseen documents.
+
+\subsubsection{Fine-Tuning on Open-Source QA Dataset}\label{finetune-os}
+To enable effective biomedical question generation, we fine-tune a large language model on the BioASQ QA dataset~\cite{bioasq-3}, and resulting in a specialized generator, $\theta$. Let $\mathcal{T} = \{(d_i, q_i)\}_{i=1}^N$ denote the open-source QA training set, where $d_i$ is a document and $q_i$ its reference question. The objective function is:
+\begin{equation}
+    \mathcal{L}_{\text{QA}}(\theta) = - \frac{1}{N} \sum_{i=1}^N \log P_{\theta}(q_i | d_i),
+\end{equation}
+where $P_{\theta}(q_i | d_i)$ is the model's predicted probability of the target question $q_i$. This cross-entropy loss ensures $\theta$ learn to generate questions aligned with biomedical knowledge.
+
+
+
+\subsubsection{Question Generation from General Biomedical Documents}
+During inference, each trained question generator receives a biomedical document $d_i$ sampled from PubMed and generates a corresponding candidate question $q_i$. Formally,
+\begin{equation}
+    q_i = \arg\max_{q} P_{\theta}(q_i|d_i)
+\end{equation}
+where $\theta$ denotes the fine-tuned question generator. This process enables the framework to automatically produce diverse and domain-relevant questions from large-scale biomedical literature, laying the groundwork for subsequent context retrieval and evaluation stages.
+
+\subsection{Context Retrieval Agent}
+The Context Retrieval Agent retrieves relevant supporting documents from the large-scale PubMed\footnote{PubMed: \href{https://pubmed.ncbi.nlm.nih.gov/}{Link}} corpus for each generated question. This agent employs Dense Passage Retrieval (DPR)~\cite{DPR}, in line with Retrieval-Augmented Generation (RAG)~\cite{RAG} frameworks. For each question $q_i$, we encode both the question and every candidate document $c$ as dense vectors, $\mathbf{e}(q_i)$ and $\mathbf{e}(c)$, using a shared BiomedBERT\textsubscript{base} encoder\footnote{BiomedBERT: \href{https://huggingface.co/microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext}{Link}}. The relevance score is computed as:
+\begin{equation}
+    p(c|q_i) \propto \exp\left(\mathbf{e}(c)^\top \mathbf{e}(q_i)\right),
+\end{equation}
+Documents with top-$k$ relevance scores are selected as contexts $\textbf{c}_i=\{c_1,c_2,...,c_k\}$ for subsequent evaluation. This decoupled retrieval enables independent optimization and clearer agent collaboration in the overall framework. 
+
+\subsection{Question Evaluation Agent}
+The Question Evaluation Agent is designed to assess which of two candidate question-context pairs, $(q^a_i, \textbf{c}^a_i)$ and $(q^b_i, \textbf{c}^b_i)$, generated from the same source document $d_i$, better aligns with the hierarchical biomedical knowledge embodied in Medical Subject Headings~\cite{mesh} (MeSH). 
+The agent employs a two-stage approach: an initial rule-based evaluation leveraging the MeSH ontology to create high-quality preference labels, followed by learning an automatic evaluator via LLM fine-tuning.
+
+\subsubsection{Knowledge-Driven Fine-Tuning}
+To enable evaluation without relying on human-annotated preference data, we propose a knowledge-guided, rule-based cold-start method to compare candidate question-context pairs. 
+This approach leverages the structural and semantic information from the MeSH ontology to generate high-confidence preference labels at scale.
+Given a source document $d_i$ and two candidate pairs $(q^a_i, \textbf{c}^a_i)$ and $(q^b_i, \textbf{c}^b_i)$, we can obtain MeSH terms\footnote{Our dataset comprises research articles from PubMed, each accompanied by its associated MeSH terms for both the document and its context.} from $d_i$, $\textbf{c}^a_i$, and $\textbf{c}^b_i$. 
+Referring to Lin's approach~\cite{sim_lin}, for given context set $\textbf{c}_i$, the knowledge hierarchy similarity to $d_i$ is computed as: 
+\begin{equation}
+\Bar{S}^j_i = \frac{1}{|d_i|\, |\textbf{c}_i|} \sum_{m^x \in d_i} \sum_{m^y \in \textbf{c}_i} \frac{2 \times IC(\Lambda(m^x, m^y))}{IC(m^x) + IC(m^y)},
+\end{equation}
+where $IC(m)$ is the information content for MeSH term $m$, and $\Lambda(m^x, m^y)$ is their lowest common ancestor.
+For any structured subject term $m$, we first calculate its information content as:
+\begin{equation}
+IC(m) = -\log(\frac{freq(\mathcal{M}(m))}{n_{terms}}),
+\end{equation}
+where $\mathcal{M}(m)$ denotes the set of all descendants of MeSH term $m$, and $n_{terms}$ represents the total number of MeSH terms in the corpus. 
+This score reflects how well the candidate context’s MeSH terms align with those of the source document. A higher $\bar{S}^j_i$ indicates that the candidate context is more semantically consistent with the document's knowledge hierarchy.
+Once the similarity scores for each candidate pair have been calculated, we select the one with the higher score:
+\begin{equation}
+y_i = \arg\max_{j \in \{a,b\}} \Bar{S}^j_i
+\end{equation}
+In other words, the candidate pair whose context set exhibits a stronger semantic match to the source document is preferred.
+These cold-start preference labels, obtained in a rule-based and knowledge-guided manner, provide a large-scale and high-quality supervision signal. This signal can then be used to bootstrap a subsequent LLM-based evaluation agent.
+
+\subsubsection{Evaluation Agent Preference Learning}
+With the knowledge-guided cold-start preference labels as supervision, we further train a large language model $\phi$ to serve as an automatic evaluation agent. 
+Given a training set of triplets $\{(d_i, (q^a_i, \textbf{c}^a_i), (q^b_i, \textbf{c}^b_i), y_i)\}$, where $y_i$ indicates which candidate pair is preferred according to the MeSH-based scoring, the LLM is optimized to predict the correct preference.
+Formally, let $P_{\phi}(y_i | d_i, q^a_i, \textbf{c}^a_i, q^b_i, \textbf{c}^b_i)$ denote the predicted probability that the $y_i$-th pair is preferred. The LLM is trained by minimizing the negative log-likelihood:
+\begin{equation}
+\mathcal{L}_{\mathrm{eval}}(\phi) = - \frac{1}{N} \sum_{i=1}^N \log P_{\phi}(y_i | d_i, q^a_i, \textbf{c}^a_i, q^b_i, \textbf{c}^b_i),
+\end{equation}
+where this process enables the Question Evaluation Agent to learn preference judgment criteria derived from domain knowledge, without requiring human-annotated data.
+
+\subsubsection{Automatic Evaluation and Deployment}
+Once fine-tuned, the LLM-based evaluation agent can be deployed to automatically assess the relative quality of any two candidate question-context pairs generated from the same document. Given $(d_i, (q^a_i, c^a_i), (q^b_i, c^b_i))$, the agent predicts which pair is better aligned with biomedical knowledge, thus supporting scalable and efficient data distillation for downstream tasks.
+This learned evaluation mechanism inherits the domain expertise embedded in the MeSH-based rules and generalizes to more complex or subtle cases, enabling robust multi-agent collaboration in the m-KAILIN framework.
+
+\subsection{Answer Generation Agent}
+Once the optimal question-context pair is identified, the Answer Generation Agent $\varphi$ generates high-quality answers using advanced LLMs such as GPT-4o~\cite{achiam2023gpt}. 
+For each input $(q_j, \textbf{c}_j)$, this agent produces an answer $\varphi(q_j, \textbf{c}_j)\rightarrow a_j$, facilitating the construction of comprehensive QA datasets for downstream training. 
+
+\subsection{Agentic Collaborative Framework}
+This stage integrates outputs from the multiple agents to construct datasets, and further optimizes the question generator through direct preference optimization~\cite{DPO} (DPO):
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{Fig/method_fig1.pdf}
+    \caption{The two distinct Question Generation Agents will generate different question by given the raw documents.}
+    \label{fig:method1}
+\end{figure}
+
+\smallskip
+\subsubsection{Initialize Two Distinct Question Generation Agents} As depicted in Figure~\ref{fig:method1}, m-KAILIN framework will first initialize two Question Generation Agents. 
+Specifically, one of them, $\theta^a$, will be based on a domain-specific LLM, e.g., BioMistral~\cite{labrak2024biomistral}.
+And the other $\theta^b$ will be based on a more general yet powerful LLM, e.g., Llama-3~\cite{llama3_1}. 
+Each of them will follow the same fine-tuning step introduced in Section~\ref{finetune-os} and be able to generate quality questions. 
+We want to highlight that the reason we adopt two distinct Question Generation Agents is to enhance diversity and robustness in question generation.
+The domain-specific agent (e.g., BioMistral) is expected to capture fine-grained biomedical knowledge and terminology, ensuring that generated questions are highly relevant to the biomedical context.
+Meanwhile, the general-purpose agent (e.g., Llama-3) possesses broader reasoning and linguistic capabilities and may generate questions from more diverse perspectives.
+By leveraging both agents, m-KAILIN can comprehensively explore the question space over biomedical documents, increasing the likelihood of producing high-quality, informative, and non-redundant question candidates.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Fig/method_fig2.pdf}
+    \caption{The generated question pairs will be evaluated based on how well their retrieved contexts align with the knowledge hierarchy of the raw document.}
+    % \vspace{-0.3cm}
+    \label{fig:method2}
+\end{figure}
+
+\smallskip
+\subsubsection{Retrieve Context of Generated Question} 
+The outputs from both agents will be used in the subsequent context retrieval and evaluation steps, allowing the downstream modules to select the most suitable question-context pairs for the construction of high-quality training datasets.
+Specifically, each pair of generated questions will feed into the Context Retrieval Agent to obtain their top-$k$ relevant documents as supplementary context (as depicted in the top region of Figure~\ref{fig:method2}). 
+
+\smallskip
+\subsubsection{Preference Dataset Construction} 
+By utilizing the Evaluation Agent for each generated pair from two Question Generation Agents, we select the question-context pair with the better alignment as the positive sample ($q^+_i$), and the other as the negative ($q^-_i$), forming a preference dataset $\mathcal{P}$ (highlighted by the red dashed line in Figure~\ref{fig:method2}).
+This preference dataset forms the supervision signal for optimizing the question generation agent in the next step. 
+
+\smallskip
+\subsubsection{Direct Preference Optimization} 
+The Direct Preference Optimization (DPO) objective explicitly aligns the model’s output distribution with automated preference signals.
+Given a set of preference data $\{(d_i, q^+_i, q^-_i)\}$, where $q^+_i$ is the preferred question over $q^-_i$ for document $d_i$, DPO fine-tunes the general LLM $\theta^b$ to maximize the likelihood of generating preferred questions while minimizing the likelihood of dispreferred ones.
+Formally, the DPO objective is:
+\begin{align}
+\mathcal{L}_{\mathrm{DPO}}(\theta) = 
+    - \frac{1}{N} \sum_{i=1}^N 
+    \log 
+    \frac{
+        \exp\left(\beta \log P_\theta(q_i^+|d_i)\right)
+    }
+    {\begin{aligned}
+        &\exp\left(\beta \log P_\theta(q_i^+|d_i)\right) \\
+        &+ \exp\left(\beta \log P_\theta(q_i^-|d_i)\right)
+    \end{aligned}}
+\end{align}
+where $\beta$ is a temperature scaling factor. 
+The optimized model $\theta^*$ is thus directly steered towards generating questions that align with preference signals and can serve as the basis for constructing high-quality synthetic datasets in the final step.
+
+\begin{figure}[!h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Fig/method_fig3.pdf}
+    \caption{The fine-tuned Question Generation Agent will collaorated with Answer Generation Agent and Context Retrieval Agent to build the training corpora dataset.}
+    \vspace{-0.3cm}
+    \label{fig:method3}
+\end{figure}
+
+\smallskip
+\subsubsection{Training Corpus Dataset Construction} 
+As shown in Figure~\ref{fig:method3}, the optimized Question Generation Agent $\theta^*$ produces new question-context pairs from raw documents. 
+After that, the Answer Generation Agent $\varphi$ provides answers, resulting in two types of ideal datasets: $\mathcal{I}_{\textsc{cpt}}= \{(q_j^*, \textbf{c}_{j})\}_{j=1}^N$, for continued pre-training (CPT), consisting of question-context pairs.
+$\mathcal{I}_{\textsc{sft}} = \{(q^*_j, \textbf{c}_{j}, a^*_j)\}_{j=1}^N$, for supervised fine-tuning (SFT), consisting of question-context-answer triples.
+This collaborative multi-agent pipeline enables scalable, high-quality question answering data construction without reliance on manual annotation.
+
+\subsection{Training for Downstream Tasks}
+
+Finally, the constructed high-quality training corpus is employed to train a target large language model for biomedical question answering in two sequential stages. For instance, we denote the downstream target model as BioMistral~\cite{labrak2024biomistral}.
+
+\begin{figure}[!h]
+    \centering
+  \finding[\textbf{Prompt 1}: The prompt for continuous pre-training.]{ \medskip To address the challenges for the biomedical field, I reviewed the paper titled: \colorbox{yellow!20}{\{Title\}}, \colorbox{yellow!20}{\{Context\}}.\\[1ex]
+    Motivated by this study, I conducted a literature review to gather additional resources and contextualize its findings. During this process, I identified the following key materials: \colorbox{yellow!20}{\{Retrived Context\}}.\\[1ex]
+    Reflecting on these insights, I formulated the following research question: \colorbox{green!20}{\{Question\}}.
+  }
+\caption{The prompt for continuous pre-training.}
+% \vspace{-0.6cm}
+\label{fig:Prompt_CPT}
+\end{figure}
+
+\begin{figure}[!h]
+  \finding[\textbf{Prompt 2:} The prompt for PubMedQA inference.] {\medskip Please analyze the information in the title and context in the field of biomedical and generate a question:\\
+    \textbf{Title:}
+    \colorbox{yellow!20}{\{Title\}}\\
+    \textbf{Context:}
+    \colorbox{yellow!20}{\{Context\}}\\
+    \textbf{Response:}
+    \colorbox{green!20}{Question}
+  }
+\caption{The prompt for PubMedQA inference.}
+% \vspace{-0.2cm}
+\label{fig:Prompt_PMQA}
+\end{figure}
+
+
+\smallskip
+\subsubsection{Continuous Pre-training} The target LLM is first further pre-trained on the heuristic question-context pairs $\mathcal{I}_{\textsc{cpt}} = \{ (q_j, \textbf{c}_j) \}_{j=1}^N$ generated by the optimized question generator. 
+This stage aims to improve the model’s foundational biomedical knowledge and enhance its ability to understand biomedical contexts and question styles.
+The prompt of this stage is given as Figure~\ref{fig:Prompt_CPT}.
+
+
+% \begin{figure*}[h!]
+%     \centering
+% \includegraphics[width=0.65\textwidth]{Fig/prompt_CPT_with_io.pdf} 
+%     \caption{The prompt for continuous pre-training.}
+%     \label{fig:Prompt_CPT}
+% \end{figure*}
+
+
+
+
+\smallskip
+\subsubsection{Supervised Fine-tuning} Subsequently, the model is fine-tuned on question-context-answer triples $\mathcal{I}_{\textsc{sft}} = \{ (q_j, \textbf{c}_j, a_j) \}_{j=1}^N$, as well as optionally on benchmark QA datasets such as PubMedQA PQA-A~\cite{jin2019pubmedqa} training set.
+As shown in Figure~\ref{fig:Prompt_PMQA}, this prompt is designed to match the downstream QA format. This stage explicitly optimizes the model for accurate answer generation and robust question understanding.
+
+
+
+% \begin{figure*}[h!]
+%     \centering
+% \includegraphics[width=0.65\textwidth]{Fig/prompt_PMQA_with_io.pdf} 
+%     \caption{The prompt for PubMedQA inference.}
+%     \label{fig:Prompt_PMQA}
+% \end{figure*}
+
+\smallskip
+\subsubsection{Summary of the Training Procedure} 
+The two-stage training pipeline ensures that the trained LLM can effectively leverage both the large-scale synthetic data from m-KAILIN and high-quality human-annotated benchmarks, substantially boosting downstream biomedical QA performance. 
+In practice, the continuous pre-training step adopts the standard language modeling objective, while the supervised fine-tuning step minimizes the cross-entropy loss between the model’s predicted answers and ground-truth answers. 
+
+
+
+

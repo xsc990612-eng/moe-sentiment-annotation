@@ -1,0 +1,20 @@
+\BOOKMARK [1][-]{section.1}{Introduction}{}% 1
+\BOOKMARK [1][-]{section.2}{Related Work}{}% 2
+\BOOKMARK [1][-]{section.3}{Methodology}{}% 3
+\BOOKMARK [2][-]{subsection.3.1}{Architecture of FBI-LLM}{section.3}% 4
+\BOOKMARK [2][-]{subsection.3.2}{FBI-Linear}{section.3}% 5
+\BOOKMARK [2][-]{subsection.3.3}{Autoregressive Distillation}{section.3}% 6
+\BOOKMARK [1][-]{section.4}{Experiments}{}% 7
+\BOOKMARK [2][-]{subsection.4.1}{Setup}{section.4}% 8
+\BOOKMARK [2][-]{subsection.4.2}{Main Results}{section.4}% 9
+\BOOKMARK [2][-]{subsection.4.3}{Effectiveness of Autoregressive Distillation}{section.4}% 10
+\BOOKMARK [1][-]{section.5}{Analysis}{}% 11
+\BOOKMARK [2][-]{subsection.5.1}{Training from Scratch or Continue Training from Pretrained LLM?}{section.5}% 12
+\BOOKMARK [2][-]{subsection.5.2}{Training Instability}{section.5}% 13
+\BOOKMARK [2][-]{subsection.5.3}{Storage Efficiency}{section.5}% 14
+\BOOKMARK [2][-]{subsection.5.4}{Generation Cases}{section.5}% 15
+\BOOKMARK [1][-]{section.6}{Conclusion}{}% 16
+\BOOKMARK [1][-]{appendix.A}{Broader Impacts}{}% 17
+\BOOKMARK [1][-]{appendix.B}{Average Bit-width of Binarized LLM}{}% 18
+\BOOKMARK [1][-]{appendix.C}{Model Configuration and Training Details}{}% 19
+\BOOKMARK [1][-]{appendix.D}{Detail Experiment Results}{}% 20

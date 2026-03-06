@@ -1,0 +1,205 @@
+
+\section{KG-enhanced LLMs}\label{sec:KG_for_LLM}
+Large language models (LLMs) achieve promising results in many natural language processing tasks. However, LLMs have been criticized for their lack of practical knowledge and tendency to generate factual errors during inference. To address this issue, researchers have proposed integrating knowledge graphs (KGs) to enhance LLMs. In this section, we first introduce the KG-enhanced LLM pre-training, which aims to inject knowledge into LLMs during the pre-training stage. Then, we introduce the KG-enhanced LLM inference, which enables LLMs to consider the latest knowledge while generating sentences. Finally, we introduce the KG-enhanced LLM interpretability, which aims to improve the interpretability of LLMs by using KGs. Table \ref{tab:summary_of_kgs_for_LLMs} summarizes the typical methods that integrate KGs for LLMs. 
+
+\begin{table}[]
+    \centering
+    \caption{Summary of KG-enhanced LLM methods.}
+    \label{tab:summary_of_kgs_for_LLMs}
+    \resizebox{\columnwidth}{!}{%
+    \begin{threeparttable}[b]
+        \begin{tabular}{@{}c|llll@{}}
+            \toprule
+            Task                                           & Method                                             & Year                 & KG & Technique                                      \\ \midrule
+            \multirow{17}{*}{KG-enhanced LLM pre-training}     & ERNIE \cite{zhang-etal-2019-ernie}                        & 2019      & \textbf{E}           & Integrating KGs into Training Objective        \\
+                                                           & GLM  \cite{shen-etal-2020-exploiting}              & 2020  & \textbf{C}               & Integrating KGs into Training Objective        \\
+                                                           & Ebert \cite{zhang2020bert}                         & 2020  & \textbf{D}             & Integrating KGs into Training Objective        \\
+                                                           & KEPLER  \cite{wang-etal-2021-kepler}                      & 2021 &   \textbf{E}              & Integrating KGs into Training Objective        \\
+                                                           & Deterministic LLM \cite{li-etal-2022-pre-training} & 2022 & \textbf{E}                & Integrating KGs into Training Objective        \\
+                                                           & KALA \cite{kang2022kala}                           & 2022              & \textbf{D}    & Integrating KGs into Training Objective        \\
+                                                           & WKLM \cite{Xiong2020Pretrained}                    & 2020       &\textbf{E}          & Integrating KGs into Training Objective        \\
+            \cmidrule(l){2-5}
+                                                           & K-BERT \cite{DBLP:conf/aaai/LiuZ0WJD020}           & 2020    & \textbf{E} + \textbf{D}             & Integrating KGs into Language Model Inputs     \\
+                                                           & CoLAKE \cite{sun-etal-2020-colake}                 & 2020   & \textbf{E}              & Integrating KGs into Language Model Inputs     \\
+                                                           & ERNIE3.0 \cite{sun2021ernie}                       & 2021  & \textbf{E} + \textbf{D}               & Integrating KGs into Language Model Inputs     \\
+                                                           & DkLLM \cite{DBLP:conf/aaai/Zhang0HQTH022}          & 2022  & \textbf{E}               & Integrating KGs into Language Model Inputs     \\ \cmidrule(l){2-5}
+                                                           & KP-PLM \cite{wang2022knowledge} & 2022 & \textbf{E} & KGs Instruction-tuning \\
+         & OntoPrompt \cite{ye2022ontology}    & 2022 & \textbf{E} + \textbf{D} & KGs Instruction-tuning\\
+         & ChatKBQA \cite{luo2023chatkbqa}     & 2023 & \textbf{E} & KGs Instruction-tuning\\
+         & RoG \cite{luo_rog}                  & 2023 & \textbf{E} & KGs Instruction-tuning \\ \midrule
+            \multirow{8}{*}{KG-enhanced LLM inference}      
+                                                           & KGLM \cite{logan-etal-2019-baracks}                & 2019   & \textbf{E}              & Retrival-augmented knowledge fusion            \\
+                                                           & REALM \cite{10.5555/3524938.3525306}               & 2020   & \textbf{E}              & Retrival-augmented knowledge fusion            \\
+                                                           & RAG \cite{NEURIPS2020_6b493230}                    & 2020 & \textbf{E}                & Retrival-augmented knowledge fusion            \\
+                                                           & EMAT \cite{wu-etal-2022-efficient}                 & 2022  & \textbf{E}               & Retrival-augmented knowledge fusion            \\\cmidrule(l){2-5}
+                                                           & Li et al. \cite{li2023graph}    & 2023 & \textbf{C} & KGs Prompting \\
+         & Mindmap \cite{wen2023mindmap}       & 2023  & \textbf{E} + \textbf{D} & KGs Prompting \\
+         & ChatRule \cite{luo2023chatrule}     & 2023 & \textbf{E} + \textbf{D} & KGs Prompting \\
+         & CoK \cite{wang2023boosting}         & 2023 & \textbf{E} + \textbf{C} + \textbf{D} & KGs Prompting  \\  \midrule
+            \multirow{10}{*}{KG-enhanced LLM interpretability} & LAMA \cite{petroni2019language}                    & 2019 & \textbf{E} & KGs for LLM probing                            \\
+                                                           & LPAQA \cite{jiang2020can}                          & 2020  & \textbf{E}               & KGs for LLM probing                            \\
+                                                           & Autoprompt \cite{shin2020autoprompt}       & 2020 & \textbf{E}                         & KGs for LLM probing                            \\
+                                                           & MedLAMA \cite{meng2021rewire}                      & 2022  & \textbf{D}               & KGs for LLM probing                            \\
+                                                           & LLM-facteval \cite{luo2023systematic}                   & 2023 &  \textbf{E} + \textbf{D}                & KGs for LLM probing                            \\
+            \cmidrule(l){2-5}
+                                                           & KagNet \cite{lin-etal-2019-kagnet}                        & 2019  & \textbf{C}              & KGs for LLM analysis                           \\
+                                                           & Interpret-lm \cite{swamy2021interpreting}          & 2021  & \textbf{E}              & KGs for LLM analysis                           \\
+                                                           & knowledge-neurons \cite{dai2021knowledge}
+                                                           & 2021  & \textbf{E}                                              & KGs for LLM analysis                                                  \\
+                                                           & Shaobo et al. \cite{li2022pre}                     & 2022  & \textbf{E}                & KGs for LLM analysis                           \\ \bottomrule
+        \end{tabular}%
+    \begin{tablenotes}
+        \item \textbf{E}: Encyclopedic Knowledge Graphs, \textbf{C}: Commonsense Knowledge Graphs, \textbf{D}: Domain-Specific Knowledge Graphs.
+      \end{tablenotes}
+     \end{threeparttable}
+    }
+\end{table}
+
+\subsection{KG-enhanced LLM Pre-training}\label{sec:kgs_for_LLMpretraining}
+Existing large language models mostly rely on unsupervised training on the large-scale corpus. While these models may exhibit impressive performance on downstream tasks, they often lack practical knowledge relevant to the real world. Previous works that integrate KGs into large language models can be categorized into three parts: \emph{1) Integrating KGs into training objective}, \emph{2) Integrating KGs into LLM inputs}, and \emph{3) KGs Instruction-tuning}.
+
+
+\subsubsection{Integrating KGs into Training Objective}
+
+The research efforts in this category focus on designing novel knowledge-aware training objectives. An intuitive idea is to expose more knowledge entities in the pre-training objective. GLM~\cite{shen-etal-2020-exploiting} leverages the knowledge graph structure to assign a masking probability. Specifically, entities that can be reached within a certain number of hops are considered to be the most important entities for learning, and they are given a higher masking probability during pre-training. Furthermore,  E-BERT~\cite{zhang2020bert} further controls the balance between the token-level and entity-level training losses.
+The training loss values are used as indications of the learning process for token and entity, which dynamically determines their ratio for the next training epochs. SKEP~\cite{tian-etal-2020-skep} also follows a similar fusion to inject sentiment knowledge during LLMs pre-training. SKEP first determines words with positive and negative sentiment by utilizing PMI along with a predefined set of seed sentiment words. Then, it assigns a higher masking probability to those identified sentiment words in the word masking objective.
+
+The other line of work explicitly leverages the connections with knowledge and input text. As shown in Fig.~\ref{fig:KG_LLM_objective}, ERNIE~\cite{zhang-etal-2019-ernie} proposes a novel word-entity alignment training objective as a pre-training objective. Specifically, ERNIE feeds both sentences and corresponding entities mentioned in the text into LLMs, and then trains the LLMs to predict alignment links between textual tokens and entities in knowledge graphs. Similarly, KALM~\cite{rosset2020knowledge} enhances the input tokens by incorporating entity embeddings and includes an entity prediction pre-training task in addition to the token-only pre-training objective. This approach aims to improve the ability of LLMs to capture knowledge related to entities. Finally, KEPLER~\cite{wang-etal-2021-kepler} directly employs both knowledge graph embedding training objective and Masked token pre-training objective into a shared transformer-based encoder. Deterministic LLM~\cite{li-etal-2022-pre-training} focuses on pre-training language models to capture \emph{deterministic} factual knowledge. It only masks the span that has a deterministic entity as the question and introduces additional clue contrast learning and clue classification objective. WKLM~\cite{Xiong2020Pretrained} first replaces entities in the text with other same-type entities and then feeds them into LLMs. The model is further pre-trained to distinguish whether the entities have been replaced or not.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=.8\columnwidth]{figs/KG_training_objective.pdf}
+    \caption{Injecting KG information into LLMs training objective via text-knowledge alignment loss, where $h$ denotes the hidden representation generated by LLMs.}
+    \label{fig:KG_LLM_objective}
+\end{figure}
+
+
+
+\subsubsection{Integrating KGs into LLM Inputs}
+As shown in Fig. \ref{fig:KG_LLM_input}, this kind of research focus on introducing relevant knowledge sub-graph into the inputs of LLMs. Given a knowledge graph triple and the corresponding sentences, ERNIE 3.0~\cite{sun2021ernie} represents the triple as a sequence of tokens and directly concatenates them with the sentences. It further randomly masks either the relation token in the triple or tokens in the sentences
+to better combine knowledge with textual representations. However, such
+direct knowledge triple concatenation method allows the tokens in the sentence to intensively interact with the tokens in the knowledge sub-graph, which could result in \emph{Knowledge Noise}~\cite{DBLP:conf/aaai/LiuZ0WJD020}. To solve this issue, K-BERT~\cite{DBLP:conf/aaai/LiuZ0WJD020} takes the first step to inject the knowledge triple into the sentence via a \emph{visible matrix} where only the knowledge entities have access to the knowledge triple information, while the tokens in the sentences can only see each other in the self-attention module. To further reduce \emph{Knowledge Noise}, Colake~\cite{sun-etal-2020-colake} proposes a unified word-knowledge graph (shown in Fig. \ref{fig:KG_LLM_input}) where the tokens in the input sentences form a fully connected word graph where tokens aligned with knowledge entities are connected with their neighboring entities.
+
+The above methods can indeed inject a large amount of knowledge into LLMs. However, they mostly focus on popular entities and overlook the low-frequent and long-tail ones. DkLLM~\cite{DBLP:conf/aaai/Zhang0HQTH022} aims to improve the LLMs representations towards those entities. DkLLM first proposes a novel measurement to determine long-tail entities and then replaces these selected entities in the text with pseudo token embedding as new input to the large language models. Furthermore, Dict-BERT~\cite{yu-etal-2022-dict} proposes to leverage external dictionaries to solve this issue. Specifically, Dict-BERT improves the representation quality of rare words by appending their definitions from the dictionary at the end of input text and trains the language model to locally align rare word representations in input sentences and dictionary definitions as well as to discriminate whether the input text and definition are correctly mapped.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.7\columnwidth]{figs/KG_into_input.pdf}
+    \caption{Injecting KG information into LLMs inputs using graph structure.}
+    \label{fig:KG_LLM_input}
+\end{figure}
+
+\subsubsection{KGs Instruction-tuning}\label{sec:kg_instruction_tuning}
+Instead of injecting factual knowledge into LLMs, the KGs Instruction-tuning aims to fine-tune LLMs to better comprehend the structure of KGs and effectively follow user instructions to conduct complex tasks. KGs Instruction-tuning utilizes both facts and the structure of KGs to create instruction-tuning datasets. LLMs finetuned on these datasets can extract both factual and structural knowledge from KGs, enhancing the reasoning ability of LLMs.
+%
+KP-PLM \cite{wang2022knowledge} first designs several prompt templates to transfer structural graphs into natural language text. Then, two self-supervised tasks are proposed to finetune LLMs to further leverage the knowledge from these prompts. OntoPrompt \cite{ye2022ontology} proposes an ontology-enhanced prompt-tuning that can place knowledge of entities into the context of LLMs, which are further finetuned on several downstream tasks. ChatKBQA \cite{luo2023chatkbqa} finetunes LLMs on KG structure to generate logical queries, which can be executed on KGs to obtain answers. To better reason on graphs, RoG \cite{luo_rog} presents a planning-retrieval-reasoning framework. RoG is finetuned on KG structure to generate relation paths grounded by KGs as faithful plans. These plans are then used to retrieve valid reasoning paths from the KGs for LLMs to conduct faithful reasoning and generate interpretable results.
+
+KGs Instruction-tuning can better leverage the knowledge from KGs for downstream tasks. However, it requires retraining the models, which is time-consuming and requires lots of resources.
+
+% \subsubsection{Integrating KGs by Additional Fusion Modules}
+% \label{additionalfusion}
+% By introducing additional fusion modules into LLMs, the information from KGs can be separately processed and fused into LLMs. As shown in Fig.~\ref{fig:KG_module}, ERNIE~\cite{zhang-etal-2019-ernie} proposes a textual-knowledge dual encoder architecture where a \emph{T-encoder} first encodes the input sentences, then a \emph{K-encoder} processes knowledge graphs which are fused them with the textual representation from the \emph{T-encoder}. BERT-MK~\cite{he-etal-2020-bert} employs a similar dual-encoder architecture but it introduces additional information of neighboring entities in the knowledge encoder component during the pre-training of LLMs. However, some of the neighboring entities in KGs may not be relevant to the input text, resulting in extra redundancy and noise. CokeBERT~\cite{SU2021127} focuses on this issue and proposes a GNN-based module to filter out irrelevant KG entities using the input text. JAKET~\cite{DBLP:conf/aaai/Yu0Y022} proposes to fuse the entity information in the middle of the large language model. The first half of the model processes the input text and knowledge entity sequence separately. Then, the outputs of text and entities are combined together. Specifically, the entity representations are added to their corresponding position of text representations, which are further processed by the second half of the model. K-adapters~\cite{wang-etal-2021-k} fuses linguistic and factual knowledge via adapters which only adds trainable multi-layer perception in the middle of the transformer layer while the existing parameters of large language models remain frozen during the knowledge pre-training stage. Such adapters are independent of each other and can be trained in parallel.
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.8\columnwidth]{figs/KG_as_module.pdf}
+%     \caption{Integrating KGs into LLMs by additional fusion modules.}
+%     \label{fig:KG_module}
+% \end{figure}
+
+\subsection{KG-enhanced LLM Inference}\label{sec:LLM_inference}
+\label{kg4LLMinference}
+The above methods could effectively fuse knowledge into LLMs. However, real-world knowledge is subject to change and the limitation of these approaches is that they do not permit updates to the incorporated knowledge without retraining the model. As a result, they may not generalize well to the unseen knowledge during inference~\cite{mccoy-etal-2019-right}. Therefore, considerable research has been devoted to keeping the knowledge space and text space separate and injecting the knowledge while inference. These methods mostly focus on the Question Answering (QA) tasks, because QA requires the model to capture both textual semantic meanings and up-to-date real-world knowledge.
+
+
+
+% \subsubsection{Dynamic Knowledge Fusion}
+% A straightforward method is to leverage a  two-tower architecture where one separated module processes the text inputs and the other one processes the relevant knowledge graph inputs~\cite{DBLP:conf/aaai/WangKMYTACFMMW19}. However, this method lacks interaction between text and knowledge. Thus, KagNet~\cite{lin-etal-2019-kagnet} proposes to first encode the input KG, and then augment the input textual representation. In contrast, MHGRN~\cite{feng-etal-2020-scalable} uses the final LLM outputs of the input text to guide the reasoning process on the KGs. Yet, both of them only design a single-direction interaction between the text and KGs. To tackle this issue, QA-GNN~\cite{yasunaga-etal-2021-qa} proposes to
+% use a GNN-based model to jointly reason over input context and KG information via message passing. Specifically, QA-GNN represents the input textual information as a special node via a pooling operation and connects this node with other entities in KG. However, the textual inputs are only pooled into a single dense vector, limiting the information fusion performance. JointLK~\cite{sun-etal-2022-jointlk} then proposes a framework with fine-grained interaction between any tokens in the textual inputs and any KG entities through LM-to-KG and KG-to-LM bi-directional attention mechanism. As shown in Fig.~\ref{fig:jointlk}, pairwise dot-product scores are calculated over all textual tokens and KG entities, the bi-directional attentive scores are computed separately. In addition, at each jointLK layer, the KGs are also dynamically pruned based on the attention score to allow later layers to focus on more important sub-KG structures. Despite being effective, in JointLK, the fusion process between the input text and KG still uses the final LLM outputs as the input text representations. GreaseLM~\cite{zhang2022greaselm} designs deep and rich interaction between the input text tokens and KG entities at each layer of the LLMs. The architecture and fusion approach are mostly similar to ERNIE~\cite{zhang-etal-2019-ernie} discussed in Section~\ref{additionalfusion}, except that GreaseLM does not use the text-only \emph{T-encoder} to handle input text.
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=\columnwidth]{figs/JointLK.pdf}
+%     \caption{Dynamic knowledge graph fusion for LLM inference.}
+%     \label{fig:jointlk}
+% \end{figure}
+
+
+\subsubsection{Retrieval-Augmented Knowledge Fusion}
+
+% \LH{Can we add a figure for this section to illustrate the difference with previous methods?}
+Retrieval-Augmented Knowledge Fusion is a popular method to inject knowledge into LLMs during inference. The key idea is to retrieve relevant knowledge from a large corpus and then fuse the retrieved knowledge into LLMs. As shown in Fig.~\ref{fig:retrivekg}, RAG~\cite{NEURIPS2020_6b493230} proposes to combine non-parametric and parametric modules to handle the external knowledge. Given the input text, RAG first searches for relevant KG in the non-parametric module via MIPS to obtain several documents. RAG then treats these documents as hidden variables $z$ and feeds them into the output generator, empowered by Seq2Seq LLMs, as additional context information. The research indicates that using different retrieved documents as conditions at different generation steps performs better than only using a single document to guide the whole generation process.
+The experimental results show that RAG outperforms other parametric-only and non-parametric-only baseline models in open-domain QA. RAG can also generate more specific, diverse, and factual text than other parameter-only baselines. Story-fragments \cite{wilmot-keller-2021-memory} further improves architecture by adding an additional module to determine salient knowledge entities and fuse them into the generator to improve the quality of generated long stories. EMAT~\cite{wu-etal-2022-efficient} further improves the efficiency of such a system by encoding external knowledge into a key-value memory and exploiting the
+fast maximum inner product search for memory querying. REALM~\cite{10.5555/3524938.3525306} proposes a novel knowledge retriever to help the model to retrieve and attend over documents from a large corpus during the pre-training stage and successfully improves the performance of open-domain question answering. KGLM~\cite{logan-etal-2019-baracks} selects the facts from a knowledge graph using the current context to generate factual sentences. With the help of an external knowledge graph, KGLM could describe facts using out-of-domain words or phrases.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/RAG.pdf}
+    \caption{Retrieving external knowledge to enhance the LLM generation.}
+    \label{fig:retrivekg}
+\end{figure}
+
+\subsubsection{KGs Prompting}\label{sec:kg_prompting}
+To better feed the KG structure into the LLM during inference, KGs prompting aims to design a crafted prompt that converts structured KGs into text sequences, which can be fed as context into LLMs. In this way, LLMs can better take advantage of the structure of KGs to perform reasoning. Li et al. \cite{li2023graph} adopt the pre-defined template to convert each triple into a short sentence, which can be understood by LLMs for reasoning. Mindmap \cite{wen2023mindmap} designs a KG prompt to convert graph structure into a mind map that enables LLMs to perform reasoning by consolidating the facts in KGs and the implicit knowledge from LLMs. 
+ChatRule \cite{luo2023chatrule} samples several relation paths from KGs, which are verbalized and fed into LLMs. Then, LLMs are prompted to generate meaningful logical rules that can be used for reasoning. CoK \cite{wang2023boosting} proposes a chain-of-knowledge prompting that uses a sequence of triples to elicit the reasoning ability of LLMs to reach the final answer.
+
+KGs prompting presents a simple way to synergize LLMs and KGs. By using the prompt, we can easily harness the power of LLMs to perform reasoning based on KGs without retraining the models. However, the prompt is usually designed manually, which requires lots of human effort.
+
+
+\subsection{Comparison between KG-enhanced LLM Pre-training and Inference}
+KG-enhanced LLM Pre-training methods commonly enrich large-amount of unlabeled corpus with semantically relevant real-world knowledge. These methods allow the knowledge representations to be aligned with appropriate linguistic context and explicitly train LLMs to leverage those knowledge from scratch. When applying the resulting LLMs to downstream knowledge-intensive tasks, they should achieve optimal performance. In contrast, KG-enhanced LLM inference methods only present the knowledge to LLMs in the inference stage and the underlying LLMs may not be trained to fully leverage these knowledge when conducting downstream tasks, potentially resulting in sub-optimal model performance.
+
+However, real-world knowledge is dynamic and requires frequent updates. Despite being effective, the KG-enhanced LLM Pre-training methods never permit knowledge updates or editing without model re-training. As a result, the KG-enhanced LLM Pre-training methods could generalize poorly to recent or unseen knowledge. KG-enhanced LLM inference methods can easily maintain knowledge updates by changing the inference inputs. These methods help improve LLMs performance on new knowledge and domains.
+
+In summary, when to use these methods depends on the application scenarios. If one wishes to apply LLMs to handle time-insensitive knowledge in particular domains (e.g., commonsense and reasoning knowledge), KG-enhanced LLM Pre-training methods should be considered. Otherwise, KG-enhanced LLM inference methods can be used to handle open-domain knowledge with frequent updates.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=.7\columnwidth]{figs/LLM_probing.png}
+    \caption{The general framework of using knowledge graph for language model probing.}
+    \label{fig: KG for LMP}
+\end{figure}
+
+\subsection{KG-enhanced LLM Interpretability}
+\label{LLMinterpretability}
+Although LLMs have achieved remarkable success in many NLP tasks, they are still criticized for their lack of interpretability. The large language model (LLM) interpretability refers to the understanding and explanation of the inner workings and decision-making processes of a large language model \cite{danilevsky2020survey}. This can improve the trustworthiness of LLMs and facilitate their applications in high-stakes scenarios such as medical diagnosis and legal judgment.
+%
+Knowledge graphs (KGs) represent the knowledge structurally and can provide good interpretability for the reasoning results. Therefore, researchers try to utilize KGs to improve the interpretability of LLMs, which can be roughly grouped into two categories: \emph{1) KGs for language model probing}, and \emph{2) KGs for language model analysis}.
+
+
+\subsubsection{KGs for LLM Probing}
+The large language model (LLM) probing aims to understand the knowledge stored in LLMs. LLMs, trained on large-scale corpus, are often known as containing enormous knowledge. However, LLMs store the knowledge in a hidden way, making it hard to figure out the stored knowledge. Moreover, LLMs suffer from the hallucination problem \cite{ji2023survey}, which results in generating statements that contradict facts. This issue significantly affects the reliability of LLMs. Therefore, it is necessary to probe and verify the knowledge stored in LLMs.
+
+LAMA \cite{petroni2019language} is the first work to probe the knowledge in LLMs by using KGs. As shown in Fig. \ref{fig: KG for LMP}, LAMA first converts the facts in KGs into cloze statements by a pre-defined prompt template and then uses LLMs to predict the missing entity. The prediction results are used to evaluate the knowledge stored in LLMs. For example, we try to probe whether LLMs know the fact \textit{(Obama, profession, president)}. We first convert the fact triple into a cloze question ``Obama's profession is $\_$." with the object masked. Then, we test if the LLMs can predict the object ``president" correctly.
+
+However, LAMA ignores the fact that the prompts are inappropriate. For example, the prompt \textit{``Obama worked as a \_"} may be more favorable to the prediction of the blank by the language models than \textit{``Obama is a \_ by profession"}. Thus, LPAQA \cite{jiang2020can} proposes a mining and paraphrasing-based method to automatically generate high-quality and diverse prompts for a more accurate assessment of the knowledge contained in the language model. Moreover, Adolphs et al. \cite{adolphs2021query} attempt to use examples to make the language model understand the query, and experiments obtain substantial improvements for BERT-large on the T-REx data. Unlike using manually defined prompt templates, Autoprompt \cite{shin2020autoprompt} proposes an automated method, which is based on the gradient-guided search to create prompts. LLM-facteval \cite{luo2023systematic} designs a systematic framework that automatically generates probing questions from KGs. The generated questions are then used to evaluate the factual knowledge stored in LLMs.
+
+Instead of probing the general knowledge by using the encyclopedic and commonsense knowledge graphs, BioLAMA \cite{sung2021can} and MedLAMA \cite{meng2021rewire} probe the medical knowledge in LLMs by using medical knowledge graphs.
+%Moreover, MedLAMA proposes a novel self-supervised contrastive probing method, which can adjust the underlying large language models without using any probing data in the biomedical domain. 
+Alex et al. \cite{mallen2022not} investigate the capacity of LLMs to retain less popular factual knowledge. They select unpopular facts from Wikidata knowledge graphs which have low-frequency clicked entities. These facts are then used for the evaluation, where the results indicate that LLMs encounter difficulties with such knowledge, and that scaling fails to appreciably improve memorization of factual knowledge in the tail.
+
+
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.7\columnwidth]{figs/LLM_analysis.png}
+    \caption{The general framework of using knowledge graph for language model analysis.}
+    \label{fig: KG for LM}
+\end{figure}
+
+
+
+% \LH{Probing and analysis results can be added to enrich this section.}
+
+\subsubsection{KGs for LLM Analysis}
+
+Knowledge graphs (KGs) for pre-train language models (LLMs) analysis aims to answer the following questions such as ``how do LLMs generate the results?'', and ``how do the function and structure work in LLMs?''.
+% Q1
+To analyze the inference process of LLMs, as shown in Fig. \ref{fig: KG for LM}, KagNet \cite{lin-etal-2019-kagnet} and QA-GNN \cite{yasunaga-etal-2021-qa} make the results generated by LLMs at each reasoning step grounded by knowledge graphs. In this way, the reasoning process of LLMs can be explained by extracting the graph structure from KGs. Shaobo et al. \cite{li2022pre} investigate how LLMs generate the results correctly. They adopt the causal-inspired analysis from facts extracted from KGs. This analysis quantitatively measures the word patterns that LLMs depend on to generate the results. The results show that LLMs generate the missing factual more by the positionally closed words rather than the knowledge-dependent words. Thus, they claim that LLMs are inadequate to memorize factual knowledge because of the inaccurate dependence.
+% Q2
+To interpret the training of LLMs, Swamy et al. \cite{swamy2021interpreting} adopt the language model during pre-training to generate knowledge graphs. The knowledge acquired by LLMs during training can be unveiled by the facts in KGs explicitly. To explore how implicit knowledge is stored in parameters of LLMs, Dai~et al. \cite{dai2021knowledge} propose the concept of \emph{knowledge neurons}. Specifically, activation of the identified knowledge neurons is highly correlated with knowledge expression. Thus, they explore the knowledge and facts represented by each neuron by suppressing and amplifying knowledge neurons.
+
+
+
+% KagNet \cite{lin-etal-2019-kagnet} proposes a textual inference framework for answering commonsense questions, which effectively utilizes ConceptNet as the only external commonsense knowledge graph to perform explainable inferences. %In addition, KagNet takes a question-answer pair from a semantic space to a knowledge-based symbolic space as a pattern graph and scores the answers as a graph.
+% QA-GNN \cite{yasunaga-etal-2021-qa} is an end-to-end LM+KG model for question answering. Specifically, QA-GNN firstly uses the pretrained LM to estimate the importance of KG nodes relative to the given QA context, so as to filter out the nodes in KG that are more relevant to the QA context. Then, QA-GNN connects the QA context and KG to form a joint graph and mutually updates their representations through graph neural networks. Moreover, Li~\emph{et al.} \cite{li2022pre} further analyze  three typical elements (e.g., knowledge-dependent, positionally close, and highly co-occurred) that LM depends on to generate the missing words. Equally important, Swamy~\emph{et al.}  \cite{swamy2021interpreting} make a deeper analysis of LM performance by generating knowledge graph. In specific, they innovatively propose new evaluation metrics on different LMs, and the experimental results show strong evidence of how LMs learn knowledge through different training epochs and variants, increasing the interpretability of LM performance.

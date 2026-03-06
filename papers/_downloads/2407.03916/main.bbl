@@ -1,0 +1,109 @@
+\begin{thebibliography}{21}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+
+\bibitem[{Achiam et~al.(2023)Achiam, Adler, Agarwal, Ahmad, Akkaya, Aleman, Almeida, Altenschmidt, Altman, Anadkat et~al.}]{OpenAI2023GPT4TR}
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia~Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et~al. 2023.
+\newblock Gpt-4 technical report.
+\newblock \emph{arXiv preprint arXiv:2303.08774v3}.
+
+\bibitem[{Alizadeh et~al.(2024)Alizadeh, Kubli, Samei, Dehghani, Zahedivafa, Bermeo, Korobeynikova, and Gilardi}]{Alizadeh2023OpenSourceLL}
+Meysam Alizadeh, Maël Kubli, Zeynab Samei, Shirin Dehghani, Mohammadmasiha Zahedivafa, Juan~Diego Bermeo, Maria Korobeynikova, and Fabrizio Gilardi. 2024.
+\newblock \href {http://arxiv.org/abs/2307.02179} {Open-source llms for text annotation: A practical guide for model setting and fine-tuning}.
+\newblock \emph{arXiv}.
+
+\bibitem[{Barnes(2023)}]{barnes-2023-sentiment}
+Jeremy Barnes. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.wassa-1.26} {Sentiment and emotion classification in low-resource settings}.
+\newblock In \emph{Proceedings of the 13th Workshop on Computational Approaches to Subjectivity, Sentiment, {\&} Social Media Analysis}, pages 290--304, Toronto, Canada. Association for Computational Linguistics.
+
+\bibitem[{Bastan et~al.(2020)Bastan, Koupaee, Son, Sicoli, and Balasubramanian}]{bastan-etal-2020-authors}
+Mohaddeseh Bastan, Mahnaz Koupaee, Youngseo Son, Richard Sicoli, and Niranjan Balasubramanian. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.coling-main.52} {Author{'}s sentiment prediction}.
+\newblock In \emph{Proceedings of the 28th International Conference on Computational Linguistics}, pages 604--615, Barcelona, Spain (Online). International Committee on Computational Linguistics.
+
+\bibitem[{Ben-Ami et~al.(2015)Ben-Ami, Feldman, and Rosenfeld}]{7395816}
+Zvi Ben-Ami, Ronen Feldman, and Benjamin Rosenfeld. 2015.
+\newblock \href {https://doi.org/10.1109/ICDMW.2015.37} {Exploiting the focus of the document for enhanced entities' sentiment relevance detection}.
+\newblock In \emph{2015 IEEE International Conference on Data Mining Workshop (ICDMW)}, pages 1284--1293.
+
+\bibitem[{Choi et~al.(2016)Choi, Rashkin, Zettlemoyer, and Choi}]{choi-etal-2016-document}
+Eunsol Choi, Hannah Rashkin, Luke Zettlemoyer, and Yejin Choi. 2016.
+\newblock \href {https://doi.org/10.18653/v1/P16-1032} {Document-level sentiment inference with social, faction, and discourse context}.
+\newblock In \emph{Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 333--343, Berlin, Germany. Association for Computational Linguistics.
+
+\bibitem[{de~Kauter et~al.(2015)de~Kauter, Desmet, and Hoste}]{Kauter2015TheGT}
+Marjan~Van de~Kauter, Bart Desmet, and Veronique Hoste. 2015.
+\newblock The good, the bad and the implicit: a comprehensive approach to annotating explicit and implicit sentiment.
+\newblock \emph{Language Resources and Evaluation}, 49:685--720.
+
+\bibitem[{Dufraisse et~al.(2023)Dufraisse, Popescu, Tourille, Brun, and Deshayes}]{dufraisse-etal-2023-mad}
+Evan Dufraisse, Adrian Popescu, Julien Tourille, Armelle Brun, and Jerome Deshayes. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.acl-long.461} {{MAD}-{TSC}: A multilingual aligned news dataset for target-dependent sentiment classification}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 8286--8305, Toronto, Canada. Association for Computational Linguistics.
+
+\bibitem[{Gilardi et~al.(2023)Gilardi, Alizadeh, and Kubli}]{Gilardi2023ChatGPTOC}
+Fabrizio Gilardi, Meysam Alizadeh, and Maël Kubli. 2023.
+\newblock \href {https://doi.org/10.1073/pnas.2305016120} {Chatgpt outperforms crowd workers for text-annotation tasks}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 120(30).
+
+\bibitem[{Hamborg and Donnay(2021)}]{hamborg-donnay-2021-newsmtsc}
+Felix Hamborg and Karsten Donnay. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.eacl-main.142} {{N}ews{MTSC}: A dataset for (multi-)target-dependent sentiment classification in political news articles}.
+\newblock In \emph{Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: Main Volume}, pages 1663--1675, Online. Association for Computational Linguistics.
+
+\bibitem[{J{\o}rgensen et~al.(2020)J{\o}rgensen, Aasmoe, Ruud~Husev{\aa}g, {\O}vrelid, and Velldal}]{jorgensen-etal-2020-norne}
+Fredrik J{\o}rgensen, Tobias Aasmoe, Anne-Stine Ruud~Husev{\aa}g, Lilja {\O}vrelid, and Erik Velldal. 2020.
+\newblock \href {#anth#2020.lrec-1.559} {{N}or{NE}: Annotating named entities for {N}orwegian}.
+\newblock In \emph{Proceedings of the Twelfth Language Resources and Evaluation Conference}, pages 4547--4556, Marseille, France. European Language Resources Association.
+
+\bibitem[{Klie et~al.(2018)Klie, Bugert, Boullosa, Eckart~de Castilho, and Gurevych}]{klie-etal-2018-inception}
+Jan-Christoph Klie, Michael Bugert, Beto Boullosa, Richard Eckart~de Castilho, and Iryna Gurevych. 2018.
+\newblock \href {#anth#C18-2002} {The {INCE}p{TION} platform: Machine-assisted and knowledge-oriented interactive annotation}.
+\newblock In \emph{Proceedings of the 27th International Conference on Computational Linguistics: System Demonstrations}, pages 5--9, Santa Fe, New Mexico. Association for Computational Linguistics.
+
+\bibitem[{Kuila and Sarkar(2024)}]{Kuila2024DecipheringPE}
+Alapan Kuila and Sudeshna Sarkar. 2024.
+\newblock Deciphering political entity sentiment in news with large language models: Zero-shot and few-shot strategies.
+\newblock \emph{arXiv preprint arXiv:2404.04361}.
+
+\bibitem[{Mitchell et~al.(2013)Mitchell, Aguilar, Wilson, and Van~Durme}]{mitchell-etal-2013-open}
+Margaret Mitchell, Jacqui Aguilar, Theresa Wilson, and Benjamin Van~Durme. 2013.
+\newblock \href {#anth#D13-1171} {Open domain targeted sentiment}.
+\newblock In \emph{Proceedings of the 2013 Conference on Empirical Methods in Natural Language Processing}, pages 1643--1654, Seattle, Washington, USA. Association for Computational Linguistics.
+
+\bibitem[{{\O}vrelid et~al.(2020){\O}vrelid, M{\ae}hlum, Barnes, and Velldal}]{ovrelid-etal-2020-fine}
+Lilja {\O}vrelid, Petter M{\ae}hlum, Jeremy Barnes, and Erik Velldal. 2020.
+\newblock \href {#anth#2020.lrec-1.618} {A fine-grained sentiment dataset for {N}orwegian}.
+\newblock In \emph{Proceedings of the Twelfth Language Resources and Evaluation Conference}, pages 5025--5033, Marseille, France. European Language Resources Association.
+
+\bibitem[{Pang and Lee(2004)}]{pang-lee-2004-sentimental}
+Bo~Pang and Lillian Lee. 2004.
+\newblock \href {https://doi.org/10.3115/1218955.1218990} {A sentimental education: Sentiment analysis using subjectivity summarization based on minimum cuts}.
+\newblock In \emph{Proceedings of the 42nd Annual Meeting of the Association for Computational Linguistics ({ACL}-04)}, pages 271--278, Barcelona, Spain.
+
+\bibitem[{R{\o}nningstad et~al.(2022)R{\o}nningstad, Velldal, and {\O}vrelid}]{ronningstad-etal-2022-entity}
+Egil R{\o}nningstad, Erik Velldal, and Lilja {\O}vrelid. 2022.
+\newblock \href {#anth#2022.coling-1.589} {Entity-level sentiment analysis ({ELSA}): An exploratory task survey}.
+\newblock In \emph{Proceedings of the 29th International Conference on Computational Linguistics}, pages 6773--6783, Gyeongju, Republic of Korea. International Committee on Computational Linguistics.
+
+\bibitem[{Samuel et~al.(2023)Samuel, Kutuzov, Touileb, Velldal, {\O}vrelid, R{\o}nningstad, Sigdel, and Palatkina}]{samuel-etal-2023-norbench}
+David Samuel, Andrey Kutuzov, Samia Touileb, Erik Velldal, Lilja {\O}vrelid, Egil R{\o}nningstad, Elina Sigdel, and Anna Palatkina. 2023.
+\newblock \href {#anth#2023.nodalida-1.61} {{N}or{B}ench {--} a benchmark for {N}orwegian language models}.
+\newblock In \emph{Proceedings of the 24th Nordic Conference on Computational Linguistics (NoDaLiDa)}, pages 618--633, T{\'o}rshavn, Faroe Islands. University of Tartu Library.
+
+\bibitem[{Steinberger et~al.(2017)Steinberger, Hegele, Tanev, and Della~Rocca}]{steinberger-etal-2017-large}
+Ralf Steinberger, Stefanie Hegele, Hristo Tanev, and Leonida Della~Rocca. 2017.
+\newblock \href {https://doi.org/10.26615/978-954-452-049-6_091} {Large-scale news entity sentiment analysis}.
+\newblock In \emph{Proceedings of the International Conference Recent Advances in Natural Language Processing, {RANLP} 2017}, pages 707--715, Varna, Bulgaria. INCOMA Ltd.
+
+\bibitem[{Velldal et~al.(2018)Velldal, {\O}vrelid, Bergem, Stadsnes, Touileb, and J{\o}rgensen}]{velldal-etal-2018-norec}
+Erik Velldal, Lilja {\O}vrelid, Eivind~Alexander Bergem, Cathrine Stadsnes, Samia Touileb, and Fredrik J{\o}rgensen. 2018.
+\newblock \href {#anth#L18-1661} {{N}o{R}e{C}: The {N}orwegian review corpus}.
+\newblock In \emph{Proceedings of the Eleventh International Conference on Language Resources and Evaluation ({LREC} 2018)}, Miyazaki, Japan. European Language Resources Association (ELRA).
+
+\bibitem[{Zaenen et~al.(2005)Zaenen, Karttunen, and Crouch}]{zaenen-etal-2005-local}
+Annie Zaenen, Lauri Karttunen, and Richard Crouch. 2005.
+\newblock \href {#anth#W05-1206} {Local textual inference: Can it be defined or circumscribed?}
+\newblock In \emph{Proceedings of the {ACL} Workshop on Empirical Modeling of Semantic Equivalence and Entailment}, pages 31--36, Ann Arbor, Michigan. Association for Computational Linguistics.
+
+\end{thebibliography}

@@ -1,0 +1,28 @@
+\begin{table*}[t]
+    \centering
+
+    \caption{Caption}
+    \label{tab:rq1}
+
+\begin{tabular}{l|rrrr|rrrr|rrrr}
+\toprule
+ & \multicolumn{4}{r}{energyJPerToken} & \multicolumn{4}{r}{throughput} & \multicolumn{4}{r}{totalEnergyJ} \\
+engine & \multicolumn{2}{r}{autohf} & \multicolumn{2}{r}{vLLM} & \multicolumn{2}{r}{autohf} & \multicolumn{2}{r}{vLLM} & \multicolumn{2}{r}{autohf} & \multicolumn{2}{r}{vLLM} \\
+hardware & a100 & tesla & a100 & tesla & a100 & tesla & a100 & tesla & a100 & tesla & a100 & tesla \\
+model &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+starcoder & 450.2 & 1034.4 & 9.4 & 23.8 & 0.3 & 0.2 & 32.5 & 22.3 & 1705142 & 4579650 & 48459 & 123075 \\
+starcoder2-3b & 10.8 & 14 & 3.1 & 5.6 & 26.6 & 21.8 & 104.1 & 57.1 & 55607 & 72241 & 16118 & 29125 \\
+starcoder2-7b & 19.1 & 26 & 5.3 & 10.6 & 15.7 & 12.4 & 61.1 & 31.4 & 97617 & 132285 & 27499 & 54922 \\
+CodeLlama-13b-hf & 205.7 & 502.2 & 8.5 & 19.6 & 0.7 & 0.3 & 35.4 & 16.1 & 1062532 & 2593770 & 43737 & 101420 \\
+CodeLlama-34b-hf & 1531.6 & 2491 & 33.5 & 51.4 & 0.1 & 0.1 & 32.4 & 17.5 & 7910871 & 12866023 & 172899 & 265252 \\
+CodeLlama-7b-hf & 18.8 & 25.2 & 5 & 10.3 & 15.7 & 12.3 & 63 & 31.2 & 97611 & 130318 & 26040 & 53401 \\
+gemma-2b & 9.3 & 12.9 & 2.5 & TO & 28.8 & 22 & 132.3 & TO & 47623 & 66024 & 13028 & TO \\
+gemma-7b & 75.3 & TO & 14.3 & TO & 2.1 & TO & 70.8 & TO & 372834 & TO & 74043 & TO \\
+microsoft\_phi-1\_5 & 6.7 & 9.1 & 1.9 & 3 & 37 & 28.6 & 171.5 & 110.9 & 34317 & 46490 & 9974 & 15473 \\
+Mistral-7B-v0.1 & 20.5 & 26.8 & 5.1 & 10.9 & 14.3 & 11.5 & 62.3 & 30 & 105672 & 137500 & 26229 & 56369 \\
+Mixtral-8x7B-v0.1 & 518.6 & TO & TO & TO & 0.7 & TO & TO & TO & 2598995 & TO & TO & TO \\
+\bottomrule
+\end{tabular}
+
+\end{table*}

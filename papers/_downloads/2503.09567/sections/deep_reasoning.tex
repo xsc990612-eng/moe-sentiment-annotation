@@ -1,0 +1,213 @@
+\section{Deep Reasoning for Long CoT}
+\label{sec:deep-reasoning}
+Deep reasoning capabilities primarily require profound depth and comprehensiveness in cognitive and reasoning processes. In the absence of such capabilities, RLLMs suffer significant performance declines~\citep{wang2025don, wang2025thoughts}.
+Current methods for enhancing deep reasoning can be categorized into two main approaches: (1) \textit{\textbf{Deep Reasoning Format}} (\S~\ref{sec:deep-reasoning-format}), which involves utilizing various reasoning execution formats to maximize the reasoning step length $k$ within reasoning boundary $\mathcal{B}_l$ in Equation~\eqref{eq:deep-reasoning}, by selecting the most suitable reasoning format; and (2) \textit{\textbf{Deep Reasoning Learning}} (\S~\ref{sec:deep-reasoning-learning}), which focuses on improving the model's internal capabilities to enhance its deep reasoning abilities, thereby extending the reasoning boundary $\mathcal{B}_l$ in Equation~\eqref{eq:deep-reasoning} intrinsically.
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/deep-reasoning-excution.pdf}
+	\caption{Three main categories of deep reasoning formats: natural language, structured language, and latent-space reasoning (subdivided into token-, vector-, and manager-driven latent reasoning), with examples drawn from \citet{li2025codei}.}
+	\label{fig:reasoning-excution}
+\end{figure*}
+
+
+\subsection{Deep Reasoning Format}
+\label{sec:deep-reasoning-format}
+As illustrated in Figure~\ref{fig:reasoning-excution}, deep reasoning formats can be categorized into three main types: natural language (\S~\ref{sec:nl-deep-reasoning}), structured language (\S~\ref{sec:sl-deep-reasoning}), and latent-space reasoning (\S~\ref{sec:ls-deep-reasoning}), the latter of which is further subdivided into token-, vector-, and manager-driven latent reasoning. The reasoning performance across these formats is presented in Table~\ref{tab:deep-reasoning-format}.
+
+\label{sec:deep-reasoning-excution}
+\begin{table*}[t]
+	\centering
+	\resizebox{0.98\textwidth}{!}{
+	\begin{tabular}{l|l|ccccc}
+	\toprule
+	\textbf{Model} & \textbf{Base Model} & \textbf{GSM8k} & \textbf{MATH} & \textbf{GPQA} & \textbf{OlympiadBench} & \textbf{LiveCodeBench} \\
+	\midrule
+		\rowcolor{gray!8}\multicolumn{7}{c}{\textit{Latent Space Deep Reasoning}}\\
+	\midrule
+	No-CoT~\citep{deng2024explicit} & Mistral-7B~\citep{jiang2023mistral7b} & 38.0 & - & - & - & - \\
+	SQ-VAE~\citep{wang2023guiding} & Llama-2-7B~\citep{touvron2023llama} & 40.0 & 7.0 & - & - & - \\
+	RecurrentBlock-3.5B~\citep{geiping2025scaling} & - & 42.1 & - & - & - & - \\
+	ICoT-SI~\citep{deng2024explicit} & Mistral-7B~\citep{jiang2023mistral7b} & 51.0 & - & - & - & - \\
+	\midrule
+		\rowcolor{gray!8}\multicolumn{7}{c}{\textit{Natural Language Deep Reasoning}}\\
+	\midrule
+	Self-Rewarding~\citep{pmlr-v235-chen24j} & Llama-2-7B~\citep{touvron2023llama} & 40.0 & 10.7 & - & - & - \\
+	Llama-3.1-8B~\citep{dubey2024llama} & - & 56.7 & 20.3 & - & - \\
+	MetaMath~\citep{yu2024metamath} & Llama-2-7B~\citep{touvron2023llama} & 66.5 & - & - & - & - \\
+	OVM~\citep{yu2024ovm} & Llama-2-7B~\citep{touvron2023llama} & 73.7 & - & - & - & - \\
+	NuminaMath-7B-CoT~\citep{li2024numina} & - & 75.4 & 55.2 & - & 19.9 & - \\
+	Qwen2-7B~\citep{yang2024qwen2} & - & 79.9 & 44.2 & - & 21.3 & - \\
+	Qwen2-Math-7B~\citep{yang2024qwen25math} & - & 80.4 & 50.4 & - & 38.2 & - \\
+	Internlm2-math-plus-7B~\citep{ying2024internlmmath} & - & 84.0 & 54.4 & - & 18.8 & - \\
+	OMI2~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 84.1 & 72.3 & 36.2 & - & 27.2 \\
+	Llama-3.1-70B~\citep{dubey2024llama} & - & 85.5 & 41.4 & - & - & - \\
+	CODEI/O++~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 85.7 & 72.1 & 40.6 & - & 29.1 \\
+	CODEI/O~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 86.4 & 71.9 & 43.3 & - & 28.5 \\
+	WI~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 87.0 & 71.4 & 39.1 & - & 26.0 \\
+	WI (Full)~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 87.0 & 71.1 & 42.9 & - & 27.6 \\
+	OMI2 (Full)~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 88.5 & 73.2 & 40.9 & - & 28.4 \\
+	DeepSeekMath-7B-RL~\citep{shao2024deepseekmath} & - & 88.2 & 51.7 & - & 19.0 & - \\
+	Llama-3.1-405B~\citep{dubey2024llama} & - & 89.0 & 53.8 & - & - & - \\
+	CoMAT~\citep{leang2024comat} & GPT-4~\citep{achiam2023gpt} & 93.7 & - & 40.4 & - & - \\
+	CoT~\citep{ranaldi2025improving} & GPT-4~\citep{achiam2023gpt} & 94.5 & - & 41.8 & 50.2 & - \\
+	FCoT~\citep{lyu-etal-2023-faithful} & GPT-4~\citep{achiam2023gpt} & 95.0 & - & - & - & - \\
+	Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & - & 95.2 & 83.6 & - & 41.6 & - \\
+	MathPrompter~\citep{imani2023mathprompter} & GPT-4~\citep{achiam2023gpt} & 95.6 & - & - & - & - \\
+	Qwen2.5-Math-72B-Instruct~\citep{yang2024qwen25math} & - & 95.9 & 85.9 & - & 49.0 & - \\
+	DeepSeek-R1-Distill-Qwen-7B~\citep{guo2025deepseek} & - & - & 92.8 & - & 49.1 & 37.6 \\
+	DeepSeek-R1-Distill-Qwen-32B~\citep{guo2025deepseek} & - & - & 94.3 & - & 62.1 & 57.2 \\
+	\midrule
+		\rowcolor{gray!8}\multicolumn{7}{c}{\textit{Structured Language Deep Reasoning}}\\
+	\midrule
+	STaR~\citep{zelikman2022star} & Llama-2-7B~\citep{touvron2023llama} & 58.2 & 16.0 & - & - & - \\
+	ENVISIONS~\citep{xu2024interactive} & Llama-2-7B~\citep{touvron2023llama} & 59.0 & 19.0 & - & - & - \\
+	MAmmoTH~\citep{yue2023mammoth} & Code-Llama-7B~\citep{roziere2023code} & 59.4 & - & - & - & - \\
+	MathCoder-CL~\citep{wang2024mathcoder} & Code-Llama-7B~\citep{roziere2023code} & 67.8 & 30.2 & - & - & - \\
+	ToRA-Code~\citep{gou2023tora} & Llama-2-7B~\citep{touvron2023llama} & 72.6 & - & - & - & - \\
+	Brain~\citep{chen2024brain} & Code-Llama-7B~\citep{roziere2023code} & 74.0 & - & - & - & - \\
+	DeepSeek-Coder-7B~\citep{guo2024deepseek} & - & 77.4 & 44.4 & - & - & - \\
+	SIaM~\citep{yu2024siam} & Qwen-2-Math-Base & 81.5 & 50 & - & - & - \\
+	OC-SFT-1~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 86.7 & 70.9 & 37.7 & - & 27.5 \\
+	PyEdu~\citep{li2025codei} & Qwen2.5-Coder-7B~\citep{hui2024qwen25coder} & 85.8 & 71.4 & 40.9 & - & 25.8 \\
+	Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & - & 94.6 & 85.2 & - & 55.6 & - \\
+	Qwen2.5-Math-72B-Instruct~\citep{yang2024qwen25math} & - & 95.8 & 88.1 & - & 60.6 & - \\
+	QuaSAR~\citep{ranaldi2025improving} & GPT-4~\citep{achiam2023gpt} & 96.5 & - & 55.4 & 44.6 & - \\
+	MathDivide~\citep{srivastava2024mathdivide} & GPT-4~\citep{achiam2023gpt} & 96.8 & - & - & - \\
+	\bottomrule
+	\end{tabular}
+	}
+	\caption{Performance of various deep reasoning formats, sorted primarily by GSM8K scores. ``-'' indicates that the paper did not report this score.}
+	\label{tab:deep-reasoning-format}
+\end{table*}
+\subsubsection{Natural Language Deep Reasoning}
+\label{sec:nl-deep-reasoning}
+Traditionally, researchers have sought to adapt natural language for intuitive and free-flowing deep reasoning~\citep{wei2022chain,zhou2022reflection,imani2023mathprompter,qin2023cross,zhang2024autocap,wang2024planning,geal2024large}. Early work by \citet{wei2022chain} demonstrated that the use of natural language Long CoT significantly enhances the reasoning capabilities of RLLMs. Further, the Natural Program framework~\citep{ling2023deductive} allows RLLMs to engage in deeper natural language reasoning by ensuring a more structured and rigorous logical analysis. More recently, CodeI/O~\citep{li2025codei} has introduced a technique that reorganizes code-based reasoning patterns into natural language formats, further boosting the reasoning potential of RLLMs~\citep{bao2025teaching}. Similarly, \citet{li2025cort} propose CoRT, which integrates code into reasoning to facilitate a mixture of formats, resulting in improved cognitive performance.
+
+\subsubsection{Structured Language Deep Reasoning}
+\label{sec:sl-deep-reasoning}
+Structured language deep reasoning encompasses various approaches designed to program~\citep{chen2023program,liu2023tinygsm,srivastava2024mathdivide,payoungkhamdee2025towards,pmlr-v202-gao23f,wen2025codeplan,wang2023chatlogic,zhang2025computational} or symbolic language~\citep{polu2020generative,dong2025stp,lin2024lean,leang2025theorem,yang2024formal,poesia2024certified,bao2022multi,bao-etal-2024-abstract,wang2025ma,leng2025semi} format for enhanced deep reasoning. In this context, most studies focus on utilizing code to better enhance the mathematical reasoning capabilities~\citep{li2024chain,chen2024brain,yu2024siam,chen2025code}.
+\citet{xu2024interactive} propose a neural-symbol self-training framework guided by the environment, addressing both the scarcity of symbolic data and the limitations of symbolic processing in LLMs.
+Additionally, \citet{liao2025skintern} present SKIntern, which refines symbolic RLLMs through curriculum learning and linear attenuation, enabling the internalization of symbolic knowledge with fewer examples, reducing computational costs, and accelerating inference. Furthermore, \citet{ranaldi2025improving} introduce QuaSAR, a CoT variant that directs LLMs to operate at higher abstraction levels through quasi-symbolic reasoning, thus improving natural language reasoning and providing more precise structural representations.
+
+\subsubsection{Latent Space Deep Reasoning}
+\label{sec:ls-deep-reasoning}
+Latent space deep reasoning encompasses techniques designed to enhance the reasoning abilities of LLMs by leveraging operations within continuous latent spaces~\citep{sprague2024musr,deng2024explicit,ruan2025reasoning,jiang2025dart}. These approaches can be categorized into three main paradigms:
+(1) \textit{\textbf{Reasoning Token-Driven Latent Space Deep Reasoning:}} Early work~\citep{wang2023guiding,zelikman2024quiet} introduce the concept of ``planning tokens'' or ``thought tokens'' to guide reasoning within latent spaces~\citep{yang2025machine,yue2025hybrid}. Further, Coconut~\citep{hao2024training} expands on this through the maintenance of multiple alternative reasoning paths, increasing both complexity and efficiency~\citep{zhang2025self,tack2025llm}. At the extreme, Heima~\citep{shen2025efficient} condenses the entire Long CoT process into a single token, yielding substantial computational savings.
+(2) \textit{\textbf{Reasoning Vector Driven Latent Space Deep Reasoning:}} Building on the previous paradigm, LTM~\citep{kong2025scalable} conceptualizes the layers of LLMs as ``thought blocks'' and introduces the concept of ``thought vectors'' for each layer. This approach allows for the scaling of inference-time computations by implicitly performing reasoning within the latent space through recurrent depth.
+(3) \textit{\textbf{Reasoning Manager Driven Latent Space Deep Reasoning:}} Inspired by these, \citet{schone2025implicit}, \citet{geiping2025scaling}, and \citet{saunshi2025reasoning} propose a mechanism similar to a continuous reasoning manager, which iteratively governs a trained ``recurrent block'' as a recurrent ``thought block''~\citep{lu2025latent}. This method integrates deeper model layers during reasoning, enhancing performance without needing specialized training data, and even outperforming larger RLLMs. Additionally, ITT~\citep{chen2025inner} leverages the original transformer layer as a recurrent ``thought block'', selecting key tokens via adaptive token routing and controlling reasoning depth with residual thinking connections, enabling more efficient processing of critical tokens. Further, System-1.5 Reasoning~\citep{wang2025system} defines two dynamic shortcuts. The Model Depth Shortcut (DS) lets non-critical tokens exit early via lightweight adapter branches while routing critical tokens through deeper Transformer layers, thus supporting adaptive, vertical reasoning. The Step Shortcut (SS) reuses hidden states across decoding steps to bypass trivial iterations and enable horizontal reasoning in latent space.
+
+
+\begin{figure*}[t]
+	\centering
+	\includegraphics[width=0.98\textwidth]{figures/deep-reasoning-learning.pdf}
+	\caption{The different learning strategies of deep reasoning learning, including deep reasoning imitation of the data from advanced deep reasoning systems, like advanced RLLMs, MCTS, etc.; deep reasoning self-learning from preference-based RL by implicit reward.}
+	\label{fig:deep-reasoning-learning}
+\end{figure*}
+
+\subsection{Deep Reasoning Learning}
+\label{sec:deep-reasoning-learning}
+Insufficient deep reasoning in RLLMs can significantly degrade performance~\citep{wang2025don, wang2025thoughts}. As a result, research has focused on improving reasoning through training. Supervised fine-tuning (SFT)~\citep{zhang2023instruction} stabilizes model outputs by serving as a memory process~\citep{xie2024memorization}, while reinforcement learning (RL) enables generalization and self-learning~\citep{guo2025deepseek,chu2025sft,huan2025does,xu2025genius}. Recent studies for deep reasoning learning have explored using SFT to imitate advanced reasoning in RLLMs and applying RL to enhance self-improvement in reasoning.
+As illustrated in Figure~\ref{fig:deep-reasoning-learning}, this section outlines two key approaches to improve deep reasoning: (1) \textbf{\textit{Deep Reasoning Imitation}} (\S~\ref{sec:deep-reasoning-imitation}), which involves learning reasoning from human-annotated or distilled data through SFT, and (2) \textbf{\textit{Deep Reasoning Self-Learning}} (\S~\ref{sec:deep-reasoning-self-learning}), where models improve reasoning through preference-based RL with implicit rewards. The performance of these methods is shown in Table~\ref{tab:deep-reasoning-learning}.
+
+\subsubsection{Deep Reasoning Imitation}
+\label{sec:deep-reasoning-imitation}
+Deep reasoning in RLLMs can be effectively achieved by mimicking advanced reasoning systems, such as human reasoning~\citep{morishita2024enhancing,cai2024system,chen2025advancing,li2025sos1}, advanced RLLMs~\citep{guo2025deepseek,busbridge2025distillation,yao2025unveiling,le2025cot2align,chen2025unveiling}, and scaling-augmented RLLMs~\citep{li2025fastmcts,yuan2025agent,peng2025rewarding,zhu2025chain,bao2024exploring}. This approach enables the model to learn complex reasoning patterns and generalize across tasks~\citep{yang2022chain,li2024unlocking}.
+Specifically, (1) \textbf{\textit{Imitation from Human:}} Earlier, \citet{cobbe2021training} first propose the deep reasoning imitation paradigm using human examples. ALT~\citep{morishita2024enhancing} improves RLLM reasoning by generating larger datasets of human-annotated logical templates, which fosters deeper reasoning~\citep{he2025protoreasoning}. To enhance diversity, EIT~\citep{cai2024system} promotes simpler human-generated plans, while LLMs contribute more nuanced reasoning, facilitating collaboration between human input and AI.
+(2) \textbf{\textit{Imitation from Advanced RLLMs:}}
+A body of work utilizes zero-shot prompting to guide large teacher RLLMs in generating reasoning rationale, which is then used to fine-tune smaller RLLMs, marking the beginning of deep reasoning imitation~\citep{ho-etal-2023-large, kim-etal-2023-cot, yeo2025demystifying,luo2025deconstructing}. Additionally, AceMath~\citep{liu2024acemath} applies few-shot prompting to distill Long CoT samples from advanced LLMs, followed by multi-stage quality-guided SFT to enhance performance. \citet{chen2024brain} separate the data synthesis process into planning and reasoning stages, thereby improving reasoning quality. DART-Math~\citep{tong2024dart} effectively distills complex queries requiring deeper reasoning during synthesis, advancing deep reasoning capabilities. Further, \citet{ahmad2025opencodereasoning} propose OpenCodeReasoning, expanding this paradigm to the code scenarios.
+(3) \textbf{\textit{Imitation from Scaling-augmented RLLMs:}} Earlier, \citet{bansal2024smaller} enhance data quality by scaling the sampling size and length, boosting imitation performance~\citep{liu2025synlogic,yuan2025incentivizing}. \citet{yang2024qwen25math} and \citet{zhao2025promptcot} further improve data quality by scaling sampling and selecting samples through sample feature or an additional reward model. Additionally, \citet{li2025fastmcts} identify optimal deep reasoning paths through MCTS, advancing imitation effectiveness.
+
+Recent studies~\citep{huang2024o1, min2024imitate} show that distilling knowledge from advanced RLLM APIs like O1~\citep{jaech2024openai} and R1~\citep{guo2025deepseek} significantly enhances the performance of smaller LLMs~\citep{li2025naturalthoughts,guha2025openthoughts}. This method, employing supervised fine-tuning, boosts model performance on complex mathematical reasoning tasks, sometimes surpassing the teacher models' performance. Building on these findings, LIMO~\citep{ye2025limo}, S1~\citep{muennighoff2025s1}, and RedStar~\citep{xu2025redstar} argue that a large number of imitation samples is unnecessary. They demonstrate that even a minimal set of samples can activate deep reasoning capabilities in foundational LLMs. For practical applications, \citet{turtel2025llms} showcase how these techniques can predict future events beyond a model's knowledge cutoff. \citet{sun2025improving}, \citet{yang2025select2reason} and \citet{zhao2025ufo} further enhance deep reasoning imitation by selecting high-quality samples from large datasets, thereby improving the quality of the imitation data.
+
+
+
+
+\begin{table*}[t]
+	\centering
+	\resizebox{\textwidth}{!}{
+	\begin{tabular}{l|l|l|cccccc}
+	\toprule
+	\textbf{Model} & \textbf{Data Size} & \textbf{Base Model} & \textbf{GSM8K} & \textbf{MATH} & \textbf{MATH-500} & \textbf{AIME2024} & \textbf{GPQA} & \textbf{OlympiadBench} \\
+\midrule
+	\rowcolor{gray!8}\multicolumn{9}{c}{\textit{Deep Reasoning Imitation}}\\
+	\midrule
+	SFT~\citep{yeo2025demystifying} & 200K & Llama-3.1-8B~\citep{dubey2024llama} & - & - & - & 54.1 & 3.5 & - \\
+	Retro-Enh~\citep{chen2025advancing} & 14M & Llama-3-8B~\citep{dubey2024llama} & 45.1 & 21.7 & - & - & - & - \\
+	Query-Exp~\citep{chen2025advancing} & 24M & Llama-3-8B~\citep{dubey2024llama} & 51.3 & 23.1 & - & - & - & - \\
+	Res-Div~\citep{chen2025advancing} & 14M & Llama-3-8B~\citep{dubey2024llama} & 53.0 & 23.2 & - & - & - & - \\
+	MetaMath~\citep{tong2024dart} & 0.40M & Mistral-7B~\citep{jiang2023mistral7b} & 76.5 & 29.8 & - & - & - & 5.9 \\
+	ALT-FLDx2~\citep{morishita2024enhancing} & 100K & Llama-3.1-70B~\citep{dubey2024llama} & 83.3 & 24.4 & - & - & - & - \\
+	EIT~\citep{cai2024system} & 15K & Llama-2-70B~\citep{touvron2023llama} & 84.1 & 32.5 & - & - & - & - \\
+	MathScale~\citep{tong2024dart} & 2.0M & Mistral-7B~\citep{jiang2023mistral7b} & 74.8 & 35.2 & - & - & - & - \\
+	Tutor-Amp~\citep{chen2025advancing} & 11M & Llama-3-8B~\citep{dubey2024llama} & 64.4 & 35.9 & - & - & - & - \\
+	
+	MMIQC~\citep{tong2024dart} & 2.3M & Mistral-7B~\citep{jiang2023mistral7b} & 75.4 & 37.4 & - & - & - & 9.4 \\
+	VRT~\citep{tong2024dart} & 0.59M & Mistral-7B~\citep{jiang2023mistral7b} & 82.3 & 38.7 & - & - & - & 8.7 \\
+	KPMath-Plus~\citep{tong2024dart} & 1.6M & Mistral-7B~\citep{jiang2023mistral7b} & 82.1 & 46.8 & - & - & - & - \\
+	Llama-2-70B-Xwin-Math-V1.1~\citep{li2024common} & 1.4M & Llama-2-70B~\citep{touvron2023llama} & 90.2 & 52.5 & - & - & - & 16.3 \\
+	DART-Math-Mistral-7B~\citep{tong2024dart} & 591K & Mistral-7B~\citep{jiang2023mistral7b} & 81.1 & 45.5 & - & - & - & 14.7 \\
+	DART-Math-Llama-3-70B~\citep{tong2024dart} & 591K & Llama-3-70B~\citep{dubey2024llama} & 89.6 & 56.1 & - & - & - & 20.0 \\
+	
+	Rejection Sampling~\citep{li2025fastmcts} & 197K & Qwen2.5-7B~\citep{yang2024qwen25} & 87.1 & 70.0 & - & 10.0 & - & 27.1 \\
+	Evol-Instruct-7B~\citep{luo2023wizardmath} & 905K & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 88.5 & - & 77.4 & 16.7 & - & - \\
+	FastMCTS~\citep{li2025fastmcts} & 288K & Qwen2.5-7B~\citep{yang2024qwen25} & 88.9 & 74.0 & - & 20.0 & - & 27.5 \\
+	KPDDS-7B~\citep{huang2024key} & 800K & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 89.9  & - & 76.0  & 10.0 & - & - \\
+	DeepSeek-R1-Distill-Qwen-7B~\citep{guo2025deepseek} & 800K & Qwen2.5-7B-Instruct~\citep{yang2024qwen25} & 91.7 & - & 91.6 & 43.3 & - & - \\
+	Openmathinstruct-7B~\citep{toshniwal2024openmathinstruct} & 14M & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 92.0  & - & 79.6  & 10.0 & - & - \\
+	NuminaMath~\citep{ye2025limo} & 100K & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 92.9 & - & 81.8 & 20.0 & - & - \\
+	PromptCoT-DS-7B~\citep{zhao2025promptcot} & 115K & DeepSeek-R1-Distill-Qwen-7B~\citep{guo2025deepseek} & 92.6 & - & 93.0  & 60.0 & - & - \\
+	PromptCoT-Qwen-7B~\citep{zhao2025promptcot} & 905K & Qwen2.5-Math-7B~\citep{yang2024qwen25math} & 93.3 & - & 84.0  & 26.7 & - & - \\
+	AceMath-7B-Instruct~\citep{liu2024acemath} & 1.2M & Qwen2-Math-7B-Instruct~\citep{yang2024qwen25math} & 93.7 & 83.1 & - & - & - & 42.2 \\
+	AceMath-72B-Instruct~\citep{liu2024acemath} & 1.2M & Qwen2.5-Math-72B-Instruct~\citep{yang2024qwen25math} & 96.4 & 86.1 & - & - & - & 48.4 \\
+	NuminaMath~\citep{ye2025limo} & 100K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 59.2 & 6.5 & 25.8 & 36.7 \\
+	OpenThoughts~\citep{ye2025limo} & 114K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 80.6 & 50.2 & 42.9 & 56.3 \\
+	Sky-T1-32B-Preview~\citep{team2025novasky} & 17K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 82.4 & 43.3 & 56.8 & - \\
+	Journey Learning~\citep{huang2024o1} & 5K & Qwen2.5-Math-72B~\citep{yang2024qwen25math} & - & - & 87.2 & 43.3 & - & - \\
+	STILL-2~\citep{min2024imitate} & 3.9K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 90.2 & 46.7 & 55.1 & - \\
+	Bespoke-32B~\citep{bespokestratos} & 17K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 93.0 & 63.3 & 58.1 & - \\
+	s1~\citep{muennighoff2025s1} & 1K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 93.0 & 56.7 & 59.6 & - \\
+	DeepSeek-R1-Distill-Qwen-32B~\citep{guo2025deepseek} & 800K & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 94.3 & 72.6 & 62.1 & -  \\
+	LIMO~\citep{ye2025limo} & 817 & Qwen2.5-32B-Instruct~\citep{yang2024qwen25} & - & - & 94.8 & 15.8 & 66.7 & 66.8 \\
+	
+	\midrule
+	\rowcolor{gray!8}\multicolumn{9}{c}{\textit{Deep Reasoning Self-Learning}}\\
+	\midrule
+	DPO~\citep{hwang-etal-2024-self} & 40K & DeepSeek-Math-7B-Base~\citep{shao2024deepseekmath} & 74.8 & 34.9 & - & - & - & - \\
+	ReFT~\citep{hwang-etal-2024-self} & 40K & DeepSeek-Math-7B-Base~\citep{shao2024deepseekmath} & 71.4 & 36.0 & - & - & - & - \\
+	Self-Explore~\citep{hwang-etal-2024-self} & 40K & DeepSeek-Math-7B-Base~\citep{shao2024deepseekmath} & 78.6 & 37.7 & - & - & - & - \\
+	SimPO~\citep{reduce_overthinking_2025} & 10K & Qwen2.5-Math-7B-Instruct~\citep{yang2024qwen25math} & 88.8 & 40.0 & 56.6 & - & - & - \\
+	DPO~\citep{liao2024tpo} & 11K & DeepSeek-Math-7B-Instruct~\citep{shao2024deepseekmath}  & - & 48.7 & - & - & - & - \\
+	TPO~\citep{liao2024tpo} & 11K & DeepSeek-Math-7B-Instruct~\citep{shao2024deepseekmath}  & - & 51.3 & - & - & - & - \\
+	DPO~\citep{liao2024tpo} & 11K & Qwen2-7B-Instruct~\citep{yang2024qwen2}  & - & 54.3 & - & - & - & - \\
+	TPO~\citep{liao2024tpo} & 11K & Qwen2-7B-Instruct~\citep{yang2024qwen2}  & - & 55.5 & - & - & - & - \\
+	MCTS~\citep{chen2024alphamath} & 15K & DeepSeek-Math-7B-Base~\citep{shao2024deepseekmath} & 83.2 & 64.0 & - & - & - & - \\
+	SBS~\citep{chen2024alphamath} & 15K & DeepSeek-Math-7B-Base~\citep{shao2024deepseekmath} & 84.1 & 66.3 & - & - & - & - \\
+	FastMCTS+Branch-DPO~\citep{li2025fastmcts} & 152K & FastMCTS-7B~\citep{li2025fastmcts} & 89.9 & 75.4 & - & 20.0 & - & 29.6 \\
+	
+	\bottomrule
+	\end{tabular}
+	
+	}
+
+	\caption{Performance of various deep reasoning learning methods, sorted primarily by Math or Math-500 scores. ``-'' indicates that the paper did not report this score.}
+	\label{tab:deep-reasoning-learning}
+\end{table*}
+
+\subsubsection{Deep Reasoning Self-Learning}
+\label{sec:deep-reasoning-self-learning}
+While simple imitation can yield strong performance, current models still rely heavily on human annotations or outputs from more advanced models for both imitation and distillation~\citep{lobo2024impact}. To address this limitation, recent research has focused on enabling more advanced reasoning through techniques like self-play and self-learning~\citep{yang-etal-2024-weak,zhang2024openrft,li2025self,qin2025incentivizing}. Specifically, self-learning methods can be classified into two paradigms, differentiated by their sampling strategies:
+
+(1) \textbf{\textit{Self-Learning from Direct Sampling:}}
+The earliest method, STaR~\citep{zelikman2022star}, utilizes In-Context Learning (ICL) to sample deep reasoning results~\citep{shao2023synthetic} and uses the correctness of the final answer as an implicit reward for self-learning~\citep{hoffman2023training,pang2025bolt,pang2024iterative,zhang2025process,wang2024cream,liu-etal-2024-direct}. 
+Further, ReST~\citep{gulcehre2023reinforced} extends this by introducing a Grow-Improve paradigm, where self-generated reasoning is first annotated with rewards and then enhanced via offline RL algorithms. However, these approaches can be fragile, especially when the reward process lacks robustness. Inspired by the Expectation-Maximization (EM) algorithm, \citet{singh2024beyond} propose a method that generates rewards and iteratively optimizes LLMs to achieve the best performance on a validation set, significantly improving robustness. To further strengthen the reward process, a series of work introduce a method to adapt incorrect solutions, training a verifier~\citep{dong2023raft,hosseini2024v} or utilize entropy~\citep{wang2025entropy,zhang2025entropy} to select or refine the reward process and improve self-learning quality.
+(2) \textbf{\textit{Self-Learning from Tree Search:}}
+Early deep learning methods, such as EXIT~\citep{anthony2017thinking}, combined MCTS with deep neural networks for reinforcement learning, iteratively self-training the network to guide the tree search and enhance reasoning. Building on this, CPO~\citep{zhang2024chain} and TPO~\citep{liao2024tpo} align each step of Long CoT reasoning with the corresponding tree search path, using Tree of Thoughts (ToT)~\citep{yao2023tree} preference information to support deeper reasoning~\citep{yang2024react, hwang-etal-2024-self}. \citet{li2025policy} propose Policy-Guided Tree Search (PGTS), integrating RL with structured tree exploration for more efficient navigation of reasoning paths. Further developments, such as AlphaMath~\citep{chen2024alphamath}, AlphaLLM-CPL~\citep{wang2024towards}, and TongGeometry~\citep{zhang2024proposing}, refine MCTS behavior through stepwise trajectory pair extraction and curriculum preference learning, boosting LLM reasoning abilities~\citep{puerto2024fine, li2025enhancing,xi2024training}.
+
+\begin{TakeawayBox}{Takeaways: Imitation \& Self-Learning}
+    \begin{itemize}[left=2pt,topsep=1pt,itemsep=2pt, parsep=1pt]
+        \item Imitating deep reasoning from advanced RLLMs, and scaling-augmented methods like MCTS can help models learn complex reasoning patterns with fewer samples.
+        \item Self-learning techniques, including reinforcement learning and tree search, allow RLLMs to enhance their reasoning abilities over time.
+        \item The combination of imitation from advanced RLLMs and self-learning techniques strengthens RLLM reasoning, leading to strong performance on complex tasks.
+    \end{itemize}
+\end{TakeawayBox}

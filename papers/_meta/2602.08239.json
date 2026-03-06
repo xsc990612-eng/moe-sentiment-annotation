@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2602.08239",
+  "title": "Linearization Explains Fine-Tuning in Large Language Models",
+  "authors": ["Zahra Rahimi Afzal", "Tara Esmaeilbeig", "Mojtaba Soltanalian", "Mesrob I. Ohannessian"],
+  "abstract": "Parameter-Efficient Fine-Tuning (PEFT) is a popular class of techniques that strive to adapt large models in a scalable and resource-efficient manner. Yet, the mechanisms underlying their training performance and generalization remain underexplored.",
+  "score": 4,
+  "source_term": "QLoRA efficient LLM fine-tuning",
+  "direction": "llm-efficient-finetuning",
+  "published": "2026-02-09",
+  "venue": "arXiv preprint",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

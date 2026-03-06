@@ -1,0 +1,324 @@
+\subsection{Experimental Setups} 
+\subsubsection{Base Models} 
+We utilized the llama-series LLM as base models in our primary experiment, while also incorporating BioMistral~\cite{labrak2024biomistral} as the backend of the Question Generation Agent for building the preference dataset and fine-tuning the question generator. 
+We adopted GPT-4o as the backend of the Answer Generation Agent. 
+
+\smallskip
+\subsubsection{Baselines} We conducted a comprehensive evaluation of various open-source models, including LLaMA-2~\cite{touvron2023llama}, LLaMA-3~\cite{llama3_1}, Mistral~\cite{jiang2023mistral}, GLM-4~\cite{glm2024chatglm}, Qwen2.5~\cite{yang2024qwen2}, and Gemma\cite{team2024gemma}, Deepseek~\cite{bi2024deepseek}, as well as proprietary models like GPT-4\cite{achiam2023gpt} (with MedPrompt~\cite{nori2023can,nori2023capabilities}), and Med-PaLM~\cite{Med-Palm-2}. In particular, we focused on models specifically trained for the biomedical domain, such as BioMistral~\cite{labrak2024biomistral}, PMC-LLaMA~\cite{wu2024pmc}, HEAL~\cite{HEAL}, KAILIN~\cite{cai2025knowledge} (with Qwen2.5, GLM-4, and LLama-3 as backend), and MMedLM~\cite{MMed_LM}, to demonstrate the effectiveness. 
+
+\smallskip
+\subsubsection{Evaluation Benchmarks and Protocols} 
+We conduct a comprehensive evaluation using a suite of benchmark subsets derived from PubMedQA~\cite{jin2019pubmedqa}.
+We design a multi-dimensional evaluation protocol that probes complementary aspects of biomedical QA capability, including overall accuracy, temporal generalization, subdisciplinary robustness, reasoning sensitivity, and data scaling behavior.
+Specifically, we first evaluate all models on the PubMedQA-Full benchmark, which consists of expert-annotated question–answer pairs grounded in biomedical literature and serves as the primary indicator of end-to-end QA performance. To assess robustness under biomedical knowledge evolution, we further construct chronological benchmarks (PubMedQA-Chrono) by partitioning the PQA-L subset into eight time-based slices according to publication periods, enabling evaluation across distinct biomedical eras.
+
+To examine cross-domain generalization, we derive subdisciplinary benchmarks (PubMedQA-MeSH) by grouping samples according to their dominant Medical Subject Headings~\cite{mesh} (MeSH) terms, resulting in six overlapping subsets that reflect major biomedical research areas. 
+In addition, following prior work, we distinguish between reasoning-required and question-only inference settings, forming a reasoning-oriented benchmark that isolates the contribution of contextual understanding and biomedical reasoning.
+
+Together, these benchmark settings provide a controlled yet comprehensive evaluation suite, allowing us to systematically analyze the effectiveness and robustness of the proposed m-KAILIN framework across multiple dimensions of biomedical question answering.
+
+\smallskip
+\subsubsection{Platform Information} 
+Each experiment, either utilizing the API query or performed on an Ubuntu 18.04.6 LTS system featuring an AMD EPYC 7742 processor and eight Cambricon MLU-590B, was carried out within a Python 3.11.0 environment using PyTorch 2.1.1.
+
+
+\begin{figure}[!t]
+    \centering
+\subfloat[LLMs of fewer than 13B parameters]{
+\includegraphics[width=0.55\textwidth]{Fig/main_exp_1_new_2.pdf}}
+        \label{fig:sub1}
+\hfill
+\subfloat[LLMs of more than 70B parameters]{
+\includegraphics[width=0.4\textwidth]{Fig/main_exp_2_new_2.pdf}
+    \label{fig:sub2}}
+\caption{Evaluations (accuracy (\%)) for PubMedQA~\cite{jin2019pubmedqa} problems on our models compared to other open-source models, closed-source models, and domain-specific models. Models marked with * indicate domain-specific biomedical models. The \# symbol denotes closed-source models.}
+\label{main_exp}
+\end{figure}
+
+\subsection{Main Results and Analysis} \label{exp-main}
+As illustrated in Figure~\ref{main_exp}, we benchmarked m-KAILIN and various baseline models across two parameter scales: models with fewer than 13B parameters and those with 70B parameters or greater. 
+A clear positive correlation exists between model size and performance: models with over 70B parameters generally surpass smaller models in accuracy. 
+However, our results reveal that the application of m-KAILIN narrows this gap, allowing smaller models to achieve competitive performance. 
+Notably, m-KAILIN-LLaMA-3 (8B) nearly matches or outperforms several larger domain-specific models, underscoring the potential of architectural and training innovations to offset limitations in model scale partially.
+The key driver is the MeSH-based knowledge hierarchy similarity evaluation integrated within Question Evaluation Agent, which substantially enhances a model's ability to comprehend and reason about the complex terminologies and conceptual structures of biomedical texts. 
+This demonstrates the effectiveness of our method in adapting smaller, general-purpose models to specialized domains—a critical advantage given the rapid iteration cycles in large model development.
+In the large-model group, m-KAILIN significantly boosts the performance of LLaMA-3-70B, enabling it to outperform powerful closed-source systems such as GPT-4 with MedPrompt and Med-PaLM-2, despite their larger parameter counts. This suggests that, while increasing model size typically yields better results, targeted preference alignment using knowledge hierarchy evaluation can enable smaller or open-source models to close the gap or even exceed the performance of much larger models, thus offering substantial efficiency and accessibility benefits.
+In summary, the m-KAILIN framework enables both small and large general-purpose models to achieve state-of-the-art performance on domain-specific biomedical tasks.
+These experimental results also validate the feasibility of leveraging the m-KAILIN framework to automatically extract high-quality training data from raw textual sources.
+
+
+
+\subsection{Ablation Studies of each Technical Component} \label{exp-ablation}
+The main motivation of this ablation study is to systematically dissect the contributions of each key component in our proposed multi-agent framework for biomedical corpus construction. 
+Specifically, we aim to understand how multi-agent diversity (in question generation), domain-specific retrieval, and knowledge-aware evaluation impact the quality of the generated datasets and the downstream performance of LLMs.
+
+
+\begin{figure}[!h]
+    \centering
+\includegraphics[width=0.45\linewidth]{Fig/agent_backend_ablation.pdf}
+    \caption{Ablation study on the question generation agent backend. Comparison between using two identical general-purpose agents (Same Agent Backend) and combining a general-purpose agent with a domain-specific agent (Distinct Agent Backend).}
+    \label{fig:abl-dis}
+\end{figure}
+
+\subsubsection{Ablation Study on Question Generation Agent}
+We examine whether leveraging heterogeneous agents for question generation—namely, combining one general-purpose and one domain-specific agent (Distinct Agent Backend)—offers advantages over using two identical, general-purpose question generation agents (Same Agent Backend). The rationale is that agent diversity may enhance the richness and coverage of generated questions by introducing complementary knowledge and styles.
+
+As shown in Figure~\ref{fig:abl-dis}, across all evaluated LLMs, the Distinct Agent Backend consistently outperforms the Same Agent Backend. For example, LLaMA-3-8B achieves 81.3\% accuracy with the distinct setup, compared to 80.8\% with identical agents; similar trends are observed for GLM4-9B, Qwen2.5-7B, and Deepseek-llm-7B. This demonstrates that combining a general and a domain-specific QG agent leads to more diverse and higher-quality question-answer pairs, thereby enhancing downstream QA performance. The results suggest that agent heterogeneity is a key driver for generating a richer and more challenging biomedical corpus.
+
+\begin{figure}[!h]
+    \centering
+\includegraphics[width=0.45\linewidth]{Fig/ablation_pubmedqa.pdf}
+    \caption{Evaluations of the overall experimental results of the ablation study. The reasoning-required and question-only are both inference settings in PubMedQA study.}
+    \label{table_exp_ablation}
+\end{figure}
+
+\subsubsection{Ablation Study on  Context Retrieval Agent and Question Evaluation Agent}
+
+To further investigate the roles of domain-specific knowledge and retrieval in our framework, we conduct ablation experiments focusing on the evaluation and retrieval agents. Specifically, we consider two ablation scenarios:
+
+\begin{itemize}
+    \item w/o \textbf{MeSH}: The evaluation agent does not utilize the MeSH-based knowledge hierarchy; instead, it directly employs a general-purpose LLM for evaluation without hierarchical biomedical guidance.
+    \item w/o \textbf{Embedding}: The retrieval agent does not use a domain-adapted embedding model; instead, it relies on a general model such as BERT without further fine-tuning on biomedical data.
+\end{itemize}
+
+Figure~\ref{table_exp_ablation} shows the performance across different configurations. Removing MeSH (w/o MeSH) leads to a substantial decrease in accuracy, especially in the reasoning-required setting. 
+This suggests that biomedical hierarchical knowledge—provided by MeSH—is crucial for the evaluation agent to accurately judge the relevance and quality of context-question pairs. Without this structured guidance, the general LLM struggles to evaluate biomedical content effectively, resulting in lower overall performance.
+In the w/o Embedding setting, where the retrieval agent uses general-purpose BERT embeddings instead of a fine-tuned, domain-specific model, performance also drops.
+This indicates that domain-adapted embeddings significantly enhance the retrieval of relevant biomedical contexts. General embeddings may miss domain-specific nuances, leading to suboptimal context selection and thereby affecting downstream QA accuracy.
+Notably, when both MeSH and domain-adapted embedding are removed (w/o Both), there is a pronounced performance degradation (64.8\% in reasoning-required, 43\% in question-only), confirming that both hierarchical knowledge in evaluation and domain adaptation in retrieval play complementary, essential roles.
+Overall, these results demonstrate that integrating domain-specific components—both in evaluation and retrieval—is vital for constructing a high-quality biomedical corpus and maximizing LLM downstream performance.
+
+
+
+
+
+\subsection{Hyperparameter Experiment}
+In the m-KAILIN framework, the number of retrieved documents in context, Top-$k$, is a highly influential parameter. 
+This parameter directly impacts the balance between the comprehensiveness, richness of context information, and the upper limit of contextual understanding of models. 
+We conducted hyperparameter experiments to study the effect of retrieving different numbers of $k$ documents as context on model performance. 
+As shown in Figure \ref{hyperparam_exp}, the model exhibited the best performance when $k$ was set to 4. 
+This optimal $k$ allows the model to gain a more comprehensive understanding of the overall information relevant to the question in the biomedical domain, improve alignment, and reduce noise. 
+We use this optimal setting for each of the experiments.
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.5cm,              % 宽度
+    height=4cm,             % 高度，正方形
+    grid=major,
+    xlabel={$k$ (Retrieval Number)},
+    ylabel={Accuracy (\%)},
+    ymin=68, ymax=74,
+    xmin=1, xmax=9,
+    xtick={2,4,6,8},
+    ytick={68,69,70,71,72,73,74},
+    legend style={at={(0.8,0.3)},anchor=north, font=\small},
+    every axis plot/.append style={thick,mark=*}
+    ]
+    \addplot[
+      color=blue
+    ] coordinates {
+      (2, 69.4)
+      (4, 72.8)
+      (6, 72.7)
+      (8, 72.4)
+    };
+    \addlegendentry{Accuracy}
+  \end{axis}
+\end{tikzpicture}
+\caption {Evaluation(accuracy(\%)) on PubMedQA using continuous pre-training datasets of retrieving different Top-$k$ documents.}
+% \vspace{-0.6cm}
+\label{hyperparam_exp}
+\end{figure}
+
+\begin{figure*}[!h]
+  \includegraphics[width=\linewidth]{Fig/case_study.pdf}
+  \caption {A case study comparing the generated questions under different experimental settings in the ablation study.}
+  % \vspace{-0.6cm}
+\label{case_study}
+\end{figure*}
+
+\subsection{Case Study of Generated Corpus}
+From the specific cases illustrated in Figure~\ref{case_study}, it is evident that the model can recognize "activity" in relation to papain's function as an enzyme, demonstrating a general understanding facilitated by domain cues. However, without comprehensive and structured biomedical knowledge, the model still exhibits limitations in generating integrative questions that require a deeper or more holistic perspective.
+Performance differences under the question-only inference setting further highlight these shortcomings. In particular, when the embedding model is not fine-tuned on biomedical data (i.e., using a general-purpose embedding), the model struggles to capture question-specific nuances, resulting in significantly reduced performance when relevant context is unavailable.
+Our case analysis also reveals the pivotal role of the MeSH-based knowledge hierarchy. When MeSH guidance is present, the model is able to correctly interpret papain as a "proteolytic enzyme" within the broader biomedical context. However, the absence of fine-grained, domain-specific knowledge—especially when leveraging only general LLMs or embeddings—leads to missed opportunities in question generation, such as failing to inquire about detailed aspects like enzyme activity or dimerization.
+These findings underscore the necessity of integrating both structured biomedical ontologies (e.g., MeSH) and domain-adapted retrieval mechanisms in our multi-agent framework. Only through this combination can the model attain both the breadth and depth required for high-quality, knowledge-rich biomedical question generation and evaluation.
+
+
+
+
+
+
+\subsection{Scaling Law of Dataset Distillation} 
+
+We conducted experiments using datasets of varying scales for continuous pre-training, followed by supervised fine-tuning under consistent experimental settings, to evaluate the impact of different data volumes on model performance. 
+In this study, we selected the Llama-3-8B and Llama-3-70B models as base models, to verify the impact of varying dataset scales on models of different sizes. 
+
+\begin{figure}[!h]
+\centering
+  % \includegraphics[width=0.85\linewidth]{Fig/incremental_exp_new_2.pdf}
+  % \caption {Evaluation(accuracy(\%)) of Llama-3-8B and Llama-3-70B on PubMedQA using datasets of varying scales, from 20,000 (20K) to 100,000 (100K).}
+  % % \vspace{-0.6cm}
+  \begin{tikzpicture}
+  \begin{axis}[
+    width=10.5cm,              % 宽度
+    height=4cm, 
+    grid=major,
+    xlabel={Scale ($\times10^3$)},
+    ylabel={Accuracy (\%)},
+    xtick={20,30,40,50,60,70,80,90,100},
+    ymin=74, ymax=84,
+    ytick={72,74,76,78,80,82,84},
+    legend style={at={(0.5,1.05)},anchor=south, font=\small},
+    % xlabel style={font=\small}
+    tick label style={font=\small},
+    every axis plot/.append style={thick, mark=*},
+    cycle list name=color list,
+  ]
+    % m-KAILIN(LLaMA-3-8B)
+    \addplot[color=blue,mark=*] coordinates {
+      (20,78.1)
+      (80,81.2)
+      (100,82.5)
+    };
+    \addlegendentry{m-KAILIN-LLaMA-3 (8B)}
+
+    % m-KAILIN(LLaMA-3-70B)
+    \addplot[color=red,mark=square*] coordinates {
+      (20,74.4)
+      (40,75.5)
+      (60,78.3)
+      (80,79.9)
+      (100,81.1)
+    };
+    \addlegendentry{m-KAILIN-LLaMA-3  (70B)}
+  \end{axis}
+\end{tikzpicture}
+\caption {Evaluation (accuracy(\%)) of Llama-3-8B and Llama-3-70B on PubMedQA using datasets of varying scales, from 20,000 (20$\times10^3$) to 100,000 (100$\times10^3$).}
+\label{incremental_dataset_exp}
+\end{figure}
+
+% We established experimental groups with dataset scales of 20K, 40K, 60K, 80K, and 100K samples for the former, and 20K, 80K, and 100K samples for the latter.
+As shown in Figure \ref{incremental_dataset_exp}, we observed that the larger LLaMA-3-70B model demonstrates overall better performance compared to the smaller LLaMA-3-8B model. 
+We attributed this advantage to its larger parameter scale, which provides superior feature capture and generalization capabilities.
+% As shown in Figure \ref{incremental_dataset_exp}, the larger LLaMA-3-70B model, due to its superior feature-capturing capability and generalization ability, demonstrated an overall better performance than the smaller LLaMA-3-8B. 
+% On datasets of varying sizes, both models showed a trend of performance improvement as the dataset size increased. 
+% The larger datasets distilled by KAILIN are more capable of approximating the overall distribution of the original dataset. 
+We also observed that on datasets of varying sizes, both models showed a trend of performance improvement as the dataset size increased. 
+The underlying driver is that larger datasets distilled by m-KAILIN are better able to represent a broader range of biomedical knowledge due to a greater number of documents being comprehensively analyzed.
+% approximate the overall distribution of the raw dataset. 
+This phenomenon indicates that the m-KAILIN framework indeed produces higher-quality datasets when distilling larger-scale datasets. 
+Moreover, we found that while smaller models may not outperform larger models, they seem to benefit more from progressively larger distilled datasets. 
+We attribute this phenomenon to the degree of alignment between task complexity and model scale. 
+This phenomenon indicates that larger models, due to potential knowledge redundancy, may gain less from incremental datasets on a specific task.
+
+
+
+
+
+
+
+% \begin{figure*}[!t]
+%   \includegraphics[width=\linewidth]{Fig/hyperparam_exp.pdf}
+%   \caption {Evaluation(accuracy(\%)) on PubMedQA using continuous pre-training datasets of retrieving different Top-$k$ documents.}
+% \label{hyperparam_exp}
+% % \vspace{-0.6cm}
+% \end{figure*}
+
+\begin{figure*}[!t]
+  % \centering
+  \begin{minipage}{0.7\textwidth} 
+    % \centering
+    \includegraphics[width=\textwidth]{Fig/time_span_exp_new.pdf} 
+  \end{minipage}%
+  \begin{minipage}{0.3\textwidth} 
+    % \centering
+    \scriptsize 
+    \renewcommand{\arraystretch}{1.7} 
+    \begin{tikzpicture}
+    \pie[text=legend,
+         radius=1.6,
+         sum=auto,
+         after number = \%,
+         color={cb1, cb2, cb3, cb4, cb5, cb6, cb7, cb8}]
+      {9.6/1989-2000,
+       12.2/2001-2004,
+       11.9/2005-2007,
+       11.9/2008-2009,
+       9.6/2010-2011,
+       14.8/2012-2013,
+       15.0/2014-2015,
+       9.2/2016-2017}
+  \end{tikzpicture}
+  % \caption{Proportion of Time Spans}
+  \end{minipage}
+  \caption{Evaluations (accuracy (\%)) for different chronological subsets of problems in PubMedQA PQA-L on our models compared to other representative models.}
+  \vspace{-0.6cm}
+  \label{time_span_exp}
+\end{figure*}
+
+\begin{figure*}[!t]
+  % \centering
+  \begin{minipage}{0.70\textwidth} 
+  % \raggedright
+    \includegraphics[width=\textwidth]{Fig/topic_exp_new.pdf} 
+  \end{minipage}%
+  \begin{minipage}{0.23\textwidth} 
+    % \centering
+    \scriptsize 
+    \begin{tikzpicture}[xshift=-3.25cm]
+      \pie[
+        text=legend,
+        radius=1.45,
+        sum=auto,
+        after number=,
+        color={cb1, cb2}
+      ]{
+        785/Female,
+        703/Male
+      };
+\end{tikzpicture}
+  % Age Distribution (bottom)
+  \begin{tikzpicture}[yshift=-3.25cm]
+    \pie[
+      text=legend,
+      radius=1.45,
+      sum=auto,
+      after number=,
+      color={cb3, cb4, cb5, cb6}
+    ]{
+      542/Middle Aged,
+      414/Aged,
+      492/Adult,
+      204/Adolescent
+    };
+  \end{tikzpicture}
+
+  \end{minipage}
+  \caption{Evaluations (accuracy (\%)) for different MeSH term subsets problems in PubMedQA PQA-L on our models compared to other representative models.}
+  \label{topic_exp}
+\end{figure*}
+
+
+\subsection{Robustness toward Different Question Groups}
+Our robustness experiments investigate how well the m-KAILIN framework generalizes across different temporal spans and biomedical subdisciplines, reflecting real-world application scenarios that challenge LLMs with both chronological and disciplinary diversity.
+
+
+
+
+\subsubsection{Robustness Under Chronological Question}
+As shown in Figure~\ref{time_span_exp}, our agentic framework, especially when combined with MeSH-based evaluation, enables models to maintain consistently high accuracy across documents published at different time periods. 
+Compared to strong biomedical baselines such as MMedLM, models distilled with m-KAILIN demonstrate significantly greater robustness to temporal shifts. This improvement stems from two key innovations: (1) the multi-agent setup, which incorporates diverse perspectives during corpus construction, and (2) the MeSH-guided evaluation agent, which provides structured biomedical context, allowing the model to better understand and adapt to evolving domain knowledge over time. 
+Notably, larger models exhibit even greater temporal robustness, likely due to their increased capacity to absorb and generalize from temporally diverse data curated by our framework.
+
+
+
+\subsubsection{Robustness Under Subdisciplinary Question}
+We conduct evaluation on subdisciplinary slices based on major MeSH terms (Figure~\ref{topic_exp}).
+The results show that m-KAILIN-trained models outperform their peers across various biomedical topics and demographics. 
+This robustness stems from our MeSH-based knowledge-driven design, which leverages MeSH hierarchies during both retrieval and evaluation. 
+This design ensures comprehensive coverage and nuanced understanding across biomedical subfields. 
+The evaluation agent’s use of MeSH facilitates more relevant and context-aware question-answer generation, systematically exposing the model to the breadth of the biomedical literature's structure. 
+% Some variability across demographic terms highlights ongoing challenges. 
+Finally, the overall trend affirms the effectiveness of our approach in producing models well-adapted to the complex, hierarchical landscape of biomedical knowledge.

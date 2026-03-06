@@ -1,0 +1,22 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{booktabs}
+\begin{table}[tp!]
+\centering
+\resizebox{1.0\linewidth}{!}{%
+\begin{tabular}{@{}p{0.19\linewidth}l|l@{}}
+% \begin{tabular}{@{}ll|l@{}}
+\toprule
+Models   & \begin{tabular}[c]{@{}l@{}}Topic Words\\ (on Short Text)\end{tabular}                                                                                         & \begin{tabular}[c]{@{}l@{}}Topic Words\\ (on GPT-2 Long Text)\end{tabular}                                                                    
+                                            \\ \midrule
+LDA      & \begin{tabular}[c]{@{}l@{}}application window load open test\\ linq oracle sql query table\\ matlab update image value field\end{tabular}                     & \begin{tabular}[c]{@{}l@{}}application spring api java library\\ database query table sql oracle\\ matlab image number size color\end{tabular}      \\ \midrule
+CLNTM    & \begin{tabular}[c]{@{}l@{}}pl sql outer procedure join\\ pl sql script mark os\\ script pl sql linqtosql not\end{tabular}                                     & \begin{tabular}[c]{@{}l@{}}clause join query hql desc\\ ipad usb iphone icloud player\\ maven tomcat npm gradle restful\end{tabular}                \\ \midrule
+CTM      & \begin{tabular}[c]{@{}l@{}}good best framework way web\\ scala class method java object\\ mac os osx run application\end{tabular}                             & \begin{tabular}[c]{@{}l@{}}bash script shell command path\\ svn repository git subversion branch\\ sql database query oracle statement\end{tabular} \\ \midrule
+BTM      & \begin{tabular}[c]{@{}l@{}}use file visual excel studio\\ use file magento drupal hibernate\\ use magento file oracle way\end{tabular}                        & \multicolumn{1}{c}{-}                                                                                                                               \\ \midrule
+GraphBTM & \begin{tabular}[c]{@{}l@{}}example axis applescript log properly\\ derive hold partition line spreadsheet\\ applescript parent hold example axis\end{tabular} & \multicolumn{1}{c}{-}                                                                                                                               \\ \midrule
+NQTM     & \begin{tabular}[c]{@{}l@{}}custom bit lambda depth map\\ specific crash dead svn handling\\ use file excel wordpress magento\end{tabular}                     & \multicolumn{1}{c}{-}                                                                                                                               \\ \midrule
+    LCSNTM      & \multicolumn{1}{c|}{-}                                                                                                                                         & \begin{tabular}[c]{@{}l@{}}oracle database sql store procedure\\ bash script command line shell \\ ajax apache request rewrite jquery\end{tabular}  \\ \bottomrule
+\end{tabular}}
+\caption{Topic words examples under k = 20.}
+\label{tab:qualitative}
+\vspace{-2mm}
+\end{table}

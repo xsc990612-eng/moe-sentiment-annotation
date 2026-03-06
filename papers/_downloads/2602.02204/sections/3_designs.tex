@@ -1,0 +1,97 @@
+
+
+
+\section{\name{} Designs}
+
+\name{} is a disaggregated serving system for any-to-any multimodal models that enables efficient, scalable inference across heterogeneous model components. In this section, we introduce the designs of our \name{} system: \S~\ref{subsec:overview} provides an architectural overview of the \name{} system; \S~\ref{subsec:abstraction} describes the stage abstraction interface for any-to-any model programming; \S~\ref{subsec:execution} explains the stage execution pipeline and diffusion model integration; \S~\ref{subsec:transfer} presents the data transfer mechanism for stage disaggregation; and \S~\ref{subsec:hardware} discusses the hardware support.
+%Section~\ref{subsec:diffusion} discusses optimizations for diffusion model integration;
+
+% We propose \name{}, a general and efficient serving system for omni-modal models, featuring a stage abstraction frontend and stage execution backend. Unlike existing LLM serving frameworks that operate on a single AR decoding or DiT denoising stage, \name{} supports complex MLLM architectures by introducing the concept of a \emph{stage graph}. In \name{}, users decompose an MLLM into multiple stages and explicitly define the pipeline as a stage graph, where nodes represent model stages (e.g., AR or DiT), and edges correspond to user-defined functions that transform and route intermediate data to subsequent stages. Given this stage graph specification, \name{} delivers efficient serving for omni-modal models by leveraging a disaggregated stage-execution backend that optimizes execution and resource utilization across stages.
+
+\subsection{Overview}
+\label{subsec:overview}
+
+Figure~\ref{fig:omni arch} illustrates an overview of \name{}.
+We show the backend architecture of \name{} in Figure~\ref{fig:omni arch}(a). On the backend, an orchestrator manages the execution of stages and schedules incoming requests. Each stage is served by an independent execution engine, enabling independent stage scaling, resource allocation, and intra-stage request batching. During inference, the model runner iteratively takes batched requests, applies the corresponding \textit{preprocess} function on each scheduled request, and executes one batched forward step for each iteration. A unified connector then transfers intermediate data between stages, enabling fully disaggregated execution across the entire pipeline.
+
+Figure~\ref{fig:omni arch}(b) presents the stage abstraction exposed to model developers: each component of an any-to-any model (e.g., LLM and DiT) is implemented as an independent stage equipped with a customized \textit{preprocess} function and a batched \textit{forward} function. The \textit{preprocess} function enables developers to modify stage inputs with additional data produced by preceding stages. From the endpoint users’ perspective (Figure~\ref{fig:omni arch}(c)), \name{} exposes runtime configurations, including parallelism strategies and memory budgets for different stages, allowing users to tune performance and resource usage without changing model code.
+
+
+
+\subsection{Stage Abstraction}
+\label{subsec:abstraction}
+
+\name{} provides a flexible and easy-to-use frontend interface for any-to-any model programming, as illustrated by the template in Figure~\ref{fig:omni arch}(b). In this system, users define any-to-any models as a \textit{stage graph}, where nodes represent model stages and edges represent stage-transfer functions. This allows for the decomposition of complex architectures (i.e., autoregressive LLMs, DiTs, or CNN modules) into distinct stages.\footnote{Multimodal encoders can be treated either as a separate stage or as part of the LLM stage.}
+Specifically, for each AR stage, users implement a \textit{preprocess} function to modify stage inputs and a \textit{forward} function in the same step-centric manner as in existing LLM serving systems, enabling batched execution within the stage. To manage data flow between these stages, users define stage-transfer functions that control how query states and intermediate data are transformed during transitions. By combining these stage execution and transfer definitions, the stage graph encapsulates the full execution pipeline of the any-to-any model.
+
+
+
+We show an example of implementing the Qwen2.5-Omni model using \name{} in Figure~\ref{fig:omni model}. As we discussed in Section~\ref{subsec:mllm}, Qwen2.5-Omni includes three stages: (i) an LLM Thinker for text generation, (ii) an LLM Talker for audio code generation, and (iii) a DiT Vocoder for waveform synthesis. The model takes multimodal inputs, where dedicated encoders transform audio, image, and video into embeddings that are concatenated with the textual inputs. These inputs are first fed into the Thinker LLM to produce textual outputs and corresponding hidden states. Next, the Talker stage receives the Thinker outputs and concatenates the Thinker hidden states and multimodal embeddings with the Talker input embeddings. The Talker LLM then autoregressively generates codec tokens, repeatedly concatenating the Thinker hidden states at each decoding step. Finally, the generated codec sequence is passed to the Vocoder, which produces audio waveforms via DiT denoising.
+
+\begin{figure}[!t]
+	\setlength{\abovecaptionskip}{0.1cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/omni_example.pdf}
+	\caption{An example implementation of Qwen2.5-Omni (i.e., stage graph and workflow for the model). Qwen3-Omni is similar.}
+	\label{fig:omni model}
+	\vspace{-2mm}
+\end{figure}
+
+Under the stage paradigm of \name{}, users implement three types of functions: (i) the \textit{forward} function for each model stage (e.g., \texttt{thinker\_forward}, \texttt{talker\_forward}, \texttt{dit\_decode}); (ii) \textit{preprocess} functions that construct stage inputs (e.g., \texttt{mm\_encode} to obtain multimodal embeddings and concatenate them with Thinker inputs\footnote{In this example, we regard the multimodal encoder as a part of the Thinker stage, follow the implementation of vLLM.}; and \texttt{process\_input} to concatenate Thinker hidden states with Talker input embeddings, and is called in each decode iteration); and (iii) stage-transfer functions between stages (e.g., \texttt{Thinker2Talker} and \texttt{Talker2Vocoder}, they are only called once). In typical use, users define the \textit{forward} and \textit{preprocess} logic for each node, construct a stage graph, and assign transfer functions to the edges. In this way, \name{} decouples any-to-any models into modular stages while still fully exploiting the performance optimizations of underlying serving engines, allowing users to benefit from efficient resource utilization without manually handling batching or scheduling logic.
+%\pq{TODO: discuss other models?}
+
+\subsection{Stage Execution}
+\label{subsec:execution}
+
+Given a stage graph and user-specified runtime configurations, \name{} first initializes a set of execution engines, where each engine hosts a single model component, loads the corresponding model parameters, and starts serving according to the configured parallelism policy and memory budget. An orchestrator process is then launched to manage request routing and data exchange across stages.
+
+
+As each stage runs on an independent engine, \name{} can naturally disaggregate execution across different stages from the complex any-to-any model structures. Engines can be configured with different parameters and accelerator resources according to the characteristics and demands of each underlying model stage. For example, in the three-stage Qwen3-Omni pipeline, the Thinker model is the largest (30B), so more accelerator memory can be allocated to the Thinker stage; the Talker model is smaller but more compute-intensive, so it can be assigned less memory but higher parallelism and more accelerators. Each engine can also enable standard serving optimizations such as chunked prefill~\cite{Sarathi} and runtime execution-graph compilation, inheriting the performance benefits of LLM serving systems.
+
+\stitle{AR stage support}
+We use the vLLM~\cite{vllm} engine for serving AR stages.
+For each engine, batching scheduling, KV-cache management, and model execution are handled independently by its own scheduler, KV manager, and model runner. The model runner implements the logic for executing the customized preprocess function for each request, which enables flexible composition of multi-stage models. Specifically, we introduce a predefined dictionary for storing intermediate per-request data that users can access and update on both the transform functions and the preprocess functions. The preprocess function is invoked at every iteration, since some stages need to combine outputs from previous stages with the current forward inputs at each decoding step (e.g., Talker stage for Qwen-Omni). The output processor is responsible for applying the transform function, storing the resulting data in CPU memory, and then transferring it to the device that hosts the next stage.
+
+
+\stitle{DiT stage support}
+\name{} integrates a dedicated diffusion engine seamlessly into its multi-stage pipeline architecture.\footnote{Could implement other generation stages within this engine.} By treating the diffusion process as a distinct node within the stage graph, the system extends its core disaggregated serving principles to diffusion workflows, ensuring efficient inference for audio, image, and video generation tasks. To maximize throughput and reduce latency, the engine implements a suite of optimization techniques, including advanced attention mechanisms (flash attention~\cite{dao2022flashattention}, SAGE attention~\cite{zhang2024sageattention}, and TurboAttention~\cite{kang2025turboattention}), caching strategies for the iterative denoising process (TeaCache~\cite{teacache}, cache-dit~\cite{cache-dit}), and parallelization approaches such as RingAttention-based context parallelism~\cite{ring} and Ulysses sequence parallelism. These optimizations enable \name{} to serve diffusion models with improved throughput and reduced latency compared to baseline implementations.
+
+Ultimately, the diffusion engine empowers \name{} to support a wide range of state-of-the-art diffusion models, including text-to-image generation (Z-Image~\cite{Z-Image}, Qwen-Image~\cite{Qwen-Image}, Flux~\cite{FLUX.1}), image editing tools (Qwen-Image-Edit~\cite{Qwen-Image}, LongCat-Image-Edit~\cite{LongCat-Image}), and video generation variants (Wan2.2 variants~\cite{wan}, HunyuanVideo~\cite{Hunyuanvideo}).
+
+
+% \pq{TODO: discuss the orchestrator?}
+% The orchestrator manage the stage for each request. 
+
+
+\textbf{Streaming stage output.}
+In multi-stage pipeline execution, some downstream stages do not require complete outputs from their preceding stages to begin computation. In the Qwen-Omni pipeline, for example, the Vocoder can start processing audio generation as soon as the Talker produces initial tokens, rather than waiting for the entire sequence to be completed. To support this pattern, \name{} implements streaming stage output, where intermediate results are transferred to downstream stages incrementally as they become available. The output processor asynchronously streams partial outputs, such as newly generated tokens or embeddings, to the next stage while the upstream stage continues execution. By enabling overlapped execution across stages, streaming stage output reduces time-to-first-token (TTFT) for the final output and supports streaming responses to users without requiring stages to be tightly synchronized.
+
+\subsection{Disaggregated Data Transfer}
+\label{subsec:transfer}
+
+\begin{figure}[!t]
+	% \setlength{\abovecaptionskip}{0.1cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/omni_connector.pdf}
+	\caption{Disaggregated data transfer with unified connector.}
+	\label{fig:omni connector}
+	\vspace{-2mm}
+\end{figure}
+
+\name{} supports disaggregated data transfer through a \textit{unified connector} interface that decouples transport from model logic. Inspired by vLLM’s KV cache transfer mechanisms for prefill–decode disaggregation, \name{} generalizes the connector interface to handle a broader range of data objects, including embeddings, hidden states, and audio or image tensors. This unified connector layer is responsible for data movement between stages, enabling full disaggregation of components such as encoders, prefill, decode, and modality-specific generators. 
+
+The unified connector is responsible for transferring data between model stages. For single-node deployments, it provides low-latency transfer by using inline control queues for small payloads and system shared memory for larger ones. In distributed multi-node settings, we leverage Ray~\cite{ray} to orchestrate cross-node execution. A Mooncake-based connector~\cite{mooncake} complements this by enabling TCP- or RDMA-based transport, allowing stages on different servers to exchange data via a common \textsf{put}/\textsf{get} interface while passing only lightweight metadata through the control plane. By separating stage execution from data transport and allowing per-edge connector setting, \name{} flexibly supports heterogeneous deployment topologies and scales any-to-any pipelines across nodes without changing the programming model.
+
+
+The unified connector also handles intra-stage transfers, including KV cache between prefill and decode and multimodal (MM) cache between encoder and prefill. This design remains compatible with existing EPD (encode–prefill–decode) disaggregation~\cite{epd}.
+
+
+% \subsection{Diffusion Support}
+% \label{subsec:diffusion}
+
+
+
+\subsection{Hardware Support}
+\label{subsec:hardware}
+
+\name{} supports diverse hardware platforms to enable flexible any-to-any model serving. Built upon vLLM's hardware plugin architecture, \name{} achieves cross-platform compatibility through a decoupled plugin mechanism that allows for registering hardware-specific implementations independently.

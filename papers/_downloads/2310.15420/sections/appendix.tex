@@ -1,0 +1,17 @@
+\clearpage
+\appendix
+\section{Implementation Details.}
+\label{sec:imp_details}
+% {\flushleft \textbf{Implementation Details.}}
+There are some parameters for both the proposed architecture and baselines we need to set. For text generation from all three PLMs, we use the maximum new tokens length as 200 and the minimum length as 100. We find that using beam-search decoding with a beam size of 2 generates more coherent text for BART, while multinomial sampling works better in GPT-2 and T5 for all three datasets. The number of iterations for all the topic models is set to 100, except LDA uses 200 as the maximum number of iterations. For the contextualized representation of input documents in CTM and LCSNTM, we use pre-trained SBERT\footnote{\href{https://huggingface.co/sentence-transformers
+/paraphrase-distilroberta-base-v2}{https://huggingface.co/sentence-transformers/paraphrase-distilroberta-base-v2}} with a maximum sequence length of 512.
+All parameters during calculating evaluation metrics are set to the same value across all the models. E.g., the number of top words for each topic for calculating NPMI and IRBO is set to 10. In text classification experiments, we use the default parameters for MNB from scikit-learn\footnote{\href{https://scikit-learn.org}{https://scikit-learn.org}}. For SVM, we use the hinge loss with the maximum iteration of 5. For logistic regression, the maximum iteration is set to 1000, and the tree depth for RF is set to 3 with the number of trees as 200.
+
+
+\section{Effect of extended text lengths}
+\label{sec:text_length}
+
+In this section, we analyzed the effect of generated text length on the topic quality (shown in \ref{tab:length}). Here, we use GPT2 on CTM (as it purely uses extended texts, the effects will be easily analyzed). We use different generated text sizes of 10, 20, 50, and 100.
+Here, for almost all the cases, we can see improvement in topic quality in coherence (NPMI, CWE) when we increase the minimum generated sequence length with stable diversity scores (IRBO). This shows that when we have more context in the generated text, the learned topics are more coherent (interpretable) without hampering diversity. 
+
+\input{tables/length_effect.tex}

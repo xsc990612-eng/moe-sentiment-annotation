@@ -1,0 +1,37 @@
+\begin{table}[t!]
+\centering
+\begin{tabular}{|l|r|r|}
+\hline
+\textbf{HuggingFace model id} & \textbf{\#Params} & \textbf{HumanEval} \\ 
+\textbf{} & \textbf{(Billion)} & \textbf{(pass@1)} \\ \hline
+
+
+\href{https://huggingface.co/bigscience/bloom-1b7}{bigscience/bloom-1b7} \cite{workshop2022bloom} & 1.7& 4.4   \\ \hline
+\href{https://huggingface.co/bigscience/bloom-3b}{bigscience/bloom-3} \cite{workshop2022bloom} &  3 & 6.3   \\ \hline
+\href{https://huggingface.co/bigscience/bloom-7b1}{bigscience/bloom-7b1} \cite{workshop2022bloom} & 7.1&  8.1   \\ \hline
+\href{https://huggingface.co/codellama/CodeLlama-7b-hf}{facebook/CodeLlama-7b} \cite{roziere2023codellama}& 7 & 38.4 \\ \hline
+\href{https://huggingface.co/codellama/CodeLlama-13b-hf}{facebook/CodeLlama-13b} \cite{roziere2023codellama}& 13 & 43.3 \\ \hline
+\href{https://huggingface.co/codellama/CodeLlama-34b-hf}{facebook/CodeLlama-34b} \cite{roziere2023codellama}& 34 & 53.7 \\ \hline
+\href{https://huggingface.co/codellama/CodeLlama-70b-hf}{facebook/CodeLlama-70b} & 70 & 57.3 \\ \hline
+\href{https://huggingface.co/mistralai/Codestral-22B-v0.1}{mistralai/Codestral-22B} & 22 & 81.1 \\ \hline
+\href{https://huggingface.co/mistralai/Mistral-7B-v0.1}{mistralai/Mistral-7B-v0.1} \cite{jiang2023mistral}& 7 & 30.5 \\ \hline
+\href{https://huggingface.co/mistralai/Mixtral-8x7B-v0.1}{mistralai/Mixtral-8x7B-v0.1} \cite{jiang2024mixtral}& 46.7& 40.2 \\ \hline
+\href{https://huggingface.co/google/gemma-2b}{gemma-ai/gemma-2b} \cite{team2024gemma}& 2 & 22.0 \\ \hline
+\href{https://huggingface.co/google/gemma-7b}{gemma-ai/gemma-7b} \cite{team2024gemma}& 7 & 32.3 \\ \hline
+\href{https://huggingface.co/microsoft/phi-1}{microsoft/phi-1} \cite{gunasekar2023textbooksPhi_1} & 1.3 & 50.6 \\ \hline
+\href{https://huggingface.co/microsoft/phi-1_5}{microsoft/phi-1.5}  \cite{Li2023Phi1_5}& 1.3 & 	41.4 \\ \hline
+\href{https://huggingface.co/microsoft/phi-2}{microsoft/phi-2} \cite{javaheripi2023phi2}& 2.7 & 49.4 \\ \hline
+\href{https://huggingface.co/bigcode/starcoder}{bigcode/starcoder-15b} \cite{li2023starcoder}& 15.5 & 28.7\\ \hline
+\href{https://huggingface.co/bigcode/starcoder2-3b}{bigcode/starcoder2-3b} \cite{lozhkov2024starcoder}& 3 & 31.7 \\ \hline
+\href{https://huggingface.co/bigcode/starcoder2-7b}{bigcode/starcoder2-7b} \cite{lozhkov2024starcoder}& 7 & 46.3 \\ \hline
+\href{https://huggingface.co/WizardLMTeam/WizardCoder-15B-V1.0}{WizardLMTeam/WizardCoder-15B} \cite{luo2023wizardcoder}& 15 & 59.8\\ \hline
+\href{https://huggingface.co/WizardLMTeam/WizardCoder-33B-V1.1}{WizardLMTeam/WizardCoder-33B} \cite{luo2023wizardcoder}& 33 & 79.9 \\ \hline
+
+\end{tabular}
+\caption{LLMs considered in this study.}
+\label{tab:model_data}
+\end{table}
+
+%46.7B (12.9B)
+%\footnote{Mixtral has 46.7B total parameters but only uses 12.9B parameters per token. It, therefore, processes input and generates output at the same speed and for the same cost as a 12.9B model \url{https://mistral.ai/news/mixtral-of-experts/}} 
+%%%https://evalplus.github.io/leaderboard.html

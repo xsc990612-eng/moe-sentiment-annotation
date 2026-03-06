@@ -1,0 +1,128 @@
+% \documentclass[10pt,journal]{IEEEtran}
+\documentclass{SCIS2025}
+
+
+
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage[utf8]{inputenc} % allow utf-8 input
+% \usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{threeparttable}
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math \usepackage{generic}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{algorithm,algorithmic}
+\usepackage{hyperref}
+\hypersetup{hidelinks=true}
+\usepackage{textcomp}
+
+\usepackage[normalem]{ulem}
+
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepackage{pgf-pie}
+\usepackage[most]{tcolorbox} % 推荐加载 most，功能全
+\usepackage{tikz}            % 若用 TikZ 图标
+\usepackage{xcolor}          % 定义自定义色
+\usepackage{subcaption}
+% \usepackage[tikz]{bclogo}
+% 自定义颜色
+\definecolor{midnightgreen}{rgb}{0.0, 0.29, 0.33}
+\definecolor{deepgreen}{HTML}{0aa344}
+\definecolor{deeppurple}{HTML}{7030a0}
+\definecolor{deepblue}{HTML}{171d91}
+\definecolor{brown}{HTML}{843c0c}
+\definecolor{shadered}{HTML}{ffe5e5}
+\definecolor{shadegreen}{HTML}{e5f7ed}
+\definecolor{msftBlack}{RGB}{0,0,0}
+\definecolor{lightred}{RGB}{255,163,163}
+\definecolor{deepred}{RGB}{146,0,0}
+\definecolor{cb1}{RGB}{251,180,174} % 柔粉
+\definecolor{cb2}{RGB}{179,205,227} % 柔蓝
+\definecolor{cb3}{RGB}{204,235,197} % 柔绿
+\definecolor{cb4}{RGB}{222,203,228} % 柔紫
+\definecolor{cb5}{RGB}{254,217,166} % 柔橙
+\definecolor{cb6}{RGB}{255,255,204} % 柔黄
+\definecolor{cb7}{RGB}{229,216,189} % 柔棕
+\definecolor{cb8}{RGB}{253,218,236} % 柔粉紫
+\definecolor{lightgraybox}{RGB}{245, 245, 245}
+
+\usepackage[tikz]{bclogo}
+\newcommand{\smallbcetoile}{\scalebox{0.7}{\bcetoile}}
+\newcommand{\finding}[2][]{%
+  \begin{bclogo}[
+    couleur=msftBlack!05, epBord=1, arrondi=0.2, 
+    logo=\smallbcetoile, marge=4, ombre=true, blur, 
+    couleurBord=msftBlack!10, tailleOndu=1, 
+    sousTitre={\em #1}
+  ]{}
+    #2
+  \end{bclogo}
+}
+
+\begin{document}
+
+\ArticleType{RESEARCH PAPER}
+%\SpecialTopic{}
+%\luntan
+\Year{2025}
+\Month{}
+\Vol{68}
+\No{}
+\DOI{}
+\ArtNo{000000}
+\ReceiveDate{}
+\ReviseDate{}
+\AcceptDate{}
+\OnlineDate{}
+\AuthorMark{}
+\AuthorCitation{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% title: ±êÌâ
+%%%   \title{title}{title for citation}
+\title{Knowledge-Driven Agentic Scientific Corpus Distillation Framework for Biomedical Large Language Models Training}{Knowledge-Driven Agentic Scientific Corpus Distillation Framework for Biomedical Large Language Models Training}
+\author[]{Meng Xiao$^{1,3}$, Xunxin Cai$^{1,2}$, Qingqing Long$^{1}$, Chengrui Wang$^{1}$, \\Yuanchun Zhou$^{1,2}$\& Hengshu Zhu$^{1}$}{{hszhu@cnic.cn}}
+\address[1]{Computer Network Information Center, Chinese Academy of Sciences, Beijing, China}
+\address[2]{University of Chinese Academy of Sciences, Beijing, China}
+\address[3]{Duke-NUS Medical School, National University of Singapore, Singapore}
+\input{0.abstract}
+
+\keywords{Biomedical Large Language Models, Agentic Corpus Distillation, Synthetic Question–Answer Generation, Agentic AI, Knowledge Hierarchy Guidance}
+
+\maketitle
+
+
+\section{Introduction}
+\input{1.introduction}
+
+\section{Related Work}
+\input{2.related}
+
+\section{Methods}
+\input{3.method}
+
+% \section{Results}
+\section{Results}
+\input{4.experiment}
+
+\section{Conclusion}
+\input{5.conclusion}
+
+\Acknowledgements{
+This work is partially supported by the National Natural Science Foundation of China (No. 62506351, No.92470204), the Beijing Municipal Natural Science Foundation (No.4254089). Hengshu Zhu is the corresponding author. 
+}
+
+% \section{Limitations}
+% \clearpage
+% \balance
+\bibliographystyle{unsrt}
+\bibliography{ref}
+
+% \input{8.rest_content}
+\end{document}

@@ -1,0 +1,528 @@
+\pdfoutput=1
+
+\documentclass[11pt]{article}
+
+\usepackage{EMNLP2022}
+
+\usepackage[T1]{fontenc}
+
+\usepackage[utf8]{inputenc}
+
+\usepackage{microtype}
+
+\usepackage{inconsolata}
+
+
+
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{amsmath,amssymb}
+\usepackage{cleveref}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{paralist}
+\usepackage{tablefootnote}
+\usepackage{color}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage[normalem]{ulem}
+\usepackage{stfloats}
+\usepackage{colortbl}
+
+
+\newcommand{\mbf}[1]{\boldsymbol{\mathbf{#1}}}
+\newcommand{\mscript}[1]{\text{\scriptsize{#1}}}
+\crefname{equation}{Eq.}{Eq.}
+\crefname{section}{Sec.}{Sec.}
+
+\bibliographystyle{acl_natbib}
+
+\title{
+    Mitigating Data Sparsity for Short Text Topic Modeling \\ by Topic-Semantic Contrastive Learning
+}
+
+
+
+\author{
+  Xiaobao Wu$^\ddagger$ \quad Anh Tuan Luu$^\ddagger$ \quad Xinshuai Dong$^\dagger$  \\
+  $^\ddagger$Nanyang Technological University \quad
+  $^\dagger$Carnegie Mellon University \\
+  \texttt{xiaobao002@e.ntu.edu.sg}, \quad
+  \texttt{anhtuan.luu@ntu.edu.sg} \\
+  \texttt{xinshuad@andrew.cmu.edu}
+}
+
+
+\begin{document}
+    \maketitle
+    \begin{abstract}
+        To overcome the data sparsity issue in short text topic modeling,
+        existing methods commonly rely on data augmentation or the data characteristic of short texts
+        to introduce more word co-occurrence information.
+        However, most of them do not make full use of the augmented data or the data characteristic:
+        they insufficiently learn the relations among samples in data,
+        leading to dissimilar topic distributions of semantically similar text pairs.
+        To better address data sparsity, in this paper
+        we propose a novel short text topic modeling framework, Topic-Semantic Contrastive Topic Model (TSCTM).
+        To sufficiently model the relations among samples,
+        we employ a new contrastive learning method with efficient positive and negative sampling strategies based on topic semantics.
+        This contrastive learning method refines the representations, enriches the learning signals, and thus mitigates the sparsity issue.
+        Extensive experimental results show that our TSCTM outperforms state-of-the-art baselines
+         regardless of the data augmentation availability, producing high-quality topics and topic distributions.
+        \footnote{Our code is available at \url{https://github.com/bobxwu/TSCTM}.}
+    \end{abstract}
+
+    \section{Introduction}
+        Topic models aim to discover the latent topics of a document collection and infer the topic distribution of each document 
+        in an unsupervised fashion
+        \cite{blei2003latent}.
+        Due to the effectiveness and interpretability,
+        topic models have been popular for decades with various downstream applications \cite{Ma2012,mehrotra2013improving,boyd2017applications}.
+        However, despite the success on long texts,
+        current topic models generally cannot handle well short texts, such as tweets, headlines, and comments \cite{yan2013biterm}.
+        The reason lies in that topic models
+        rely on word co-occurrence information to infer latent topics,
+        but such information is extremely scarce in short texts  \cite{qiang2020short}.
+        This issue, referred to as \textit{data sparsity},
+        can hinder state-of-the-art topic models from discovering high-quality topics
+        and thus has attracted much attention.
+
+        \input{input/fig_motivation}
+
+        To overcome the data sparsity issue,
+        traditional wisdom can be mainly categorized into two lines:
+        \begin{inparaenum}[(i)]
+            \item
+                Augment datasets with more short texts containing similar semantics \cite{phan2008learning,jin2011transferring,chen2015word}.
+                This way can feed extra word co-occurrence information to topic models.
+            \item
+                Due to the limited context, many short texts in the same collection, such as tweets from Twitter, tend to be relevant, sharing similar topic semantics \cite{qiang2020short};
+                to leverage this data characteristic,  models such as
+                 DMM \cite{yin2014dirichlet,Li2016} and state-of-the-art NQTM \cite{Wu2020short}
+                 learn similar topic distributions from relevant samples.
+        \end{inparaenum}
+        These two lines of thought have been shown to achieve good performance and mitigate data sparsity to some extent.
+
+
+        However,  existing short text topic models neither make full use of the augmented data nor the crucial data characteristic.
+        To begin with, an augmented text is expected to have a similar topic distribution as the original text since they share similar topic semantics,
+        but existing approaches tend to overlook this important relation between samples.
+        As shown in \Cref{fig_motivation_baseline},
+        text $\mbf{x}^{(i)}$ and its augmented view $\mbf{x}^{(i)}_{+}$ have similar topic semantics,
+        but their topic distributions inferred by NQTM are far~from~similar.
+        Moreover, guided by the aforementioned data characteristic,
+            state-of-the-art methods like NQTM
+            attempt to learn similar topic distributions for relevant samples,
+            yet they could inappropriately do so.
+        \Cref{fig_motivation_baseline} shows that
+        text $\mbf{x}^{(i)}$ and $\mbf{x}^{(\ell)}$ are relevant,
+        but their learned topic distributions are dissimilar;
+        $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}$ are irrelevant,
+        but theirs are similar.
+        In a word,
+        current approaches insufficiently model the relations among samples in data,
+        which hinders fully addressing the data sparsity issue.
+
+        To better mitigate data sparsity,
+        we in this paper propose Topic-Semantic Contrastive Topic Model (TSCTM),
+        a novel short text topic modeling framework that unifies both cases with and without data augmentation.
+        To be specific,
+        TSCTM makes full use of relations among samples with a novel topic-semantic contrastive learning method.
+        In the case without data augmentation,
+        TSCTM effectively samples positive and negative text pairs based on topic semantics.
+        In the case with data augmentation,
+        TSCTM also smoothly incorporates the relations between augmented and original samples, enabling better utilization of data augmentation.
+        Through the novel contrastive learning method,
+        TSCTM sufficiently models the relations among samples,
+        which enriches the learning signals, refines the learning of representations,
+        and thus mitigates the data sparsity issue
+        (see \Cref{fig_motivation_our} for an illustration).
+        We summarized the main contributions of this paper as follows:
+        \begin{itemize}
+            \item
+                We follow a contrastive learning perspective
+                and propose a novel contrastive learning method with efficient positive and negative pairs sampling strategies
+                to address the data sparsity issue in short text topic modeling.
+            \item
+                We propose a novel short text topic modeling framework,
+                Topic-Semantic Contrastive Topic Model (TSCTM),
+                which is the first such framework that concerns both cases with and without data augmentation.
+            \item
+                We validate our method with extensive experiments where TSCTM effectively mitigates data sparsity 
+                and consistently surpasses state-of-the-art baselines, producing high-quality topics and topic distributions.
+        \end{itemize}
+
+    \input{input/sec_related_work}
+
+    \section{Methodology}
+        In this section, we first review the background of topic modeling.
+        Then we introduce topic-semantic contrastive learning, a novel approach for short text topic modeling.
+        Finally, we put this contrastive learning into the topic modeling context and propose our Topic-Semantic Contrastive Topic Model.
+
+        \subsection{Notations and Problem Setting}
+            Our notations and problem setting of topic modeling follow LDA \cite{blei2003latent}.
+            Consider a collection of $N$ documents $\{\mbf{x}^{(1)}, \dots, \mbf{x}^{(N)}\}$ with $V$ unique words, \emph{i.e.}, vocabulary size.
+            We require to discover $K$ topics from the collection.
+            Each topic is interpreted as its relevant words and defined as a distribution over all words (topic-word distribution): $\mbf{\beta}_{k} \in \mathbb{R}^{V} $.
+            Then, $\mbf{\beta} \! = \! (\mbf{\beta}_{1}, \dots, \mbf{\beta}_{K}) \! \in \! \mathbb{R}^{V \times K} $ is the topic-word distribution matrix.
+            A topic model also infers what topics a document contains, \emph{i.e.}, the topic distribution of a document, denoted as $\mbf{\theta} \in \Delta_{K}$.~\footnote{Here $\Delta_{K}$ denotes a probability simplex defined as  $\Delta_{K} = \{ \mbf{\theta} \in \mathbb{R}_{+}^{K} | \sum_{k=1}^{K}\theta_{k} = 1 \}$.}
+
+        \subsection{Topic-Semantic Contrastive Learning}
+            The core difference between our TSCTM and a conventional topic model lies in that
+            we employ the novel topic-semantic contrastive learning method
+            to model the relations among samples.
+            As such, the learning signals are enriched through sufficiently modeling the relations among texts to address the data sparsity issue.
+            \Cref{fig_illustration} illustrates our topic-semantic contrastive learning method.
+
+            \subsubsection{Encoding Short Texts}
+                To employ our topic-semantic contrastive learning,
+                the first step is to encode short text inputs into a semantic space and obtain the corresponding representations and topic distributions.
+                Specifically,
+                we employ an encoder neural network $f_{\Theta}$ with parameter $\Theta$
+                to encode short text $\mbf{x}^{(i)}$ and get its representation $\mbf{h}^{(i)} = f_{\Theta} (\mbf{x}^{(i)})$.
+                The topic distribution of $\mbf{x}^{(i)}$ is denoted as  $\mbf{\theta}^{(i)}$ 
+                and is computed by normalizing $\mbf{h}^{(i)}$ into a probability simplex with a softmax function
+                as $\mbf{\theta}^{(i)} = \mathrm{softmax}(\mbf{h}^{(i)}) $.
+                Note that we train topic distribution $\mbf{\theta}^{(i)}$ with a topic modeling objective, which will be introduced later.
+
+                \input{input/fig_illustration}
+
+            \subsubsection{Positive Pairs for Contrastive Learning} \label{sec_modeling_positive}
+                To utilize the vital characteristic of short texts
+                (many short texts in a collection like Twitter tend to share similar topics due to the limited context), 
+                we propose to find those semantically similar texts and model them as positive pairs to each other for contrastive learning.
+                Therefore, we can employ a contrastive learning objective to align those semantically similar texts in terms of representations and thus topic distributions.
+
+
+                However, it is non-trivial to find those semantically similar texts as positive pairs.
+                Some previous methods like 
+                CLNTM \cite{nguyen2021contrastive} samples salient words to build positive pairs for long texts,
+                but this way does not fit short texts well due to the extremely limited context (shown in \Cref{sec_topic_quality}).
+                Differently,
+                DMM \cite{yin2014dirichlet,Li2016} follows a clustering process to aggregate short texts with similar topics,
+                but lacks the flexibility of model design as it requires model-specific derivations for parameter inference.
+                As such, we propose to employ vector quantization \cite{VandenOord2017} to find positive pairs for short texts.
+
+                Specifically, 
+                as shown in \Cref{fig_illustration},
+                we first quantize topic distribution $\mbf{\theta}^{(i)}$ to the closest embedding vector,
+                and its quantized  topic distribution $\mbf{\theta}_{q}^{(i)}$ is computed as:
+                \begin{align}
+                    \mbf{\theta}_{q}^{(i)} &= \mbf{e}_{q(\mbf{\theta}^{(i)})} \\
+                    q(\mbf{\theta}^{(i)}) &= \mathrm{argmin}_{k} \| \mbf{\theta}^{(i)} - \mbf{e}_{k} \|_{2}. \label{eq_quantization}
+                \end{align}
+                Here, $( \mbf{e}_{1}, \mbf{e}_{2}, \dots, \mbf{e}_{K} ) \in \mathbb{R}^{K \times K}$ are $K$ predefined embedding vectors,
+                 and $q(\cdot) \! \in \! \{1, \dots, K\} $ outputs the index of the quantized embedding vector.
+                These embedding vectors are initialized as different one-hot vectors before training to ensure that they are far away from each other for distinguishable quantization \cite{Wu2020short}.
+                We then model the short texts with the same quantization indices as positive pairs, as follows:
+                \begin{equation}
+                    \{ \mbf{x}^{(i)}, \mbf{x}^{(\ell)} \} \quad \text{where} \quad q(\mbf{\theta}^{(\ell)}) = q(\mbf{\theta}^{(i)}).
+                    \label{eq_positive_pair}
+                \end{equation}
+                This is because topic distributions of short texts with similar semantics are learned to be quantized to the same embedding vectors.
+
+            \subsubsection{Negative Pairs for Contrastive Learning} \label{sec_modeling_negative}
+                We first explain why we need to push negative pairs away from each other.
+                Then we propose a novel semantic-based negative sampling strategy to sample semantically effective negative pairs.
+
+                \paragraph{Why Negative Pairs?} \label{sec_problem_positive}
+                We also need negative pairs to sufficiently model the relations among samples.
+                Pulling close semantically similar short texts provides additional learning signals to address data sparsity, 
+                however two texts with different semantics can sometimes be wrongly viewed as a positive pair, leading to less distinguishable representations (see \Cref{fig_motivation_baseline}).
+                To mitigate this issue, we propose to find negative pairs in the data and explicitly push them away, so we can sufficiently model the relations among samples to better improve topic modeling for short texts.
+                    The use of negative pairs can also  be supported from an information-theoretical perspective following \citet{wang2020understanding}:
+                    pushing away negative pairs facilitates uniformity, thus maximizing the mutual information of the representations of positive pairs.
+                    Otherwise, if we only pull close positive pairs,
+                    chances are high that all the representations will collapse towards each other and become less distinguishable.
+
+                    In a word, pulling close positive pairs and pushing away negative pairs are both vital for better representations and topic distributions,
+                    and they together justify the use of contrastive learning
+                    to regularize the learning of short text topic models 
+                    (see empirical support in \Cref{sec_topic_quality,sec_ablation_study}).
+
+
+                \paragraph{Semantic-based Negative Sampling}
+                    Conventional contrastive learning methods such as \citet{he2020momentum,chen2020simple}
+                    simply take different samples as negative pairs.                %
+                    This is reasonable in the context of long text topic modeling as different samples in a long text dataset have sufficiently various contexts to contain different topics.
+                    However, for  short text topic modeling, 
+                    many samples actually share similar topics as the aforementioned data characteristic.
+                    Therefore,
+                    simply taking different samples as negative pairs can wrongly push away semantically similar pairs,
+                    which hampers topic modeling performance (shown in \Cref{sec_ablation_study}).
+
+                    To overcome this issue, we here propose a neat and novel semantic-based negative sampling strategy.
+                    Similar to our positive pair sampling strategy,
+                    we sample negative pairs according to the quantization result as in \Cref{eq_quantization}.
+                    Specifically,
+                    two texts are expected to contain different topics semantics if their topic distributions are quantized to different embedding vectors;
+                    thus we take such a pair of texts as a negative pair $\{\mbf{x}^{(i)}, \mbf{x}^{(j)} \}$:
+                    \begin{equation}
+                        \{\mbf{x}^{(i)}, \mbf{x}^{(j)} \} \quad \text{where} \quad q(\mbf{\theta}^{(j)}) \neq q(\mbf{\theta}^{(i)}).
+                        \label{eq_negative_pair}
+                    \end{equation}
+                    Our negative sampling strategy better aligns with the characteristic of short texts,
+                    and does not introduce complicated preprocessing steps or additional modules,
+                    which simplifies the architecture and eases computational cost.
+
+                \subsubsection{Topic-Semantic Contrastive Objective}
+                    We have positive and negative pairs through our sampling strategies defined in \Cref{eq_positive_pair} and \Cref{eq_negative_pair}.
+                    Now as illustrated in \Cref{fig_illustration}, we formulate our topic-semantic contrastive (TSC) objective following \citet{van2018representation}:
+                    \begin{align}
+                        & \mathcal{L}_{\mscript{TSC}} (\mbf{x}^{(i)}) = 
+                        \sum_{\ell} \!\! -\log \! \frac{\exp{( g(\mbf{h}^{(i)}, \mbf{h}^{(\ell)})) }} {\sum_{j} \exp{( g( \mbf{h}^{(i)}, \mbf{h}^{(j)}) )}} ~, \notag \\
+                        & \quad \quad \text{where} \; j \in \{ j' | q(\mbf{\theta}^{(j')}) \neq q(\mbf{\theta}^{(i)}) \} \notag \\
+                        & \quad \quad \text{and} \; \ell \in \{ \ell' | q(\mbf{\theta}^{(\ell')}) = q(\mbf{\theta}^{(i)}) \} .
+                        \label{eq_TSC}
+                    \end{align}
+                    In \Cref{eq_TSC}, $g(\cdot, \cdot)$ can be any score function to measure the  similarity between
+                    two  representations, and we follow \citet{wu2018unsupervised} to employ the cosine similarity as $g(a, b) = \cos(a, b) / \tau $
+                     where $\tau$ is a hyper-parameter controlling the scale of the score.
+                    This objective pulls close the representations of positive pairs ($\mbf{h}^{(i)}, \mbf{h}^{(\ell)}$)
+                     and pushes away the representations of negative pairs ($\mbf{h}^{(i)}, \mbf{h}^{(j)}$).
+                    Thus this provides more learning signals to topic modeling by correctly capturing the
+                     relations among samples, which alleviates the data sparsity issue.
+
+            \subsection{Topic-Semantic Contrastive Topic Model}
+                Now we are able to combine the topic-semantic contrastive objective with the objective of short text topic modeling
+                to formulate our Topic-Semantic Contrastive Topic Model (TSCTM).
+
+                \paragraph{Short Text Topic Modeling Objective}
+                    We follow the framework of AutoEncoder to design our topic modeling objective.
+                    As the input short text $\mbf{x}^{(i)}$ is routinely transformed into Bag-of-Words,
+                    its reconstruction is modeled as sampling from a multinomial distribution: $\mathrm{Mult}(\mathrm{softmax}(\mbf{\beta}\mbf{\theta}_{q}^{(i)}))$ \cite{Miao2016}.
+                    Here, $\mbf{\theta}_{q}^{(i)}$ is the quantized topic distribution for reconstruction,
+                    and $\mbf{\beta}$ is a learnable parameter to model the topic-word distribution matrix.
+                    Then, the expected log-likelihood is proportional to ${\mbf{x}^{(i)}}^{\top} \log ( \mathrm{softmax}(\mbf{\beta} \mbf{\theta}^{(i)}_{q}) ) $ \cite{Srivastava2017}.
+                    Therefore, we define the objective for short text topic modeling (TM) as:
+                     \begin{align}
+                        &\mathcal{L}_{\text{TM}}(\mbf{x}^{(i)}) =  -{\mbf{x}^{(i)}}^{\top} \log ( \mathrm{softmax}(\mbf{\beta} \mbf{\theta}_{q}^{(i)}) ) \notag \\
+                        & + \| \mathrm{sg}(\mbf{\theta}^{(i)}) - \mbf{\theta}_{q}^{(i)} \|_{2} + \lambda \| \mathrm{sg}(\mbf{\theta}_{q}^{(i)}) - \mbf{\theta}^{(i)} \|_{2}
+                        \label{eq_TM}
+                    \end{align}
+                    where the first term measures the reconstruction error between the input and reconstructed text.
+                    The last two terms refer to minimizing the distance between the topic distribution $\mbf{\theta}^{(i)}$ and quantized topic distribution $\mbf{\theta}_{q}^{(i)}$ respectively weighted by $\lambda$ \cite{VandenOord2017}.
+                    Here $\mathrm{sg}(\cdot)$ denotes a stop gradient operation that prevents gradients from back-propagating to its inputs.
+    
+                \paragraph{Overall Learning Objective of TSCTM}
+                    The overall learning objective of TSCTM is a combination of \Cref{eq_TM} and \Cref{eq_TSC}, as:
+                    \begin{equation}
+                         \mathcal{L}_{\mscript{TM}}(\mbf{x}^{(i)}) + \lambda_{\mscript{TSC}} \mathcal{L}_{\mscript{TSC}}(\mbf{x}^{(i)}),
+                        \label{eq_overall}
+                    \end{equation}
+                    where $\lambda_{\mscript{TSC}}$ is a hyper-parameter controlling the weight of topic-semantic contrastive objective.
+                    This learning objective can
+                     learn meaningful representations from data and further refine the representations through modeling the relations among samples to enrich learning signals, which mitigates the data sparsity issue and improves the topic modeling performance of short texts.
+    
+            \subsection{Learning with Data Augmentation}
+                In this section,
+                 we adapt our Topic-Semantic Contrastive Topic Model to the case where data augmentation is available
+                 to fully utilize the introduced augmentations.
+                \paragraph{Incorporating Data Augmentation}
+                    Let $\mbf{x}^{(i)}_{+}$ denote one augmented view of  $\mbf{x}^{(i)}$.
+                    As our augmentation techniques can ensure that  $\mbf{x}^{(i)}$ and $\mbf{x}^{(i)}_{+}$ share similar topic semantics as much as possible
+                    (details about how we augment data will be introduced in \Cref{sec_aug_tech}),
+                    we explicitly consider $\mbf{x}^{(i)}$ and $\mbf{x}^{(i)}_{+}$ as a positive pair.
+                    Besides, we consider $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}_{+}$ as a negative pair if $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}$ are so.
+                    This is because if $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}$ possess dissimilar topic semantics,
+                     then $\mbf{x}^{(i)}$ and $\mbf{x}^{(j)}_{+}$ should as well.
+                    Taking these two points into consideration,
+                        as shown in \Cref{fig_illustration},
+                    we formulate our topic semantic contrastive objective with data augmentation as
+                    \begin{align}
+                        &\mathcal{L}_{\mscript{TSC}}(\mbf{x}^{(i)},\mbf{x}^{(i)}_{+}) = 
+                        -\log \frac{ \exp{(g(\mbf{h}^{(i)}, \mbf{h}^{(i)}_{+}) )}}
+                        {\mathcal{D}} \notag \\
+                        & \quad \quad + \lambda_{\mscript{original}} \sum_{\ell} -\log \frac{\exp{(g( \mbf{h}^{(i)}, \mbf{h}^{(\ell)} ) )}}{ \mathcal{D} }~, \notag \\
+                        & \mathcal{D} = \!\! {\sum_{j} \!\! \exp{(g(\mbf{h}^{(i)}, \mbf{h}^{(j)}) )} + \exp{(g(\mbf{h}^{(i)}, \mbf{h}^{(j)}_{+}) ) }  }~, \notag \\
+                        & \quad \quad \text{where} \; j \in \{ j' | q(\mbf{\theta}^{(j')}) \neq q(\mbf{\theta}^{(i)}) \} \notag \\
+                        & \quad \quad \text{and} \; \ell \in \{ \ell' | q(\mbf{\theta}^{(\ell')}) = q(\mbf{\theta}^{(i)}) \}.
+                        \label{eq_TSC_DA}
+                    \end{align}
+                    Here $\lambda_{\mscript{original}}$ is a weight hyper-parameter of the contrastive objective for the positive pairs in the original dataset.
+                    Compared to \Cref{eq_TSC},
+                    this formulation additionally incorporates the relation between positive pair $\mbf{x}^{(i)}, \mbf{x}^{(i)}_{+}$ by making their representations $\mbf{h}^{(i)}$ and $\mbf{h}^{(i)}_{+}$ close to each other and the relation between negative pair $\mbf{x}^{(i)}, \mbf{x}^{(j)}_{+}$ by pushing away their representations $\mbf{h}^{(i)}$ and $\mbf{h}^{(j)}_{+}$.
+
+    \input{input/tab_dataset}
+
+                \paragraph{Overall Learning Objective of TSCTM with Data  Augmentation}
+                    Combining \Cref{eq_TM} with augmented data and \Cref{eq_TSC_DA},
+                    we are able to formulate the final learning objective of TSCTM with data augmentation as follows:
+                    \begin{align}
+                       \mathcal{L}_{\mscript{TM}}(\mbf{x}^{(i)}) + \mathcal{L}_{\mscript{TM}}(\mbf{x}^{(i)}_{+}) 
+                         + \lambda_{\mscript{TSC}} \mathcal{L}_{\mscript{TSC}}(\mbf{x}^{(i)}, \mbf{x}^{(i)}_{+}),
+                        \label{eq_overall_DA}
+                    \end{align}
+                    where we jointly reconstruct the positive pair $\mbf{x}^{(i)}, \mbf{x}^{(i)}_{+}$ and
+                    regularize the learning by the topic-semantic contrastive objective with augmented samples.
+                    Accordingly, our method smoothly adapts to the case with data augmentation.
+
+
+\input{input/tab_topic_quality}
+
+    \section{Experimental Setting}
+        In this section, we conduct comprehensive experiments to show the effectiveness of our method.
+        \subsection{Datasets}
+            We employ the following benchmark short text datasets in our experiments:
+            \begin{inparaenum}[(i)]
+                \item
+                    \textbf{TagMyNews title} contains news titles released by \citet{Vitale2012} with 7 annotated labels like ``sci-tech'' and ``entertainment''.
+                \item
+                    \textbf{AG News} includes news divided into 4 categories like ``sports'' and ``business'' \cite{Zhang2015}. We use the subset provided by \citet{rakib2020enhancement}.
+                \item
+                    \textbf{Google News} is from \citet{yin2014dirichlet} with 152 categories.
+            \end{inparaenum}
+
+            We preprocess datasets with the following steps \cite{Wu2020short}:
+            \begin{inparaenum}[(i)]
+                \item tokenize texts with nltk;~\footnote{\url{https://www.nltk.org/}}
+                \item convert characters to lower cases;
+                \item filter out illegal characters;
+                \item remove texts with length less than 2;
+                \item filter out low-frequency words.
+            \end{inparaenum}
+            The dataset statistics are reported in \Cref{tab_dataset}.
+
+        \subsection{Data Augmentation Techniques} \label{sec_aug_tech}
+            To generate augmented texts, we follow \citet{zhang2021supporting} and employ two simple and effective techniques:
+            WordNet Augmenter and Contextual Augmenter.~\footnote{\url{https://github.com/makcedward/nlpaug}}
+            WordNet Augmenter substitutes words in an input text with their synonymous selected from the WordNet database \cite{ma2019nlpaug}.
+            Then, Contextual Augmenter leverages the pre-trained language models such as BERT \cite{devlin2018bert} to find the top-n suitable words of the input text for insertion or substitution \cite{kobayashi2018contextual,ma2019nlpaug}.
+            To retain the original semantics as much as possible, we only change $30\%$ words and also filter low-frequency words following \citet{zhang2021supporting}.
+            With these augmentation techniques, we can sufficiently retain original semantics and meanwhile bring in more word-occurrence information to alleviate the data sparsity of short texts.
+
+
+        \subsection{Baseline Models}
+            We compare our method with the following state-of-the-art baseline models:
+            \begin{inparaenum}[(i)]
+                \item \textbf{ProdLDA} \cite{Srivastava2017}~\footnote{\url{https://github.com/akashgit/autoencoding_vi_for_topic_models}}, a neural topic model based on the standard VAE with a logistic normal distribution as an approximation of Dirichlet prior.
+                \item \textbf{WLDA} \cite{Nan2019}, a Wasserstein AutoEncoder \cite{tolstikhin2018wasserstein} based topic model.
+                \item \textbf{CLNTM} \cite{nguyen2021contrastive}~\footnote{\url{https://github.com/nguyentthong/CLNTM}}, a recent topic model with contrastive learning designed for long texts, which samples salient words of texts as positive samples.
+                \item \textbf{NQTM} \cite{Wu2020short}~\footnote{\url{https://github.com/bobxwu/NQTM}}, a state-of-the-art neural short text topic model with vector quantization.
+                \item \textbf{WeTe} \cite{wang2022representing}~\footnote{\url{https://github.com/wds2014/WeTe}}, a recent state-of-the-art method using conditional transport distance to measure the reconstruction error between texts and topics which both are represented with embeddings.
+            \end{inparaenum}
+            Note that the differences between NQTM and our method are described in \Cref{sec_related_work}.
+            The implementation detail of our method can be found in \Cref{sec_appendix_model_implementation}.
+
+\input{input/tab_ablation_study}
+
+    \section{Experimental Result}
+        \subsection{Topic Quality Evaluation} \label{sec_topic_quality}
+            \paragraph{Evaluation Metric}
+            Following \citet{Nan2019,wang2022representing}, we evaluate the quality of discovered topics from two perspectives:
+            \begin{inparaenum}[(i)]
+                \item
+                    \textbf{Topic Coherence}, meaning the words in a topic should be coherent.
+                    We adopt the widely-used Coherence Value \cite[$C_V$, ][]{roder2015exploring} following \citet{Wu2020short}.
+                    We use external Wikipedia documents \footnote{\url{https://github.com/dice-group/Palmetto}} as its reference corpus to estimate the co-occurrence probabilities of words.
+                \item
+                    \textbf{Topic Diversity}, meaning the topics should be distinct from each other instead of being repetitive. We use Topic Uniqueness \cite[$TU$, ][]{Nan2019} which measures the proportions of unique words in the discovered topics.
+                    Hence a higher $TU$ score indicates the discovered topics are more diverse.
+            \end{inparaenum}
+            With these two metrics, we can comprehensively evaluate topic quality.
+            We run each model 5 times and report the experimental results in the two cases: without and with data augmentation as follows.
+            \paragraph{Without Data Augmentation}
+                In the case without data augmentation, only original datasets are used for all models in the experiments, and our TSCTM uses \Cref{eq_overall} as the objective function.
+                The results are reported in the upper part of \Cref{tab_topic_quality}.
+                We see that TSCTM surpasses all baseline models in terms of both coherence ($C_V$) and diversity ($TU$) under 50 and 100 topics across all datasets.
+                Besides, it is worth mentioning that our TSCTM significantly outperforms NQTM and CLNTM.
+                NQTM insufficiently models the relations among samples since it only considers texts with similar semantics,
+                and CLNTM samples salient words from texts for contrastive learning, which is ineffective for short texts with limited context.
+                In contrast, our TSCTM can discover effective samples for learning contrastively based on the topic semantics, which sufficiently models the relations among samples, thus achieving higher performance.
+                Note that examples of discovered topics are in \Cref{sec_appendix_topic_examples}.
+                These results show that TSCTM is capable of producing higher-quality topics with better coherence and diversity.
+
+        \paragraph{With Data Augmentation}
+            In the case with data augmentation,
+            we produce augmented texts to enrich datasets for all models through the techniques mentioned in \Cref{sec_aug_tech}, so all models are under the same data condition for fair comparisons.
+            Note that our TSCTM uses \Cref{eq_overall_DA} as the objective function in this case.
+            The results are summarized in the lower part of \Cref{tab_topic_quality}.
+            We have the following observations:
+            \begin{inparaenum}[(\bgroup \bfseries i\egroup)]
+                \item
+                    Data augmentation can mitigate the data sparsity issue of short text topic modeling to some extent.
+                    \Cref{tab_topic_quality} shows that the topic quality of several baseline models is improved with augmentations compared to the case without.
+                \item
+                    TSCTM can better utilize augmentations and consistently achieves better topic quality performance.
+                    As shown in \Cref{tab_topic_quality}, we see that TSCTM reaches the best $C_V$ and $TU$ scores compared to baseline models under 50 and 100 topics.
+                    This shows that our method can better leverage augmentations through the new topic-semantic contrastive learning to further alleviate data sparsity and improve short text topic modeling.
+            \end{inparaenum}
+
+            The above results demonstrate that TSCTM can adapt to both cases with or without data augmentation,
+            effectively overcoming the data sparsity challenge and producing higher-quality topics.
+
+        \input{input/tab_clustering}
+
+        \subsection{Ablation Study} \label{sec_ablation_study}
+            We conduct an ablation study that manifests the effectiveness and necessity of our topic-semantic contrastive learning method.
+            As shown in \Cref{tab_ablation_study},
+            our TSCTM significantly outperforms the traditional contrastive learning \cite{chen2020simple} (w/ traditional contrastive).
+            This shows the better effectiveness of our novel topic-semantic contrastive learning with the new positive and negative sampling strategies.
+            Besides,
+            if without modeling negative pairs (w/o negative pairs),
+            the coherence ($C_V$) and diversity ($TU$) performance both greatly degrades, \emph{e.g.}, from 0.479 to 0.397 and from 0.969 to 0.503 on AG News.
+            This is because only modeling positive pairs makes the representations all collapse together and become less distinguishable,
+            which hinders the learning of topics and leads to repetitive and less coherent topics (see also \Cref{sec_modeling_negative}).
+            Moreover,
+            \Cref{tab_ablation_study} shows that
+            the coherence performance is hampered
+            in the case without positive pairs (w/o positive pairs).
+            The reason lies in that the method cannot capture the relations between positive pairs to further refine representations,
+            and thus the inferred topics become less coherent.
+            These results show the effectiveness and necessity of the positive and negative sampling strategies of our topic-semantic contrastive learning method.
+
+        \input{input/fig_classification}
+
+        \subsection{Short Text Clustering}
+            Apart from topic quality, we evaluate the quality of inferred topic distributions through short text clustering following \citet{wang2022representing}.
+            Specifically, we use the most significant topics in the learned topic distributions of short texts as their cluster assignments.
+            Then, we employ the commonly-used clustering metrics, \textbf{Purity} and
+            \textbf{NMI}
+            \cite{Manning2008} to measure the clustering performance as \citet{wang2022representing}.
+            Note that our goal is not to achieve state-of-the-art clustering performance but to compare the quality of learned topic distributions.
+            \Cref{tab_clustering} shows that the clustering performance of our model is generally the best over baseline models concerning both Purity and NMI.
+            This demonstrates that our model can infer more accurate topic distributions of short texts.
+
+        \subsection{Short Text Classification}
+            In order to compare extrinsic performance, we conduct text classification experiments as a downstream task of topic models \cite{nguyen2021contrastive}.
+            In detail, we use the learned topic distributions by different models as features and train SVM classifiers to predict the class of each short text.
+            We use the labels from the adopted datasets.
+            \Cref{fig_classification} shows that our TSCTM consistently achieves the best classification performance compared to baseline models.
+            Note that the p-values of significance tests are all less than 0.05.
+            This shows that the learned topic distributions of our model are more discriminative and accordingly can be better employed in the text classification downstream task.
+
+        \input{input/fig_tsne}
+        \input{input/tab_sim}
+
+        \subsection{Analysis of Topic Distributions}
+            In this section we analyze the learned topic distributions of short texts to evaluate the modeling of relations among samples.
+            \Cref{fig_tsne} illustrates the t-SNE \cite{Maaten2008} visualization for the learned topic distributions of original and augmented short texts by ProdLDA, NQTM, and our TSCTM.
+            It shows that the topic distributions learned by our TSCTM are more aggregated together and well separately scattered in the space, in terms of only original short texts or both original and augmented short texts.
+            In addition, we report the cosine similarity between the topic distributions of original and augmented short texts in \Cref{tab_sim_topic_distribution}.
+            Their similarity should be high since they have similar semantics.
+            We see that TSCTM has the highest similarity among all models.
+            These are because TSCTM can sufficiently model the relations among samples with the novel topic-semantic contrastive learning, which refines the representations and thus topic distributions.
+            These results can further demonstrate the effectiveness of our proposed topic-semantic contrastive learning method.
+
+
+    \section{Conclusion}
+        In this paper, we propose TSCTM, a novel and unified method for topic modeling of short texts.
+        Our method with the novel topic-semantic contrastive learning can refine the learning of representations through sufficiently modeling the relations among texts, regardless of the data augmentation availability.
+        Experiments show our model effectively alleviates the data sparsity issue and consistently outperforms state-of-the-art baselines, generating high-quality topics and deriving useful topic distributions of short texts.
+
+    \input{input/sec_limitations}
+
+    \section*{Acknowledgement}
+        We want to thank all anonymous reviewers for their helpful comments.
+        This work was supported by Alibaba Innovative Research (AIR) programme with research grant AN-GC-2021-005.
+
+    \bibliography{library}
+
+    \input{input/sec_appendix}
+
+\end{document}

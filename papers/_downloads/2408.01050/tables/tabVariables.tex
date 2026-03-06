@@ -1,0 +1,53 @@
+\begin{table}[t!]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Independent variables} & \textbf{Values} \\
+\hline
+Model Id        & CodeLlama7B, ... (all values in Table \ref{tab:model_data})\\
+Inference framework            & \hfinference{}, \vLLM{}\\
+Hardware                       & \nvidia A100-40 GB, \nvidia V100-32GB \\
+Number GPUs                    & 1, 2, 4, 8\\
+Batch size                     & 1, 2, 4, 8, 16, 32, 64, 128, 256, 1028\\
+%Max token generation           & 5, 10, 20 \\
+
+\hline
+\end{tabular}
+\caption{Independent variables of our experiment. %\todo{we can add a column to say in with RQ we discuss about it}
+}
+\label{tab:indepVar}
+\end{table}
+
+
+%\begin{table*}[t!]
+%\centering
+%\begin{tabular}{|l|l|}
+%\hline
+%\textbf{Type} & \textbf{Variables} \\
+%\hline
+%Independent variables & Model Id (Name + Param), Inference framework, Hardware, Number %\hline
+%Dependent variables   & Total Energy, Energy per token, Total time, Throughput, %Execution time, Errors,  \\
+%\hline
+%\end{tabular}
+%\caption{Independent and Dependent Variables}
+%\label{tab:variables}
+%\end{table*}
+
+%\paragraph{Independent variables}
+%\begin{enumerate}[a)]
+%    \item Model Id (Name + Param)
+%    %\item parameters
+%    \item Inference framework
+%    \item Hardware
+%    \item Number GPUs
+%    \item Batch size
+%    \item Max token generation
+%\end{enumerate}
+%\paragraph{Dependent variables}
+%\begin{enumerate}[a)]
+%    \item Total Energy
+%    \item Energy per token
+%    \item Total time
+%    \item Throughput
+%    \item number of errors
+%\end{enumerate}

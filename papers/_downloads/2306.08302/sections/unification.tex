@@ -1,0 +1,145 @@
+\begin{table}[]
+    \centering
+    \caption{Summary of methods that synergize KGs and LLMs.}
+    \label{tab:unify}
+    % \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{@{}c|cc@{}}
+    \toprule
+    Task & Method                              & Year \\ \midrule
+    % \multirow{4}{*}{KGs + LLMs Prompting}            & Li et al. \cite{li2023graph}    & 2023 \\
+    %      & Mindmap \cite{wen2023mindmap}       & 2023 \\
+    %      & ChatRule \cite{luo2023chatrule}     & 2023 \\
+    %      & CoK \cite{wang2023boosting}         & 2023 \\ \midrule
+    % \multirow{4}{*}{KGs + LLMs Instruction-tuning}   & KP-PLM \cite{wang2022knowledge} & 2022 \\
+    %      & OntoPrompt \cite{ye2022ontology}    & 2022 \\
+    %      & ChatKBQA \cite{luo2023chatkbqa}     & 2023 \\
+    %      & RoG \cite{luo_rog}                  & 2023 \\ \midrule
+    \multirow{4}{*}{Synergized Knowledge representation} & JointGT \cite{ke-etal-2021-jointgt}   & 2021 \\
+                                              & KEPLER \cite{wang-etal-2021-kepler}          & 2021 \\
+                                              & DRAGON \cite{yasunaga2022deep}        & 2022 \\
+                                              & HKLM \cite{zhu2023pre}                & 2023 \\\midrule
+    \multirow{5}{*}{Synergized Reasoning}  & LARK \cite{choudhary2023complex}      & 2023 \\
+                                              & Siyuan et al. \cite{wang2023unifying} & 2023 \\
+         & KSL \cite{feng2023knowledge}        & 2023 \\
+         & StructGPT \cite{jiang2023structgpt} & 2023 \\
+         & Think-on-graph \cite{sun2023think}  & 2023 \\ \bottomrule
+    \end{tabular}%
+    % }
+\end{table}
+
+
+\section{Synergized LLMs + KGs}
+\label{sec:unification_LLM_kg}
+The synergy of LLMs and KGs has attracted increasing attention these years, which marries the merits of LLMs and KGs to mutually enhance performance in various downstream applications. For example, LLMs can be used to understand natural language, while KGs are treated as a knowledge base, which provides factual knowledge. The unification of LLMs and KGs could result in a powerful model for knowledge representation and reasoning.
+
+In this section, we will discuss the state-of-the-art \textit{Synergized LLMs + KGs} from two perspectives: \emph{1) Synergized Knowledge Representation}, and \emph{2)} Synergized Reasoning. Representative works are summarized in Table \ref{tab:unify}.
+% We have summarized the representative works in Table \ref{tab:unify}.}
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.7\columnwidth]{figs/KG_as_module.pdf}
+    \caption{Synergized knowledge representation by additional KG fusion modules.}
+    \label{fig:KG_module}
+\end{figure}
+
+\subsection{Synergized Knowledge Representation}\label{sec:synergized_model}
+Text corpus and knowledge graphs both contain enormous knowledge. However, the knowledge in text corpus is usually implicit and unstructured, while the knowledge in KGs is explicit and structured. Synergized Knowledge Representation aims to design a synergized model that can effectively represent knowledge from both LLMs and KGs. The synergized model can provide a better understanding of the knowledge from both sources, making it valuable for many downstream tasks. 
+
+To jointly represent the knowledge, researchers propose the synergized models by introducing additional KG fusion modules, which are jointly trained with LLMs. As shown in Fig.~\ref{fig:KG_module}, ERNIE~\cite{zhang-etal-2019-ernie} proposes a textual-knowledge dual encoder architecture where a \emph{T-encoder} first encodes the input sentences, then a \emph{K-encoder} processes knowledge graphs which are fused them with the textual representation from the \emph{T-encoder}. BERT-MK~\cite{he-etal-2020-bert} employs a similar dual-encoder architecture but it introduces additional information of neighboring entities in the knowledge encoder component during the pre-training of LLMs. However, some of the neighboring entities in KGs may not be relevant to the input text, resulting in extra redundancy and noise. CokeBERT~\cite{SU2021127} focuses on this issue and proposes a GNN-based module to filter out irrelevant KG entities using the input text. JAKET~\cite{DBLP:conf/aaai/Yu0Y022} proposes to fuse the entity information in the middle of the large language model.
+
+KEPLER \cite{wang-etal-2021-kepler} presents a unified model for knowledge embedding and pre-trained language representation. In KEPLER, they encode textual entity descriptions with a LLM as their embeddings, and then jointly optimize the knowledge embedding and language modeling objectives. JointGT~\cite{ke-etal-2021-jointgt} proposes a graph-text joint representation learning model, which proposes three pre-training tasks to align representations of graph and text. DRAGON \cite{yasunaga2022deep} presents a self-supervised method to pre-train a joint language-knowledge foundation model from text and KG. It takes text segments and relevant KG subgraphs as input and bidirectionally fuses information from both modalities. Then, DRAGON utilizes two self-supervised reasoning tasks, i.e., masked language modeling and KG link prediction to optimize the model parameters. HKLM \cite{zhu2023pre} introduces a unified LLM which incorporates KGs to learn representations of domain-specific knowledge.
+
+
+
+%The first half of the model processes the input text and knowledge entity sequence separately. Then, the outputs of text and entities are combined together. Specifically, the entity representations are added to their corresponding position of text representations, which are further processed by the second half of the model. K-adapters~\cite{wang-etal-2021-k} fuses linguistic and factual knowledge via adapters which only adds trainable multi-layer perception in the middle of the transformer layer while the existing parameters of large language models remain frozen during the knowledge pre-training stage. Such adapters are independent of each other and can be trained in parallel.
+
+\subsection{Synergized Reasoning}
+To better utilize the knowledge from text corpus and knowledge graph reasoning, Synergized Reasoning aims to design a synergized model that can effectively conduct reasoning with both LLMs and KGs. 
+
+\noindent\textbf{LLM-KG Fusion Reasoning.}
+LLM-KG Fusion Reasoning leverages two separated LLM and KG encoders to process the text and relevant KG inputs~\cite{DBLP:conf/aaai/WangKMYTACFMMW19}. These two encoders are equally important and jointly fusing the knowledge from two sources for reasoning. To improve the interaction between text and knowledge, KagNet~\cite{lin-etal-2019-kagnet} proposes to first encode the input KG, and then augment the input textual representation. In contrast, MHGRN~\cite{feng-etal-2020-scalable} uses the final LLM outputs of the input text to guide the reasoning process on the KGs. Yet, both of them only design a single-direction interaction between the text and KGs. To tackle this issue, QA-GNN~\cite{yasunaga-etal-2021-qa} proposes to use a GNN-based model to jointly reason over input context and KG information via message passing. Specifically, QA-GNN represents the input textual information as a special node via a pooling operation and connects this node with other entities in KG. However, the textual inputs are only pooled into a single dense vector, limiting the information fusion performance. JointLK~\cite{sun-etal-2022-jointlk} then proposes a framework with fine-grained interaction between any tokens in the textual inputs and any KG entities through LM-to-KG and KG-to-LM bi-directional attention mechanism. As shown in Fig.~\ref{fig:jointlk}, pairwise dot-product scores are calculated over all textual tokens and KG entities, the bi-directional attentive scores are computed separately. In addition, at each jointLK layer, the KGs are also dynamically pruned based on the attention score to allow later layers to focus on more important sub-KG structures. Despite being effective, in JointLK, the fusion process between the input text and KG still uses the final LLM outputs as the input text representations. GreaseLM~\cite{zhang2022greaselm} designs deep and rich interaction between the input text tokens and KG entities at each layer of the LLMs. The architecture and fusion approach is mostly similar to ERNIE~\cite{zhang-etal-2019-ernie} discussed in Section~\ref{sec:synergized_model}, except that GreaseLM does not use the text-only \emph{T-encoder} to handle input text.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=\columnwidth]{figs/JointLK.pdf}
+    \caption{The framework of LLM-KG Fusion Reasoning.}
+    \label{fig:jointlk}
+\end{figure}
+
+\noindent\textbf{LLMs as Agents Reasoning.}
+Instead using two encoders to fuse the knowledge, LLMs can also be treated as agents to interact with the KGs to conduct reasoning \cite{liu2023agentbench}, as illustrated in Fig. \ref{fig:llm_agent}. KD-CoT \cite{wang2023knowledge} iteratively retrieves facts from KGs and produces faithful reasoning traces, which guide LLMs to generate answers.
+KSL \cite{feng2023knowledge} teaches LLMs to search on KGs to retrieve relevant facts and then generate answers. StructGPT \cite{jiang2023structgpt} designs several API interfaces to allow LLMs to access the structural data and perform reasoning by traversing on KGs. Think-on-graph \cite{sun2023think} provides a flexible plug-and-play framework where LLM agents iteratively execute beam searches on KGs to discover the reasoning paths and generate answers. To enhance the agent abilities, AgentTuning \cite{zeng2023agenttuning} presents several instruction-tuning datasets to guide LLM agents to perform reasoning on KGs.
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.7\columnwidth]{figs/llm-agents.pdf}
+    \caption{Using LLMs as agents for reasoning on KGs.}
+    \label{fig:llm_agent}
+\end{figure}
+
+% \subsection{KGs + LLMs Prompting}\label{sec:kg_prompting}
+% \RE{KGs + LLMs prompting aims to design a crafted prompt that converts structured KGs into text sequences, which can be fed as context into LLMs. In this way, LLMs can take advantage of the structure of KGs to perform reasoning. Li et al. \cite{li2023graph} adopt the pre-defined template to convert each triple into a short sentence, which can be understood by LLMs for reasoning. Mindmap \cite{wen2023mindmap} designs a KG prompt to convert graph structure into a mind map that enables LLMs to perform reasoning by consolidating the facts in KGs and the implicit knowledge from LLMs. 
+% ChatRule \cite{luo2023chatrule} samples several relation paths from KGs, which are verbalized and fed into LLMs. Then, LLMs are prompted to generate meaningful logical rules that can be used for reasoning. CoK \cite{wang2023boosting} proposes a chain-of-knowledge prompting that uses a sequence of triples to elicit the reasoning ability of LLMs to reach the final answer.}
+
+
+% \subsection{KGs + LLMs Instruction-tuning}\label{sec:kg_instruction_tuning}
+% \RE{Despite KGs + LLMs prompting enables LLMs to utilize KGs for reasoning, LLMs pre-trained on unstructured text corpora limits the ability to understand KG structure. To address this issue, KGs + LLMs instruction-tuning aims to fine-tune LLMs on KGs to distill both the facts and structure of KGs into LLMs. 
+% KP-PLM \cite{wang2022knowledge} first designs several prompt templates to transfer structural graphs into natural language text. Then, two self-supervised tasks are proposed to finetune LLMs to further leverage the knowledge from these prompts. OntoPrompt \cite{ye2022ontology} proposes an ontology-enhanced prompt-tuning that can place knowledge of entities into the context of LLMs, which are further finetuned on several downstream tasks. ChatKBQA \cite{luo2023chatkbqa} finetunes LLMs on KG structure to generate logical queries, which can be executed on KGs to obtain answers. To better reason on graphs, RoG \cite{luo_rog} presents a planning-retrieval-reasoning framework. RoG is finetuned on KG structure to generate relation paths grounded by KGs as faithful plans. These plans are then used to retrieve valid reasoning paths from the KGs for LLMs to conduct faithful reasoning and generate interpretable results.}
+
+% \subsection{LLMs as Agents for KG Reasoning}\label{sec:llm_as_agent}
+% \RE{
+% Instead of feeding KGs as context into LLMs, LLMs can also be treated as agents to interact with the KGs to conduct reasoning \cite{liu2023agentbench}, as illustrated in Fig. \ref{fig:llm_agent}. KD-CoT \cite{wang2023knowledge} iteratively retrieves facts from KGs and produces faithful reasoning traces, which guide LLMs to generate answers.
+% KSL \cite{feng2023knowledge} teaches LLMs to search on KGs to retrieve relevant facts and then generate answers. StructGPT \cite{jiang2023structgpt} designs several API interfaces to allow LLMs to access the structural data and perform reasoning by traversing on KGs. Think-on-graph \cite{sun2023think} provides a flexible plug-and-play framework where LLM agents iteratively execute beam searches on KGs to discover the reasoning paths and generate answers. To enhance the agent abilities, AgentTuning \cite{zeng2023agenttuning} presents several instruction-tuning datasets to guide LLM agents to perform reasoning on KGs.
+% }
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=1\columnwidth]{figs/llm-agents.pdf}
+%     \caption{The general framework of using LLM as agents for reasoning on KGs.}
+%     \label{fig:llm_agent}
+% \end{figure}
+
+\noindent\textbf{Comparison and Discussion.}
+LLM-KG Fusion Reasoning combines the LLM encoder and KG encoder to represent knowledge in a unified manner. It then employs a synergized reasoning module to jointly reason the results. This framework allows for different encoders and reasoning modules, which are trained end-to-end to effectively utilize the knowledge and reasoning capabilities of LLMs and KGs. However, these additional modules may introduce extra parameters and computational costs while lacking interpretability. LLMs as Agents for KG reasoning provides a flexible framework for reasoning on KGs without additional training cost, which can be generalized to different LLMs and KGs. Meanwhile, the reasoning process is interpretable, which can be used to explain the results. Nevertheless, defining the actions and policies for LLM agents is also challenging. The synergy of LLMs and KGs is still an ongoing research topic, with the potential to have more powerful frameworks in the future.
+
+% \RE{
+% KGs + LLMs prompting presents a simple way to synergize LLMs and KGs. By using the prompt, we can easily harness the power of LLMs to perform reasoning based on KGs without retraining the models. However, the prompt is usually designed manually, which requires lots of human effort. KGs + LLMs instruction-tuning aims to finetune LLMs on KGs to distill both the facts and structure of KGs into LLMs. Compared with KGs + LLMs prompting, KGs + LLMs instruction-tuning can better leverage the knowledge from KGs for downstream tasks. However, KGs + LLMs instruction-tuning requires retraining the models, which is time-consuming and requires lots of resources. LLMs as agents for KG reasoning provides a flexible framework for reasoning on KGs without additional training cost, which can be generalized to different LLMs and KGs. Nevertheless, defining the actions and policies for LLM agents is also challenging. The synergy of LLMs and KGs is still an ongoing research topic, with the potential to have more powerful frameworks in the future.}
+
+
+
+% \begin{table}[]
+%     \centering
+%     \caption{Summary of methods that synergize KGs and LLMs.}
+%     \label{tab:unify}
+%     %\resizebox{\columnwidth}{!}{%
+%     \begin{tabular}{@{}c|c|c@{}}
+%     \toprule
+%     Task                                      & Method                                & Year \\ \midrule
+%     \multirow{4}{*}{Knowledge representation} & JointGT \cite{ke-etal-2021-jointgt}   & 2021 \\
+%                                               & KEPLER \cite{wang-etal-2021-kepler}          & 2021 \\
+%                                               & DRAGON \cite{yasunaga2022deep}        & 2022 \\
+%                                               & HKLM \cite{zhu2023pre}                & 2023 \\\midrule
+%     \multirow{5}{*}{Reasoning}                & QA-GNN \cite{yasunaga-etal-2021-qa}   & 2021 \\
+%                                               & LARK \cite{choudhary2023complex}      & 2023 \\
+%                                               & Siyuan et al. \cite{wang2023unifying} & 2023 \\
+%                                               & RecInDial \cite{wang2022recindial}    & 2022 \\
+%                                               & KnowledgeDA \cite{ding2022unified}    & 2022 \\ \bottomrule 
+%     \end{tabular}%
+%     %}
+%     \end{table}
+
+% \subsection{Knowledge Representation}
+% Text corpus and knowledge graphs both contain enormous knowledge. However, the knowledge in the text corpus is usually implicit and unstructured, while the knowledge in KGs is explicit and structured. Therefore, it is necessary to align the knowledge in the text corpus and KGs to represent them in a unified way. The general framework of unifying LLMs and KGs for knowledge representation is shown in Fig.  \ref{fig:uni_KE}. 
+
+% KEPLER \cite{wang-etal-2021-kepler} presents a unified model for knowledge embedding and pre-trained language representation. In KEPLER, they encode textual entity descriptions with a LLM as their embeddings, and then jointly optimize the knowledge embedding and language modeling objectives. JointGT~\cite{ke-etal-2021-jointgt} proposes a graph-text joint representation learning model, which proposes three pre-training tasks to align representations of graph and text. DRAGON \cite{yasunaga2022deep} presents a self-supervised method to pre-train a joint language-knowledge foundation model from text and KG. It takes text segments and relevant KG subgraphs
+% as input and bidirectionally fuses information from both modalities. Then, DRAGON utilizes two self-supervised reasoning tasks, i.e., masked language modeling and KG link prediction to optimize the model parameters. HKLM \cite{zhu2023pre} introduces a unified LLM which incorporates KGs to learn representations of domain-specific knowledge.
+
+% \subsection{Reasoning}
+% To take advantage of both LLMs and KGs, researchers synergize LLMs and KGs to perform reasoning on various applications. In the question answering task, QA-GNN \cite{yasunaga-etal-2021-qa} first utilizes LLMs to process the text question and guide the reasoning step on the KGs. In this way, it can bridge the gap between text and structural information, which provides interpretability for the reasoning process. In the knowledge graph reasoning task, LARK \cite{choudhary2023complex} proposes a LLM-guided logical reasoning method. It first transforms the conventional logical rules into a language sequence and then asks LLMs to reason the final outputs. Moreover, Siyuan et al. \cite{wang2023unifying} unify structure reasoning and language mode pre-training in a unified framework. Given a text input, they adopt LLMs to generate the logical query, which is executed on the KGs to obtain structural context. Last, the structural context is fused with textual information to generate the final output. RecInDial \cite{wang2022recindial} combines the knowledge graphs and LLMs to provide personalized recommendations in the dialogue system. KnowledgeDA \cite{ding2022unified} proposes a unified domain language model development pipline to enhance the task-specific training procedure with domain knowledge graphs.
+
+% \begin{figure}[]
+%     \centering
+%     \includegraphics[width=0.6\columnwidth]{figs/uni_KE.pdf}
+%     \caption{The general framework of unifying LLMs and KGs for knowledge representation.}
+%     \label{fig:uni_KE}
+% \end{figure}

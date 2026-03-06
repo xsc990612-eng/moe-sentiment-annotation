@@ -1,0 +1,22 @@
+\begin{figure}
+\centering
+
+                      \begin{subfigure}{0.23\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batchcomparison/batchsizes_a100_autohf_gpu2_throughput.pdf}
+                        \caption{\hfinference{} }
+                        \label{fig:RQ3_bs_throughput_a100_autohf_all}
+                    \end{subfigure}
+                    \begin{subfigure}{0.23\textwidth}
+                        \centering
+                        \includegraphics[width=\textwidth]{plots/batchcomparison/batchsizes_a100_vLLM_gpu2_throughput.pdf}
+                        \caption{\vLLM{}}
+                        \label{fig:RQ3_bs_throughput_a100_autohf}
+                    \end{subfigure}
+                    
+
+                    
+\caption{Comparison of throughput using two \nvidia{} A1000 GPUs between \hfinference{} (left) and \vLLM{} (right)
+}
+\label{fig:batchsizes2GPU}
+\end{figure}

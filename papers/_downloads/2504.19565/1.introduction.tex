@@ -1,0 +1,70 @@
+% \section{Introduction}
+% \section{Introduction}
+% Before the introduction of large language models (LLMs), biomedical NLP relied on rule-based systems and handcrafted feature engineering\citep{intro-1-1}, operating within limited feature spaces that hindered the utilization of semantic information and context\citep{intro-1-2}, significantly constraining the efficiency and accuracy of data-driven decision-making\citep{intro-1-3}.
+
+
+
+
+The advent of large language models has propelled bioinformatics into a new era~\cite{xi2025rise}, enabling the development of automated solutions across a spectrum of biomedical domains~\cite{luo2025intention, intro-1-1, intro-2-1,10878496}, and has demonstrated notable success for real-world biomedical question answering (QA) tasks~\cite{intro-2-2,wang2024biorag,xie2017topic}.
+However, the intricate and specialized nature of biomedical tasks means that general-purpose LLMs often fall short unless meticulously adapted and fine-tuned for the domain~\cite{intro-3-3,icde1,qin2025scihorizon}.
+Progress in this area is further constrained by the scarcity of sufficiently large and high-quality biomedical corpora~\cite{intro-1-2, intro-1-3, ai2025distillingclosedsourcellmsknowledge}.
+While existing open-source biomedical datasets are typically of high quality, their limited scale and narrow topical coverage restrict their utility for comprehensive LLM training.
+Conversely, directly leveraging the expansive body of domain-specific scientific literature offers the potential to cover a broader range of biomedical topics.
+Nevertheless, most of these resources are unannotated, and their inherent lack of structure, coupled with the absence of QA-format organization, greatly hinders their effective use for training question-answering models.
+Although the vast body of biomedical literature represents a valuable and authoritative resource, its complex terminology and dense conceptual structures pose significant barriers to automated processing and dataset construction~\cite{intro-3-2,intro-3-1}.
+Figure~\ref{fig:Fig_intro} visualizes the resulting data bottleneck.
+These challenges raise a crucial question: \textbf{How can we automatically distill large-scale, high-quality QA pairs from scientific literature to empower biomedical LLM?}
+
+\begin{figure}[!t]
+    \centering
+    % \vspace{-0.2cm}
+\includegraphics[width=0.65\textwidth]{Fig/motivation.pdf} 
+    \caption{Analyzing the limitations and challenges of the existing pipeline. The motivation of this study is to utilize the high-quality but limited annotated corpus to generate large-scale training corpora from raw scientific documents.}
+    % \vspace{-0.8cm}
+    \label{fig:Fig_intro}
+\end{figure}
+
+% In addressing the highly specialized demands of bioinformatics, a natural question arises: Can we propose an automated data mining method that integrates multi-disciplinary knowledge while preserving the structural integrity of the dataset, thereby improving upon the current methods that are costly, inefficient, and lack comprehensive multi-disciplinary knowledge guidance?
+% In tackling the specialized demands of bioinformatics, a key question emerges: Can we develop an automated data mining method that integrates multi-disciplinary knowledge, preserves dataset structure, and improves on current costly, inefficient methods that lack comprehensive guidance?
+
+
+
+% To achieve domain adaptation, typical approaches include Retrieval-Augmented Generation (RAG) by integrating external knowledge sources\citep{intro-4-1, intro-4-2, intro-4-3}, pre-training on datasets from existing research papers and textbooks\citep{labrak2024biomistral}, or fine-tuning the model\citep{wu2024pmc}. However, relying solely on RAG without fine-tuning can hinder the model's ability to fully comprehend dense terminology and complex concepts. High-quality training data is expensive and difficult to obtain, and much of the medical data involves sensitive patient information that requires strict protection\citep{intro-5-1, intro-5-2}. Furthermore, global privacy regulations, such as GDPR and HIPAA, impose stringent requirements on the use of patient data, limiting researchers' ability to directly employ real-world patient data for model training\citep{intro-5-3}. Additionally, barriers between healthcare institutions restrict data sharing and interoperability, further complicating the integration of information\citep{intro-5-4}. As a result, ensuring both data privacy and high-quality training data has become a major challenge, making it especially difficult to leverage real-world data in model development.
+
+
+
+
+Prior research can be categorized into three mainstream categories. 
+First, rule-based methods\cite{labrak2024biomistral,data_process-1,yangdistribution} rely on human-crafted standards for data cleaning and curation, which, while effective in reducing noise, are resource-intensive and difficult to scale. 
+Second, knowledge graph-based approaches\cite{wu2024pmc,intro-prior-kg} structure biomedical information from texts into comprehensive graphs, but their dependence on manually curated sources limits both efficiency and scalability. 
+Third, synthetic data generation methods\cite{medsyn-intro-prior-related-syn-2,med-text-mining,cai2023resolving,icde2,xiao2025interdisciplinary} use LLMs to automate the creation of QA pairs and process large corpora. Yet, they often lack mechanisms for interdisciplinary collaboration\cite{10052697,intro-isolate-source-bad}, resulting in insufficient diversity and robustness in the distilled data. 
+Recent efforts~\cite{cai2025knowledge} have introduced a knowledge hierarchy-guided~\cite{xiao2021expert} approach that leverages a single LLM agent to generate and evaluate biomedical QA data with improved alignment to domain ontologies. 
+Its reliance on a single-agent, rule-based architecture presents inherent limitations in terms of diversity, cross-domain expertise, and collaborative reasoning~\cite{luo2025large}.
+
+In response to these limitations, we introduce the \textbf{M}ulti-agent enhanced \textbf{K}nowledge hier\textbf{A}rchy gu\textbf{I}ded biomedical dataset disti\textbf{L}lat\textbf{I}o\textbf{N} (\textbf{m-KAILIN}) framework—a novel, fully automated, agentic framework designed to extract high-quality training corpora for biomedical LLMs.
+The m-KAILIN framework leverages a collaborative architecture of specialized LLM agents, each guided by a structured biomedical knowledge hierarchy, to evaluate and generate ‘Question-Answer-Context’ triples with strong domain alignment. 
+The workflow begins with fine-tuned LLM agents generating candidate questions from limited annotated datasets. 
+These questions are then matched to relevant contexts retrieved from over 23 million biomedical research articles. 
+The question-context pair that best aligns with the knowledge hierarchy is chosen through a multi-agent evaluation and selection process. 
+This automated pipeline facilitates the generation of high-quality, preference-based datasets that can further train LLMs to produce questions and answers aligned with biomedical ontologies, culminating in a robust, AI-ready corpus.
+
+In summary, our contributions are listed as follows:
+
+\begin{itemize}
+ 
+
+    \item \textbf{Automated Biomedical Corpus Distillation Workflow}: We present a multi-agent workflow that enables the fully automatic extraction and distillation of biomedical corpora from large-scale research literature, vastly reducing the need for manual annotation while improving efficiency and dataset coverage.
+
+   \item \textbf{Framework and Methodology}: Our framework introduces a knowledge hierarchy-driven evaluation mechanism, leveraging MeSH to guide and assess the multi-agent distillation. 
+   This ensures the extracted data is both contextually relevant and domain-consistent, eliminating the need for human curation.
+
+   \item \textbf{Comprehensive Empirical Validation}: We conduct extensive experiments to validate the effectiveness of m-KAILIN and the quality of the generated datasets. 
+   Detailed ablation studies and case analyses reveal the contributions of each framework component, and our investigation of data scaling laws provides actionable insights into corpus distillation strategies for biomedical LLMs.
+   
+    % \item \textbf{Robust Knowledge Coverage}: Our experimental analysis demonstrates that m-KAILIN consistently performs well across a diverse range of biomedical topics. 
+    % This robust knowledge coverage ensures the extraction process captures comprehensive, nuanced domain information, further enhancing the overall quality and adaptability of the generated corpus.
+\end{itemize}
+
+% These limitations highlight the need for efficient biomedical textual data mining methods that integrate knowledge hierarchy while preserving the integrity of the knowledge structure. 
+
+

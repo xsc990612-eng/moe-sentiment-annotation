@@ -1,0 +1,237 @@
+\begin{thebibliography}{10}
+
+\bibitem{ma2024era}
+Shuming Ma, Hongyu Wang, Lingxiao Ma, Lei Wang, Wenhui Wang, Shaohan Huang,
+  Li~Dong, Ruiping Wang, Jilong Xue, and Furu Wei.
+\newblock The era of 1-bit llms: All large language models are in 1.58 bits.
+\newblock {\em arXiv preprint arXiv:2402.17764}, 2024.
+
+\bibitem{achiam2023gpt}
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya,
+  Florencia~Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman,
+  Shyamal Anadkat, et~al.
+\newblock Gpt-4 technical report.
+\newblock {\em arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem{touvron2023llama}
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne
+  Lachaux, Timoth{\'e}e Lacroix, Baptiste Rozi{\`e}re, Naman Goyal, Eric
+  Hambro, Faisal Azhar, et~al.
+\newblock Llama: Open and efficient foundation language models.
+\newblock {\em arXiv preprint arXiv:2302.13971}, 2023.
+
+\bibitem{touvron2023llama2}
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine
+  Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale,
+  et~al.
+\newblock Llama 2: Open foundation and fine-tuned chat models.
+\newblock {\em arXiv preprint arXiv:2307.09288}, 2023.
+
+\bibitem{shang2023pb}
+Yuzhang Shang, Zhihang Yuan, and Zhen Dong.
+\newblock Pb-llm: Partially binarized large language models.
+\newblock In {\em The Twelfth International Conference on Learning
+  Representations}, 2023.
+
+\bibitem{Frantar2022OptimalBC}
+Elias Frantar and Dan Alistarh.
+\newblock Optimal brain compression: A framework for accurate post-training
+  quantization and pruning.
+\newblock {\em ArXiv}, abs/2208.11580, 2022.
+
+\bibitem{xu2024onebit}
+Yuzhuang Xu, Xu~Han, Zonghan Yang, Shuo Wang, Qingfu Zhu, Zhiyuan Liu, Weidong
+  Liu, and Wanxiang Che.
+\newblock Onebit: Towards extremely low-bit large language models.
+\newblock {\em arXiv preprint arXiv:2402.11295}, 2024.
+
+\bibitem{binaryconnect}
+Matthieu Courbariaux, Yoshua Bengio, and Jean-Pierre David.
+\newblock Binaryconnect: Training deep neural networks with binary weights
+  during propagations.
+\newblock {\em Advances in neural information processing systems}, 28, 2015.
+
+\bibitem{hubara2016binarized}
+Itay Hubara, Matthieu Courbariaux, Daniel Soudry, Ran El-Yaniv, and Yoshua
+  Bengio.
+\newblock Binarized neural networks.
+\newblock {\em Advances in neural information processing systems}, 29, 2016.
+
+\bibitem{rastegari2016xnor}
+Mohammad Rastegari, Vicente Ordonez, Joseph Redmon, and Ali Farhadi.
+\newblock Xnor-net: Imagenet classification using binary convolutional neural
+  networks.
+\newblock In {\em European conference on computer vision}, pages 525--542.
+  Springer, 2016.
+
+\bibitem{zhou2015dorefa}
+Shuchang Zhou, Yuxin Wu, Zekun Ni, Xinyu Zhou, He~Wen, and Yuheng Zou.
+\newblock Dorefa-net: Training low bitwidth convolutional neural networks with
+  low bitwidth gradients.
+\newblock {\em arXiv preprint arXiv:1606.06160}, 2016.
+
+\bibitem{mishra2017wrpn}
+Asit Mishra, Eriko Nurvitadhi, Jeffrey~J Cook, and Debbie Marr.
+\newblock Wrpn: Wide reduced-precision networks.
+\newblock {\em arXiv preprint arXiv:1709.01134}, 2017.
+
+\bibitem{lin2017abcnet}
+Xiaofan Lin, Cong Zhao, and Wei Pan.
+\newblock Towards accurate binary convolutional neural networks.
+\newblock {\em arXiv preprint arXiv:1711.11294}, 2017.
+
+\bibitem{polino2018disquant}
+Antonio Polino, Razvan Pascanu, and Dan Alistarh.
+\newblock Model compression via distillation and quantization.
+\newblock {\em arXiv preprint arXiv:1802.05668}, 2018.
+
+\bibitem{bengio2013estimating}
+Yoshua Bengio, Nicholas L{\'e}onard, and Aaron Courville.
+\newblock Estimating or propagating gradients through stochastic neurons for
+  conditional computation.
+\newblock {\em arXiv preprint arXiv:1308.3432}, 2013.
+
+\bibitem{liu2020reactnet}
+Zechun Liu, Zhiqiang Shen, Marios Savvides, and Kwang-Ting Cheng.
+\newblock Reactnet: Towards precise binary neural network with generalized
+  activation functions.
+\newblock In {\em Computer Vision--ECCV 2020: 16th European Conference,
+  Glasgow, UK, August 23--28, 2020, Proceedings, Part XIV 16}, pages 143--159.
+  Springer, 2020.
+
+\bibitem{darabi2019bnn}
+Sajad Darabi, Mouloud Belbahri, Matthieu Courbariaux, and Vahid~Partovi Nia.
+\newblock {BNN}+: Improved binary network training, 2019.
+
+\bibitem{huang2024billm}
+Wei Huang, Yangdong Liu, Haotong Qin, Ying Li, Shiming Zhang, Xianglong Liu,
+  Michele Magno, and Xiaojuan Qi.
+\newblock Billm: Pushing the limit of post-training quantization for llms.
+\newblock {\em arXiv preprint arXiv:2402.04291}, 2024.
+
+\bibitem{wang2023bitnet}
+Hongyu Wang, Shuming Ma, Li~Dong, Shaohan Huang, Huaijie Wang, Lingxiao Ma, Fan
+  Yang, Ruiping Wang, Yi~Wu, and Furu Wei.
+\newblock Bitnet: Scaling 1-bit transformers for large language models.
+\newblock {\em arXiv preprint arXiv:2310.11453}, 2023.
+
+\bibitem{radford2018improving}
+Alec Radford, Karthik Narasimhan, Tim Salimans, Ilya Sutskever, et~al.
+\newblock Improving language understanding by generative pre-training.
+\newblock 2018.
+
+\bibitem{kim2019qkd}
+Jangho Kim, Yash Bhalgat, Jinwon Lee, Chirag Patel, and Nojun Kwak.
+\newblock Qkd: Quantization-aware knowledge distillation.
+\newblock {\em arXiv preprint arXiv:1911.12491}, 2019.
+
+\bibitem{boo2021stochastic}
+Yoonho Boo, Sungho Shin, Jungwook Choi, and Wonyong Sung.
+\newblock Stochastic precision ensemble: self-knowledge distillation for
+  quantized deep neural networks.
+\newblock In {\em Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~35, pages 6794--6802, 2021.
+
+\bibitem{pham2023collaborative}
+Cuong Pham, Tuan Hoang, and Thanh-Toan Do.
+\newblock Collaborative multi-teacher knowledge distillation for learning low
+  bit-width deep neural networks.
+\newblock In {\em Proceedings of the IEEE/CVF Winter Conference on Applications
+  of Computer Vision}, pages 6435--6443, 2023.
+
+\bibitem{bhardwaj2024oh}
+Kartikeya Bhardwaj, Nilesh~Prasad Pandey, Sweta Priyadarshi, Kyunggeun Lee, Jun
+  Ma, and Harris Teague.
+\newblock Oh! we freeze: Improving quantized knowledge distillation via signal
+  propagation analysis for large language models.
+\newblock {\em arXiv preprint arXiv:2403.18159}, 2024.
+
+\bibitem{liu2023llm360}
+Zhengzhong Liu, Aurick Qiao, Willie Neiswanger, Hongyi Wang, Bowen Tan, Tianhua
+  Tao, Junbo Li, Yuqi Wang, Suqi Sun, Omkar Pangarkar, et~al.
+\newblock Llm360: Towards fully transparent open-source llms.
+\newblock {\em arXiv preprint arXiv:2312.06550}, 2023.
+
+\bibitem{penedo2023refinedweb}
+Guilherme Penedo, Quentin Malartic, Daniel Hesslow, Ruxandra Cojocaru,
+  Alessandro Cappelli, Hamza Alobeidli, Baptiste Pannier, Ebtesam Almazrouei,
+  and Julien Launay.
+\newblock The refinedweb dataset for falcon llm: outperforming curated corpora
+  with web data, and web data only.
+\newblock {\em arXiv preprint arXiv:2306.01116}, 2023.
+
+\bibitem{li2023starcoder}
+Raymond Li, Loubna~Ben Allal, Yangtian Zi, Niklas Muennighoff, Denis Kocetkov,
+  Chenghao Mou, Marc Marone, Christopher Akiki, Jia Li, Jenny Chim, et~al.
+\newblock Starcoder: may the source be with you!
+\newblock {\em arXiv preprint arXiv:2305.06161}, 2023.
+
+\bibitem{together2023redpajama}
+Together Computer.
+\newblock Redpajama: An open source recipe to reproduce llama training dataset,
+  2023.
+
+\bibitem{zhang2022opt}
+Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui
+  Chen, Christopher Dewan, Mona Diab, Xian Li, Xi~Victoria Lin, et~al.
+\newblock Opt: Open pre-trained transformer language models.
+\newblock {\em arXiv preprint arXiv:2205.01068}, 2022.
+
+\bibitem{zhang2024tinyllama}
+Peiyuan Zhang, Guangtao Zeng, Tianduo Wang, and Wei Lu.
+\newblock Tinyllama: An open-source small language model.
+\newblock {\em arXiv preprint arXiv:2401.02385}, 2024.
+
+\bibitem{Clark2019BoolQET}
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael
+  Collins, and Kristina Toutanova.
+\newblock Boolq: Exploring the surprising difficulty of natural yes/no
+  questions.
+\newblock {\em ArXiv}, abs/1905.10044, 2019.
+
+\bibitem{bisk2020piqa}
+Yonatan Bisk, Rowan Zellers, Jianfeng Gao, Yejin Choi, et~al.
+\newblock Piqa: Reasoning about physical commonsense in natural language.
+\newblock In {\em Proceedings of the AAAI conference on artificial
+  intelligence}, volume~34, pages 7432--7439, 2020.
+
+\bibitem{Zellers2019HellaSwagCA}
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi.
+\newblock Hellaswag: Can a machine really finish your sentence?
+\newblock In {\em Annual Meeting of the Association for Computational
+  Linguistics}, 2019.
+
+\bibitem{sakaguchi2021winogrande}
+Keisuke Sakaguchi, Ronan~Le Bras, Chandra Bhagavatula, and Yejin Choi.
+\newblock Winogrande: An adversarial winograd schema challenge at scale.
+\newblock {\em Communications of the ACM}, 64(9):99--106, 2021.
+
+\bibitem{Clark2018ThinkYH}
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa
+  Schoenick, and Oyvind Tafjord.
+\newblock Think you have solved question answering? try arc, the ai2 reasoning
+  challenge.
+\newblock {\em ArXiv}, abs/1803.05457, 2018.
+
+\bibitem{Mihaylov2018CanAS}
+Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal.
+\newblock Can a suit of armor conduct electricity? a new dataset for open book
+  question answering.
+\newblock In {\em Conference on Empirical Methods in Natural Language
+  Processing}, 2018.
+
+\bibitem{liu2021adam}
+Zechun Liu, Zhiqiang Shen, Shichao Li, Koen Helwegen, Dong Huang, and
+  Kwang-Ting Cheng.
+\newblock How do adam and training strategies help bnns optimization.
+\newblock In {\em International conference on machine learning}, pages
+  6936--6946. PMLR, 2021.
+
+\bibitem{chowdhery2023palm}
+Aakanksha Chowdhery, Sharan Narang, Jacob Devlin, Maarten Bosma, Gaurav Mishra,
+  Adam Roberts, Paul Barham, Hyung~Won Chung, Charles Sutton, Sebastian
+  Gehrmann, et~al.
+\newblock Palm: Scaling language modeling with pathways.
+\newblock {\em Journal of Machine Learning Research}, 24(240):1--113, 2023.
+
+\end{thebibliography}

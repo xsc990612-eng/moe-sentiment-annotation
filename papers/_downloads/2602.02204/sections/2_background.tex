@@ -1,0 +1,71 @@
+\section{Background \& Motivation}
+
+\subsection{Any-to-Any Multimodal Models}
+\label{subsec:mllm}
+
+Any-to-any multimodal models~\cite{Qwen3-Omni, Qwen2.5-Omni, Ming-Omni, Ming-Flash-Omni, LongCat-Flash-Omni} extend the capabilities of text-only LLMs by processing and generating outputs across diverse modalities, including text, image, video, and audio. Unlike standard LLMs, Any-to-any models employ specialized architectures for cross-modality understanding and generation. For multimodal comprehension, modern models adopt dedicated encoders (audio encoders such as Whisper~\cite{whisper} and Audio Transformer; vision encoders such as ViT~\cite{Qwen2.5-vl} and SigLIP~\cite{siglip}) that map multimodal inputs into a shared embedding space connected to an LLM backbone. For multimodal generation, the LLM backbone generate embedding outputs and parsed to modality-specific decoders, including text-to-speech models~\cite{ditar, cosyvoice} and image/video generation models~\cite{mmdit, FLUX.1}, to produce diverse output modalities.\footnote{We refer the model with multiple input and output modalities as ``any-to-any'' models in this work. Noted that not all any-to-any models support all input and output modalities. Some models may support multimodal inputs (e.g., text, image, audio) but only generate text and images, or text and audio.} The combination of these components creates increasingly complex architectures that may combine multiple autoregressive (AR), diffusion transformer (DiT), or other specialized generators.
+
+% Figure~\ref{fig:mllm_arch} illustrates the architectural variations across different MLLMs.
+
+\begin{figure}[!t]
+	% \setlength{\abovecaptionskip}{0.1cm}
+	\centering
+	\includegraphics[width=1\linewidth]{figures/model_arch_3.pdf}
+	\caption{Architecture for existing any-to-any models. (a) Qwen2.5-Omni~\cite{Qwen2.5-Omni}; (b) GLM-Image~\cite{GLMImage2026}; (c) BAGEL~\cite{bagel}.}
+	\label{fig:mllm_arch}
+	\vspace{-2mm}
+\end{figure}
+
+% \input{sections/model_table}
+
+\stitle{Multiple AR LLM decoders}
+Some any-to-any models employ multiple autoregressive (AR) LLM decoders within their pipeline. Qwen-Omni series~\cite{Qwen2.5-Omni, Qwen3-Omni} exemplifies this design  (i.e., Figure~\ref{fig:mllm_arch}(a)), supporting inputs across text, image, video, and audio while generating both textual and audio outputs. The model comprises multimodal encoders for input processing, a ``Thinker'' LLM for text generation, a ``Talker'' LLM for audio codec generation, and a ``Vocoder'' module for audio waveform reconstruction.\footnote{For the Vocoder, Qwen2.5-Omni adopts a DiT architecture, while Qwen3-Omni uses a lightweight CNN-based approach.} This Thinker–Talker design incorporates two sequential autoregressive LLM models in the execution pipeline. Similar architectures have been adopted by other any-to-any models, e.g., Ming-Omni series~\cite{Ming-Flash-Omni, Ming-Omni}.
+
+
+
+% For omni-modal systems such as Qwen2.5-Omni and Qwen3-Omni, the architectures support inputs across text, image, video, and audio, while generating both textual and auditory outputs. These models typically comprise multimodal encoders for input comprehension, an LLM ``Thinker'' for text generation, an LLM ``Talker'' for audio codec synthesis, and a Code2Wav module to reconstruct the final audio waveform. Specifically, Qwen2.5-Omni employs dense LLMs for both the Thinker and Talker components, utilizing a Diffusion Transformer (DiT) for the Code2Wav module. Conversely, Qwen3-Omni upgrades the Thinker and Talker to Mixture-of-Experts (MoE) architectures and adopts a lightweight convolutional network (ConvNet) for the Code2Wav module.
+
+
+% Many any-to-any models that support image, video, or audio generation adopt a modular pipeline that separates (i) semantic planning / token generation and (ii) modality-specific synthesis. A common instantiation combines an autoregressive (AR) LLM with a dedicated generator (e.g., diffusion transformers (DiT)~\cite{DiT} or other specialized decoders) to translate high-level semantics into high-fidelity outputs.
+
+\stitle{AR with specialized generators}
+Many any-to-any models adopt a modular pipeline that separates (i) semantic generation from (ii) modality-specific synthesis. A common instantiation combines an AR LLM with diffusion transformers (DiT)~\cite{DiT} to translate high-level semantics into high-fidelity outputs. GLM-Image~\cite{GLMImage2026} follows such a hybrid design (Figure~\ref{fig:mllm_arch}(b)): it first employs semantic-VQ~\cite{geng2025x} with a VAE-based encoder~\cite{van2017neural} to extract visual features, and then uses a 9B autoregressive LLM (GLM-4~\cite{glm2024chatglm}) for semantic understanding and token generation. The generated tokens are subsequently consumed by a 7B single-stream DiT decoder to synthesize the final image.
+
+This ``AR + specialized generator'' principle also appears in other any-to-any models with visual or audio outputs~\cite{LongCat-Flash-Omni, Step-audio, ge2024seed, dong2023dreamllm, tong2025metamorph, MiMo-Audio, bagel}. For example, LongCat-Flash-Omni~\cite{LongCat-Flash-Omni} uses a 560B-parameter MoE LLM backbone for autoregressive token generation, followed by a lightweight LSTM/CNN-based audio decoder that reconstructs waveforms in real time. Step-Audio~\cite{Step-audio} employs a 130B-parameter LLM for generate speech token, followed by a hybrid decoder with DiT flow-matching for Mel-spectrograms and neural vocoding for waveforms. BAGEL~\cite{bagel} can likewise be interpreted through this modular lens: its Mixture-of-Transformers (MoT) design separates multimodal semantic understanding from visual generation via different experts, which can be viewed as two stages within a unified model (Figure~\ref{fig:mllm_arch}(c)).
+
+
+% \stitle{Combination of AR and DiT}
+% Some any-to-any models that support image or video generation combine AR and diffusion transformer (DiT)~\cite{DiT} components. GLM-Image~\cite{GLMImage2026} adopts this hybrid structure, as demonstrated in Figure~\ref{fig:mllm_arch}(b). It employs semantic-VQ~\cite{geng2025x} with a VAE-based encoder~\cite{van2017neural} for visual feature extraction, followed by a 9B autoregressive LLM (GLM-4~\cite{glm2024chatglm}) for semantic understanding and token generation. The resulting tokens are then passed to a 7B single-stream DiT decoder for image generation. The autoregressive LLM generates low-frequency semantic tokens representing layout and meaning, while the DiT decoder refines high-frequency details to produce the final image output. 
+
+% Such a combination of AR and DiT is widely adopted in other any-to-any models with visual or audio outputs~\cite{LongCat-Flash-Omni, Step-audio, ge2024seed, dong2023dreamllm, tong2025metamorph, MiMo-Audio}. For example, LongCat-Flash-Omni~\cite{LongCat-Flash-Omni} uses a 560B-parameter MoE LLM backbone (about 27B active parameters) for autoregressive token generation, followed by a lightweight LSTM/CNN-based audio decoder that reconstructs waveforms in real time. Step-Audio~\cite{Step-audio} employs a 130B-parameter LLM for generate speech token, followed by a hybrid decoder with DiT flow-matching for Mel-spectrograms and neural vocoding for waveforms.
+
+
+% Similar hybrid AR+DiT designs have been adopted by other models, including BAGEL~\cite{bagel} and HunyuanImage3.0~\cite{hunyuanimage}.
+
+
+
+
+% \stitle{Recursive interactions between AR models}
+% Beyond the sequential pipeline, recent omni-modal architectures explore recursive loops between model components (Mimo-Audio~\cite{MiMo-Audio}, as shown in Figure~\ref{fig:mllm_arch}(c)). Mimo-Audio incorporates two AR LLMs in a closed-loop pipeline: the first generates text and transmits control upon reaching a designated token, while the second LLM functions as an audio generator, producing outputs that are subsequently fed back to the first LLM, establishing an iterative inference pattern. This recursive paradigm differs fundamentally from sequential pipelines, enabling dynamic information flow and adaptive reasoning across modalities.
+
+\subsection{Challenges to Existing LLM Serving Frameworks}
+
+Existing open-source LLM serving frameworks, such as vLLM~\cite{vllm}, SGLang~\cite{sglang}, are designed around a \textit{step-centric} paradigm optimized for text-only LLM inference. These frameworks encapsulate iteration logic and attention key-value (KV) cache management within their runtime, enabling model developers to implement only a single forward pass through the \textsf{forward} function. This abstraction is specifically tailored for sequential text generation, where a model produces tokens iteratively from a fixed input prompt to a text output.
+
+However, the emergence of any-to-any multimodal LLMs introduces architectural challenges that expose the limitations of this step-centric design. Any-to-any models typically include multiple model components of different types, such as autoregressive (AR) LLMs, diffusion transformers (DiTs), and other neural network architectures, connected in complex multi-stage pipelines. The step-centric abstraction becomes a fundamental mismatch: it is designed to represent a single forward pass of text generation, not the coordinated execution and data flow across multiple heterogeneous stages. Consequently, existing frameworks like vLLM and SGLang cannot support multimodal generation, as their abstraction cannot express a multi-stage pipeline.
+%lack the flexibility to handle data processing between model stages.
+
+Qwen-Omni models adopt the Thinker-Talker architecture with three model components, and their pipeline logic cannot be expressed within the step-centric frameworks. Developers need to first implement the step-centric forward pass for each stage independently, then manually orchestrate the inter-stage transfer outside the serving framework. The workflow proceeds as follows: multimodal inputs are passed to the LLM Thinker stage via the end-to-end \textsf{generate()} function, which executes the encodes and the AR decoding loop to generate output text. Upon completion, the output hidden states are extracted and transformed into input embeddings for the Talker stage. The Talker then executes its own AR generation loop via the customized \textsf{generate()} function. Finally, upon completion of the Talker stage, outputs are passed to the Vocoder stage for waveform reconstruction.
+
+\begin{figure*}[!t]
+    \setlength{\abovecaptionskip}{0.1cm}
+	\centering
+	\includegraphics[width=2.1\columnwidth]{./figures/omni_arch.pdf}
+	\caption{\name{} architecture.}
+	\label{fig:omni arch}
+	\vspace{-3mm}
+\end{figure*}
+
+Such manual implementations incur significant performance penalties. First, serving multimodal generation cannot leverage the efficiency optimizations provided by well-engineered serving frameworks. Existing serving systems are designed with fixed input and output types, making it difficult to deploy on even one particular model stage. Such that, performance optimization techniques such as continuous batching~\cite{yu2022orca} for decoding and chunked prefill~\cite{Sarathi} processing cannot be applied. Second, as model components are implemented and executed together as a monolithic program, computing resources cannot be efficiently allocated across stages, and the overall pipeline cannot be decomposed or dynamically adjusted. This co-location of stages prevents fine-grained resource distribution, further degrading serving performance.
+
+

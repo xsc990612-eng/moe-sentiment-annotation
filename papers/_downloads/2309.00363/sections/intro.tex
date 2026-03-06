@@ -1,0 +1,34 @@
+\newpage
+\section{Introduction}
+\label{sec:intro}
+Recent advances in large language models (LLMs)~\citep{llama,gpt3,gpt4,opt,bloom,GLM,palm} have enabled a wide range of real-world applications across various domains, such as chatbots (i.e., ChatGPT\footnote{https://openai.com/blog/chatgpt}), writing assistants~\citep{CoAuthor,CreativeWriting}, search engines (i.e., New Bing\footnote{https://www.bing.com/new}), tool/API retriever~\citep{ToolLLM,Gorilla} and multimodal systems~\citep{mm1,mm2,mm3}. 
+Compared to previous pre-trained language models~\citep{bert,RoBERTa}, LLMs exhibit remarkable emergent abilities that have not been observed before~\citep{zhao2023survey}.
+These emergent abilities of LLMs are the cores of the unprecedented proficiency and efficiency of AI systems built on top of them.
+Consequently, both academic and industrial people have demonstrated a keen interest in investigating the potentialities of LLMs.
+
+When applying LLMs in practical applications, such as education, law, and medicine, fine-tuning LLMs with domain-specific data can be essential.
+Fine-tuning can enrich LLMs with domain knowledge, enhance their specific ability, improve the fairness and reliability of the outputs, and prevent certain damage caused by hallucination~\citep{hallucination}.
+However, fine-tuning LLMs entails a high demand for computational resources and a substantial amount of domain data that may not be sharable due to privacy concerns.
+The former challenge can be addressed by recent works~\citep{lora,PrefixTuning,PTuningV2,ptuning,prompttuning,adapter,compacter,fusion,invertible}, which adapt pre-trained LLMs to specific domains by tuning modules with limited trainable parameters (denoted as \emph{adapters}). 
+For the latter issue, one of the feasible solutions is federated learning (FL)~\citep{fl1,fl2,fl3}, a distributed learning paradigm that allows multiple entities to optimize a model collaboratively without directly sharing their data.
+
+Although the existing FL frameworks~\citep{tff,pysyft} can usually support various machine learning models, 
+the development of federated fine-tuning on LLM is still in a premature stage because of the following \textbf{gaps} in existing work.
+\textbf{\rmnum{1}} No existing FL package contains comprehensive and efficient implementations of LLM fine-tuning algorithms and a standardized benchmark for comparing the model performance, communication cost, and computation overhead when federated fine-tuning LLMs.
+\textbf{\rmnum{2}} Fine-tuning LLMs in FL is still computationally expensive on the client side, even with the parameter-efficient fine-tuning (PEFT) algorithms.
+\textbf{\rmnum{3}} 
+Because pre-trained LLMs are of great intelligent property value and may not belong to clients, it might be necessary to let clients conduct federated fine-tuning without accessing the full model (e.g., closed-source LLMs).
+\textbf{\rmnum{4}} 
+It is unclear whether the existing algorithms for solving advanced FL problems, such as personalized FL (pFL)~\citep{pFL,pFL-bench} and federated hyperparameter optimization (FedHPO)~\citep{FedHPOBench}, are still effective with different federated fine-tuning algorithms for LLMs.
+
+We aim to bridge the aforementioned gaps and further promote the study of fine-tuning LLMs in the context of federated learning. Thus, we build up a novel open-source \package for fine-tuning LLMs via federated learning, called \textbf{F}ederated\textbf{S}cope-\textbf{LLM} (\ours), on top of FederatedScope (FS)~\citep{federatedscope}. 
+Our contributions can be summarized as follows:
+\begin{itemize}[leftmargin=0.50cm, itemindent=0cm]
+    \item \ours packages a collection of diverse federated fine-tuning datasets from various domains with tunable levels of heterogeneity and a suite of corresponding evaluation tasks to form a complete pipeline to benchmark federated fine-tuning LLMs algorithms in FL scenarios.
+    \item 
+    \ours provides comprehensive federated fine-tuning algorithms for LLMs with low communication and computation costs and versatile programming interfaces, which support both scenarios where clients can or cannot access the full model.
+    \item 
+    \ours is equipped with an optimized federated fine-tuning training paradigm for LLMs towards customizable efficiency-boosting (e.g., memory consumption reduction and multi-GPU parallelism) and interdisciplinary research potentials (e.g., pFL and FedHPO).
+    \item We perform extensive experiments based on \ours and investigate the empirical performances of federated fine-tuned LLMs. 
+    Based on our observations, we point out the challenges for federated fine-tuning LLMs and offer insights for future research in this emerging field.
+\end{itemize}

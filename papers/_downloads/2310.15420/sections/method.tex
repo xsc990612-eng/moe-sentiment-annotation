@@ -1,0 +1,37 @@
+\section{Proposed Methodology}
+\label{sec:method}
+Our proposed framework consists of two components. The first component generates longer text given a short text. The second one utilizes the generated longer texts for topic modeling. The overall framework is shown in Figure \ref{fig:arch0}.
+
+\subsection{Short Text Extension}
+\label{sec:short_exten}
+We formulate the short text extension as a conditional sentence generation task, i.e., generating longer text sequences given a short text. Formally, we use the standard sequence-to-sequence generation formulation with a PLM $\mathcal{M}$: given input a short text sequence $x$, the probability of the generated long  sequence $y = [y_1, \dots, y_m]$ is calculated as:
+\begin{align*}
+    \mathbf{Pr}_{\mathcal{M}}(y|x) = \sum_{i=1}^m \mathbf{Pr}_{\mathcal{M}}(y_i|y_{<i}, x),
+\end{align*}
+where $y_{<i}$ denotes the previous tokens $y_1,\dots, y_{i-1}$. The PLM $\mathcal{M}$ specific text generation function $f_{\mathcal{M}}$ is used for sampling tokens and the sequence with the largest $ \mathbf{Pr}_{\mathcal{M}}(y|x)$ probability is chosen.
+
+\subsection{Topic Model on Generated Long Text} 
+\label{sec:LCSNTM}
+Upon optioning the longer text sequences from the previous step, one possible straightforward way can be using existing topic models that work better for long text documents. As the longer texts have better co-occurrence context than the original short texts, it is expected to reduce the data sparsity problem of short-text topic modeling. Therefore, exploring existing probabilistic and neural topic models is intuitive on top of the generated longer text sequences. Therefore, we directly utilize different existing topic models on generated texts as one solution. 
+
+However, as the pre-trained knowledge is directly used for text generation without finetuning on the target dataset, one possible issue with this straightforward approach is that the generated text may shift from the original domain or topic of the given short text (or partially cover the topics). One such inconsistency is shown in the third column of Table \ref{tab:error_example} where we see a longer sequence generated from a given short text using a PLM GPT-2. We observe that the generated sequence is coherent and easily readable sentences with many related words to the given short text. E.g., as the short text has content about the court proceeding, the generated long text has many such related words like ``judgment'', ``plaintiffs'' and so on. However, the generated text has partially shifted from the original topic of the text. More specifically, the "sports" aspect of the given short text is entirely missing in the generated longer text. Therefore, only relying on this generated text for topic modeling will likely miss the expected topics distribution in the result. To solve this issue, we propose a simple yet very effective solution by extending a neural topic model, which we call long text contextualized short text neural topic model (LCSNTM) as shown in Figure~\ref{fig:arch1}.
+
+\input{tables/errorexample}
+\input{figures/architecture1}
+{\flushleft \textbf{Long Text Contextualized Short Text Neural Topic Model:}}
+As solely relying on generated long texts creates the problem of topic shift or incomplete topic coverage of a document, we use the generated sequence only as complementary information with given short text. Inspired by a previous work \cite{bianchi2020pre}, we incorporate the contextualized representation of generated long text along with the given short text bow as input of the topic model. This will enrich the context information of the given short text without much deviation from the original topics of the text. To further enforce this, we reconstruct the original short-text BOW rather than the generated long-text BOW. 
+
+Formally, the model extends an existing topic model called ProdLDA \cite{srivastava2017autoencoding}. ProdLDA is a neural topic model based on the Variational AutoEncoder (VAE) mechanism \cite{kingma2013auto}. The encoder part of this model maps the BOW representation of a document to a continuous latent representation by training a neural variational inference network. More specifically, the model first generates mean vector $\mu$ and variance vector $\sigma^2$ by two separate MLPs from a document. The $\mu$ and $\sigma^2$ are then used to sample a latent representation $Z$ assuming Gaussian distribution. Then, a decoder network reconstructs the input BOW representation by generating its words from $Z$. In our model, instead of using only the short text BOW as input, we concatenate it with the contextualized representation of generated long text using an embedding representation (i.e., SBERT \cite{reimers2019sentence}). The model is trained with the original objective function \cite{srivastava2017autoencoding} called the evidence lower bound (ELBO) as follows:
+
+\resizebox{0.9\linewidth}{!}{
+\begin{minipage}{\linewidth}
+\vspace{-4mm}
+\begin{align}
+    \mathcal{L}(\Theta) = \sum_{d\in \mathcal{D}} \sum_{n=1}^{N_d} \mathbb{E}_q[\log p(w_{dn} \mid Z_d)] - \nonumber \\
+    \sum_{d\in \mathcal{D}} KL (q(Z_d;w_d, \Theta) \mid \mid p(Z_d)),
+    \label{eq:elbo}
+\end{align}
+  \end{minipage}
+}
+where $w_{dn}$ is the $n$-th token in a document $d$ with length $N_d$ from the corpus $\mathcal{D}$. $\Theta$ represents learnable parameters in the model. $q(\cdot)$ is a Gaussian whose mean and variance are estimated from two separate MLPs.
+

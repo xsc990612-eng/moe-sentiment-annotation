@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2407.03916",
+  "title": "Entity-Level Sentiment: More than the Sum of Its Parts",
+  "authors": ["Egil Rønningstad", "Roman Klinger", "Lilja Øvrelid", "Erik Velldal"],
+  "abstract": "In sentiment analysis of longer texts, there may be a variety of topics discussed, of entities mentioned, and of sentiments expressed regarding each entity. We find a lack of studies exploring how such texts express their sentiment towards each entity of interest.",
+  "score": 4,
+  "source_term": "sentiment analysis evaluation metrics benchmark",
+  "direction": "sentiment-analysis-evaluation",
+  "published": "2024-07-04",
+  "venue": "ACL/EMNLP会议级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

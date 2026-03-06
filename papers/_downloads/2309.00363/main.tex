@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{iclr2023_conference,times}
+
+\input{math_commands.tex}
+
+\usepackage{makecell}
+
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{balance}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{bbm}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{xparse}
+\usepackage{mdframed}
+\usepackage{xcolor}
+\usepackage{pifont}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+
+
+\title{FederatedScope-LLM: \protect{\\}A Comprehensive Package for Fine-tuning Large Language Models in Federated Learning}
+
+\author{
+\!Weirui Kuang\thanks{Co-first authors.}~~, Bingchen Qian$^*$, Zitao Li, Daoyuan Chen, Dawei Gao, Xuchen Pan, Yuexiang Xie,\\
+\AND
+~Yaliang Li\thanks{Corresponding author, email: yaliang.li@alibaba-inc.com}~~, Bolin Ding, Jingren Zhou\\
+\\
+\quad Alibaba Group
+}
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+\newcommand{\rmnum}[1]{(\romannumeral #1)}
+
+\newcommand{\ours}{\textsc{FS-LLM}\xspace}
+\newcommand{\model}{\textsc{LLM-AlgZoo}\xspace}
+\newcommand{\trainer}{\textsc{LLM-Trainer}\xspace}
+\newcommand{\databar}{-}
+\newcommand{\benchmark}{\textsc{LLM-Benchmarks}\xspace}
+\newcommand{\package}{package\xspace}
+\newcommand{\paper}{paper\xspace}
+
+\newcommand{\TBD}{\textcolor{red}{TBD}\xspace}
+
+\iclrfinalcopy
+\begin{document}
+
+
+\maketitle
+\begin{abstract}
+Large language models (LLMs) have demonstrated great capabilities in various natural language understanding and generation tasks. 
+Platforms such as Hugging Face facilitate access and utilization of the pre-trained LLMs for different entities, ranging from computer science researchers to users with little machine learning background. 
+Different entities can further improve the performance of those LLMs on their specific downstream tasks by fine-tuning LLMs.
+When several entities have similar interested tasks, but their local data cannot be shared directly because of privacy concerns regulations, federated learning (FL) is a mainstream solution to leverage the data of different entities.
+Besides avoiding direct data sharing, FL can also achieve rigorous data privacy protection, model intelligent property protection, and model customization via composition with different techniques.
+However, fine-tuning LLMs in federated learning settings still lacks adequate support from the existing FL frameworks because it has to deal with optimizing the consumption of significant communication and computational resources, various data preparation for different tasks, and distinct information protection demands. 
+This paper first discusses these challenges of federated fine-tuning LLMs in detail, and introduces
+our implemented \package \textbf{F}ederated\textbf{S}cope-\textbf{LLM} (\ours) as a main contribution, which consists of the following components:
+(1) we build a complete end-to-end benchmarking pipeline, automizing the processes of dataset preprocessing, federated fine-tuning execution or simulation, and performance evaluation on federated LLM fine-tuning with different capability demonstration purposes;
+(2) we provide comprehensive and off-the-shelf federated parameter-efficient fine-tuning (PEFT) algorithm implementations and versatile programming interfaces for future extension to enhance the capabilities of LLMs in FL scenarios with low communication and computation costs, even without accessing the full model (e.g., closed-source LLMs);
+(3) we adopt several accelerating operators and resource-efficient operators for fine-tuning LLMs with limited resources and the flexible pluggable sub-routines for interdisciplinary study (e.g., LLMs in personalized FL).
+We conduct extensive and reproducible experiments to validate the effectiveness of \ours and benchmark advanced LLMs with state-of-the-art parameter-efficient fine-tuning algorithms in a federated setting, which also yields many valuable insights into federated fine-tuning LLMs for the research community.
+To facilitate further research and adoption, we release \ours at \href{https://github.com/alibaba/FederatedScope/tree/llm}{https://github.com/alibaba/FederatedScope/tree/llm}. \footnote{We will continuously update the codebase and arXiv version.}
+\end{abstract}
+
+\input{sections/intro}
+\input{sections/framework}
+\input{sections/bench}
+\input{sections/model}
+\newpage
+\input{sections/train}
+\input{sections/exp}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\newpage
+\bibliography{iclr2023_conference}
+\bibliographystyle{iclr2023_conference}
+
+\newpage
+\appendix
+\input{sections/appendix}
+
+\end{document}

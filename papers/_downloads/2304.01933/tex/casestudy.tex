@@ -1,0 +1,65 @@
+% \begin{table*}[t]\centering
+% %\footnotesize
+% \small
+% \begin{tabular}{lp{13cm}}\hline
+% Question &  Mr Boarden is remodeling his bathroom. For every square foot, he needs 24 mosaic tiles. How many mosaic tiles would Mr Boarden need to cover two thirds of his 36 sq ft bathroom? \\
+% \hline
+% ChatGPT & To calculate the number of mosaic tiles needed to cover two-thirds of Mr. Boarden's 36 square foot bathroom, follow these steps: 
+
+% 1. Find two-thirds of 36: Multiply 36 by 2/3.
+
+% \textbf{(36 * 2/3) = 24 square feet}
+
+% 2.Determine the number of mosaic tiles needed per square foot: Given that Mr. Boarden needs 24 mosaic tiles per square foot, multiply the result from step 1 by 24.
+
+% \textbf{(24 * 24) = 576 mosaic tiles}
+
+% Therefore, Mr. Boarden would need 576 mosaic tiles to cover two-thirds of his 36 square foot bathroom.
+% \\ \hline
+
+% LLaMA$_\text{13B}$-Prefix & 1 square foot = 4 square inches
+
+% 1 square inch = 16 square centimeters
+
+% So, 1 sq ft = 16 sq cm
+
+% Therefore, 36 sq ft = 36 x 16 sq cm = 576 sq cm
+
+% To cover two-thirds of the bathroom, Mr Boarden needs to cover 576 sq cm x 2/3 = 384 sq cm
+
+% Since 1 sq cm = 1 mosaic tile, Mr Boarden needs 384 sq cm / 1 sq cm = 384 mosaic tiles
+
+% Therefore, Mr Boarden needs 384 mosaic tiles to cover two-thirds of his 36 sq ft bathroom. \\ \hline
+
+% LLaMA$_\text{13B}$-Series & 1. Find the area of the bathroom: 36 sq ft
+
+% 2. Find two-thirds of the area: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+% 3. Multiply the area by the number of tiles needed per square foot: \textbf{24 sq ft x 24 tiles/sq ft = 576 tiles}
+
+% 4. Therefore, Mr Boarden would need 576 mosaic tiles to cover two-thirds of his 36 sq ft bathroom. \\ \hline
+
+% LLaMA$_\text{13B}$-Parallel &  1. Calculate the total area of the bathroom: 36 sq ft
+
+% 2. Determine how much area Mr Boarden wants to cover with mosaic tiles: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+% 3. Calculate the total number of mosaic tiles needed: \textbf{24 sq ft x 24} mosaic tiles per sq ft = 600 mosaic tiles
+
+% Therefore, Mr Boarden would need 600 mosaic tiles to cover two thirds of his 36 sq ft bathroom. The answer in Arabic numerals is 600.
+% \\\hline
+% LLaMA$_\text{13B}$-LoRA &  1. Calculate the total area of the bathroom: 36 sq ft
+
+% 2. Determine how much area needs to be covered: \textbf{2/3 x 36 sq ft = 24 sq ft}
+
+% 3. Calculate the number of mosaic tiles needed: \textbf{24 sq ft x 24 mosaic tiles per sq ft = 576 mosaic tiles}
+
+% Therefore, Mr Boarden would need 576 mosaic tiles to cover two thirds of his 36 sq ft bathroom. The answer in Arabic numerals is 576.  \\\hline
+
+% \hline
+% \end{tabular}
+% \caption{An example randomly sampled from GSM8K. The outputs of ChatGPT and LLaMA-13B with different PEFT methods.}
+% \label{tab:case_study}
+% \end{table*}
+
+
+The previous sections have presented the quantitative analysis. In this section, we will provide qualitative examples to demonstrate the quality of outputs from different models. Table \ref{tab:case_study} displays a randomly selected question from GSM8K along with the outputs of ChatGPT and LLaMA-13B models using various PEFT methods. More detailed examples can be found in Appendix \ref{sec:examples}. ChatGPT demonstrates a comprehensive understanding of the question and generates two steps, "(36 * 2/3) = 24 square feet" and "(24 * 24) = 576 mosaic tiles," effectively solving the problem. However, the language understanding ability of LLaMA-13B-Prefix models is limited, leading LLaMA-13B-Prefix to take the wrong direction in the first step. On the other hand, LLaMA-13B with Series Adapter produces a high-quality answer by providing the crucial two steps and performing the correct calculations to obtain the accurate result. Interestingly, LLaMA-13B-Parallel and LLaMA-13B-LoRA generate almost identical rationales. However, LLaMA-13B-Parallel produces an incorrect answer due to a calculation error, stating "24 sq ft x 24 mosaic tiles per sq ft = 600 mosaic tiles". In general, when equipped with task-specific fine-tuning data, smaller language models like LLaMA-13B can generate impressive, high-quality answers that are comparable to those produced by ChatGPT.

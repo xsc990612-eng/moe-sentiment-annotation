@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2511.17593",
+  "title": "Comparative Analysis of Large Language Model Inference Serving Systems: A Performance Study of vLLM and HuggingFace TGI",
+  "authors": ["Saicharan Kolluru"],
+  "abstract": "The deployment of Large Language Models (LLMs) in production environments requires efficient inference serving systems that balance throughput, latency, and resource utilization. This paper presents a comprehensive empirical evaluation of two prominent open-source LLM serving frameworks: vLLM and HuggingFace TGI.",
+  "score": 5,
+  "source_term": "vLLM inference optimization serving",
+  "direction": "vllm-inference-optimization",
+  "published": "2025-11-17",
+  "venue": "arXiv/系统会议",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}

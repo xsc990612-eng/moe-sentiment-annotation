@@ -1,0 +1,27 @@
+\section{Discussions and Future Directions}
+\label{sec:discussion}
+This paper introduces a comprehensive and practical \package for federated fine-tuning LLMs. 
+Our experimental results illustrate how our \ours bridges the gaps between the universal FL framework and the need for fine-tuning LLMs under various FL settings.
+More importantly, our benchmark results also provide positive guidance and insights for the research community regarding how to optimize the federated fine-tuning and what sub-problems in the field deserve more focus.
+
+However, the results of this \paper are limited by several factors.
+(1) Due to the resource limit, all experiments use a batch size of $1$, but federated fine-tuning LLMs with larger batch sizes might perform better.
+(2) We also find that designing different prompts (either in fine-tuning or evaluation) will impact the evaluation results. To ensure a fair evaluation and comparison, we use a fixed prompt, but more explorations are possible.
+
+Based on our observations and experiments, we outline some promising directions for future research in federated fine-tuning LLMs as follows.
+\begin{itemize}[leftmargin=0.50cm, itemindent=0cm]
+    \item Designing computation-efficient fine-tuning algorithms for federated fine-tuning LLMs. 
+    Even with PEFT algorithms, the computation cost is still too high for most resource-limited clients. 
+    Reducing the computation cost can lower the barrier for more data holders and allow more entities to benefit from the federated fine-tuning LLMs.
+    \item Exploring more privacy-preserving fine-tuning algorithms without accessing the full model in FL. 
+    FedOT suffers from a trade-off between model compression rate and model performance.
+    Addressing this issue would protect the sensitive information of LLMs in FL from exposing pre-training data and the valuable full model, which could be exploited by malicious entities for adversarial attacks or commercial gains while maintaining model performance in FL.
+    \item Optimizing pFL algorithms to enable robust combination with various accelerating and resource-efficient operators.
+    If performance degradation due to low-precision training can be overcome, it would improve the personalized model performance when data are heterogeneous and computation resources are limited among clients.
+    \item Investigating low-fidelity FedHPO methods for fine-tuning LLMs in FL. Based on our experimental results, we find the inconsistency between validation loss and the generalization performance of LLMs. 
+    Overcoming this inconsistency would help find optimal hyperparameters for federated fine-tuning LLMs with low cost, resulting in better generalization performance.
+    \item Extending the federated LLM fine-tuning to cross-device setting.
+    As we have already observed the demand for federated fine-tuning LLMs in the cross-silo scenario, we also notice a similar need in the cross-device scenario~\citep{Lai2021FedScaleBM, chen2023fsreal, gao2023fsreal}. 
+    In the cross-device scenario, the clients are more numerous and heterogeneous, the computational resources are more limited, and the network conditions are more diverse. 
+    How to federated fine-tune LLMs under the cross-device scenario is an urgent problem that needs to be solved.
+\end{itemize}

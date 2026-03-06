@@ -1,0 +1,38 @@
+\begin{table*}[!ht]
+    \centering
+    \setlength{\tabcolsep}{2mm}
+    \renewcommand{\arraystretch}{1.2}
+    \small
+    \begin{tabular}{lrrrrrrrrrrrrrr}
+    \toprule
+    \multicolumn{1}{c}{\multirow{3}[4]{*}{Model}} & \multicolumn{4}{c}{TagMyNews title} &       & \multicolumn{4}{c}{AG News}   &       & \multicolumn{4}{c}{Google News} \\
+    \cmidrule{2-5}\cmidrule{7-10}\cmidrule{12-15}      & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} &       & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} &       & \multicolumn{2}{c}{$K$=50} & \multicolumn{2}{c}{$K$=100} \\
+          & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} &       & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} &       & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} & \multicolumn{1}{c}{$C_V$} & \multicolumn{1}{c}{$TU$} \\
+    \midrule
+    \multicolumn{15}{l}{\textbf{Without Data Augmentation}} \\
+    ProdLDA & 0.397 & 0.929 & 0.420 & 0.894 &       & 0.451 & 0.563 & 0.449 & 0.610 &       & 0.417 & 0.725 & 0.405 & 0.655 \\
+    WLDA  & 0.361 & 0.740 & 0.360 & 0.634 &       & 0.387 & 0.585 & 0.384 & 0.507 &       & 0.376 & 0.736 & 0.366 & 0.604 \\
+    CLNTM & 0.352 & 0.556 & 0.320 & 0.246 &       & 0.439 & 0.722 & 0.426 & 0.620 &       & 0.416 & 0.699 & 0.409 & 0.641 \\
+    NQTM  & 0.432 & 0.985 & 0.424 & 0.932 &       & 0.408 & 0.977 & 0.406 & 0.920 &       & 0.405 & 0.951 & 0.390 & 0.889 \\
+    WeTe  & 0.376 & 0.865 & 0.304 & 0.609 &       & 0.410 & 0.966 & 0.380 & 0.853 &       & 0.388 & 0.922 & 0.331 & 0.681 \\
+    \midrule
+    \textbf{TSCTM} & \textbf{0.445} & \textbf{0.997} & \textbf{0.456} & \textbf{0.936} &       & \textbf{0.460} & \textbf{0.990} & \textbf{0.452} & \textbf{0.954} &       & \textbf{0.424} & \textbf{0.995} & \textbf{0.426} & \textbf{0.934} \\
+    \midrule
+    \midrule
+    \multicolumn{15}{l}{\textbf{With Data Augmentation}} \\
+    ProdLDA & 0.411 & 0.950 & 0.433 & 0.920 &       & 0.472 & 0.623 & 0.473 & 0.528 &       & 0.416 & 0.777 & 0.399 & 0.742 \\
+    WLDA  & 0.354 & 0.779 & 0.354 & 0.692 &       & 0.378 & 0.811 & 0.373 & 0.697 &       & 0.356 & 0.753 & 0.352 & 0.603 \\
+    CLNTM & 0.309 & 0.244 & 0.309 & 0.115 &       & 0.462 & 0.647 & 0.448 & 0.451 &       & 0.453 & 0.412 & 0.412 & 0.385 \\
+    NQTM  & 0.458 & 0.995 & 0.464 & 0.930 &       & 0.422 & 0.982 & 0.420 & 0.939 &       & 0.404 & 0.964 & 0.382 & 0.902 \\
+    WeTe  & 0.372 & 0.905 & 0.331 & 0.733 &       & 0.410 & 0.991 & 0.374 & 0.818 &       & 0.365 & 0.862 & 0.319 & 0.647 \\
+    \midrule
+    \textbf{TSCTM} & \textbf{0.514} & \textbf{0.997} & \textbf{0.509} & \textbf{0.968} &       & \textbf{0.493} & \textbf{0.996} & \textbf{0.479} & \textbf{0.969} &       & \textbf{0.467} & \textbf{1.000} & \textbf{0.446} & \textbf{0.968} \\
+    \bottomrule
+    \end{tabular}%
+    \caption{
+      Topic coherence ($C_V$) and diversity ($TU$) results under 50 and 100 topics ($K \!\! = \!\! 50$ and $K \!\!=\!\! 100$).
+      \textbf{Without Data Augmentation} means only original datasets are used, and \textbf{With Data Augmentation} means the augmented texts are used to enrich datasets for each model, so all models are evaluated in the same data conditions under two scenarios.
+      The best scores are in \textbf{bold}.
+    }
+    \label{tab_topic_quality}%
+\end{table*}%

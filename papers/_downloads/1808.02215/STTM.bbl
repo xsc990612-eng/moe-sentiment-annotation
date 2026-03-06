@@ -1,0 +1,82 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{cheng2014btm}
+X.~Cheng, X.~Yan, Y.~Lan, J.~Guo, Btm: Topic modeling over short texts,
+  Knowledge and Data Engineering, IEEE Transactions on 26~(12) (2014)
+  2928--2941.
+
+\bibitem{wang2015exploring}
+X.~Wang, Y.~Wang, W.~Zuo, G.~Cai, Exploring social context for topic
+  identification in short and noisy texts, in: Twenty-Ninth AAAI Conference on
+  Artificial Intelligence, 2015.
+
+\bibitem{hofmann1999probabilistic}
+T.~Hofmann, Probabilistic latent semantic indexing, in: Proceedings of the 22nd
+  annual international ACM SIGIR conference on Research and development in
+  information retrieval, ACM, 1999, pp. 50--57.
+
+\bibitem{blei2003latent}
+D.~M. Blei, A.~Y. Ng, M.~I. Jordan, Latent dirichlet allocation, the Journal of
+  machine Learning research 3 (2003) 993--1022.
+
+\bibitem{nguyen2015improving}
+D.~Q. Nguyen, R.~Billingsley, L.~Du, M.~Johnson, Improving topic models with
+  latent feature word representations, Transactions of the Association for
+  Computational Linguistics 3 (2015) 299--313.
+
+\bibitem{zuo2016topic}
+Y.~Zuo, J.~Wu, H.~Zhang, H.~Lin, F.~Wang, K.~Xu, H.~Xiong, Topic modeling of
+  short texts: A pseudo-document view, in: Proceedings of the 22nd ACM SIGKDD
+  international conference on knowledge discovery and data mining, ACM, 2016,
+  pp. 2105--2114.
+
+\bibitem{yan2015probabilistic}
+X.~Yan, J.~Guo, Y.~Lan, J.~Xu, X.~Cheng, A probabilistic model for bursty topic
+  discovery in microblogs., in: AAAI, 2015, pp. 353--359.
+
+\bibitem{zhao2011comparing}
+W.~X. Zhao, J.~Jiang, J.~Weng, J.~He, E.-P. Lim, H.~Yan, X.~Li, Comparing
+  twitter and traditional media using topic models, in: Advances in Information
+  Retrieval, 2011, pp. 338--349.
+
+\bibitem{yin2014dirichlet}
+J.~Yin, J.~Wang, A dirichlet multinomial mixture model-based approach for short
+  text clustering, in: Proceedings of the 20th ACM SIGKDD international
+  conference on Knowledge discovery and data mining, 2014, pp. 233--242.
+
+\bibitem{zuo2016word}
+Y.~Zuo, J.~Zhao, K.~Xu, Word network topic model: a simple but general solution
+  for short and imbalanced texts, Knowledge and Information Systems 48~(2)
+  (2016) 379--398.
+
+\bibitem{qiang2018short}
+J.~Qiang, Y.~Li, Y.~Yuan, X.~Wu, Short text clustering based on pitman-yor
+  process mixture model, Applied Intelligence 48~(7) (2018) 1802--1812.
+
+\bibitem{quan2015short}
+X.~Quan, C.~Kit, Y.~Ge, S.~J. Pan, Short and sparse text topic modeling via
+  self-aggregation, in: Proceedings of the 24th International Conference on
+  Artificial Intelligence, 2015, pp. 2270--2276.
+
+\bibitem{qiang2017topic}
+J.~Qiang, P.~Chen, T.~Wang, X.~Wu, Topic modeling over short texts by
+  incorporating word embeddings, in: Pacific-Asia Conference on Knowledge
+  Discovery and Data Mining, Springer, 2017, pp. 363--374.
+
+\bibitem{li2016topic}
+C.~Li, H.~Wang, Z.~Zhang, A.~Sun, Z.~Ma, Topic modeling for short texts with
+  auxiliary word embeddings, in: Proceedings of the 39th International ACM
+  SIGIR conference on Research and Development in Information Retrieval, ACM,
+  2016, pp. 165--174.
+
+\bibitem{li2017enhancing}
+C.~Li, Y.~Duan, H.~Wang, Z.~Zhang, A.~Sun, Z.~Ma, Enhancing topic modeling for
+  short texts with auxiliary word embeddings, ACM Transactions on Information
+  Systems (TOIS) 36~(2) (2017) 11.
+
+\end{thebibliography}

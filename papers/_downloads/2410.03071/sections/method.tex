@@ -1,0 +1,66 @@
+\section{Proposed Methodology}
+\label{sec:method}
+Our proposed framework consists of two components. The first component generates longer text given a short text. The second one utilizes the generated longer texts for topic modeling.
+
+\subsection{Short Text Extension}
+\label{sec:short_exten}
+As specified before, according to \cite{wang2023large}, LLMs inherently perform topic modeling. This is achieved by treating each token generation as a decision informed by a latent topic or concept variable $\theta$, suggesting that LLMs understand and generate text by navigating a latent conceptual space. More specifically, LLMs generate new tokens based on all previous tokens $ P(w_{1:T}) = \prod_{i=1}^{T} P(w_i|w_{i-1}, \ldots, w_1) $ and it  can be decomposed as below:
+\begin{align*}
+   &P_M(w_{t+1:T}|w_{1:t}) \\
+   &= \int_{\Theta} P_M(w_{t+1:T}|\theta)P_M(\theta|w_{1:t})d\theta 
+\end{align*}
+where $M$ is a specific LLM.
+This illustrates the LLM's process of generating text conditioned on previous tokens and a latent topic variable, integrating over all possible conceptual themes $\Theta$ that could inform the generation. However, we can not explicitly obtain the latent concept variable to understand the topic. Therefore, we formulate the short text extension as a conventional conditional sentence generation task, i.e., generating longer text sequences given a short text. Formally, we use the standard sequence-to-sequence generation formulation with an LLM $\mathcal{M}$: given input a short text sequence $x$, the probability of the generated long  sequence $y = [y_1, \dots, y_m]$ is calculated as:
+\begin{align*}
+    \mathbf{Pr}_{\mathcal{M}}(y|x) = \sum_{i=1}^m \mathbf{Pr}_{\mathcal{M}}(y_i|y_{<i}, x),
+\end{align*}
+where $y_{<i}$ denotes the previous tokens $y_1,\dots, y_{i-1}$. The LLM $\mathcal{M}$ specific text generation function $f_{\mathcal{M}}$ is used for sampling tokens and the sequence with the largest $ \mathbf{Pr}_{\mathcal{M}}(y|x)$ probability is chosen. Later, we use the extended text to decode the inherent topic in LLMs.
+
+\subsection{Topic Model on Generated Long Text} 
+\label{sec:LCSNTM}
+Upon obtaining the longer text sequences from the previous step, one straightforward approach is to use existing topic models that perform better with long text documents. As the longer texts have better co-occurrence context than the original short texts, it is expected to reduce the data sparsity problem of short-text topic modeling. Thus, exploring existing probabilistic and neural topic models on the generated longer text sequences is intuitive. Therefore, we directly utilize different existing topic models on generated texts as one solution, as shown in Figure \ref{fig:arch0}. 
+
+
+However, directly using LLMs generated text for topic modeling may pose a risk. The generated text might shift from the original domain or only partially cover the intended topics. For example, consider a short text about ``renewable energy sources'':
+\begin{itemize}[nolistsep,leftmargin=*]
+    \item \textit{Original short text:} ``Renewable energy sources like solar and wind power are essential for reducing carbon emissions and combating climate change.''
+    \item \textit{ChatGPT-generated longer text \cite{openai2023chatgpt}:}  ``Renewable energy sources, such as solar power and wind turbines, are becoming increasingly popular worldwide. These sources harness natural elements to generate electricity, contributing to the reduction of greenhouse gases. Solar panels capture sunlight and convert it into energy, while wind turbines use the wind's kinetic energy. Additionally, hydroelectric power, geothermal energy, and biomass are also crucial renewable sources. Countries are investing heavily in these technologies to transition from fossil fuels to cleaner energy solutions.''
+\end{itemize}
+While the generated text provides a detailed overview of various renewable energy sources, it introduces new topics like hydroelectric power, geothermal energy, and biomass. This expansion can be beneficial for providing a broader context but may deviate from the original focus on solar and wind power. The opposite scenario is also possible, where the original short text is about multiple topics, and the generated long text is missing some of these topics, leading to incomplete topic coverage in a document.
+
+
+% However, as the pre-trained knowledge is directly used for text generation in LLMs without finetuning on the target dataset, one possible issue with this straightforward approach is that the generated text may shift from the original domain or topic of the given short text (or partially cover the topics). 
+
+% One such inconsistency is shown in the third column of Table \ref{tab:error_example} where we see a longer sequence generated from a given short text using a LM GPT-2. We observe that the generated sequence is coherent and easily readable sentences with many related words to the given short text. E.g., as the short text has content about the court proceeding, the generated long text has many such related words like ``judgment'', ``plaintiffs'' and so on. However, the generated text has partially shifted from the original topic of the text. More specifically, the "sports" aspect of the given short text is entirely missing in the generated longer text. Therefore, only relying on this generated text for topic modeling will likely miss the expected topics distribution in the result. 
+
+To solve this issue, we propose a solution called Prefix-tuned Variational Topic Model (PVTM), as shown in Figure~\ref{fig:arch1}.
+
+% \input{tables/errorexample}
+
+
+
+\input{figures/architecture1}
+{\flushleft \textbf{PVTM:}}
+To address the issues of deviations from the original focus or incomplete topic coverage in LLM-generated long texts as input, we propose using the generated sequences solely as outputs, reconstructed from the short texts rather than inputs to the topic model. Formally, our model builds on the existing neural topic model ProdLDA \cite{srivastava2017autoencoding}, which is based on the Variational AutoEncoder (VAE) mechanism \cite{kingma2013auto}. ProdLDA uses a variational inference network to map the bag-of-words (BOW) representation of a document to a continuous latent space. However, BOW representations fail to capture important semantic nuances, especially in short texts where the context is limited. To overcome this, we replace the BOW input with a smaller language model (LM) to encode short texts, thereby learning richer, task-specific features relevant to topic modeling. 
+
+Training an entire LM for this task can be computationally expensive, particularly when dealing with large-scale corpora or real-time applications. Furthermore, fully fine-tuning all parameters of a large LM is often unnecessary, as many pre-trained weights already encapsulate general linguistic knowledge. Therefore, to improve efficiency while still adapting the model to our specific task, we use Prefix Tuning \cite{li2021prefix}, a parameter-efficient fine-tuning approach. The core idea is to prepend trainable vectors (prefixes) to the input embeddings at each transformer layer, allowing the LM to adjust its behavior for the task without modifying its main pre-trained weights. 
+
+Let $\mathbf{X}$ be the original input embeddings of a short text, and $\mathbf{P}$ be the trainable prefix vectors. The combined input to each transformer layer is then $\mathbf{X}^{\prime} = [\mathbf{P}, \mathbf{X}]$, where $\mathbf{X}^{\prime}$ represents the concatenation of the prefix $\mathbf{P}$ with the input $\mathbf{X}$. These prefix vectors are optimized along with the task objective, allowing the model to adapt to specific tasks like topic modeling with minimal parameter updates. Formally, for each transformer layer, the attention mechanism operates on $\mathbf{X}^{\prime}$:
+$
+\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d}}\right)\mathbf{V}
+$, where the query $\mathbf{Q}$, key $\mathbf{K}$, and value $\mathbf{V}$ matrices now incorporate the prefix information, allowing the transformer layers to attend to task-specific signals provided by the prefixes. The parameters of these prefixes are updated during training while the rest of the language model remains frozen, ensuring that task-specific knowledge is encoded without retraining the entire model.
+
+The output of the LM, enhanced by prefix tuning, is then fed into the VAE for topic inference. Specifically, the model first generates a mean vector $\mu$ and a variance vector $\sigma^2$ through two separate MLPs from a document. The $\mu$ and $\sigma^2$ are then used to sample a latent representation $Z$ assuming a Gaussian distribution. Subsequently, a decoder network reconstructs the BOW representation of the extended long texts generated by LLMs by generating words from $Z$. The model is trained with the original objective function \cite{srivastava2017autoencoding} called the evidence lower bound (ELBO), defined as follows:
+
+\resizebox{0.9\linewidth}{!}{
+\begin{minipage}{\linewidth}
+\vspace{-4mm}
+\begin{align}
+    \mathcal{L}(\Theta) = \sum_{d\in \mathcal{D}} \sum_{n=1}^{N_d} \mathbb{E}_q[\log p(w_{dn} \mid Z_d)] - \nonumber \\
+    \sum_{d\in \mathcal{D}} KL (q(Z_d;w_d, \Theta) \mid \mid p(Z_d)),
+    \label{eq:elbo}
+\end{align}
+  \end{minipage}
+}
+where $w_{dn}$ is the $n$-th token in a document $d$ with length $N_d$ from the corpus $\mathcal{D}$. $\Theta$ represents learnable parameters in the model. $q(\cdot)$ is a Gaussian whose mean and variance are estimated from two separate MLPs.
+

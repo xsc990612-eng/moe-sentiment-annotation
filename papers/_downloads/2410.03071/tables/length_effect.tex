@@ -1,0 +1,23 @@
+% Please add the following required packages to your document preamble:
+% \usepackage{booktabs}
+\begin{table}[]
+\resizebox{1.0\linewidth}{!}{%
+\begin{tabular}{@{}l|l|l|l|l@{}}
+\toprule
+\multicolumn{1}{c}{Text-Length} & 20     & 30     & 50     & 100   \\ \midrule
+\multicolumn{5}{c}{Stack Overflow}                                 \\ \midrule
+NPMI                            & 0.072  & 0.077  & 0.082  & 0.083 \\
+CWE                             & 0.157  & 0.158  & 0.159  & 0.153 \\
+IRBO                            & 0.992  & 0.992  & 0.992  & 0.994 \\ \midrule
+\multicolumn{5}{c}{TagMyNews}                                      \\ \midrule
+NPMI                            & 0.032  & 0.037  & 0.044  & 0.045 \\
+CWE                             & 0.189  & 0.201  & 0.199  & 0.201 \\
+IRBO                            & 0.991  & 0.992  & 0.992  & 0.990 \\ \midrule
+\multicolumn{5}{c}{WebSnippets}                                    \\ \midrule
+NPMI                            & -0.015 & -0.028 & -0.008 & 0.008 \\
+CWE                             & 0.227  & 0.212  & 0.237  & 0.234 \\
+IRBO                            & 0.992  & 0.990  & 0.992  & 0.996 \\ \bottomrule
+\end{tabular}}
+\caption{Effect of generated text length on Topic quality}
+\label{tab:length}
+\end{table}

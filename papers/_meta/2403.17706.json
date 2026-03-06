@@ -1,0 +1,12 @@
+{
+  "arxiv_id": "2403.17706",
+  "title": "A Large Language Model Guided Topic Refinement Mechanism for Short Text Modeling",
+  "authors": ["Shuyu Chang", "Rui Wang", "Peng Ren", "Qi Wang", "Haiping Huang"],
+  "abstract": "Modeling topics effectively in short texts, such as tweets and news snippets, is crucial to capturing rapidly evolving social trends. Existing topic models often struggle to accurately capture the underlying semantic patterns of short texts.",
+  "score": 4,
+  "source_term": "GSDMM short text topic modeling",
+  "direction": "short-text-topic-modeling",
+  "published": "2024-03-26",
+  "venue": "ACL/COLING会议级别",
+  "downloaded_at": "2025-03-06T15:00:00Z"
+}
